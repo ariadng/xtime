@@ -1,0 +1,13 @@
+# Generator of src/zone/data/tzdb.bin. Not part of the xtime package:
+# it is a development tool with its own manifest and no dependencies.
+#
+#   cargo run --release --manifest-path tools/tzgen/Cargo.toml
+#   cargo run --release --manifest-path tools/tzgen/Cargo.toml -- <zoneinfo dir> <output file>
+[package]
+name = "tzgen"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-only"
+
+[workspace]
