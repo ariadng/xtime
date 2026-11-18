@@ -1,0 +1,2441 @@
+iso		2016		OK	1451606400000	0	UTC
+iso		2016-05		OK	1462060800000	0	UTC
+iso		201605		OK	1462060800000	0	UTC
+iso		20160525		OK	1464134400000	0	UTC
+iso		2016-05-25		OK	1464134400000	0	UTC
+iso		2016-05-25T09		OK	1464166800000	0	UTC
+iso		2016-05-25T09:24		OK	1464168240000	0	UTC
+iso		2016-05-25T0924		OK	1464168240000	0	UTC
+iso		2016-05-25T09:24:15		OK	1464168255000	0	UTC
+iso		2016-05-25T092415		OK	1464168255000	0	UTC
+iso		2016-05-25T092415.123		OK	1464168255123	0	UTC
+iso		2016-05-25T09:24:15,123456		OK	1464168255123	0	UTC
+iso		2016-W21-3		OK	1464134400000	0	UTC
+iso		2016W213		OK	1464134400000	0	UTC
+iso		2016-W21		OK	1463961600000	0	UTC
+iso		2016-200		OK	1468800000000	0	UTC
+iso		2016200		OK	1468800000000	0	UTC
+iso		09:24		OK	1594805040000	0	UTC
+iso		09		OK	1594803600000	0	UTC
+iso		0924		OK	-33008601600000	0	UTC
+iso		092415		ERR	unit out of range	you specified 15 (of type number) as a month, which is invalid
+iso		+002016-05-25		OK	1464134400000	0	UTC
+iso		-000001-01-01		OK	-62198755200000	0	UTC
+iso		2016-05-25t09:24z		OK	1464168240000	0	UTC
+iso		2016-05-25T09:24:15+0530		OK	1464148455000	330	UTC+5:30
+iso		2016-05-25T09:24:15-05		OK	1464186255000	-300	UTC-5
+iso	tz	2016-05-25T09:24:15+05:30[Europe/Paris]		OK	1464161055000	120	Europe/Paris
+iso		2015-W53-7		OK	1451779200000	0	UTC
+iso		2000-366		OK	978220800000	0	UTC
+iso		20160525T0924Z		OK	1464168240000	0	UTC
+iso		2016-05-25T09:24:15.1234567890123		OK	1464168255123	0	UTC
+iso		T09:24		ERR	unparsable	the input "T09:24" can't be parsed as ISO 8601
+iso		2016-05-25 09:24		ERR	unparsable	the input "2016-05-25 09:24" can't be parsed as ISO 8601
+iso		2016-5-25		ERR	unparsable	the input "2016-5-25" can't be parsed as ISO 8601
+iso		2016-05-25T24:00		OK	1464220800000	0	UTC
+iso		2016-05-25T24:00:00		OK	1464220800000	0	UTC
+iso		2016-05-25T24:00:01		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016-05-25T24:01		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016-02-30		ERR	unit out of range	you specified 30 (of type number) as a day, which is invalid
+iso		2016-W53-1		ERR	unit out of range	you specified 53 (of type number) as a week, which is invalid
+iso		1999-366		ERR	unit out of range	you specified 366 (of type number) as a ordinal, which is invalid
+iso		2016-05-25T09:24:60		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		2016-12-31T23:59:60Z		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		2016-05-25T09:60		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		2016-05-25T25:00		ERR	unit out of range	you specified 25 (of type number) as a hour, which is invalid
+iso		2016-13-01		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2016-00-10		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2016-01-00		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+iso		2016-000		ERR	unit out of range	you specified 0 (of type number) as a ordinal, which is invalid
+iso		2016-W00-1		ERR	unit out of range	you specified 0 (of type number) as a week, which is invalid
+iso		2016-W01-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		2016-W01-8		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso				ERR	unparsable	the input "" can't be parsed as ISO 8601
+iso		 		ERR	unparsable	the input " " can't be parsed as ISO 8601
+iso	tz	2016-05-25T09:24:15[Fantasia/Castle]		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+iso	tz	2016-05-25T09:24:15[UTC]		OK	1464168255000	0	UTC
+iso	tz	2016-05-25T09:24:15Z[America/New_York]		OK	1464182655000	-240	America/New_York
+iso	tz	2016-11-06T01:30:00[America/New_York]		OK	1478410200000	-240	America/New_York
+iso	tz	2016-03-13T02:30:00[America/New_York]		OK	1457854200000	-240	America/New_York
+iso	tz	2016-05-25T09:24:15[Etc/GMT+5]		OK	1464186255000	-300	Etc/GMT+5
+iso	tz	2016-05-25T09:24:15+01:00[]		ERR	unparsable	the input "2016-05-25T09:24:15+01:00[]" can't be parsed as ISO 8601
+iso	tz	2016-05-25T09:24:15[Europe/Paris		ERR	unparsable	the input "2016-05-25T09:24:15[Europe/Paris" can't be parsed as ISO 8601
+iso		2016-05-25T09:24:15 Z		ERR	unparsable	the input "2016-05-25T09:24:15 Z" can't be parsed as ISO 8601
+iso		2016-05-25T09:24:15.Z		ERR	unparsable	the input "2016-05-25T09:24:15.Z" can't be parsed as ISO 8601
+iso		2016-05-25T09:24Z		OK	1464168240000	0	UTC
+iso		2016-05-25T09Z		OK	1464166800000	0	UTC
+iso		2016-05-25T09+01		OK	1464163200000	60	UTC+1
+iso		-271821-04-20T00:00:00Z		OK	-8640000000000000	0	UTC
+iso		-271821-04-19T23:59:59.999Z		ERR	invalid input	
+iso		+275760-09-13T00:00:00Z		OK	8640000000000000	0	UTC
+iso		+275760-09-13T00:00:00.001Z		ERR	invalid input	
+iso		+275760-09-13T00:00:00+01:00		OK	8639999996400000	60	UTC+1
+iso		+275760-09-12T23:00:00-01:00		OK	8640000000000000	-60	UTC-1
+iso		0000-01-01		OK	-62167219200000	0	UTC
+iso		0000		OK	-62167219200000	0	UTC
+iso		0001-01-01T00:00Z		OK	-62135596800000	0	UTC
+iso	tz	2016-05-25T09:24:15+05:30[America:/New_York]		ERR	unsupported zone	the zone "America:/New_York" is not supported
+iso	tz	2016-05-25T09:24:15[America/Argentina/Buenos_Aires]		OK	1464179055000	-180	America/Argentina/Buenos_Aires
+iso	tz	2016-05-25T09:24:15[a/b/c/d]		ERR	unparsable	the input "2016-05-25T09:24:15[a/b/c/d]" can't be parsed as ISO 8601
+iso		１９８２		ERR	unparsable	the input "１９８２" can't be parsed as ISO 8601
+iso		2016-05-25T09:24:15\n		ERR	unparsable	the input "2016-05-25T09:24:15\n" can't be parsed as ISO 8601
+iso		\t2016-05-25		ERR	unparsable	the input "\t2016-05-25" can't be parsed as ISO 8601
+iso		2016-05-25T09:24:15-00:00		OK	1464168255000	0	UTC
+iso		2016-05-25T09:24:15-00:30		OK	1464170055000	-30	UTC-0:30
+iso		2016-05-25T09:24:15+00		OK	1464168255000	0	UTC
+iso		W21		ERR	unparsable	the input "W21" can't be parsed as ISO 8601
+iso		2016-W21-3T09:24		OK	1464168240000	0	UTC
+iso		2016-200T09:24:15.5+02		OK	1468826655500	120	UTC+2
+iso		2016W21T0924		OK	1463995440000	0	UTC
+iso		2016200T09		OK	1468832400000	0	UTC
+iso		24:00		OK	1594857600000	0	UTC
+iso		24		OK	1594857600000	0	UTC
+iso		2400		OK	13569465600000	0	UTC
+iso		24:00:00.000		OK	1594857600000	0	UTC
+iso		24:00:00.001		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		00:00:60		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		1975-08-01		OK	176083200000	0	UTC
+iso		2016-00-27		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		1999W422 03:41:00Z		ERR	unparsable	the input "1999W422 03:41:00Z" can't be parsed as ISO 8601
+iso	tz	2000-W10T17:54:04.9-0000[Ameica/Argentina/Buenos_Aires]		ERR	unsupported zone	the zone "Ameica/Argentina/Buenos_Aires" is not supported
+iso		2016-10-12t05:104-09		ERR	unparsable	the input "2016-10-12t05:104-09" can't be parsed as ISO 8601
+iso		-002016-05-12T044851,115410+23:59		OK	-125774709008885	1439	UTC+23:59
+iso		0099-W4-50 13		ERR	unparsable	the input "0099-W4-50 13" can't be parsed as ISO 8601
+iso	tz	2020-342T225254.509833588452+01[America/Argentina/Buenos_Aires]		OK	1607392374509	-180	America/Argentina/Buenos_Aires
+iso		0099-04-19T152344		OK	-59033608576000	0	UTC
+iso		2020W8154112Z		ERR	unparsable	the input "2020W8154112Z" can't be parsed as ISO 8601
+iso		04:4221+1260		OK	1594827741000	780	UTC+13
+iso		2020-W45-2T16:10Z		OK	1604419800000	0	UTC
+iso		2024-01-12T07:28:53-0959		OK	1705080473000	-599	UTC-9:59
+iso	tz	1975-W1882 215531.378+0060[Europe/Pariss]		ERR	unparsable	the input "1975-W1882 215531.378+0060[Europe/Pariss]" can't be parsed as ISO 8601
+iso		2024-017T14Z		OK	1705500000000	0	UTC
+iso		2000-03-03T24:04:57		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016-W13-3		OK	1459296000000	0	UTC
+iso		19990426t05-23		OK	925185600000	-1380	UTC-23
+iso	tz	1999-05-10T04:32+0059[UTC]		OK	926310720000	0	UTC
+iso		2000-W50-7 02:00:00		ERR	unparsable	the input "2000-W50-7 02:00:00" can't be parsed as ISO 8601
+iso		1975267T20:01:54.8246525071439341291128672910167		ERR	unparsable	the input "1975267T20:01:54.8246525071439341291128672910167" can't be parsed as ISO 8601
+iso		9999-03-03T1+4-14		ERR	unparsable	the input "9999-03-03T1+4-14" can't be parsed as ISO 8601
+iso		04z		OK	1594785600000	0	UTC
+iso	tz	2020-241T12:59:27[America/Argentina/Buenos_Aires]		OK	1598630367000	-180	America/Argentina/Buenos_Aires
+iso		51415+00		ERR	unparsable	the input "51415+00" can't be parsed as ISO 8601
+iso		99991204T01z		OK	253399885200000	0	UTC
+iso		240118,376-0959		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1909:07,382289803287		OK	1594840147382	0	UTC
+iso		9999		OK	253370764800000	0	UTC
+iso		01,23		ERR	unparsable	the input "01,23" can't be parsed as ISO 8601
+iso		1582-06T114:2+00:00		ERR	unparsable	the input "1582-06T114:2+00:00" can't be parsed as ISO 8601
+iso	tz	2020-W40-2T054704,223+0159[Australia/Lord_Howe]		OK	1601320624223	630	Australia/Lord_Howe
+iso		2024-03-02T18:37		OK	1709404620000	0	UTC
+iso		19000616T012406,108+1430		OK	-2194693553892	870	UTC+14:30
+iso		-275761-11-01T081917.2399191715522+00:59		ERR	invalid input	
+iso		99959W404		ERR	unparsable	the input "99959W404" can't be parsed as ISO 8601
+iso		1975-01		OK	157766400000	0	UTC
+iso		2000-336T113119.5741+14		OK	975619879574	840	UTC+14
+iso	tz	2016-093t12:58:22,7-125[Australia/0ord_Howe]		ERR	unparsable	the input "2016-093t12:58:22,7-125[Australia/0ord_Howe]" can't be parsed as ISO 8601
+iso		197506: 05		ERR	unparsable	the input "197506: 05" can't be parsed as ISO 8601
+iso		000113-01T16:30:32.18		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		9999-0001		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		1900-00-22t111116		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso	tz	12:0823[Australia/Lord_Howe]		OK	1594777103000	630	Australia/Lord_Howe
+iso		14-0000		OK	1594821600000	0	UTC
+iso		2016-11		OK	1477958400000	0	UTC
+iso		195-334		ERR	unparsable	the input "195-334" can't be parsed as ISO 8601
+iso		2016-W18-6		OK	1462579200000	0	UTC
+iso		2020-13-11		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		999-07-09 065112z		ERR	unparsable	the input "999-07-09 065112z" can't be parsed as ISO 8601
+iso		1900-04T2215:60.0782790218273495932565614797991-0100		ERR	unparsable	the input "1900-04T2215:60.0782790218273495932565614797991-0100" can't be parsed as ISO 8601
+iso		1582-190 20z		ERR	unparsable	the input "1582-190 20z" can't be parsed as ISO 8601
+iso		0099-02-24t0315Z		OK	-59038317900000	0	UTC
+iso		1582-026t01:21:08.386-09:59		OK	-12241888791614	-599	UTC-9:59
+iso		1999-05-11 022107.8+01		ERR	unparsable	the input "1999-05-11 022107.8+01" can't be parsed as ISO 8601
+iso	tz	19:42+2300[America/Los_Angeles]		OK	1594867320000	-420	America/Los_Angeles
+iso		1582-10-26		OK	-12218342400000	0	UTC
+iso		0001-W43 090118,010213328012072093009057161400+23		ERR	unparsable	the input "0001-W43 090118,010213328012072093009057161400+23" can't be parsed as ISO 8601
+iso		11:33		OK	1594812780000	0	UTC
+iso	tz	2020-138t19:21z[Asia/Tokyo]		OK	1589710860000	540	Asia/Tokyo
+iso	tz	1999 07:29:44.252471907819851411931468210295[Asia/Kolkata]		ERR	unparsable	the input "1999 07:29:44.252471907819851411931468210295[Asia/Kolkata]" can't be parsed as ISO 8601
+iso		2000-295T220332+0100		OK	972162212000	60	UTC+1
+iso		2020-362T03:11-30:59		OK	1609150200000	-1859	UTC-30:59
+iso		19001127T0250+00:00		OK	-2180466600000	0	UTC
+iso		12:3514+00		OK	1594816514000	0	UTC
+iso		2000-W18-8 163460Z		ERR	unparsable	the input "2000-W18-8 163460Z" can't be parsed as ISO 8601
+iso		1582-W34-5		OK	-12223526400000	0	UTC
+iso		245059+09:30		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1975W341		OK	177552000000	0	UTC
+iso		123803-01:30		OK	1594822083000	-90	UTC-1:30
+iso		05z0w+14:00		ERR	unparsable	the input "05z0w+14:00" can't be parsed as ISO 8601
+iso		+000001-07-0tT19		ERR	unparsable	the input "+000001-07-0tT19" can't be parsed as ISO 8601
+iso		2020-01-17T071003Z		OK	1579245003000	0	UTC
+iso	tz	1975-W21-5T2021[Nowhere]		ERR	unsupported zone	the zone "Nowhere" is not supported
+iso		w016-194T02:28:58-23:00		ERR	unparsable	the input "w016-194T02:28:58-23:00" can't be parsed as ISO 8601
+iso		+275761-07-16T21:51		ERR	invalid input	
+iso		+275760-08-21T0620-12		OK	8639998078800000	-720	UTC-12
+iso		170Z0		ERR	unparsable	the input "170Z0" can't be parsed as ISO 8601
+iso		-2275761-05-03T23:37:40.3741234930+930		ERR	unparsable	the input "-2275761-05-03T23:37:40.3741234930+930" can't be parsed as ISO 8601
+iso		1900048T17		OK	-2204866800000	0	UTC
+iso		1900-357T02:08		OK	-2178222720000	0	UTC
+iso		19		OK	1594839600000	0	UTC
+iso		2016147T02:06-0030		OK	1464230160000	-30	UTC-0:30
+iso		1010-1400		ERR	unit out of range	you specified 14 (of type number) as a month, which is invalid
+iso		200012T19:38:20.1289-1460		OK	975753500128	-900	UTC-15
+iso	tz	05:32:58+2330[America/New_York]		OK	1594805578000	-240	America/New_York
+iso		1999-1220 17334+312:59		ERR	unparsable	the input "1999-1220 17334+312:59" can't be parsed as ISO 8601
+iso		2000-126		OK	957484800000	0	UTC
+iso		201603520t524+23:00		ERR	unparsable	the input "201603520t524+23:00" can't be parsed as ISO 8601
+iso		05+09:00		OK	1594756800000	540	UTC+9
+iso		1900-216		OK	-2190412800000	0	UTC
+iso		09:09:04,816613593450138991716513697382+0545		OK	1594783444816	345	UTC+5:45
+iso	tz	16:43-01:30[UTC]		OK	1594831380000	0	UTC
+iso		1999-05-24		OK	927504000000	0	UTC
+iso		9999-05		OK	253381132800000	0	UTC
+iso		9999W046T04Z		OK	253373284800000	0	UTC
+iso		20240118		OK	1705536000000	0	UTC
+iso		125233		ERR	unit out of range	you specified 33 (of type number) as a month, which is invalid
+iso		06Z		OK	1594792800000	0	UTC
+iso	tz	2016-12-29t04:17é:13,69[Asia/Tokyo]6		ERR	unparsable	the input "2016-12-29t04:17é:13,69[Asia/Tokyo]6" can't be parsed as ISO 8601
+iso	tz	12:59:-14:00[Asia/Kolkata]		ERR	unparsable	the input "12:59:-14:00[Asia/Kolkata]" can't be parsed as ISO 8601
+iso		0001-05-17 1128Z		ERR	unparsable	the input "0001-05-17 1128Z" can't be parsed as ISO 8601
+iso		-010000-06-01 23:21:30,299-2360		ERR	unparsable	the input "-010000-06-01 23:21:30,299-2360" can't be parsed as ISO 8601
+iso		08:39:18		OK	1594802358000	0	UTC
+iso	tz	2016-02-26 24:39+3059[Nowhere]		ERR	unparsable	the input "2016-02-26 24:39+3059[Nowhere]" can't be parsed as ISO 8601
+iso		07+12:45		OK	1594836900000	765	UTC+12:45
+iso		1582-W53-6t2129		ERR	unit out of range	you specified 53 (of type number) as a week, which is invalid
+iso		2016-1024		OK	1477267200000	0	UTC
+iso		072331,041+00:59		OK	1594794271041	59	UTC+0:59
+iso		201-10W11:42		ERR	unparsable	the input "201-10W11:42" can't be parsed as ISO 8601
+iso		1582-138T00:1558,851		OK	-12232251841149	0	UTC
+iso		12:23:07z		OK	1594815787000	0	UTC
+iso		16:46:59,603416269857-01:00		OK	1594835219603	-60	UTC-1
+iso		2016-211 -06006-23		ERR	unparsable	the input "2016-211 -06006-23" can't be parsed as ISO 8601
+iso	tz	1999-03T121210.989121893-0559[America/Argentina/Buenos_Aires]		OK	920301130989	-180	America/Argentina/Buenos_Aires
+iso	tz	05:54:25.321762[Europe/Paris]		OK	1594785265321	120	Europe/Paris
+iso	tz	1999-W09-3 2044-0500[Europe/Paris]		ERR	unparsable	the input "1999-W09-3 2044-0500[Europe/Paris]" can't be parsed as ISO 8601
+iso		2020-W09t23-12		OK	1582628400000	-720	UTC-12
+iso		+002016-06-17		OK	1466121600000	0	UTC
+iso		2020-243T22		OK	1598824800000	0	UTC
+iso		0--50:45		ERR	unparsable	the input "0--50:45" can't be parsed as ISO 8601
+iso		19990512 21z		ERR	unparsable	the input "19990512 21z" can't be parsed as ISO 8601
+iso		+000001-11-13T04:02		OK	-62108279880000	0	UTC
+iso		2020W101T07:09Z		OK	1583132940000	0	UTC
+iso		+123456-08-02 01:31z		ERR	unparsable	the input "+123456-08-02 01:31z" can't be parsed as ISO 8601
+iso		19000931T17:24:56z		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+iso		04:03		OK	1594785780000	0	UTC
+iso		1900W306		OK	-2191017600000	0	UTC
+iso		1900-04-06T14:32		OK	-2200728480000	0	UTC
+iso		+275760-03-14t0444Z		OK	8639984205840000	0	UTC
+iso		+000000-04-10t02:52:12.3233120709832810848831963451388-1445		ERR	unparsable	the input "+000000-04-10t02:52:12.3233120709832810848831963451388-1445" can't be parsed as ISO 8601
+iso		1900-08-17T2133+09		OK	-2189244420000	540	UTC+9
+iso		+010000-03-28 07:56		ERR	unparsable	the input "+010000-03-28 07:56" can't be parsed as ISO 8601
+iso		2000-W35-4		OK	967680000000	0	UTC
+iso		1975		OK	157766400000	0	UTC
+iso	tz	14:27:55.336376091-0559[Australia/Lord_Howe]		OK	1594785475336	630	Australia/Lord_Howe
+iso		1975-299T04:08:2.5960Z		ERR	unparsable	the input "1975-299T04:08:2.5960Z" can't be parsed as ISO 8601
+iso		07:27-23:00		OK	1594794420000	-1380	UTC-23
+iso		1999274t1452-1245		OK	938835420000	-765	UTC-12:45
+iso		0001T10:36:23.5598369490791670966559266146105-01:00		ERR	unparsable	the input "0001T10:36:23.5598369490791670966559266146105-01:00" can't be parsed as ISO 8601
+iso		0099-0509		OK	-59031936000000	0	UTC
+iso		1900-307 232620,183767810858640462510887831410Z		ERR	unparsable	the input "1900-307 232620,183767810858640462510887831410Z" can't be parsed as ISO 8601
+iso		0001-W24		OK	-62121686400000	0	UTC
+iso		1999-03-12T11:38:23		OK	921238703000	0	UTC
+iso		+275761-12-06T13		ERR	invalid input	
+iso		10:05:50		OK	1594807550000	0	UTC
+iso		1975-01-25T24:11+23:59		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2000-W12-7T05:40Z		OK	954049200000	0	UTC
+iso		999205 03:18		ERR	unparsable	the input "999205 03:18" can't be parsed as ISO 8601
+iso		19305:60		ERR	unparsable	the input "19305:60" can't be parsed as ISO 8601
+iso		2016-279		OK	1475625600000	0	UTC
+iso		2016-11-10T052128		OK	1478755288000	0	UTC
+iso		20000126 02:2622.549635452+12:60		ERR	unparsable	the input "20000126 02:2622.549635452+12:60" can't be parsed as ISO 8601
+iso		20160609T11:43		OK	1465472580000	0	UTC
+iso		0001-01 08-1400		ERR	unparsable	the input "0001-01 08-1400" can't be parsed as ISO 8601
+iso		2020W078T03+14:30		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		2024-W48-4T08:26:44		OK	1732782404000	0	UTC
+iso		1975-05-25T140009-14:00		OK	170308809000	-840	UTC-14
+iso		-000000-02-27T10:55:17.866892321320314548782245879908-0159		OK	-62162247942134	-119	UTC-1:59
+iso		0001W361T00:48:33.783		OK	-62114425886217	0	UTC
+iso	tz	09:18[Fantasia/Castle]		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+iso		1975-039 09z		ERR	unparsable	the input "1975-039 09z" can't be parsed as ISO 8601
+iso		2016-06-27 12:31:46,9		ERR	unparsable	the input "2016-06-27 12:31:46,9" can't be parsed as ISO 8601
+iso		202413-32T11:02:03-30		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		19:15:57.719+0059		OK	1594837017719	59	UTC+0:59
+iso		1999-07-04T13		OK	931093200000	0	UTC
+iso		0099-00-28t17-30:95		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2016T2204:00Z		OK	1451685840000	0	UTC
+iso		2016-080 211054		ERR	unparsable	the input "2016-080 211054" can't be parsed as ISO 8601
+iso		2024124		OK	1714694400000	0	UTC
+iso		2016-10T23+1430		OK	1475310600000	870	UTC+14:30
+iso		0099-05-18t18:14-1400		OK	-59031042360000	-840	UTC-14
+iso		0001-03-01		OK	-62130499200000	0	UTC
+iso		000311t1832z		OK	-62046192480000	0	UTC
+iso		20241011 21:50+05:30		ERR	unparsable	the input "20241011 21:50+05:30" can't be parsed as ISO 8601
+iso		-275761-12-05 19:09:27.541+09:60		ERR	unparsable	the input "-275761-12-05 19:09:27.541+09:60" can't be parsed as ISO 8601
+iso		2016-W04T14:39:53-23		OK	1453815593000	-1380	UTC-23
+iso		00-0960		OK	1594807200000	-600	UTC-10
+iso		1975-W22-3		OK	170467200000	0	UTC
+iso		-275761-11-10 051946.849712990243428717606360358048-0160		ERR	unparsable	the input "-275761-11-10 051946.849712990243428717606360358048-0160" can't be parsed as ISO 8601
+iso		2020-02-24		OK	1582502400000	0	UTC
+iso		200010-14		OK	971481600000	0	UTC
+iso		9999-10-27T08-0000		OK	253396627200000	0	UTC
+iso		0001-04-26t171011,238117586		OK	-62125598988762	0	UTC
+iso	tz	2016-062400:2735[America/Los_An-geles]		ERR	unparsable	the input "2016-062400:2735[America/Los_An-geles]" can't be parsed as ISO 8601
+iso		1900-02-21T05:11:20		OK	-2204563720000	0	UTC
+iso		17z		OK	1594832400000	0	UTC
+iso		+271821-07-02T21+01		OK	8515690862400000	60	UTC+1
+iso		2020t15:03+00:60		OK	1577887380000	60	UTC+1
+iso		2204573		ERR	unit out of range	you specified 573 (of type number) as a ordinal, which is invalid
+iso		200013-24		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		19990820T18:27+2360		OK	935087220000	1440	UTC+24
+iso	tz	2024-198t18:44:04-12:00[Australia/Lord_Howe]		OK	1721117644000	630	Australia/Lord_Howe
+iso		19001127T10:14+00:30		OK	-2180441760000	30	UTC+0:30
+iso		07:3908,251592546154398209182236581474z		OK	1594798748251	0	UTC
+iso		00:2:356		ERR	unparsable	the input "00:2:356" can't be parsed as ISO 8601
+iso		2000100 11		ERR	unparsable	the input "2000100 11" can't be parsed as ISO 8601
+iso		2024-09T18:34:02-0145		OK	1725221942000	-105	UTC-1:45
+iso		9999-W04-6 04:45:11.9428		ERR	unparsable	the input "9999-W04-6 04:45:11.9428" can't be parsed as ISO 8601
+iso		9999w167T0:540Z		ERR	unparsable	the input "9999w167T0:540Z" can't be parsed as ISO 8601
+iso	tz	2016-08-09 050608-23:30[Etc/GMT+5]		ERR	unparsable	the input "2016-08-09 050608-23:30[Etc/GMT+5]" can't be parsed as ISO 8601
+iso		2016237T09:17:39z		OK	1472030259000	0	UTC
+iso	tz	02[Europe/Paris]		OK	1594771200000	120	Europe/Paris
+iso		15820422T055451,59-1259		OK	-12234431168410	-779	UTC-12:59
+iso		0:0659.465		ERR	unparsable	the input "0:0659.465" can't be parsed as ISO 8601
+iso		1826		OK	-4544208000000	0	UTC
+iso		24:26:21		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		0099-00-06T21-14:59		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2013W412		OK	1381190400000	0	UTC
+iso		0001-04-04 17:19:15.562876335703729037326016208758z		ERR	unparsable	the input "0001-04-04 17:19:15.562876335703729037326016208758z" can't be parsed as ISO 8601
+iso		9999-291T0857-3030		OK	253395962820000	-1830	UTC-30:30
+iso		0099-0314-T16:51-01:00		ERR	unparsable	the input "0099-0314-T16:51-01:00" can't be parsed as ISO 8601
+iso		919004		OK	227848982400000	0	UTC
+iso		9999-10-20		OK	253395993600000	0	UTC
+iso		-000001-08-05		OK	-62180092800000	0	UTC
+iso		+010000-01-10t046010.566609487825-00:00		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		1900-10-27		OK	-2183155200000	0	UTC
+iso		0001-01-10t134635.5711/64737730985085612012297235+00:00		ERR	unparsable	the input "0001-01-10t134635.5711/64737730985085612012297235+00:00" can't be parsed as ISO 8601
+iso		2016-03-24t119		ERR	unparsable	the input "2016-03-24t119" can't be parsed as ISO 8601
+iso		1975-00-28 010634z		ERR	unparsable	the input "1975-00-28 010634z" can't be parsed as ISO 8601
+iso		20001104		OK	973296000000	0	UTC
+iso		1853:283Z		ERR	unparsable	the input "1853:283Z" can't be parsed as ISO 8601
+iso		24:27:30.583869729313085564174582275026t		ERR	unparsable	the input "24:27:30.583869729313085564174582275026t" can't be parsed as ISO 8601
+iso		+010000-12-05t00:56:08.16+0900		OK	253431561368160	540	UTC+9
+iso		0099-W23-2t22:52		OK	-59029780080000	0	UTC
+iso		9999-239T090237-0559		OK	253391382097000	-359	UTC-5:59
+iso		9999-05-18 132123Z		ERR	unparsable	the input "9999-05-18 132123Z" can't be parsed as ISO 8601
+iso		1999-11-16 17:04:45-0060		ERR	unparsable	the input "1999-11-16 17:04:45-0060" can't be parsed as ISO 8601
+iso		-271821-10-12t0140-0160		OK	-8639984866800000	-120	UTC-2
+iso		2024W06		OK	1707091200000	0	UTC
+iso	tz	00[5200		ERR	unparsable	the input "00[5200" can't be parsed as ISO 8601
+iso		2000-W40-5T202722.7+0959		OK	970828102700	599	UTC+9:59
+iso		2020-0123T11:11		OK	1579777860000	0	UTC
+iso		9999-11-402T00-2360		ERR	unparsable	the input "9999-11-402T00-2360" can't be parsed as ISO 8601
+iso		17:47144+05:59		ERR	unparsable	the input "17:47144+05:59" can't be parsed as ISO 8601
+iso		1900-01-06		OK	-2208556800000	0	UTC
+iso		1975148		OK	170467200000	0	UTC
+iso		0001-11-05 16:39-0500		ERR	unparsable	the input "0001-11-05 16:39-0500" can't be parsed as ISO 8601
+iso	tz	1a82-098t025035,647z[UTC		ERR	unparsable	the input "1a82-098t025035,647z[UTC" can't be parsed as ISO 8601
+iso		-123456-01-14T09:21:58		OK	-3958061121482000	0	UTC
+iso		0099-031		OK	-59040403200000	0	UTC
+iso		03:60w6		ERR	unparsable	the input "03:60w6" can't be parsed as ISO 8601
+iso		1900W010t13:46:33.351340527+0059		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		00011032T07:0723,070000151215-1200		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		19990410T031+T07		ERR	unparsable	the input "19990410T031+T07" can't be parsed as ISO 8601
+iso		-Z275760-0626T22:52-14		ERR	unparsable	the input "-Z275760-0626T22:52-14" can't be parsed as ISO 8601
+iso	tz	2024-125 04:54-14:45[Etc/GMT+5]		ERR	unparsable	the input "2024-125 04:54-14:45[Etc/GMT+5]" can't be parsed as ISO 8601
+iso	tz	2000-202 11:08:49.039792316702+23[Europe/Paris]		ERR	unparsable	the input "2000-202 11:08:49.039792316702+23[Europe/Paris]" can't be parsed as ISO 8601
+iso		-010000-12-17T16:13-23		OK	-377706271620000	-1380	UTC-23
+iso		00010		ERR	unparsable	the input "00010" can't be parsed as ISO 8601
+iso		1999018T15:23:53,08-00:45		OK	916675733080	-45	UTC-0:45
+iso	tz	1975-W41-4T20:06:29,651238969903238573725161733004[Asia/Kolkata]		OK	182097389651	330	Asia/Kolkata
+iso		2236		OK	8394105600000	0	UTC
+iso		1900-108T12:2403		OK	-2199699357000	0	UTC
+iso		18:45-0559		OK	1594860240000	-359	UTC-5:59
+iso		9999 105214.3081483184472697242941862720016-14:30		ERR	unparsable	the input "9999 105214.3081483184472697242941862720016-14:30" can't be parsed as ISO 8601
+iso		-123456-09-19T09z		OK	-3958039609200000	0	UTC
+iso		+000000-05-13		OK	-62155728000000	0	UTC
+iso		01:35:51.29-0945		OK	1594812051290	-585	UTC-9:45
+iso		2024-W32T221641-1400		OK	1722946601000	-840	UTC-14
+iso		24:04Z,6		ERR	unparsable	the input "24:04Z,6" can't be parsed as ISO 8601
+iso		0001-03T20:41:49.0		OK	-62130424691000	0	UTC
+iso		17:39:28-01:45		OK	1594841068000	-105	UTC-1:45
+iso		13:40:14.695Z		OK	1594820414695	0	UTC
+iso		0505-09:00		OK	1594821900000	-540	UTC-9
+iso		2016-190 19:35:60		ERR	unparsable	the input "2016-190 19:35:60" can't be parsed as ISO 8601
+iso		1582-W04-0T09:59:16+23:59		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		1900-0806T225712,331669444912z		OK	-2190157367669	0	UTC
+iso		2016-W04T17+01:00		OK	1453737600000	60	UTC+1
+iso		+275761-03-27T0128:16.4794-00:60		ERR	invalid input	
+iso		0001-08-25 09:60z		ERR	unparsable	the input "0001-08-25 09:60z" can't be parsed as ISO 8601
+iso		10:20-00:59		OK	1594811940000	-59	UTC-0:59
+iso		0099-W28-5t22		OK	-59026500000000	0	UTC
+iso		15820322T07:2448,417-00		OK	-12237150911583	0	UTC
+iso		2024-W05-0t12:34:25.693715910166409635660992465950		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		1582-299T09:53-01:00		OK	-12218303220000	-60	UTC-1
+iso		2000		OK	946684800000	0	UTC
+iso		2000-W26-5T0245Z		OK	962333100000	0	UTC
+iso		9999-W25-8		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		-271821-06-10t22:21:35+12		OK	-8639995556305000	720	UTC+12
+iso		1975-07T02:22:45,508z		OK	173413365508	0	UTC
+iso		2020-039		OK	1581120000000	0	UTC
+iso		2016W163		OK	1461110400000	0	UTC
+iso		06+23:30		OK	1594794600000	1410	UTC+23:30
+iso		-275760-05-01t23:27-1230		ERR	invalid input	
+iso	tz	16:58[TUC]		ERR	unsupported zone	the zone "TUC" is not supported
+iso		+000000-03-18 18:59-05		ERR	unparsable	the input "+000000-03-18 18:59-05" can't be parsed as ISO 8601
+iso		1975196T200854,666722924z		OK	174686934666	0	UTC
+iso		0099-02-13T14:51:38		OK	-59039226502000	0	UTC
+iso		2024-305t08z		OK	1730361600000	0	UTC
+iso		241136.140-013:		ERR	unparsable	the input "241136.140-013:" can't be parsed as ISO 8601
+iso	tz	2020-08-00t22:43:31-23:30[UTC]		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+iso		-000000-05-02		OK	-62156678400000	0	UTC
+iso		2024W495T1640		OK	1733503200000	0	UTC
+iso		+000001-09-18 14+1200		ERR	unparsable	the input "+000001-09-18 14+1200" can't be parsed as ISO 8601
+iso		18:53:44+2300		OK	1594842824000	1380	UTC+23
+iso	tz	1975-214t1945-30:45[Australia/Lord_Howe]		OK	176204700000	600	Australia/Lord_Howe
+iso		19000309T072146		OK	-2203173494000	0	UTC
+iso		9991107T]1:41+12:00		ERR	unparsable	the input "9991107T]1:41+12:00" can't be parsed as ISO 8601
+iso		1975W141T03:35:35.3		OK	165468935300	0	UTC
+iso		24:20:06Z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		t04:45:55+0045		ERR	unparsable	the input "t04:45:55+0045" can't be parsed as ISO 8601
+iso		2024-318		OK	1731456000000	0	UTC
+iso		+000001-08-16 22:00:13-1200		ERR	unparsable	the input "+000001-08-16 22:00:13-1200" can't be parsed as ISO 8601
+iso		1999-W42 08:4256,8-01:00		ERR	unparsable	the input "1999-W42 08:4256,8-01:00" can't be parsed as ISO 8601
+iso		1975-09-15T14:25+14:30		OK	179970900000	870	UTC+14:30
+iso		08-14		OK	1594764000000	-840	UTC-14
+iso	tz	201[660509		ERR	unparsable	the input "201[660509" can't be parsed as ISO 8601
+iso		17:0903.776050873-05		OK	1594850943776	-300	UTC-5
+iso		1975-0-222T17		ERR	unparsable	the input "1975-0-222T17" can't be parsed as ISO 8601
+iso		17:28:39-0045		OK	1594836819000	-45	UTC-0:45
+iso		243454-01:59		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1975-02-24T08+3000		OK	162352800000	1800	UTC+30
+iso		2000-07T13:00:37.312Z		OK	962456437312	0	UTC
+iso		1900-W26t19-0500		OK	-2193782400000	-300	UTC-5
+iso		1582W145T12:33:31.3974		OK	-12235577188603	0	UTC
+iso		1975-08T09		OK	176115600000	0	UTC
+iso		2016-105		OK	1460592000000	0	UTC
+iso		2024-05-13T142140100		ERR	unparsable	the input "2024-05-13T142140100" can't be parsed as ISO 8601
+iso		0099-11		OK	-59016729600000	0	UTC
+iso		1582-03-32		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		2024t210618+2330		OK	1704058578000	1410	UTC+23:30
+iso		20001207T12:30:18		OK	976192218000	0	UTC
+iso		99990803T00:17		OK	253389255420000	0	UTC
+iso		8+271821-1-006		ERR	unparsable	the input "8+271821-1-006" can't be parsed as ISO 8601
+iso		2016095t07Z		OK	1459753200000	0	UTC
+iso		2016-W39-3T/19z		ERR	unparsable	the input "2016-W39-3T/19z" can't be parsed as ISO 8601
+iso		099-W40-4		ERR	unparsable	the input "099-W40-4" can't be parsed as ISO 8601
+iso		2016-W41 141853+0959		ERR	unparsable	the input "2016-W41 141853+0959" can't be parsed as ISO 8601
+iso		0099-W16-8T14:09		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		001612.7081802203803251930747084988407		ERR	unparsable	the input "001612.7081802203803251930747084988407" can't be parsed as ISO 8601
+iso		0944z		OK	1594806240000	0	UTC
+iso		05:3:323+236		ERR	unparsable	the input "05:3:323+236" can't be parsed as ISO 8601
+iso		-123456-07-10		OK	-3958045776000000	0	UTC
+iso		1900-220T11		OK	-2190027600000	0	UTC
+iso	tz	2016-09-20T08:47:46.202271384-23:00[Australia/Lord_Howe]		OK	1474323466202	630	Australia/Lord_Howe
+iso		05:33:18.340132672+23:00		OK	1594794798340	1380	UTC+23
+iso		08:35:13+23:60		OK	1594802113000	1440	UTC+24
+iso		-000000-01-27T08:29Z		OK	-62164942260000	0	UTC
+iso		1900-W05-6T100617.3267		OK	-2206101222674	0	UTC
+iso		20000114		OK	947808000000	0	UTC
+iso		18:18:58.769+0900		OK	1594804738769	540	UTC+9
+iso		00990332T021838z		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		2020-11-21T05:17:16		OK	1605935836000	0	UTC
+iso		23:19:38,474		OK	1594855178474	0	UTC
+iso		1999-346T16536Z		ERR	unparsable	the input "1999-346T16536Z" can't be parsed as ISO 8601
+iso		0099056T19:35-0160		OK	-59038165500000	-120	UTC-2
+iso		+000000-10-22t08:12z		OK	-62141701680000	0	UTC
+iso		2024-W45-6		OK	1731110400000	0	UTC
+iso		-010000-10-13T1525Z		OK	-377711973300000	0	UTC
+iso		005022-01:60		OK	1594781422000	-120	UTC-2
+iso		1975W3t19:31:32		ERR	unparsable	the input "1975W3t19:31:32" can't be parsed as ISO 8601
+iso		1999-W4T1413:47,86-00:45		ERR	unparsable	the input "1999-W4T1413:47,86-00:45" can't be parsed as ISO 8601
+iso		2020-W06-7t04-1230		OK	1581265800000	-750	UTC-12:30
+iso		-002016-06-0T04:56:20.046501402Z		ERR	unparsable	the input "-002016-06-0T04:56:20.046501402Z" can't be parsed as ISO 8601
+iso		2024-0		ERR	unparsable	the input "2024-0" can't be parsed as ISO 8601
+iso		00010912T08:25-12:00		OK	-62113577700000	-720	UTC-12
+iso		2000-07-20		OK	964051200000	0	UTC
+iso		20240814		OK	1723593600000	0	UTC
+iso		+002016-10-10		OK	1476057600000	0	UTC
+iso		1975331t031811+05		OK	186272291000	300	UTC+5
+iso		20400W09a5		ERR	unparsable	the input "20400W09a5" can't be parsed as ISO 8601
+iso		-002016-08-07T20:24:56		OK	-125767049704000	0	UTC
+iso		0099-003t16:03:46Z		OK	-59042764574000	0	UTC
+iso		9999053t0153:31		OK	253375264411000	0	UTC
+iso		2016-06-15		OK	1465948800000	0	UTC
+iso		2020-01T052048-00:59		OK	1577859588000	-59	UTC-0:59
+iso		2000-W51-3t07:14:07.9102963410635620055757286949586-0030		ERR	unparsable	the input "2000-W51-3t07:14:07.9102963410635620055757286949586-0030" can't be parsed as ISO 8601
+iso		2016-0-329T07w		ERR	unparsable	the input "2016-0-329T07w" can't be parsed as ISO 8601
+iso		9999-W43-4 18:09:23Z		ERR	unparsable	the input "9999-W43-4 18:09:23Z" can't be parsed as ISO 8601
+iso		053125.37z		OK	1594791085370	0	UTC
+iso		20166-Z822T152916+30		ERR	unparsable	the input "20166-Z822T152916+30" can't be parsed as ISO 8601
+iso		2020-07-04 05:44:48+23		ERR	unparsable	the input "2020-07-04 05:44:48+23" can't be parsed as ISO 8601
+iso		0001-0311		OK	-62129635200000	0	UTC
+iso		1582173 06		ERR	unparsable	the input "1582173 06" can't be parsed as ISO 8601
+iso		1900-13-11T133615.100744901-1400		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		+000000-11-27 03:53:22,571728220471623689062942940714-01:30		ERR	unparsable	the input "+000000-11-27 03:53:22,571728220471623689062942940714-01:30" can't be parsed as ISO 8601
+iso		0001-07-21T05:02:22.910647776145323667286282007967.230		ERR	unparsable	the input "0001-07-21T05:02:22.910647776145323667286282007967.230" can't be parsed as ISO 8601
+iso		9999-241		OK	253391500800000	0	UTC
+iso		1999-178		OK	930441600000	0	UTC
+iso		1582-W35-6t00:24		OK	-12222833760000	0	UTC
+iso		0099-W45-2T22:26+1259		OK	-59016522780000	779	UTC+12:59
+iso		2016-W28-2T02		OK	1468288800000	0	UTC
+iso		2020W124 18		ERR	unparsable	the input "2020W124 18" can't be parsed as ISO 8601
+iso		+275761-05-22t00z		ERR	invalid input	
+iso		1975-181T1]0:05+00:00		ERR	unparsable	the input "1975-181T1]0:05+00:00" can't be parsed as ISO 8601
+iso		22:46Z		OK	1594853160000	0	UTC
+iso		9999-W06-4T16:12:60+23:45		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		2016-09-07 202548z		ERR	unparsable	the input "2016-09-07 202548z" can't be parsed as ISO 8601
+iso		+000000-/03-28 034z4		ERR	unparsable	the input "+000000-/03-28 034z4" can't be parsed as ISO 8601
+iso		9999T3+12:60		ERR	unparsable	the input "9999T3+12:60" can't be parsed as ISO 8601
+iso		2016-186T10:50Z		OK	1467629400000	0	UTC
+iso		12480:24,55496z+00:45		ERR	unparsable	the input "12480:24,55496z+00:45" can't be parsed as ISO 8601
+iso		1900136 23:44:04.9-1400		ERR	unparsable	the input "1900136 23:44:04.9-1400" can't be parsed as ISO 8601
+iso		13		OK	1594818000000	0	UTC
+iso		2106-1T22248+1230		ERR	unparsable	the input "2106-1T22248+1230" can't be parsed as ISO 8601
+iso		100116.0z		OK	1594807276000	0	UTC
+iso		094107,57		OK	1594806067570	0	UTC
+iso		00006		ERR	unparsable	the input "00006" can't be parsed as ISO 8601
+iso		2016-W11-6		OK	1458345600000	0	UTC
+iso		2016-09-30t241734		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		12:40:20.626537070949+0000		OK	1594816820626	0	UTC
+iso		1z814		ERR	unparsable	the input "1z814" can't be parsed as ISO 8601
+iso		1999W515		OK	945993600000	0	UTC
+iso		+725761-03-17T17065090		ERR	unparsable	the input "+725761-03-17T17065090" can't be parsed as ISO 8601
+iso		1999-11-05		OK	941760000000	0	UTC
+iso		0001-07t19:57		OK	-62119886580000	0	UTC
+iso		1999-307T11:25:27		OK	941628327000	0	UTC
+iso		2000-W21-0T19:42:53-0159		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		2016128T070531,113-0a:45		ERR	unparsable	the input "2016128T070531,113-0a:45" can't be parsed as ISO 8601
+iso	tz	2016-W43-3 07z[Eruope/Pariss]		ERR	unparsable	the input "2016-W43-3 07z[Eruope/Pariss]" can't be parsed as ISO 8601
+iso		00.9-W51-6		ERR	unparsable	the input "00.9-W51-6" can't be parsed as ISO 8601
+iso		2000W41 05:24-050Z0		ERR	unparsable	the input "2000W41 05:24-050Z0" can't be parsed as ISO 8601
+iso		20000624		OK	961804800000	0	UTC
+iso		0001-W45-8		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso	tz	2016T00:12:00-1445[Europ/Paris]		ERR	unsupported zone	the zone "Europ/Paris" is not supported
+iso		2024-04-00T13:23+0000		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+iso		0551		OK	-44779305600000	0	UTC
+iso		-123656-06-21		OK	-3964358851200000	0	UTC
+iso		19000014T16:1040.7201		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		9999W520T00:39:33		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		-271821-08-09T0728+30		OK	-8639990490720000	1800	UTC+30
+iso		-002016-01-18		OK	-125784576000000	0	UTC
+iso		1999-W17-6T00:35		OK	925518900000	0	UTC
+iso	tz	2016-00-18t14:52[A:sia./Kolkata]		ERR	unparsable	the input "2016-00-18t14:52[A:sia./Kolkata]" can't be parsed as ISO 8601
+iso		0050-01:00		OK	1594777800000	-60	UTC-1
+iso		2016-050T185418		OK	1455908058000	0	UTC
+iso		9999-04-17t01:21:46,2z		OK	253379928106200	0	UTC
+iso		2024-02-03t014728+30		OK	1706816848000	1800	UTC+30
+iso		2253:28+0030		OK	1594851808000	30	UTC+0:30
+iso		158211		OK	-12217824000000	0	UTC
+iso		9999-W23-0 24+00:00		ERR	unparsable	the input "9999-W23-0 24+00:00" can't be parsed as ISO 8601
+iso	tz	15:03:25.5z[Asia/Kolkata]		OK	1594805605500	330	Asia/Kolkata
+iso		203328.1639581763025900169399815035896Z		ERR	unparsable	the input "203328.1639581763025900169399815035896Z" can't be parsed as ISO 8601
+iso		2024-105		OK	1713052800000	0	UTC
+iso		20t0W341 0132-09:30		ERR	unparsable	the input "20t0W341 0132-09:30" can't be parsed as ISO 8601
+iso		-275761-12-02t16:37Z		ERR	invalid input	
+iso	tz	2000-0927T164621.780024377330-05:30[Australia/Lord_Howe]		OK	970033581780	660	Australia/Lord_Howe
+iso		1975-03-301t1:45:42		ERR	unparsable	the input "1975-03-301t1:45:42" can't be parsed as ISO 8601
+iso		2016-11-23T22:51+0059		OK	1479937920000	59	UTC+0:59
+iso		+275761-08-01		ERR	invalid input	
+iso		08:34:26		OK	1594802066000	0	UTC
+iso		2000-W08t044149z		OK	951108109000	0	UTC
+iso		+275760-01-16 091151,27		ERR	unparsable	the input "+275760-01-16 091151,27" can't be parsed as ISO 8601
+iso		2024W39 01z		ERR	unparsable	the input "2024W39 01z" can't be parsed as ISO 8601
+iso		19751225		OK	188697600000	0	UTC
+iso	tz	03:32[America/New_York]		OK	1594798320000	-240	America/New_York
+iso		1582W192 08:45:20		ERR	unparsable	the input "1582W192 08:45:20" can't be parsed as ISO 8601
+iso		1900-02-2		ERR	unparsable	the input "1900-02-2" can't be parsed as ISO 8601
+iso		15820727T01+0030		OK	-12226203000000	30	UTC+0:30
+iso		19750201T2024Z		OK	160518240000	0	UTC
+iso		-275760-04-15T024807-0900		ERR	invalid input	
+iso		2020-02-29+		ERR	unparsable	the input "2020-02-29+" can't be parsed as ISO 8601
+iso	tz	22:27:32+00:00[Etc/GMT+5]		OK	1594870052000	-300	Etc/GMT+5
+iso		1900W523T11:3000+01		OK	-2177933400000	60	UTC+1
+iso		0001-02-02T181044.956837+01:30		OK	-62132771955044	90	UTC+1:30
+iso		23016 224615.5995+0060		ERR	unparsable	the input "23016 224615.5995+0060" can't be parsed as ISO 8601
+iso		1338		OK	-19943971200000	0	UTC
+iso		-002016-07-09T08:49:58.586-23		OK	-125769514201414	-1380	UTC-23
+iso		05:51-09:30		OK	1594826460000	-570	UTC-9:30
+iso		2024-W38-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		2002-W44t243006+3030		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		0099-W18-1t11+1430		OK	-59032985400000	870	UTC+14:30
+iso		2016-07-03t18:10:26.3894-01:59		OK	1467576566389	-119	UTC-1:59
+iso		2024-320		OK	1731628800000	0	UTC
+iso		1999-00-24T052946,791404+0159		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		082533.535+23:00		OK	1594805133535	1380	UTC+23
+iso		12:50z		OK	1594817400000	0	UTC
+iso		1900-122		OK	-2198534400000	0	UTC
+iso		2024-W109415		ERR	unparsable	the input "2024-W109415" can't be parsed as ISO 8601
+iso		16:34:03.02		OK	1594830843020	0	UTC
+iso		-275761-11-24T05:03z		ERR	invalid input	
+iso		1582-W10-4 22528:40,61		ERR	unparsable	the input "1582-W10-4 22528:40,61" can't be parsed as ISO 8601
+iso	tz	01:22-09:30[Australia/Lord_Howe]		OK	1594738320000	630	Australia/Lord_Howe
+iso		1975-03-26		OK	165024000000	0	UTC
+iso		104424		ERR	unit out of range	you specified 24 (of type number) as a month, which is invalid
+iso		20001105 0929+14		ERR	unparsable	the input "20001105 0929+14" can't be parsed as ISO 8601
+iso		1975-W38-1 21:50:08.331-12:30		ERR	unparsable	the input "1975-W38-1 21:50:08.331-12:30" can't be parsed as ISO 8601
+iso		19750706t10:60:51,6-23		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		002636.0433		OK	1594772796043	0	UTC
+iso		155:184 19Z		ERR	unparsable	the input "155:184 19Z" can't be parsed as ISO 8601
+iso		1900-0408		OK	-2200608000000	0	UTC
+iso		1852-W17-3T20-12:45		OK	-3714045300000	-765	UTC-12:45
+iso		17:20		OK	1594833600000	0	UTC
+iso		20547		ERR	unparsable	the input "20547" can't be parsed as ISO 8601
+iso		1582-W26		OK	-12228710400000	0	UTC
+iso		9999-330T21:35-05		OK	253399286100000	-300	UTC-5
+iso		1900-09-18T231044.844270161		OK	-2186441355156	0	UTC
+iso		1999W0038		ERR	unparsable	the input "1999W0038" can't be parsed as ISO 8601
+iso		+275760-03-04T04+01:30		OK	8639983333800000	90	UTC+1:30
+iso		0099-285		OK	-59018457600000	0	UTC
+iso		20200010T21:5204.611		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso	tz	07:5553+2345[America/New_York]		OK	1594814153000	-240	America/New_York
+iso		190		ERR	unparsable	the input "190" can't be parsed as ISO 8601
+iso		16:05-14:00		OK	1594793100000	-840	UTC-14
+iso		9999-329T014728.547-0045		OK	253399113148547	-45	UTC-0:45
+iso		20524-W1-92		ERR	unparsable	the input "20524-W1-92" can't be parsed as ISO 8601
+iso		1975-177T10:50:32.7781+14		OK	172961432778	840	UTC+14
+iso		975-00-20t09:59:46,019116876-0000		ERR	unparsable	the input "975-00-20t09:59:46,019116876-0000" can't be parsed as ISO 8601
+iso		200016-0945		OK	1594878316000	-585	UTC-9:45
+iso		2016-00-30T05:08		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0001W078		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		2000-053t04-3045		OK	951302700000	-1845	UTC-30:45
+iso		1900W198T171040.7185147854662188093066396872279Z		ERR	unparsable	the input "1900W198T171040.7185147854662188093066396872279Z" can't be parsed as ISO 8601
+iso		1006+00:30		OK	1594805760000	30	UTC+0:30
+iso		19751-01T4z		ERR	unparsable	the input "19751-01T4z" can't be parsed as ISO 8601
+iso		20+14		OK	1594879200000	840	UTC+14
+iso		2024-00T24:34:50.23+0900		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2000-W05-8T11z		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		+271821-09-18T22+3060		OK	8515697497200000	1860	UTC+31
+iso		2020-W45-5		OK	1604620800000	0	UTC
+iso		1900W406T110652		OK	-2184929588000	0	UTC
+iso		-000000-128 12:18z		ERR	unparsable	the input "-000000-128 12:18z" can't be parsed as ISO 8601
+iso		1999-W29-5		OK	932688000000	0	UTC
+iso		09:09:03,9800172480492370476440872723304-3060		ERR	unparsable	the input "09:09:03,9800172480492370476440872723304-3060" can't be parsed as ISO 8601
+iso		+010000-07-11T18152]6+23		ERR	unparsable	the input "+010000-07-11T18152]6+23" can't be parsed as ISO 8601
+iso		-002016-12-02 21:13:51Z		ERR	unparsable	the input "-002016-12-02 21:13:51Z" can't be parsed as ISO 8601
+iso	tz	2016T08:51z[Australia/Lord_Howe]		OK	1451598660000	660	Australia/Lord_Howe
+iso		2016-130-0t24:11		ERR	unparsable	the input "2016-130-0t24:11" can't be parsed as ISO 8601
+iso		-010000-09-08t08:1002.1918381258357825220195029379525Z		ERR	unparsable	the input "-010000-09-08t08:1002.1918381258357825220195029379525Z" can't be parsed as ISO 8601
+iso		1999-W50-4T234733		OK	945388053000	0	UTC
+iso		21:06z		OK	1594847160000	0	UTC
+iso		2000W180 0:3 8Z		ERR	unparsable	the input "2000W180 0:3 8Z" can't be parsed as ISO 8601
+iso		19010-908		ERR	unparsable	the input "19010-908" can't be parsed as ISO 8601
+iso		1975-00-09 11:59:58.156135101493673,507140128780007+05:45		ERR	unparsable	the input "1975-00-09 11:59:58.156135101493673,507140128780007+05:45" can't be parsed as ISO 8601
+iso	tz	2016-222T23:36:40,9238Z[America/New_York]		OK	1470800200923	-240	America/New_York
+iso		1975-147 18:41:15		ERR	unparsable	the input "1975-147 18:41:15" can't be parsed as ISO 8601
+iso		+27181-04-10t2:008:40.71-05:60		ERR	unparsable	the input "+27181-04-10t2:008:40.71-05:60" can't be parsed as ISO 8601
+iso		2016-13-13		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		00 1-W24-6		ERR	unparsable	the input "00 1-W24-6" can't be parsed as ISO 8601
+iso		2020231t2028+12:00		OK	1597739280000	720	UTC+12
+iso		0001-242-4 10:4:32+01		ERR	unparsable	the input "0001-242-4 10:4:32+01" can't be parsed as ISO 8601
+iso		4w:14:20z		ERR	unparsable	the input "4w:14:20z" can't be parsed as ISO 8601
+iso	tz	12:45:43.2359[America/New_.ork]		ERR	unparsable	the input "12:45:43.2359[America/New_.ork]" can't be parsed as ISO 8601
+iso		1975-053T131932+14:00		OK	162256772000	840	UTC+14
+iso		2016-165 165056.331Z		ERR	unparsable	the input "2016-165 165056.331Z" can't be parsed as ISO 8601
+iso		,2020092t		ERR	unparsable	the input ",2020092t" can't be parsed as ISO 8601
+iso		2024-06-23T17:27:11+0500		OK	1719145631000	300	UTC+5
+iso		+000001-10-16 022434.414096		ERR	unparsable	the input "+000001-10-16 022434.414096" can't be parsed as ISO 8601
+iso		2000-021T02:4339-05		OK	948440619000	-300	UTC-5
+iso		99990404T23:40:19Z		OK	253378885219000	0	UTC
+iso		2020-09T0413-0060		OK	1598937180000	-60	UTC-1
+iso		1582T203830,81+00		OK	-12244015289190	0	UTC
+iso		2016-03-05T07:08+0030		OK	1457159880000	30	UTC+0:30
+iso		24:44:37z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		199945		ERR	unit out of range	you specified 45 (of type number) as a month, which is invalid
+iso	tz	2016W225 00-14[-45		ERR	unparsable	the input "2016W225 00-14[-45" can't be parsed as ISO 8601
+iso		00010911		OK	-62113737600000	0	UTC
+iso		2016-341 13+0000		ERR	unparsable	the input "2016-341 13+0000" can't be parsed as ISO 8601
+iso	tz	16:29-0530[UTC]		OK	1594830540000	0	UTC
+iso		1999-04-13T15		OK	924015600000	0	UTC
+iso		154302		OK	-13472179200000	0	UTC
+iso		02:0730.8276-09:59		OK	1594814790827	-599	UTC-9:59
+iso		-002016-02-05		OK	-125783020800000	0	UTC
+iso		1975-W39t194644-1260		OK	180694004000	-780	UTC-13
+iso		162800		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		02z		OK	1594778400000	0	UTC
+iso		2024048 23:40:07-0045		ERR	unparsable	the input "2024048 23:40:07-0045" can't be parsed as ISO 8601
+iso		16:01:55-01:30		OK	1594834315000	-90	UTC-1:30
+iso		9999W11T03		OK	253377082800000	0	UTC
+iso		20000527T1050:12-14:00		OK	959475012000	-840	UTC-14
+iso		9990002T161432-0:00		ERR	unparsable	the input "9990002T161432-0:00" can't be parsed as ISO 8601
+iso		2016-131T2017		OK	1462911420000	0	UTC
+iso		05:1a+-30:59		ERR	unparsable	the input "05:1a+-30:59" can't be parsed as ISO 8601
+iso		0099:057T20:4236.9		ERR	unparsable	the input "0099:057T20:4236.9" can't be parsed as ISO 8601
+iso		2016-05T0216:00		OK	1462068960000	0	UTC
+iso		1604Z		OK	1594829040000	0	UTC
+iso		+010000-09-11 07:03:28-01		ERR	unparsable	the input "+010000-09-11 07:03:28-01" can't be parsed as ISO 8601
+iso		1900-079T181941-0500		OK	-2202165619000	-300	UTC-5
+iso		1999-1100t22:12:52z		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+iso		+123456-08-12 17:z2		ERR	unparsable	the input "+123456-08-12 17:z2" can't be parsed as ISO 8601
+iso	tz	2024W196t18:15:58[Etc/GMT+5]		OK	1715469358000	-300	Etc/GMT+5
+iso		06-05:30		OK	1594812600000	-330	UTC-5:30
+iso		1852-17		ERR	unit out of range	you specified 17 (of type number) as a month, which is invalid
+iso		2016-12t0:5:052:5.88Z		ERR	unparsable	the input "2016-12t0:5:052:5.88Z" can't be parsed as ISO 8601
+iso		2016-154T10:51:37.5173		OK	1464864697517	0	UTC
+iso		+275760-10-17T03:40-05		ERR	invalid input	
+iso	tz	2000-W27T05:25Z[Europe/Pariss]		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+iso		1999-197T2216+0559		OK	932141820000	359	UTC+5:59
+iso		2024-W00-4t11:18:01+0030		ERR	unit out of range	you specified 0 (of type number) as a week, which is invalid
+iso		2020-302 03Z		ERR	unparsable	the input "2020-302 03Z" can't be parsed as ISO 8601
+iso		1900-W07-4		OK	-2205100800000	0	UTC
+iso	tz	16:46[Asia/Tokyo]		OK	1594799160000	540	Asia/Tokyo
+iso		1999-W28-2T24:45:42,42-3000		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1582-W49-7		OK	-12214281600000	0	UTC
+iso		2016-04T16:20:29.3202795228684670754406270935525		ERR	unparsable	the input "2016-04T16:20:29.3202795228684670754406270935525" can't be parsed as ISO 8601
+iso		1975360t11:42:47.0+14		OK	188775767000	840	UTC+14
+iso		-000000-02-24 170908.697392-05:45		ERR	unparsable	the input "-000000-02-24 170908.697392-05:45" can't be parsed as ISO 8601
+iso		0001804-0		ERR	unparsable	the input "0001804-0" can't be parsed as ISO 8601
+iso	tz	2016W075 09:54[Etc/GMT+5]		ERR	unparsable	the input "2016W075 09:54[Etc/GMT+5]" can't be parsed as ISO 8601
+iso		0001W154t042431-3000		OK	-62126746529000	-1800	UTC-30
+iso		1975-215		OK	176256000000	0	UTC
+iso		19990704T02:02T17z		ERR	unparsable	the input "19990704T02:02T17z" can't be parsed as ISO 8601
+iso		0001-470-		ERR	unparsable	the input "0001-470-" can't be parsed as ISO 8601
+iso		2428+00:45		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1385		OK	-18460742400000	0	UTC
+iso		000108T110245		OK	-62117240235000	0	UTC
+iso	tz	1Z582-W39-0T10:10:49-14:30[America/New_York]		ERR	unparsable	the input "1Z582-W39-0T10:10:49-14:30[America/New_York]" can't be parsed as ISO 8601
+iso		-000001-03-11T09:60+30		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		-123456-10-09		OK	-3958037913600000	0	UTC
+iso		2016-12-25t00:14-00		OK	1482624840000	0	UTC
+iso		-1234566-0-12 200632		ERR	unparsable	the input "-1234566-0-12 200632" can't be parsed as ISO 8601
+iso		20161309T15:41:09.873		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2024-W07-7T12:29:21-0945		OK	1708294461000	-585	UTC-9:45
+iso		1900W18T194510.374z		OK	-2198636089626	0	UTC
+iso		00990410		OK	-59034441600000	0	UTC
+iso		00:55:01+0060		OK	1594770901000	60	UTC+1
+iso		1900-1W5-1TW0108		ERR	unparsable	the input "1900-1W5-1TW0108" can't be parsed as ISO 8601
+iso		0099-05-09T07:37:15.5886		OK	-59031908564412	0	UTC
+iso		080539		ERR	unit out of range	you specified 39 (of type number) as a month, which is invalid
+iso		19751332		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso	tz	2000-W22-4T17:60:32+30:00[Asia/Tokyo]		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		11:18:59,8+0960		OK	1594775939800	600	UTC+10
+iso		2024-07-31		OK	1722384000000	0	UTC
+iso		1975-351T10		OK	188042400000	0	UTC
+iso		20196-05-28		ERR	unparsable	the input "20196-05-28" can't be parsed as ISO 8601
+iso		2024-02-32T07:05+05:60		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		202412-14 08Z		ERR	unparsable	the input "202412-14 08Z" can't be parsed as ISO 8601
+iso		2000-010		OK	947462400000	0	UTC
+iso		025:23+14:00+		ERR	unparsable	the input "025:23+14:00+" can't be parsed as ISO 8601
+iso		.001-W14		ERR	unparsable	the input ".001-W14" can't be parsed as ISO 8601
+iso		é016W372T14-0:		ERR	unparsable	the input "é016W372T14-0:" can't be parsed as ISO 8601
+iso		2020-04-22T18:34:27W18480596z		ERR	unparsable	the input "2020-04-22T18:34:27W18480596z" can't be parsed as ISO 8601
+iso		+000000-01-20T23:58:58,409867028+0000		OK	-62165491261591	0	UTC
+iso		1900-W11-4T23:47:32.817822		OK	-2202595947183	0	UTC
+iso		013306.666870		OK	1594776786666	0	UTC
+iso		2016-360T19:39:35.626058369892575022931483068907+0160		OK	1482687575626	120	UTC+2
+iso		0001-08-25T05		OK	-62115188400000	0	UTC
+iso		99990907T04T3W223.35+01:59		ERR	unparsable	the input "99990907T04T3W223.35+01:59" can't be parsed as ISO 8601
+iso		12+23:00		OK	1594818000000	1380	UTC+23
+iso		+271821-01-26		OK	8515677225600000	0	UTC
+iso		2016-199T1752		OK	1468777920000	0	UTC
+iso		04:34:35.283113139225143404457229465997		OK	1594787675283	0	UTC
+iso		2024-01-14222		ERR	unparsable	the input "2024-01-14222" can't be parsed as ISO 8601
+iso		2016-08-30T18:0607Z		OK	1472580367000	0	UTC
+iso		20000300		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+iso		140101,883432-0000		OK	1594821661883	0	UTC
+iso		2016-08-15T03:05:46+0560		OK	1471208746000	360	UTC+6
+iso	tz	2016-12 20Z[Europe/Paris]		ERR	unparsable	the input "2016-12 20Z[Europe/Paris]" can't be parsed as ISO 8601
+iso		1900-13-22T211949,7773+05:00		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2020-13T0128+14		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		1975359		OK	188697600000	0	UTC
+iso		202405-25T09:42:32-23:45		OK	1716715652000	-1425	UTC-23:45
+iso		1999-00		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0099-202T12:43:14.1529523694215461379835483210526z		ERR	unparsable	the input "0099-202T12:43:14.1529523694215461379835483210526z" can't be parsed as ISO 8601
+iso		2000-046		OK	950572800000	0	UTC
+iso		0099-05-07T08:10:35Z		OK	-59032079365000	0	UTC
+iso		1900-07-22T07:50+14		OK	-2191558200000	840	UTC+14
+iso		09:41Z		OK	1594806060000	0	UTC
+iso		1975-09-21T17:13:33,707z		OK	180551613707	0	UTC
+iso		00:53:07-00:45		OK	1594777087000	-45	UTC-0:45
+iso	tz	2016.-W30-2t04:24z[Améerica/New_York]		ERR	unparsable	the input "2016.-W30-2t04:24z[Améerica/New_York]" can't be parsed as ISO 8601
+iso		05:01-12:30		OK	1594834260000	-750	UTC-12:30
+iso		é2000-04-21T21		ERR	unparsable	the input "é2000-04-21T21" can't be parsed as ISO 8601
+iso	tz	23:07:05z[America/Argentina/Buenos_Aires]		OK	1594865225000	-180	America/Argentina/Buenos_Aires
+iso		2016-252T031129.64-0000		OK	1473304289640	0	UTC
+iso		0é001W50		ERR	unparsable	the input "0é001W50" can't be parsed as ISO 8601
+iso		0111:16W+0045		ERR	unparsable	the input "0111:16W+0045" can't be parsed as ISO 8601
+iso		21		OK	1594846800000	0	UTC
+iso		10:15-2360		OK	1594808100000	-1440	UTC-24
+iso		2016-10-11T10-0945		OK	1476215100000	-585	UTC-9:45
+iso		073054		ERR	unit out of range	you specified 54 (of type number) as a month, which is invalid
+iso		00011105t19:15		OK	-62108916300000	0	UTC
+iso		1900W382T1:3:957-00		ERR	unparsable	the input "1900W382T1:3:957-00" can't be parsed as ISO 8601
+iso		2020-W33-1t18:15:00-1200		OK	1597126500000	-720	UTC-12
+iso		2201110t08:36+0900		OK	7299070560000	540	UTC+9
+iso		02:3510z		OK	1594780510000	0	UTC
+iso		1900-314T23:54:34.940568721-30:30		OK	-2181749725060	-1830	UTC-30:30
+iso		9759118T00+0160		OK	245807215200000	120	UTC+2
+iso		13:04:52Z		OK	1594818292000	0	UTC
+iso		2016-W15T12:37:44-1245		OK	1460424164000	-765	UTC-12:45
+iso		2020-W23-4T23:40		OK	1591314000000	0	UTC
+iso		2024-W27-8T06:01:11.210338294108		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		0099-09-17t13:17:53.158604288-3000		OK	-59020461726842	-1800	UTC-30
+iso		142758.91+30:59		OK	1594798138910	1859	UTC+30:59
+iso		2016-12-32T07z		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		15820-7-00T18:2234.190970130046+01:00		ERR	unparsable	the input "15820-7-00T18:2234.190970130046+01:00" can't be parsed as ISO 8601
+iso		-000001-06-10T12:12Z		OK	-62184887280000	0	UTC
+iso		2016-08-16t05:05:19.73-05:45		OK	1471344619730	-345	UTC-5:45
+iso		043812		OK	-48316348800000	0	UTC
+iso		-002016-10-14T21:5641.437873220958-1200		OK	-125761125798563	-720	UTC-12
+iso		2109:47-05:00		OK	1594865387000	-300	UTC-5
+iso		26000012-00		ERR	unparsable	the input "26000012-00" can't be parsed as ISO 8601
+iso		2016-323		OK	1479427200000	0	UTC
+iso		10		OK	1594807200000	0	UTC
+iso		08:154		ERR	unparsable	the input "08:154" can't be parsed as ISO 8601
+iso		+123456-09-23		OK	3833750822400000	0	UTC
+iso		-002016-02-22		OK	-125781552000000	0	UTC
+iso		202008T09:60+0960		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		2024-10-09t11-14:59		OK	1728525540000	-899	UTC-14:59
+iso		21:57:17		OK	1594850237000	0	UTC
+iso		0001-132t2246:10z		OK	-62124196430000	0	UTC
+iso		1900194 05:54		ERR	unparsable	the input "1900194 05:54" can't be parsed as ISO 8601
+iso		+271821-11-03		OK	8515701504000000	0	UTC
+iso		1999-198T15+0560		OK	932202000000	360	UTC+6
+iso		1582-W50-6t00:23:23.605148-0900		OK	-12213729396395	-540	UTC-9
+iso		1582374		ERR	unit out of range	you specified 374 (of type number) as a ordinal, which is invalid
+iso		0099-04274T02		ERR	unparsable	the input "0099-04274T02" can't be parsed as ISO 8601
+iso		1900		OK	-2208988800000	0	UTC
+iso		1975W123		OK	164419200000	0	UTC
+iso		1900-09-17t06:+46:16-1200		ERR	unparsable	the input "1900-09-17t06:+46:16-1200" can't be parsed as ISO 8601
+iso		1999T10:26Z		OK	915186360000	0	UTC
+iso	tz	22:34-00:59[America/Argetnina/Buenos_Aires]		ERR	unsupported zone	the zone "America/Argetnina/Buenos_Aires" is not supported
+iso		0001-352T112101.452669187739720223629016336441-05:60		OK	-62105207938548	-360	UTC-6
+iso		1999W027T056035+12:30		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		]1900-W171-		ERR	unparsable	the input "]1900-W171-" can't be parsed as ISO 8601
+iso		1900-04-18 111526-12:60		ERR	unparsable	the input "1900-04-18 111526-12:60" can't be parsed as ISO 8601
+iso		-275761-01-01		ERR	invalid input	
+iso		-275760-03-15		ERR	invalid input	
+iso		1975-W47T13z		OK	185461200000	0	UTC
+iso		2016-12-09t10+2345		OK	1481192100000	1425	UTC+23:45
+iso		2016-W17-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		-000001-07-25		OK	-62181043200000	0	UTC
+iso		1999W29t17+01:60		OK	932396400000	120	UTC+2
+iso		1999-W11-2T210423.6765994785858093229116862823801		ERR	unparsable	the input "1999-W11-2T210423.6765994785858093229116862823801" can't be parsed as ISO 8601
+iso	tz	23:25-13[A-merica/Argentina/Buenos_Aires]		ERR	unsupported zone	the zone "A-merica/Argentina/Buenos_Aires" is not supported
+iso		2020-01-29T19-0900		OK	1580356800000	-540	UTC-9
+iso		01:18-0960		OK	1594811880000	-600	UTC-10
+iso		w15501.329+14		ERR	unparsable	the input "w15501.329+14" can't be parsed as ISO 8601
+iso		064227-1430		OK	1594761147000	-870	UTC-14:30
+iso	tz	1999-07-16 23[America/Argentina/Buenos_Aires]		ERR	unparsable	the input "1999-07-16 23[America/Argentina/Buenos_Aires]" can't be parsed as ISO 8601
+iso		20169016T013331		ERR	unit out of range	you specified 90 (of type number) as a month, which is invalid
+iso		2016-01-19T0919:39,9673-23:59		OK	1453281519967	-1439	UTC-23:59
+iso		2000-266 05+3000		ERR	unparsable	the input "2000-266 05+3000" can't be parsed as ISO 8601
+iso		2016-W31-1T063453.419		OK	1470033293419	0	UTC
+iso		1975-W11T111037.6671-1445		OK	163734937667	-885	UTC-14:45
+iso		+010000-04-23t11:57:04.111+2345		OK	253412021524111	1425	UTC+23:45
+iso		2024-W21-7t10:6:4.063327929134		ERR	unparsable	the input "2024-W21-7t10:6:4.063327929134" can't be parsed as ISO 8601
+iso	tz	2020-07T15:19[America/New_York]		OK	1593631140000	-240	America/New_York
+iso		0001-W07-3T01:19:30.070599211z		OK	-62131790429930	0	UTC
+iso		1900-W18-3		OK	-2198534400000	0	UTC
+iso		20160428 01-30:45		ERR	unparsable	the input "20160428 01-30:45" can't be parsed as ISO 8601
+iso		1975-11T111415-00:00		OK	184072455000	0	UTC
+iso		20 00-W07		ERR	unparsable	the input "20 00-W07" can't be parsed as ISO 8601
+iso		9999-213t23-1259		OK	253389211140000	-779	UTC-12:59
+iso	tz	2000-13t053615,294+0100[UTC]		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		99990215		OK	253374652800000	0	UTC
+iso		1999-02 19:45:42		ERR	unparsable	the input "1999-02 19:45:42" can't be parsed as ISO 8601
+iso		2016-090T06:20:13-05:00		OK	1459336813000	-300	UTC-5
+iso		01:32:31.4+0545		OK	1594756051400	345	UTC+5:45
+iso		20200401		OK	1585699200000	0	UTC
+iso		11:51:26z		OK	1594813886000	0	UTC
+iso		0001-247T17:43:08+14		OK	-62114329012000	840	UTC+14
+iso		1582-W37-2T1253		OK	-12221924820000	0	UTC
+iso		2020W016T1:27:00Z		ERR	unparsable	the input "2020W016T1:27:00Z" can't be parsed as ISO 8601
+iso		1303		OK	-21048508800000	0	UTC
+iso		06-12:00		OK	1594836000000	-720	UTC-12
+iso		1900W434t034734.3342		OK	-2183314345666	0	UTC
+iso		1975-08-06		OK	176515200000	0	UTC
+iso		0+001-0310T10:06:10,7		ERR	unparsable	the input "0+001-0310T10:06:10,7" can't be parsed as ISO 8601
+iso		1582-13-18		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		000106		OK	-62122550400000	0	UTC
+iso		2020-02-27		OK	1582761600000	0	UTC
+iso		00010317T12:1056,4637542538608145756607021133183-14:60		ERR	unparsable	the input "00010317T12:1056,4637542538608145756607021133183-14:60" can't be parsed as ISO 8601
+iso		2024-05-06 23		ERR	unparsable	the input "2024-05-06 23" can't be parsed as ISO 8601
+iso		2016W14 09+05		ERR	unparsable	the input "2016W14 09+05" can't be parsed as ISO 8601
+iso		-000001-11-18 13:35:50		ERR	unparsable	the input "-000001-11-18 13:35:50" can't be parsed as ISO 8601
+iso		9999-12T0700-14:60		OK	253399701600000	-900	UTC-15
+iso		2016-W27-8T16:27		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		-000000-08-25		OK	-62146742400000	0	UTC
+iso		15:11		OK	1594825860000	0	UTC
+iso		-01000-10-04t15:12:26+09		ERR	unparsable	the input "-01000-10-04t15:12:26+09" can't be parsed as ISO 8601
+iso		-2075760-3-22		ERR	unparsable	the input "-2075760-3-22" can't be parsed as ISO 8601
+iso	tz	2020-13T14:07:07.824431355[Europe/Paris]		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		1999-W15-4T030005-0559		OK	924166745000	-359	UTC-5:59
+iso		2020-00T072135.916702065873327546601584054118+05:00		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		106017,745+23		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		2000-W15t20:18z		OK	955397880000	0	UTC
+iso		9999-02-31T24:15:01z		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+iso		-000000-07-15T04:25:39		OK	-62150268861000	0	UTC
+iso		06:50:29		OK	1594795829000	0	UTC
+iso		20161010		OK	1476057600000	0	UTC
+iso		06:49:05+00:00		OK	1594795745000	0	UTC
+iso		2016-04-08T03z		OK	1460084400000	0	UTC
+iso		02:06:14,352		OK	1594778774352	0	UTC
+iso		999905t07		OK	253381158000000	0	UTC
+iso	tz	2016W051T20:37z[UTC]		OK	1454359020000	0	UTC
+iso		16:20:01+09		OK	1594797601000	540	UTC+9
+iso		2000-W51-7T08:14:19.z71308825121+2300		ERR	unparsable	the input "2000-W51-7T08:14:19.z71308825121+2300" can't be parsed as ISO 8601
+iso		0001-168t05:36-01:59		OK	-62121140700000	-119	UTC-1:59
+iso		2437:48-09		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		0099-06-07		OK	-59029430400000	0	UTC
+iso		9999-W10t06:39-0059		OK	253376494680000	-59	UTC-0:59
+iso		2020-09T23:43:12.0839688156187779822934938606861		ERR	unparsable	the input "2020-09T23:43:12.0839688156187779822934938606861" can't be parsed as ISO 8601
+iso		+123456-06-24T052326,29		OK	3833742979406290	0	UTC
+iso		1999-03-13T2021+00:45		OK	921353760000	45	UTC+0:45
+iso		01+0945		OK	1594739700000	585	UTC+9:45
+iso		10:29:41,580927+23		OK	1594812581580	1380	UTC+23
+iso		241536.0z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1975-09-09T23-24:11.4263-1259		ERR	unparsable	the input "1975-09-09T23-24:11.4263-1259" can't be parsed as ISO 8601
+iso		2016-018t050444.114530349805Z		OK	1453093484114	0	UTC
+iso		2016-05-20		OK	1463702400000	0	UTC
+iso		19080271		ERR	unit out of range	you specified 71 (of type number) as a day, which is invalid
+iso		0099-02		OK	-59040316800000	0	UTC
+iso		2024-253T164855,820517674537-0559		OK	1725922075820	-359	UTC-5:59
+iso		23:04T:03-0060		ERR	unparsable	the input "23:04T:03-0060" can't be parsed as ISO 8601
+iso		1582W45T172428,617-12:45		OK	-12217110631383	-765	UTC-12:45
+iso		-000000-02-22		OK	-62162726400000	0	UTC
+iso		20160811t06:47Z		OK	1470898020000	0	UTC
+iso		+275760-03-18T0347z		OK	8639984548020000	0	UTC
+iso		07:15:11		OK	1594797311000	0	UTC
+iso		1582-02-28T122245		OK	-12239033835000	0	UTC
+iso		00:44:46.043546+01:30		OK	1594768486043	90	UTC+1:30
+iso		0528:04+2380		OK	1594789684000	1460	UTC+24:20
+iso		0001-240 07:02:02,5+01		ERR	unparsable	the input "0001-240 07:02:02,5+01" can't be parsed as ISO 8601
+iso		9999-12 20:16:03-0100		ERR	unparsable	the input "9999-12 20:16:03-0100" can't be parsed as ISO 8601
+iso		15820525t14:08-12:45		OK	-12231551220000	-765	UTC-12:45
+iso		183958+0560		OK	1594816798000	360	UTC+6
+iso		2000-268T06:57-14:30		OK	969830820000	-870	UTC-14:30
+iso		0001W080T12:03+1200		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		0616-1459.		ERR	unparsable	the input "0616-1459." can't be parsed as ISO 8601
+iso		15:40		OK	1594827600000	0	UTC
+iso		19-01		OK	1594843200000	-60	UTC-1
+iso		1333:22a76+01:4		ERR	unparsable	the input "1333:22a76+01:4" can't be parsed as ISO 8601
+iso		2020-168T01		OK	1592269200000	0	UTC
+iso		9999-01-26		OK	253372924800000	0	UTC
+iso		15820019T08:2708+30:00		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		1975W502T1551:16.70+05:60		OK	187350676700	360	UTC+6
+iso		220240t0410:55		ERR	unit out of range	you specified 40 (of type number) as a month, which is invalid
+iso		-275761-04-17		ERR	invalid input	
+iso		0001T22:03:44+T00:0		ERR	unparsable	the input "0001T22:03:44+T00:0" can't be parsed as ISO 8601
+iso		9999-195t22:02		OK	253387605720000	0	UTC
+iso		0099-W23-2t23+8284.+12		ERR	unparsable	the input "0099-W23-2t23+8284.+12" can't be parsed as ISO 8601
+iso		0099-09-23t1453Z		OK	-59020045620000	0	UTC
+iso		0001-W39-2TT1746:33		ERR	unparsable	the input "0001-W39-2TT1746:33" can't be parsed as ISO 8601
+iso		0099-08-15T09:34:02-00:30		OK	-59023432558000	-30	UTC-0:30
+iso		2000-300		OK	972518400000	0	UTC
+iso		2016-04-0/ 16z		ERR	unparsable	the input "2016-04-0/ 16z" can't be parsed as ISO 8601
+iso		0099T005351.12391476000T31104257130205401282		ERR	unparsable	the input "0099T005351.12391476000T31104257130205401282" can't be parsed as ISO 8601
+iso		03:38+00		OK	1594784280000	0	UTC
+iso		10:00:21,524980+0945		OK	1594772121524	585	UTC+9:45
+iso		0001-122T06:49:01		OK	-62125117859000	0	UTC
+iso		24:37:32,887+1259		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		00010802T20+0545		OK	-62117142300000	345	UTC+5:45
+iso		2020W314T16:00Z		OK	1596124800000	0	UTC
+iso		04:36:41.513723746-1200		OK	1594831001513	-720	UTC-12
+iso		1582-1006T10:5830.256z		OK	-12220030889744	0	UTC
+iso		0099133T18		OK	-59031525600000	0	UTC
+iso		2000-0028t18:20:02.25		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		1582-W37-0 132306.480070+00:30		ERR	unparsable	the input "1582-W37-0 132306.480070+00:30" can't be parsed as ISO 8601
+iso		1900-08t07:40T		ERR	unparsable	the input "1900-08t07:40T" can't be parsed as ISO 8601
+iso	tz	05:38:53,4Z[UTC]		OK	1594791533400	0	UTC
+iso		2024-11-20		OK	1732060800000	0	UTC
+iso		0099138322:336		ERR	unparsable	the input "0099138322:336" can't be parsed as ISO 8601
+iso		0099283		OK	-59018630400000	0	UTC
+iso		-010000-03-15T70:62+00:30		ERR	unit out of range	you specified 70 (of type number) as a hour, which is invalid
+iso		13:17z3		ERR	unparsable	the input "13:17z3" can't be parsed as ISO 8601
+iso		180255-01:30		OK	1594841575000	-90	UTC-1:30
+iso		-020,16-05-02		ERR	unparsable	the input "-020,16-05-02" can't be parsed as ISO 8601
+iso		2000-W39-5T23:3646-0530		OK	970290406000	-330	UTC-5:30
+iso		-123456-01-28t17:06		OK	-3958059884040000	0	UTC
+iso		1999-1010 125748.459285		ERR	unparsable	the input "1999-1010 125748.459285" can't be parsed as ISO 8601
+iso		999904T03:22:28.2850z		OK	253378552948285	0	UTC
+iso		00010524 080237,470t+09:60		ERR	unparsable	the input "00010524 080237,470t+09:60" can't be parsed as ISO 8601
+iso	tz	1975t090652,2055853400467271350809744006116-00[Asia/Kolkata]		ERR	unparsable	the input "1975t090652,2055853400467271350809744006116-00[Asia/Kolkata]" can't be parsed as ISO 8601
+iso		+000001-02-26		OK	-62130758400000	0	UTC
+iso		+27812W1-08-16		ERR	unparsable	the input "+27812W1-08-16" can't be parsed as ISO 8601
+iso		1975-05-23T01:51:43,544z		OK	170041903544	0	UTC
+iso		1582-02-29-095517.5		ERR	unparsable	the input "1582-02-29-095517.5" can't be parsed as ISO 8601
+iso		1975-0-11t003649		ERR	unparsable	the input "1975-0-11t003649" can't be parsed as ISO 8601
+iso		2020-06T0341:34		OK	1590982894000	0	UTC
+iso		1900W258T03:33:10.456		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		0001033t134152+00		OK	-62132782688000	0	UTC
+iso		06:1234.6298056222121491206536983822305z		ERR	unparsable	the input "06:1234.6298056222121491206536983822305z" can't be parsed as ISO 8601
+iso		18:15Z		OK	1594836900000	0	UTC
+iso		216174T0:620Z		ERR	unparsable	the input "216174T0:620Z" can't be parsed as ISO 8601
+iso		2016-04-11		OK	1460332800000	0	UTC
+iso		19-75-02T02754		ERR	unparsable	the input "19-75-02T02754" can't be parsed as ISO 8601
+iso		016-07,		ERR	unparsable	the input "016-07," can't be parsed as ISO 8601
+iso		1900W355T13-01		OK	-2188029600000	-60	UTC-1
+iso		+002016-05-12 0946		ERR	unparsable	the input "+002016-05-12 0946" can't be parsed as ISO 8601
+iso		1900- 1128T11		ERR	unparsable	the input "1900- 1128T11" can't be parsed as ISO 8601
+iso		2024-11-06 21-2300		ERR	unparsable	the input "2024-11-06 21-2300" can't be parsed as ISO 8601
+iso	tz	1999-W14T145435Z[America/Los_Angeles]		OK	923349275000	-420	America/Los_Angeles
+iso		0001-10-20		OK	-62110368000000	0	UTC
+iso		2020W09		OK	1582502400000	0	UTC
+iso		1582W532		ERR	unit out of range	you specified 53 (of type number) as a week, which is invalid
+iso	tz	17:26:56[Asia/Tokyo]		OK	1594801616000	540	Asia/Tokyo
+iso		-0100/0-02-012		ERR	unparsable	the input "-0100/0-02-012" can't be parsed as ISO 8601
+iso		2020-W44T033325z		OK	1603683205000	0	UTC
+iso		0099-W48T164223		OK	-59014768657000	0	UTC
+iso		15821220T011331+1459		OK	-12213639929000	899	UTC+14:59
+iso		9999-24t042729-0059		ERR	unit out of range	you specified 24 (of type number) as a month, which is invalid
+iso		0001W133t16:14:02-0930		OK	-62128073758000	-570	UTC-9:30
+iso	tz	18:18:16[Fantasia/Castle]		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+iso		-275760-07-08T111107.75Z		ERR	invalid input	
+iso		0001-01-24 145738,895001640-00		ERR	unparsable	the input "0001-01-24 145738,895001640-00" can't be parsed as ISO 8601
+iso		2024-W20		OK	1715558400000	0	UTC
+iso		13:44:03.4Z		OK	1594820643400	0	UTC
+iso		1900-02-13T04-0533		OK	-2205239220000	-333	UTC-5:33
+iso		2024-03-14T20:49:27,532088029		OK	1710449367532	0	UTC
+iso		+000001-06-18T22+30:60		OK	-62121114000000	1860	UTC+31
+iso		9999W362		OK	253392278400000	0	UTC
+iso		2000-058T0209+30		OK	951509340000	1800	UTC+30
+iso		2024-W26-2		OK	1719273600000	0	UTC
+iso		2024-W0a		ERR	unparsable	the input "2024-W0a" can't be parsed as ISO 8601
+iso	tz	1999W082t16:52:47,46590159261[Nowhere]		ERR	unsupported zone	the zone "Nowhere" is not supported
+iso		2016-05-02 14:36:42.748+1245		ERR	unparsable	the input "2016-05-02 14:36:42.748+1245" can't be parsed as ISO 8601
+iso		202:4-03-01		ERR	unparsable	the input "202:4-03-01" can't be parsed as ISO 8601
+iso		+271821-07-14T02+0045		OK	8515691831700000	45	UTC+0:45
+iso		2016-11-16T08:36		OK	1479285360000	0	UTC
+iso		1975057		OK	162604800000	0	UTC
+iso		-227w5760-05-05		ERR	unparsable	the input "-227w5760-05-05" can't be parsed as ISO 8601
+iso		1900-W11T24:59:52.552199226z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1975-312		OK	184636800000	0	UTC
+iso		009902521T0614:29,80-09:45		ERR	unparsable	the input "009902521T0614:29,80-09:45" can't be parsed as ISO 8601
+iso		2016-06-20		OK	1466380800000	0	UTC
+iso		1582307T18:40:15.74+14:59		OK	-12217637924260	899	UTC+14:59
+iso		2016W381 133355+09:30		ERR	unparsable	the input "2016W381 133355+09:30" can't be parsed as ISO 8601
+iso		20040-7231		ERR	unparsable	the input "20040-7231" can't be parsed as ISO 8601
+iso		20240505] 081248.964062133		ERR	unparsable	the input "20240505] 081248.964062133" can't be parsed as ISO 8601
+iso		09:01:36z		OK	1594803696000	0	UTC
+iso		+27761-08-04 31:34:27.385054811		ERR	unparsable	the input "+27761-08-04 31:34:27.385054811" can't be parsed as ISO 8601
+iso		-000001-06-05T01:07		OK	-62185359180000	0	UTC
+iso	tz	23:13Z1Australia/Lord_Howe]		ERR	unparsable	the input "23:13Z1Australia/Lord_Howe]" can't be parsed as ISO 8601
+iso	tz	2024-244T08z[Etc/GMT+5]		OK	1725109200000	-300	Etc/GMT+5
+iso		1900-103T02:30-0945		OK	-2200131900000	-585	UTC-9:45
+iso		19751328		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		582-00-11T07:0953+00		ERR	unparsable	the input "582-00-11T07:0953+00" can't be parsed as ISO 8601
+iso		24:53:29+14:59		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2000-10-18T241738+09:45		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		1975-03-27t07+0000		OK	165135600000	0	UTC
+iso		+271821-07-13t08:37:37-23		OK	8515691854657000	-1380	UTC-23
+iso	tz	16:08:60,835192723-0/959[Etc/GM0T+5]		ERR	unparsable	the input "16:08:60,835192723-0/959[Etc/GM0T+5]" can't be parsed as ISO 8601
+iso		200008T08:0-3:37		ERR	unparsable	the input "200008T08:0-3:37" can't be parsed as ISO 8601
+iso		2016-W08-20T74227.0+12		ERR	unparsable	the input "2016-W08-20T74227.0+12" can't be parsed as ISO 8601
+iso		-000000-02-03 12:04:38		ERR	unparsable	the input "-000000-02-03 12:04:38" can't be parsed as ISO 8601
+iso		9999-1119T21+0159		OK	253398654060000	119	UTC+1:59
+iso		1975-W+7-0		ERR	unparsable	the input "1975-W+7-0" can't be parsed as ISO 8601
+iso		99991214T08-1200		OK	253400817600000	-720	UTC-12
+iso	tz	-999-02-14 081802,344[a/b/c]		ERR	unparsable	the input "-999-02-14 081802,344[a/b/c]" can't be parsed as ISO 8601
+iso		1999-0205t18:16:13+0100		OK	918234973000	60	UTC+1
+iso		2020-051911		ERR	unparsable	the input "2020-051911" can't be parsed as ISO 8601
+iso		0099-09-13t1154		OK	-59020920360000	0	UTC
+iso		13:11:56+01:00		OK	1594815116000	60	UTC+1
+iso		2256495.		ERR	unparsable	the input "2256495." can't be parsed as ISO 8601
+iso		012908+0559		OK	1594755008000	359	UTC+5:59
+iso		9999-W12-7T0434-00:59		OK	253378215180000	-59	UTC-0:59
+iso		1999-W49T08:2.z		ERR	unparsable	the input "1999-W49T08:2.z" can't be parsed as ISO 8601
+iso		1975-04-19T21+1430		OK	167121000000	870	UTC+14:30
+iso		-271821-08-14T20		OK	-8639989905600000	0	UTC
+iso		202003 04:56		ERR	unparsable	the input "202003 04:56" can't be parsed as ISO 8601
+iso		2016-0709		OK	1468022400000	0	UTC
+iso		9999-33607:24:39.06+09		ERR	unparsable	the input "9999-33607:24:39.06+09" can't be parsed as ISO 8601
+iso		2016W328		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		2/:45-3:		ERR	unparsable	the input "2/:45-3:" can't be parsed as ISO 8601
+iso		0001-231T11:31z		OK	-62115683340000	0	UTC
+iso		06:36:38.278379448102204861673510538617+12:45		OK	1594835498278	765	UTC+12:45
+iso		2020-319t01:21:19+09		OK	1605284479000	540	UTC+9
+iso		1975-02-27T06:41-145.9		ERR	unparsable	the input "1975-02-27T06:41-145.9" can't be parsed as ISO 8601
+iso		1582-13-30T051123+1245		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2016-07-05T0353Z		OK	1467690780000	0	UTC
+iso		0099-131T11:29:45		OK	-59031721815000	0	UTC
+iso		25721,010782+006:		ERR	unparsable	the input "25721,010782+006:" can't be parsed as ISO 8601
+iso		009931T420:20:32.7		ERR	unparsable	the input "009931T420:20:32.7" can't be parsed as ISO 8601
+iso		-00000001-27 0513		ERR	unparsable	the input "-00000001-27 0513" can't be parsed as ISO 8601
+iso		00011010T03+0130		OK	-62111226600000	90	UTC+1:30
+iso		1582W072		OK	-12240115200000	0	UTC
+iso		-000001-02-20t18:39:24.673203z		OK	-62194368035327	0	UTC
+iso		0099-13-28T02:44+0159		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		-2757618-11-19T19:25:54		ERR	unparsable	the input "-2757618-11-19T19:25:54" can't be parsed as ISO 8601
+iso		07:22Z		OK	1594797720000	0	UTC
+iso		2000-05-05T16:02:53.196+05:59		OK	957521033196	359	UTC+5:59
+iso		2020-12-16 05-01:60		ERR	unparsable	the input "2020-12-16 05-01:60" can't be parsed as ISO 8601
+iso		2000W411		OK	971049600000	0	UTC
+iso		2016-W42T1860-0030		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		0099-336t145320.101426016-05:60		OK	-59013975999899	-360	UTC-6
+iso		9999-W12-7		OK	253378195200000	0	UTC
+iso		2024-311T092314		OK	1730884994000	0	UTC
+iso		1582-00-00T01+00:00		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso	tz	23:49:55+1445[Australia/Lord_Howe]		OK	1594819195000	630	Australia/Lord_Howe
+iso		1999W43T21:51+23:00		OK	940805460000	1380	UTC+23
+iso		1900-055T091429-0900		OK	-2204257531000	-540	UTC-9
+iso		2020-13		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		202102		OK	1612137600000	0	UTC
+iso		0099W18		OK	-59032972800000	0	UTC
+iso		2024-02-12		OK	1707696000000	0	UTC
+iso	tz	24:51+0900[America/LosAngele]		ERR	unsupported zone	the zone "America/LosAngele" is not supported
+iso		1999-00-16 24-05		ERR	unparsable	the input "1999-00-16 24-05" can't be parsed as ISO 8601
+iso		1900T1335+3060		OK	-2209051500000	1860	UTC+31
+iso		1975-06-23T07:5331-30:00		OK	172850011000	-1800	UTC-30
+iso		20000609		OK	960508800000	0	UTC
+iso		1 999-70-19		ERR	unparsable	the input "1 999-70-19" can't be parsed as ISO 8601
+iso		1999-3439T17		ERR	unit out of range	you specified 34 (of type number) as a month, which is invalid
+iso		t3:20:54zZ		ERR	unparsable	the input "t3:20:54zZ" can't be parsed as ISO 8601
+iso		+257760-11-11T14:5315.10-2300		OK	8071980097995100	-1380	UTC-23
+iso		163026.105-09:30		OK	1594864826105	-570	UTC-9:30
+iso		14:15:23.742109651290153572148160283128		OK	1594822523742	0	UTC
+iso		20241027T02:47:27,066050-00		OK	1729997247066	0	UTC
+iso		+002016-03-22 03z		ERR	unparsable	the input "+002016-03-22 03z" can't be parsed as ISO 8601
+iso		2024-03-17 030712		ERR	unparsable	the input "2024-03-17 030712" can't be parsed as ISO 8601
+iso		0001T02:34:36-1445		OK	-62135534424000	-885	UTC-14:45
+iso	tz	2016-338t00:32:46+3045[a/b/c]		ERR	unsupported zone	the zone "a/b/c" is not supported
+iso		-000000-07-09		OK	-62150803200000	0	UTC
+iso		2020-219T07:36		OK	1596699360000	0	UTC
+iso		02:19		OK	1594779540000	0	UTC
+iso	tz	09:31:12,4021689129654233613727974332745+9Z[UTC]		ERR	unparsable	the input "09:31:12,4021689129654233613727974332745+9Z[UTC]" can't be parsed as ISO 8601
+iso		2000-00-19T2216-0560		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		1975T0348+12:00		OK	157736880000	720	UTC+12
+iso		02:13-1200		OK	1594822380000	-720	UTC-12
+iso		00:28064017z		ERR	unparsable	the input "00:28064017z" can't be parsed as ISO 8601
+iso		2016W447 1221z		ERR	unparsable	the input "2016W447 1221z" can't be parsed as ISO 8601
+iso	tz	2016-W35-6T15:17:07Z[Asia/Tokyo]		OK	1472883427000	540	Asia/Tokyo
+iso		07160+0500		ERR	unparsable	the input "07160+0500" can't be parsed as ISO 8601
+iso		9999-0-26		ERR	unparsable	the input "9999-0-26" can't be parsed as ISO 8601
+iso		1582069		OK	-12238214400000	0	UTC
+iso		+275760-04-20 24		ERR	unparsable	the input "+275760-04-20 24" can't be parsed as ISO 8601
+iso		2061-02306		ERR	unparsable	the input "2061-02306" can't be parsed as ISO 8601
+iso		230821		ERR	unit out of range	you specified 21 (of type number) as a month, which is invalid
+iso		10-0000		OK	1594807200000	0	UTC
+iso		200002 02:52:55Z		ERR	unparsable	the input "200002 02:52:55Z" can't be parsed as ISO 8601
+iso		2016W05813:05:36,50317,228299		ERR	unparsable	the input "2016W05813:05:36,50317,228299" can't be parsed as ISO 8601
+iso		04:58+1400		OK	1594825080000	840	UTC+14
+iso		2000W21		OK	958953600000	0	UTC
+iso	tz	2016-03-09T205120.055+00[UTC]		OK	1457556680055	0	UTC
+iso		1900é-08		ERR	unparsable	the input "1900é-08" can't be parsed as ISO 8601
+iso		09:26:10.337229122828		OK	1594805170337	0	UTC
+iso		1900W460t13:54:54z 		ERR	unparsable	the input "1900W460t13:54:54z " can't be parsed as ISO 8601
+iso		2016-00-20T0405:41,27223-01		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		9999-W00-7		ERR	unit out of range	you specified 0 (of type number) as a week, which is invalid
+iso		16:08:03-00		OK	1594829283000	0	UTC
+iso		07:41-1430		OK	1594764660000	-870	UTC-14:30
+iso		200009-]01T024513,972859857759329758395779430631a3+0945		ERR	unparsable	the input "200009-]01T024513,972859857759329758395779430631a3+0945" can't be parsed as ISO 8601
+iso		9999T070723.400z		OK	253370790443400	0	UTC
+iso		205142		ERR	unit out of range	you specified 42 (of type number) as a month, which is invalid
+iso		197507Z9t22:23 		ERR	unparsable	the input "197507Z9t22:23 " can't be parsed as ISO 8601
+iso		084037,435-1430		OK	1594768237435	-870	UTC-14:30
+iso		5182365		OK	101392387200000	0	UTC
+iso		+000001-05-01T16:47:03.7-01		OK	-62125164776300	-60	UTC-1
+iso		-1		ERR	unparsable	the input "-1" can't be parsed as ISO 8601
+iso		9999W278t130319Z		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		2020-01-13		OK	1578873600000	0	UTC
+iso		2016-02-23t07:21Z		OK	1456212060000	0	UTC
+iso		99990717T21:22Z		OK	253387862520000	0	UTC
+iso		0099-191T220540,589060128848479080034558722048Z		OK	-59026499659411	0	UTC
+iso		204W3		ERR	unparsable	the input "204W3" can't be parsed as ISO 8601
+iso		1582007t0205+3000		OK	-12243671700000	1800	UTC+30
+iso		1900-01-01T11:33+14:30		OK	-2208999420000	870	UTC+14:30
+iso		-275760-05-05T10:13:27z		ERR	invalid input	
+iso		9999-W40		OK	253394611200000	0	UTC
+iso		2024-11		OK	1730419200000	0	UTC
+iso		2016t17:20Z		OK	1451668800000	0	UTC
+iso		00011021]012556		ERR	unparsable	the input "00011021]012556" can't be parsed as ISO 8601
+iso		20241225t2149+01:45		OK	1735157040000	105	UTC+1:45
+iso		1900273		OK	-2185488000000	0	UTC
+iso		06:42:11,5106z		OK	1594795331510	0	UTC
+iso		1999-W52-7t10:2915,141		OK	946808955141	0	UTC
+iso		-275761-04-09		ERR	invalid input	
+iso		0:4001.9545360741607728392470799035057+05:00		ERR	unparsable	the input "0:4001.9545360741607728392470799035057+05:00" can't be parsed as ISO 8601
+iso	tz	2000-W15-2T2336[Etc/GMT+5]		OK	955514160000	-300	Etc/GMT+5
+iso	tz	0[11+1		ERR	unparsable	the input "0[11+1" can't be parsed as ISO 8601
+iso		2016-03T03:42:40		OK	1456803760000	0	UTC
+iso		1582W031 11:47:540.7-23		ERR	unparsable	the input "1582W031 11:47:540.7-23" can't be parsed as ISO 8601
+iso		2020W080		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		-002016-04-14		OK	-125777059200000	0	UTC
+iso		1900-W26T2326:46,257693337032Z		OK	-2193784393743	0	UTC
+iso		9999-W19T241913		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016W061T032128Z		OK	1454901688000	0	UTC
+iso	tz	2020-W42-8 093245-30:30[America/New_York]		ERR	unparsable	the input "2020-W42-8 093245-30:30[America/New_York]" can't be parsed as ISO 8601
+iso		0099-13T233946z		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2016-166		OK	1465862400000	0	UTC
+iso		031809--9:60		ERR	unparsable	the input "031809--9:60" can't be parsed as ISO 8601
+iso		2000526		ERR	unit out of range	you specified 526 (of type number) as a ordinal, which is invalid
+iso		+123456-08-16 07:48:51-05		ERR	unparsable	the input "+123456-08-16 07:48:51-05" can't be parsed as ISO 8601
+iso		9999-9-19t14z		ERR	unparsable	the input "9999-9-19t14z" can't be parsed as ISO 8601
+iso		062241		ERR	unit out of range	you specified 41 (of type number) as a month, which is invalid
+iso		1582-W36-3T183815,1+09:60		OK	-12222458504900	600	UTC+10
+iso		1999-175 07:08:60.966716580480-1259		ERR	unparsable	the input "1999-175 07:08:60.966716580480-1259" can't be parsed as ISO 8601
+iso		19000812T160737.1897118544640471312088818033738		ERR	unparsable	the input "19000812T160737.1897118544640471312088818033738" can't be parsed as ISO 8601
+iso		2020-283		OK	1602201600000	0	UTC
+iso		181709z		OK	1594837029000	0	UTC
+iso		216T0713:07-005:9		ERR	unparsable	the input "216T0713:07-005:9" can't be parsed as ISO 8601
+iso		0099-06-26t18		OK	-59027724000000	0	UTC
+iso		1975-328		OK	186019200000	0	UTC
+iso		1999-11-10		OK	942192000000	0	UTC
+iso		20240/0t15:5455.660Z		ERR	unparsable	the input "20240/0t15:5455.660Z" can't be parsed as ISO 8601
+iso		20t6-09-10T030935.271451109628Z		ERR	unparsable	the input "20t6-09-10T030935.271451109628Z" can't be parsed as ISO 8601
+iso		1900-02-14 14		ERR	unparsable	the input "1900-02-14 14" can't be parsed as ISO 8601
+iso		2000-027		OK	948931200000	0	UTC
+iso		2024-W23T09+01		OK	1717401600000	60	UTC+1
+iso		2024-W30-5		OK	1721952000000	0	UTC
+iso		2000-134 12		ERR	unparsable	the input "2000-134 12" can't be parsed as ISO 8601
+iso		19001117T1422:40,521882746986497253919855837718		OK	-2181289039479	0	UTC
+iso		2016-W39T15:46:03-01:30		OK	1474910163000	-90	UTC-1:30
+iso		034842+01:30		OK	1594779522000	90	UTC+1:30
+iso		0001100T1417334z		ERR	unparsable	the input "0001100T1417334z" can't be parsed as ISO 8601
+iso		01:56:39+09		OK	1594745799000	540	UTC+9
+iso		32000-1		ERR	unparsable	the input "32000-1" can't be parsed as ISO 8601
+iso	tz	1999-03T062921-0530[Asia/Kolkata]		OK	920249961000	330	Asia/Kolkata
+iso		1900-00-04		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		1999-11-01		OK	941414400000	0	UTC
+iso		+002016-03-25T22:03:30z		OK	1458943410000	0	UTC
+iso		2016267T22:41:11.396859646866+12		OK	1474627271396	720	UTC+12
+iso	tz	2024-W24-2 05:02:38[a/b/c]		ERR	unparsable	the input "2024-W24-2 05:02:38[a/b/c]" can't be parsed as ISO 8601
+iso	tz	1975-12-1T513:32:15+0100[AmericawNew_York]		ERR	unparsable	the input "1975-12-1T513:32:15+0100[AmericawNew_York]" can't be parsed as ISO 8601
+iso		1999-W30T14		OK	932997600000	0	UTC
+iso		15821026		OK	-12218342400000	0	UTC
+iso		2020T22-0900		OK	1577948400000	-540	UTC-9
+iso		-275761-05-25 034547+0530		ERR	unparsable	the input "-275761-05-25 034547+0530" can't be parsed as ISO 8601
+iso		20t6-140T05:1:44Z		ERR	unparsable	the input "20t6-140T05:1:44Z" can't be parsed as ISO 8601
+iso		99991259		ERR	unit out of range	you specified 59 (of type number) as a day, which is invalid
+iso		1975-02-13T20:29:05-00:59		OK	161558885000	-59	UTC-0:59
+iso	tz	12:44:46.154-0159[America/Los_Angeles]		OK	1594842286154	-420	America/Los_Angeles
+iso		9999090T2401+14:45		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		19990602		OK	928281600000	0	UTC
+iso		09:08:11.38+0130		OK	1594798691380	90	UTC+1:30
+iso		2016-03-21		OK	1458518400000	0	UTC
+iso		+123456-02-0308:22:34.73+0000		ERR	unparsable	the input "+123456-02-0308:22:34.73+0000" can't be parsed as ISO 8601
+iso		2016-12-09		OK	1481241600000	0	UTC
+iso		0022		OK	-61472908800000	0	UTC
+iso		0001-079T0425+00:60		OK	-62128845300000	60	UTC+1
+iso		1999T23:02:10		OK	915231730000	0	UTC
+iso		102142.6326846670711166906262308783542Z		ERR	unparsable	the input "102142.6326846670711166906262308783542Z" can't be parsed as ISO 8601
+iso		0099-162T09:33:21+0500		OK	-59029068399000	300	UTC+5
+iso		19é0W313T16:09:08.580		ERR	unparsable	the input "19é0W313T16:09:08.580" can't be parsed as ISO 8601
+iso		0001-W12T06:14-094		ERR	unparsable	the input "0001-W12T06:14-094" can't be parsed as ISO 8601
+iso		1975-10-31 161559		ERR	unparsable	the input "1975-10-31 161559" can't be parsed as ISO 8601
+iso		0099-289t08:12:é56,82348534789672249541293t63955469z		ERR	unparsable	the input "0099-289t08:12:é56,82348534789672249541293t63955469z" can't be parsed as ISO 8601
+iso		-000001-04-13T023205.0164-00:45		OK	-62189930574984	-45	UTC-0:45
+iso		05:54:a60		ERR	unparsable	the input "05:54:a60" can't be parsed as ISO 8601
+iso		1999-W2-7T01:39+00:45		ERR	unparsable	the input "1999-W2-7T01:39+00:45" can't be parsed as ISO 8601
+iso		+010000-03-27 04:18:58.515767931874+0559		ERR	unparsable	the input "+010000-03-27 04:18:58.515767931874+0559" can't be parsed as ISO 8601
+iso		2000-01-28T13:48		OK	949067280000	0	UTC
+iso		1582348 2322:13+30		ERR	unparsable	the input "1582348 2322:13+30" can't be parsed as ISO 8601
+iso		+002016-09-24		OK	1474675200000	0	UTC
+iso		0099-09-18t0224		OK	-59020522560000	0	UTC
+iso		001-W52-6 124825+1200		ERR	unparsable	the input "001-W52-6 124825+1200" can't be parsed as ISO 8601
+iso	tz	2000-W32-2T0[:44-05:00		ERR	unparsable	the input "2000-W32-2T0[:44-05:00" can't be parsed as ISO 8601
+iso	tz	2016W395 24:08:30,2-1260[America/Los_Angeles]		ERR	unparsable	the input "2016W395 24:08:30,2-1260[America/Los_Angeles]" can't be parsed as ISO 8601
+iso		11:34:53.422567007649504414321630157819-05		OK	1594830893422	-300	UTC-5
+iso		2024-W19		OK	1714953600000	0	UTC
+iso		-010000-05-16T12z		OK	-377724945600000	0	UTC
+iso		1582-09-03		OK	-12222921600000	0	UTC
+iso		9999-W24T08:20		OK	253384964400000	0	UTC
+iso		-010000-03-26T06+12:30		OK	-377729418600000	750	UTC+12:30
+iso		19990902T095213+0559		OK	936244393000	359	UTC+5:59
+iso		20160722 2::60:54.0z		ERR	unparsable	the input "20160722 2::60:54.0z" can't be parsed as ISO 8601
+iso		9999T18		OK	253370829600000	0	UTC
+iso		1975W50T112250.2161950815914618520554871615486+2360		ERR	unparsable	the input "1975W50T112250.2161950815914618520554871615486+2360" can't be parsed as ISO 8601
+iso		2020318		OK	1605225600000	0	UTC
+iso		9999438		ERR	unit out of range	you specified 438 (of type number) as a ordinal, which is invalid
+iso		1999-01-29		OK	917568000000	0	UTC
+iso		1582-W41t22:25:59+30:59		OK	-12219669181000	1859	UTC+30:59
+iso		10:44W05+00:60		ERR	unparsable	the input "10:44W05+00:60" can't be parsed as ISO 8601
+iso		999346 0618-09:0		ERR	unparsable	the input "999346 0618-09:0" can't be parsed as ISO 8601
+iso		-275761-10-12T1021+30		ERR	invalid input	
+iso		+271821-06-21T23z		OK	8515689922800000	0	UTC
+iso		072102,939041092		OK	1594797662939	0	UTC
+iso	tz	1975-03T13:12:07.471711219625+0045[America/Argentina/Buenos_Aires]		OK	162922327471	-180	America/Argentina/Buenos_Aires
+iso		2024-03-18		OK	1710720000000	0	UTC
+iso		0001-04-23		OK	-62125920000000	0	UTC
+iso		+275761-02-20T18:31:49+0000		ERR	invalid input	
+iso		202-0-224T21+00:0		ERR	unparsable	the input "202-0-224T21+00:0" can't be parsed as ISO 8601
+iso		20200z3		ERR	unparsable	the input "20200z3" can't be parsed as ISO 8601
+iso		-002016-10-23 11:58:12,796		ERR	unparsable	the input "-002016-10-23 11:58:12,796" can't be parsed as ISO 8601
+iso		0099213t19:38:59Z		OK	-59024607661000	0	UTC
+iso		1043t8.9192603068706597950623602406604		ERR	unparsable	the input "1043t8.9192603068706597950623602406604" can't be parsed as ISO 8601
+iso	tz	1999-12 14:09:47.003[Europe/Pariss]		ERR	unparsable	the input "1999-12 14:09:47.003[Europe/Pariss]" can't be parsed as ISO 8601
+iso		20160326T22:4543Z		OK	1459032343000	0	UTC
+iso		1900-W15-8t20:30+23:30		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		2020315T0238/10-05:00		ERR	unparsable	the input "2020315T0238/10-05:00" can't be parsed as ISO 8601
+iso		2024-13-31		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		202004		OK	1585699200000	0	UTC
+iso		1582T01218.168556734908		ERR	unparsable	the input "1582T01218.168556734908" can't be parsed as ISO 8601
+iso		2024-2T80		ERR	unparsable	the input "2024-2T80" can't be parsed as ISO 8601
+iso		2024-W35-7		OK	1725148800000	0	UTC
+iso		1900-06-24 00:15:48		ERR	unparsable	the input "1900-06-24 00:15:48" can't be parsed as ISO 8601
+iso		+010000-11-04		OK	253428912000000	0	UTC
+iso		2020-026t14:44:29.3916656186542998204077148459026-12:30		ERR	unparsable	the input "2020-026t14:44:29.3916656186542998204077148459026-12:30" can't be parsed as ISO 8601
+iso		0430		OK	-48597667200000	0	UTC
+iso		1900W030		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		9999208		OK	253388649600000	0	UTC
+iso		2000-0330 15Z		ERR	unparsable	the input "2000-0330 15Z" can't be parsed as ISO 8601
+iso		2020-05-02 22:09:44-z14:00		ERR	unparsable	the input "2020-05-02 22:09:44-z14:00" can't be parsed as ISO 8601
+iso		2020W014T04:58-0030		OK	1577942880000	-30	UTC-0:30
+iso		+123456-01-02		OK	3833727926400000	0	UTC
+iso		1:9		ERR	unparsable	the input "1:9" can't be parsed as ISO 8601
+iso	tz	1975-12-22T07-14:30[Etc/GMT+5]		OK	188481600000	-300	Etc/GMT+5
+iso		20000912T14705.870945Z		ERR	unparsable	the input "20000912T14705.870945Z" can't be parsed as ISO 8601
+iso		20001307T23:19+0560		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2016343		OK	1481155200000	0	UTC
+iso		-000000-08-26		OK	-62146656000000	0	UTC
+iso		2000-13-14 15:12:21.952770840Z		ERR	unparsable	the input "2000-13-14 15:12:21.952770840Z" can't be parsed as ISO 8601
+iso		0:56:19.082386592-3000		ERR	unparsable	the input "0:56:19.082386592-3000" can't be parsed as ISO 8601
+iso		20000615		OK	961027200000	0	UTC
+iso		2000-W34-4		OK	967075200000	0	UTC
+iso		0001 220008+1200		ERR	unparsable	the input "0001 220008+1200" can't be parsed as ISO 8601
+iso		+275760-09-13T0660Z		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		2016-10-10T174948.8180164043397036481960079427770+05:45		ERR	unparsable	the input "2016-10-10T174948.8180164043397036481960079427770+05:45" can't be parsed as ISO 8601
+iso		00 9W408		ERR	unparsable	the input "00 9W408" can't be parsed as ISO 8601
+iso		190:-10-T29		ERR	unparsable	the input "190:-10-T29" can't be parsed as ISO 8601
+iso		1900-10-14		OK	-2184278400000	0	UTC
+iso		1900-143		OK	-2196720000000	0	UTC
+iso	tz	20:13:54,3111761962967616372295845007347-30:00[a/b/c]		ERR	unparsable	the input "20:13:54,3111761962967616372295845007347-30:00[a/b/c]" can't be parsed as ISO 8601
+iso	tz	18:40:55,6+2300[America/ArgentinaBuenos_Aires]		ERR	unsupported zone	the zone "America/ArgentinaBuenos_Aires" is not supported
+iso		9999-02-28T200622-0900		OK	253375880782000	-540	UTC-9
+iso		0099W114T11:29:16		OK	-59036905844000	0	UTC
+iso		+275761-03-04		ERR	invalid input	
+iso		1900-07t15:2046.4306-30		OK	-2193187153570	-1800	UTC-30
+iso		-123456-0902Zt11:60:07-1260		ERR	unparsable	the input "-123456-0902Zt11:60:07-1260" can't be parsed as ISO 8601
+iso		+000001-02-06		OK	-62132486400000	0	UTC
+iso		1900-W2456t09:58+1459		ERR	unparsable	the input "1900-W2456t09:58+1459" can't be parsed as ISO 8601
+iso		15:0-00		ERR	unparsable	the input "15:0-00" can't be parsed as ISO 8601
+iso		2024-W332-		ERR	unparsable	the input "2024-W332-" can't be parsed as ISO 8601
+iso		-000000-04-21		OK	-62157628800000	0	UTC
+iso	tz	1999W022t033050.585Z[Amer[ica/Los_Angeles]		ERR	unparsable	the input "1999W022t033050.585Z[Amer[ica/Los_Angeles]" can't be parsed as ISO 8601
+iso		999911 24z		ERR	unparsable	the input "999911 24z" can't be parsed as ISO 8601
+iso		1500-34		ERR	unit out of range	you specified 34 (of type number) as a month, which is invalid
+iso		1975-W50-7T23-0:30		ERR	unparsable	the input "1975-W50-7T23-0:30" can't be parsed as ISO 8601
+iso		1+75032T140626Z		ERR	unparsable	the input "1+75032T140626Z" can't be parsed as ISO 8601
+iso		999907-17T14		OK	253387836000000	0	UTC
+iso		00:51:19.061553295884-14:00		OK	1594738279061	-840	UTC-14
+iso		11:28:5Z8		ERR	unparsable	the input "11:28:5Z8" can't be parsed as ISO 8601
+iso		0001-W20-7T132939		OK	-62123538621000	0	UTC
+iso		23:60:39-0100		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso	tz	2016W462T21:4500+1459[Nowhere]		ERR	unsupported zone	the zone "Nowhere" is not supported
+iso		-01000-01-09		ERR	unparsable	the input "-01000-01-09" can't be parsed as ISO 8601
+iso		1975-W51-1T01:7:51,7445+14:45		ERR	unparsable	the input "1975-W51-1T01:7:51,7445+14:45" can't be parsed as ISO 8601
+iso		2020W388T21:21:46.231		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		075256.3689728447628928446300568136425		ERR	unparsable	the input "075256.3689728447628928446300568136425" can't be parsed as ISO 8601
+iso		033804Z		OK	1594784284000	0	UTC
+iso		1900-005		OK	-2208643200000	0	UTC
+iso		-000001-06-21T16:46-09:59		OK	-62183884500000	-599	UTC-9:59
+iso		0001067		OK	-62129894400000	0	UTC
+iso		2016-11-11t04:70Z		ERR	unit out of range	you specified 70 (of type number) as a minute, which is invalid
+iso		021718.0		OK	1594779438000	0	UTC
+iso		202411T21:50:28-01		OK	1730501428000	-60	UTC-1
+iso		2020-10-11 120453,626z		ERR	unparsable	the input "2020-10-11 120453,626z" can't be parsed as ISO 8601
+iso		0652z		OK	1594795920000	0	UTC
+iso		0099W453T1417		OK	-59016418980000	0	UTC
+iso		1900-W37		OK	-2187216000000	0	UTC
+iso		05:14		OK	1594790040000	0	UTC
+iso		9999W4+511:30:54-14		ERR	unparsable	the input "9999W4+511:30:54-14" can't be parsed as ISO 8601
+iso		2016-00-10t05:00:58.629576-09		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		24:40:43		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		030008.8+00		OK	1594782008800	0	UTC
+iso		1975-049T03:51:38,122661274198169668460650227397		OK	161927498122	0	UTC
+iso		24z20205		ERR	unparsable	the input "24z20205" can't be parsed as ISO 8601
+iso		15821211-1719Wz		ERR	unparsable	the input "15821211-1719Wz" can't be parsed as ISO 8601
+iso		009900]15T22Z		ERR	unparsable	the input "009900]15T22Z" can't be parsed as ISO 8601
+iso		00990923T06365-126		ERR	unparsable	the input "00990923T06365-126" can't be parsed as ISO 8601
+iso		1975-W21-5		OK	170035200000	0	UTC
+iso		2024-114 215203		ERR	unparsable	the input "2024-114 215203" can't be parsed as ISO 8601
+iso		9999-046T194308-05:00		OK	253374741788000	-300	UTC-5
+iso		-123456-08-14		OK	-3958042752000000	0	UTC
+iso		99990w9010 19:29:28.1789		ERR	unparsable	the input "99990w9010 19:29:28.1789" can't be parsed as ISO 8601
+iso		-000001-06-23T104822Z		OK	-62183769098000	0	UTC
+iso		1900-W53-8t0:1542Z		ERR	unparsable	the input "1900-W53-8t0:1542Z" can't be parsed as ISO 8601
+iso		2020-07-26T13740-09:00		ERR	unparsable	the input "2020-07-26T13740-09:00" can't be parsed as ISO 8601
+iso		2000-09-03		OK	967939200000	0	UTC
+iso		000-1-00		ERR	unparsable	the input "000-1-00" can't be parsed as ISO 8601
+iso		0001W298T17:245Z		ERR	unparsable	the input "0001W298T17:245Z" can't be parsed as ISO 8601
+iso		+1900t0030:34-00:60		ERR	unparsable	the input "+1900t0030:34-00:60" can't be parsed as ISO 8601
+iso		99990110		OK	253371542400000	0	UTC
+iso		04:33z		OK	1594787580000	0	UTC
+iso		0001-12		OK	-62106739200000	0	UTC
+iso		0099-W52T23:05:56,3+3000		OK	-59012434443700	1800	UTC+30
+iso		+123456-03-02T053412		OK	3833733130452000	0	UTC
+iso		1999-029t00:45z		OK	917570700000	0	UTC
+iso		-0000301-07-14t135446		ERR	unparsable	the input "-0000301-07-14t135446" can't be parsed as ISO 8601
+iso		2000-1018 215611z		ERR	unparsable	the input "2000-1018 215611z" can't be parsed as ISO 8601
+iso		2000-10-06t0948-1200		OK	970868880000	-720	UTC-12
+iso		09:46:2w8.24-14:45		ERR	unparsable	the input "09:46:2w8.24-14:45" can't be parsed as ISO 8601
+iso		062626		ERR	unit out of range	you specified 26 (of type number) as a month, which is invalid
+iso		20001025T000917,989		OK	972432557989	0	UTC
+iso		190-10-23		ERR	unparsable	the input "190-10-23" can't be parsed as ISO 8601
+iso		1975-W19-4		OK	168739200000	0	UTC
+iso		-271821-10-01		OK	-8639985830400000	0	UTC
+iso		2000-W35-5		OK	967766400000	0	UTC
+iso		2016-321		OK	1479254400000	0	UTC
+iso	tz	2020W376T04:25[America/Argentina/Buenos_Aires]		OK	1599895500000	-180	America/Argentina/Buenos_Aires
+iso		0099-029T05:48:53.862944960		OK	-59040555066138	0	UTC
+iso		9999-29T8T21:60:56-00:45		ERR	unparsable	the input "9999-29T8T21:60:56-00:45" can't be parsed as ISO 8601
+iso	tz	152800T003851z]UTC]		ERR	unparsable	the input "152800T003851z]UTC]" can't be parsed as ISO 8601
+iso		0099-253t22:10:20.761z		OK	-59021142579239	0	UTC
+iso		2020-W18-4T242538		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		0099-282 0508+14:45		ERR	unparsable	the input "0099-282 0508+14:45" can't be parsed as ISO 8601
+iso		00-00:00		OK	1594771200000	0	UTC
+iso		0099-11-22t03:41:14.184557541962589490794361650618Z		OK	-59014901925816	0	UTC
+iso		1582-W25-3t20+0530		OK	-12229090200000	330	UTC+5:30
+iso		204-0304T04		ERR	unparsable	the input "204-0304T04" can't be parsed as ISO 8601
+iso		-010000-08-19T21		OK	-377716705200000	0	UTC
+iso		-123456-08-04T02:17+1400		OK	-3958043658180000	840	UTC+14
+iso	tz	14z[UTC]		OK	1594821600000	0	UTC
+iso		9999t004954,61		OK	253370767794610	0	UTC
+iso		2800W046		OK	26194665600000	0	UTC
+iso		2020315t15:54:26+01:59		OK	1605016526000	119	UTC+1:59
+iso		1582-342T03		OK	-12214616400000	0	UTC
+iso		2020W30		OK	1595203200000	0	UTC
+iso		0099-092T04:47:45.379		OK	-59035115534621	0	UTC
+iso		0099T02:59:41+00:00		OK	-59042984419000	0	UTC
+iso		2000-00-09.t20:4:21+05		ERR	unparsable	the input "2000-00-09.t20:4:21+05" can't be parsed as ISO 8601
+iso		-0100z0/-01-06		ERR	unparsable	the input "-0100z0/-01-06" can't be parsed as ISO 8601
+iso		20:56:3,37366064350		ERR	unparsable	the input "20:56:3,37366064350" can't be parsed as ISO 8601
+iso		9999-W11t233629.7068-00:30		OK	253377158789706	-30	UTC-0:30
+iso		1852-258		OK	-3701548800000	0	UTC
+iso	tz	05[Australia/Lord_Howe]		OK	1594751400000	630	Australia/Lord_Howe
+iso		1582-W53		ERR	unit out of range	you specified 53 (of type number) as a week, which is invalid
+iso		2016-W51t20:08Z		OK	1482178080000	0	UTC
+iso		2016-359T12:46:25+2360		OK	1482497185000	1440	UTC+24
+iso		18:27+1245		OK	1594878120000	765	UTC+12:45
+iso		-275761-12-17		ERR	invalid input	
+iso		1999W163T160041.998109348704508019946981758019z		OK	924710441998	0	UTC
+iso		0001-1226 2358:40-14:00		ERR	unparsable	the input "0001-1226 2358:40-14:00" can't be parsed as ISO 8601
+iso		2016W20 03:33:00+09:60		ERR	unparsable	the input "2016W20 03:33:00+09:60" can't be parsed as ISO 8601
+iso		003307,9683+23:59		OK	1594773247968	1439	UTC+23:59
+iso		-123456-08-15 12:51:14,8472985044028177189895433334265-14:00		ERR	unparsable	the input "-123456-08-15 12:51:14,8472985044028177189895433334265-14:00" can't be parsed as ISO 8601
+iso		1582W44T1103		OK	-12217784220000	0	UTC
+iso	tz	06[Europe/Pariss]		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+iso		19990926T01:50:32		OK	938310632000	0	UTC
+iso		0001-215		OK	-62117107200000	0	UTC
+iso		9999W161		OK	253380096000000	0	UTC
+iso		1900W18		OK	-2198707200000	0	UTC
+iso		1999-10-09T001455-00:30		OK	939429895000	-30	UTC-0:30
+iso		1999W075t0612		OK	919404720000	0	UTC
+iso		2020-00 11:19-09:59		ERR	unparsable	the input "2020-00 11:19-09:59" can't be parsed as ISO 8601
+iso		1975-W33-7		OK	177465600000	0	UTC
+iso		2016-12a-11t095056-0959		ERR	unparsable	the input "2016-12a-11t095056-0959" can't be parsed as ISO 8601
+iso		070238,76Z		OK	1594796558760	0	UTC
+iso		002822,6759Z		OK	1594772902675	0	UTC
+iso		-002016-12-17T17:56+2300		OK	-125755736640000	1380	UTC+23
+iso		1900W31t04:00:20.083+05		OK	-2190848379917	300	UTC+5
+iso		035028		ERR	unit out of range	you specified 28 (of type number) as a month, which is invalid
+iso		+123456-06-07		OK	3833741491200000	0	UTC
+iso		1582-W19t183926Z		OK	-12232876834000	0	UTC
+iso	tz	06:0249,637933300789Z[Europe/Paris]		OK	1594785769637	120	Europe/Paris
+iso		1582W488		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		1975-10-09		OK	182044800000	0	UTC
+iso		03-12		OK	1594825200000	-720	UTC-12
+iso		2016-W47-8T02Z		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		0099W118T21		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		+000001-12-07		OK	-62106220800000	0	UTC
+iso		0001-0Z5-25		ERR	unparsable	the input "0001-0Z5-25" can't be parsed as ISO 8601
+iso		20200030 21433z		ERR	unparsable	the input "20200030 21433z" can't be parsed as ISO 8601
+iso	tz	2016T11241.02-0059[a/b/c]		ERR	unparsable	the input "2016T11241.02-0059[a/b/c]" can't be parsed as ISO 8601
+iso		2020W20		OK	1589155200000	0	UTC
+iso		1999-W20-2T05:15:52,127810z		OK	927004552127	0	UTC
+iso		9999-W46		OK	253398240000000	0	UTC
+iso		2042-05-250941		ERR	unparsable	the input "2042-05-250941" can't be parsed as ISO 8601
+iso		13:06:16.133123606-00:45		OK	1594821076133	-45	UTC-0:45
+iso		1975WZ234		ERR	unparsable	the input "1975WZ234" can't be parsed as ISO 8601
+iso		-275760-01-23T193027.8290844119572865768479194804906+0500		ERR	unparsable	the input "-275760-01-23T193027.8290844119572865768479194804906+0500" can't be parsed as ISO 8601
+iso		00991028 013443,0704+1459		ERR	unparsable	the input "00991028 013443,0704+1459" can't be parsed as ISO 8601
+iso		21:60		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		+000001-10-16T17:60+3030		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		2024-W09-7t0:13:04-0é		ERR	unparsable	the input "2024-W09-7t0:13:04-0é" can't be parsed as ISO 8601
+iso		2020-324t05:19-00		OK	1605763140000	0	UTC
+iso		1975-01T07		OK	157791600000	0	UTC
+iso		0001-04-11605:62:37z		ERR	unparsable	the input "0001-04-11605:62:37z" can't be parsed as ISO 8601
+iso	tz	2000-08-06T09z[Fantasia/Castle]		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+iso		2024-10-32 00:45:25+05:30		ERR	unparsable	the input "2024-10-32 00:45:25+05:30" can't be parsed as ISO 8601
+iso		20201002T07:52		OK	1601625120000	0	UTC
+iso		-271821-08-24T00:06:20Z		OK	-8639989113220000	0	UTC
+iso		206-0-10t06:18:38+1245		ERR	unparsable	the input "206-0-10t06:18:38+1245" can't be parsed as ISO 8601
+iso		+002016-01-17		OK	1452988800000	0	UTC
+iso		9999W21		OK	253383120000000	0	UTC
+iso		2016-W52T0253:23.323151-3059		OK	1482832343323	-1859	UTC-30:59
+iso		2016-W20-5 232353.228525-01		ERR	unparsable	the input "2016-W20-5 232353.228525-01" can't be parsed as ISO 8601
+iso		1900-08-12		OK	-2189721600000	0	UTC
+iso		1900-00-04T20:47:29,542		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2016-023t04:16Z		OK	1453522560000	0	UTC
+iso		0001		OK	-62135596800000	0	UTC
+iso		2016-W48		OK	1480291200000	0	UTC
+iso		-271821-03-22T06:28:17.823-1400		ERR	invalid input	
+iso		2020-W31T226050+1459		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		190000T073948-1259		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso	tz	2016-W38-1T15:60:14[a/b/c]		ERR	unsupported zone	the zone "a/b/c" is not supported
+iso		2020-10-07T0308		OK	1602040080000	0	UTC
+iso		24:33+0930		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		+271821-09-15T05:02z		OK	8515697288520000	0	UTC
+iso		1582-236 12:46:13+00:00		ERR	unparsable	the input "1582-236 12:46:13+00:00" can't be parsed as ISO 8601
+iso	tz	2020-W31-4T11::08:25[UTC]		ERR	unparsable	the input "2020-W31-4T11::08:25[UTC]" can't be parsed as ISO 8601
+iso		2016W424		OK	1476921600000	0	UTC
+iso		0001W31t06		OK	-62117431200000	0	UTC
+iso	tz	2024-03-17T1217-0059[Asia/Tokyo]		OK	1710645420000	540	Asia/Tokyo
+iso		2000-W20-2T10		OK	958471200000	0	UTC
+iso		00:33:36z		OK	1594773216000	0	UTC
+iso		20161019T02:T0:23		ERR	unparsable	the input "20161019T02:T0:23" can't be parsed as ISO 8601
+iso		2000-05-27T1239		OK	959431140000	0	UTC
+iso		2020t1938+09:59		OK	1577871540000	599	UTC+9:59
+iso		99990008T14:55:49.772489575-14:45		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		24-2364		OK	1594857840000	-1444	UTC-24:4
+iso		2024-196T21:19:07+10		OK	1720955947000	600	UTC+10
+iso		-002016-08-12		OK	-125766691200000	0	UTC
+iso		0001T1856-0959		OK	-62135492700000	-599	UTC-9:59
+iso		19990317 032906		ERR	unparsable	the input "19990317 032906" can't be parsed as ISO 8601
+iso		-000001-09-11T14z		OK	-62176845600000	0	UTC
+iso		.20:3		ERR	unparsable	the input ".20:3" can't be parsed as ISO 8601
+iso		0+6023/+23:30		ERR	unparsable	the input "0+6023/+23:30" can't be parsed as ISO 8601
+iso	tz	12:09:38.523[Asia/KoTlkat+]		ERR	unsupported zone	the zone "Asia/KoTlkat+" is not supported
+iso		2024-W40-3T18:38Z		OK	1727894280000	0	UTC
+iso		11:2241.325-0060		OK	1594815761325	-60	UTC-1
+iso		1975-W10-0t19:12:00.28+23		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		2020-00-28		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		03:27:0+00		ERR	unparsable	the input "03:27:0+00" can't be parsed as ISO 8601
+iso		1999-5W4		ERR	unparsable	the input "1999-5W4" can't be parsed as ISO 8601
+iso		1975-284T17:17:43.503119105016		OK	182279863503	0	UTC
+iso	tz	11-05:007[Fantasia/Castle]		ERR	unparsable	the input "11-05:007[Fantasia/Castle]" can't be parsed as ISO 8601
+iso		2000W25 070542Z		ERR	unparsable	the input "2000W25 070542Z" can't be parsed as ISO 8601
+iso		21:31:30.6		OK	1594848690600	0	UTC
+iso		9999-W354t		ERR	unparsable	the input "9999-W354t" can't be parsed as ISO 8601
+iso		9999-W36T07:18Z		OK	253392218280000	0	UTC
+iso		-275761-11-11		ERR	invalid input	
+iso		14		OK	1594821600000	0	UTC
+iso		+123456-10,-1Z		ERR	unparsable	the input "+123456-10,-1Z" can't be parsed as ISO 8601
+iso		03:22-23:00		OK	1594779720000	-1380	UTC-23
+iso		1582056t11:53:16,816739047		OK	-12239294803184	0	UTC
+iso		1900-W49-5T0204-0030		OK	-2179603560000	-30	UTC-0:30
+iso		2016-W33-3		OK	1471392000000	0	UTC
+iso		9999-13-18		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		0099-W47T21z		OK	-59015358000000	0	UTC
+iso		9999W368		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		20wé1601		ERR	unparsable	the input "20wé1601" can't be parsed as ISO 8601
+iso		020-159t040141,237z		ERR	unparsable	the input "020-159t040141,237z" can't be parsed as ISO 8601
+iso		2024-01-20T00:36		OK	1705710960000	0	UTC
+iso		0001-04-23T21:20Z		OK	-62125843200000	0	UTC
+iso	tz	05-09:00[America/Los_Angeles]		OK	1594814400000	-420	America/Los_Angeles
+iso		190011T08:18:10.6297714141339198598120831906551		ERR	unparsable	the input "190011T08:18:10.6297714141339198598120831906551" can't be parsed as ISO 8601
+iso		0099-1104153216+12:59		ERR	unparsable	the input "0099-1104153216+12:59" can't be parsed as ISO 8601
+iso		9999-05T204745.962173449028+2300		OK	253381124865962	1380	UTC+23
+iso		16:27		OK	1594830420000	0	UTC
+iso		-123456-09-14t20		OK	-3958040001600000	0	UTC
+iso		2016-173 1643-0500		ERR	unparsable	the input "2016-173 1643-0500" can't be parsed as ISO 8601
+iso		2020-196t16:01:26		OK	1594742486000	0	UTC
+iso		1852174		OK	-3708806400000	0	UTC
+iso	tz	1975-W03-3 012218.43[Australia/Lord_Howe]		ERR	unparsable	the input "1975-W03-3 012218.43[Australia/Lord_Howe]" can't be parsed as ISO 8601
+iso		2020-13-28T05:56:31		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		+000001-02-03T08:04-09:30		OK	-62132682360000	-570	UTC-9:30
+iso	tz	15:12:00[America/New_York]		OK	1594840320000	-240	America/New_York
+iso		2000-01-05T150809.147		OK	947084889147	0	UTC
+iso		15.		ERR	unparsable	the input "15." can't be parsed as ISO 8601
+iso		13:22:-5		ERR	unparsable	the input "13:22:-5" can't be parsed as ISO 8601
+iso		0099222T04+01:45		OK	-59023892700000	105	UTC+1:45
+iso		19:25:60.652		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso	tz	2016-W06T13:38:11.382-12[Australia/Lord_Howe]		OK	1454899091382	660	Australia/Lord_Howe
+iso		1582-180T20:14:57.0Z		OK	-12228551103000	0	UTC
+iso		2020-W34T08:04:49+1400		OK	1597601089000	840	UTC+14
+iso		99990214 20:52:21.3+00:45		ERR	unparsable	the input "99990214 20:52:21.3+00:45" can't be parsed as ISO 8601
+iso		0099-07-23T225426		OK	-59025373534000	0	UTC
+iso		06:36:4-2+0030		ERR	unparsable	the input "06:36:4-2+0030" can't be parsed as ISO 8601
+iso		0099-W50-5T022209.92-00		OK	-59013265070080	0	UTC
+iso	tz	2016-W02 05:11:54-0060[a/b/c]		ERR	unparsable	the input "2016-W02 05:11:54-0060[a/b/c]" can't be parsed as ISO 8601
+iso		042521,		ERR	unparsable	the input "042521," can't be parsed as ISO 8601
+iso		2016W363		OK	1473206400000	0	UTC
+iso	tz	2024-W38T17:20:44,7136-00:30[America/Los_Angeles]		OK	1726532444713	-420	America/Los_Angeles
+iso		11:44:10.2568		OK	1594813450256	0	UTC
+iso	tz	06z[America/Los_Angeles]		OK	1594818000000	-420	America/Los_Angeles
+iso	tz	09:56:57.756596959+0060[Asia/Tokyo]		OK	1594774617756	540	Asia/Tokyo
+iso		0099-093-2		ERR	unparsable	the input "0099-093-2" can't be parsed as ISO 8601
+iso		19990923T09:T28:25		ERR	unparsable	the input "19990923T09:T28:25" can't be parsed as ISO 8601
+iso		31:37+30		ERR	unit out of range	you specified 31 (of type number) as a hour, which is invalid
+iso		03:39:19,620514319028642415916926290162z		OK	1594784359620	0	UTC
+iso		1975-06-14110232		ERR	unparsable	the input "1975-06-14110232" can't be parsed as ISO 8601
+iso		1975-144t15:12:53+12:45		OK	170130473000	765	UTC+12:45
+iso		104911-23:60		OK	1594810151000	-1440	UTC-24
+iso		0001-10-31 154642		ERR	unparsable	the input "0001-10-31 154642" can't be parsed as ISO 8601
+iso		0001-W53-2T115547Z		ERR	unit out of range	you specified 53 (of type number) as a week, which is invalid
+iso		2016-W44		OK	1477872000000	0	UTC
+iso		175-021T15:05:19-00:45		ERR	unparsable	the input "175-021T15:05:19-00:45" can't be parsed as ISO 8601
+iso		1900-05-22		OK	-2196806400000	0	UTC
+iso		1975W20T143811.600275919219393142177768905181		OK	169137491600	0	UTC
+iso		15820401T12+14		OK	-12236320800000	840	UTC+14
+iso		19750830		OK	178588800000	0	UTC
+iso		16:41:29.701211410		OK	1594831289701	0	UTC
+iso		1975-09t031933.113591525+3060		OK	178661973113	1860	UTC+31
+iso		2016-W49		OK	1480896000000	0	UTC
+iso		1900-W63-1 063804-23:603		ERR	unparsable	the input "1900-W63-1 063804-23:603" can't be parsed as ISO 8601
+iso		2025W38		OK	1757894400000	0	UTC
+iso		+271821-11-05		OK	8515701676800000	0	UTC
+iso		2020-016T13:44-05:59		OK	1579203780000	-359	UTC-5:59
+iso		20160714 242224.4823		ERR	unparsable	the input "20160714 242224.4823" can't be parsed as ISO 8601
+iso	tz	22:01:37-1400[America/Argentina/Buenos_Aires]		OK	1594861297000	-180	America/Argentina/Buenos_Aires
+iso	tz	04[a/b/c]		ERR	unsupported zone	the zone "a/b/c" is not supported
+iso		70:58+Z5		ERR	unparsable	the input "70:58+Z5" can't be parsed as ISO 8601
+iso		1900037T03:51:26.029758		OK	-2205864513971	0	UTC
+iso		1900-W20 004541Z		ERR	unparsable	the input "1900-W20 004541Z" can't be parsed as ISO 8601
+iso		9999-1121		OK	253398758400000	0	UTC
+iso		1900232T2112+0045		OK	-2188956780000	45	UTC+0:45
+iso		1975-W11-1T04:08:38-00:00		OK	163656518000	0	UTC
+iso		09:59z		OK	1594807140000	0	UTC
+iso		06:06-0059		OK	1594796700000	-59	UTC-0:59
+iso		1582-W43-7T23		OK	-12217827600000	0	UTC
+iso		2016-12-23T210120,523475266+1230		OK	1482481880523	750	UTC+12:30
+iso		0099-03 18:01:25		ERR	unparsable	the input "0099-03 18:01:25" can't be parsed as ISO 8601
+iso		9999-248T01:57:20-3:030		ERR	unparsable	the input "9999-248T01:57:20-3:030" can't be parsed as ISO 8601
+iso		+000000-02-25t14:11:50Z		OK	-62162416090000	0	UTC
+iso		158-11-15T24:12		ERR	unparsable	the input "158-11-15T24:12" can't be parsed as ISO 8601
+iso		2020-07Z		ERR	unparsable	the input "2020-07Z" can't be parsed as ISO 8601
+iso		1975-03T20:32:16		OK	162937936000	0	UTC
+iso		20w00412t21:14:01+01:00		ERR	unparsable	the input "20w00412t21:14:01+01:00" can't be parsed as ISO 8601
+iso		19765-W135-4T17:06:57,683879790-12		ERR	unparsable	the input "19765-W135-4T17:06:57,683879790-12" can't be parsed as ISO 8601
+iso		2000-W42-8 160108		ERR	unparsable	the input "2000-W42-8 160108" can't be parsed as ISO 8601
+iso	tz	2016-W30-3 13:27[UTC]		ERR	unparsable	the input "2016-W30-3 13:27[UTC]" can't be parsed as ISO 8601
+iso		073335Z		OK	1594798415000	0	UTC
+iso		18		OK	1594836000000	0	UTC
+iso	tz	19:59:60z[America/New_York]		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		16:21:34,516096-00		OK	1594830094516	0	UTC
+iso		03:43:12.226		OK	1594784592226	0	UTC
+iso		1582-W40-0T17264/Z0		ERR	unparsable	the input "1582-W40-0T17264/Z0" can't be parsed as ISO 8601
+iso		2020-144t04:23:09.818+1400		OK	1590157389818	840	UTC+14
+iso		1582-W14		OK	-12235968000000	0	UTC
+iso		199905-00T13z		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+iso	tz	1975-W44-7T00:44:24,054093993610760206888255148430-23:59[America/Los_Angeles]		OK	184149864054	-480	America/Los_Angeles
+iso		2020-11		OK	1604188800000	0	UTC
+iso		2020W318 1834-2359		ERR	unparsable	the input "2020W318 1834-2359" can't be parsed as ISO 8601
+iso		232945-0030		OK	1594857585000	-30	UTC-0:30
+iso		23:59:11,014+09:59		OK	1594821611014	599	UTC+9:59
+iso		2000-08-12T20:5531,027693947Z		OK	966113731027	0	UTC
+iso		1900-W33-2T06:59:18.96983178599285222393334100583ét7Z		ERR	unparsable	the input "1900-W33-2T06:59:18.96983178599285222393334100583ét7Z" can't be parsed as ISO 8601
+iso		2000-329 160559,792986380+0900		ERR	unparsable	the input "2000-329 160559,792986380+0900" can't be parsed as ISO 8601
+iso		0001-190 08:44:48		ERR	unparsable	the input "0001-190 08:44:48" can't be parsed as ISO 8601
+iso		1582W392t051810.7z		OK	-12220742509300	0	UTC
+iso		010227+30:45		OK	1594750647000	1845	UTC+30:45
+iso		20241231		OK	1735603200000	0	UTC
+iso		2024T08:1741+12:30		OK	1704052061000	750	UTC+12:30
+iso		010000-02-15 043037+0060		ERR	unparsable	the input "010000-02-15 043037+0060" can't be parsed as ISO 8601
+iso	tz	52-178T22:00:54[Europe/Paris]		ERR	unparsable	the input "52-178T22:00:54[Europe/Paris]" can't be parsed as ISO 8601
+iso		102136		ERR	unit out of range	you specified 36 (of type number) as a month, which is invalid
+iso		2016-W07-0 1759-30:00		ERR	unparsable	the input "2016-W07-0 1759-30:00" can't be parsed as ISO 8601
+iso	tz	19:39:04.4410+05[America/New_York]		OK	1594856344441	-240	America/New_York
+iso		+275761-09-14T03:57:51z		ERR	invalid input	
+iso		24:08:24.677		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2000-500/		ERR	unparsable	the input "2000-500/" can't be parsed as ISO 8601
+iso		195-wW54-5 18		ERR	unparsable	the input "195-wW54-5 18" can't be parsed as ISO 8601
+iso		00010627		OK	-62120304000000	0	UTC
+iso		20:35:11-01		OK	1594848911000	-60	UTC-1
+iso		0001-W16-0t1608:02+14:59		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		0001T15:18+12:95		OK	-62135590620000	815	UTC+13:35
+iso		1975-W37-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		9999-302T00:53:5,114		ERR	unparsable	the input "9999-302T00:53:5,114" can't be parsed as ISO 8601
+iso		07:14:19,998		OK	1594797259998	0	UTC
+iso		200170 2405-10		ERR	unparsable	the input "200170 2405-10" can't be parsed as ISO 8601
+iso		1975302t01:5226.8		OK	183779546800	0	UTC
+iso	tz	z4:51[Nowhere]		ERR	unparsable	the input "z4:51[Nowhere]" can't be parsed as ISO 8601
+iso		1582-09-08		OK	-12222489600000	0	UTC
+iso		2024-00-02T18Z		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0119:60,235268680Z		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		2024-062t0456:16.0963404489840639607482594360289		ERR	unparsable	the input "2024-062t0456:16.0963404489840639607482594360289" can't be parsed as ISO 8601
+iso		040045+00		OK	1594785645000	0	UTC
+iso		-002016-10-27		OK	-125760124800000	0	UTC
+iso		20161324		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2016029T12:46Z		OK	1454071560000	0	UTC
+iso		12:51:15-23		OK	1594813875000	-1380	UTC-23
+iso		1999-019t10:18+3059		OK	916629540000	1859	UTC+30:59
+iso		2000-07-19		OK	963964800000	0	UTC
+iso		0001W116		OK	-62129116800000	0	UTC
+iso		200/		ERR	unparsable	the input "200/" can't be parsed as ISO 8601
+iso		19000503t155183-3060		ERR	unit out of range	you specified 83 (of type number) as a second, which is invalid
+iso		-002016-02-12t0830+23		OK	-125782468200000	1380	UTC+23
+iso		2024-W19-7t22:0158		OK	1715551318000	0	UTC
+iso		2016-W23T21-23:59		OK	1465333140000	-1439	UTC-23:59
+iso		1975-01-12		OK	158716800000	0	UTC
+iso		2024-W31-1		OK	1722211200000	0	UTC
+iso		17+30:59		OK	1594807260000	1859	UTC+30:59
+iso		0001-178		OK	-62120304000000	0	UTC
+iso		1999-W07-4 081623.613304099-00:60		ERR	unparsable	the input "1999-W07-4 081623.613304099-00:60" can't be parsed as ISO 8601
+iso	tz	2000-333t083951Z[America/New_York]		OK	975418791000	-300	America/New_York
+iso		2016-289T15:00:59.104-3000		OK	1476651659104	-1800	UTC-30
+iso		1999-00-05		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		-275760-10-24T07:31:18.971		ERR	invalid input	
+iso		2020-10-09T21:0408		OK	1602277448000	0	UTC
+iso		04:02:55+14		OK	1594821775000	840	UTC+14
+iso		2000-W05T0626+05		OK	949281960000	300	UTC+5
+iso	tz	2016[W09T08:26+30:41		ERR	unparsable	the input "2016[W09T08:26+30:41" can't be parsed as ISO 8601
+iso		9999W042		OK	253372924800000	0	UTC
+iso		9999-W23		OK	253384329600000	0	UTC
+iso		1975-03 121656.169+0059		ERR	unparsable	the input "1975-03 121656.169+0059" can't be parsed as ISO 8601
+iso		10:41-1400		OK	1594773660000	-840	UTC-14
+iso		1975-02		OK	160444800000	0	UTC
+iso		9999-305 06:56:08		ERR	unparsable	the input "9999-305 06:56:08" can't be parsed as ISO 8601
+iso		1582-03T173753.19		OK	-12238928526810	0	UTC
+iso		2020W312T2433+0559		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		08:48:58.9619z		OK	1594802938961	0	UTC
+iso		1582272T10:55:60.498055Z		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		-002016-11-24T14:3726.699+0059		OK	-125757656493301	59	UTC+0:59
+iso		1975 15:28+010		ERR	unparsable	the input "1975 15:28+010" can't be parsed as ISO 8601
+iso		16:53:20,633549062Z		OK	1594832000633	0	UTC
+iso		2142-14:45		OK	1594816020000	-885	UTC-14:45
+iso		-271821-09-13T15:22		OK	-8639987330280000	0	UTC
+iso		0001054		OK	-62131017600000	0	UTC
+iso		32016315t20:41:1.094471		ERR	unparsable	the input "32016315t20:41:1.094471" can't be parsed as ISO 8601
+iso		/900045t15:555		ERR	unparsable	the input "/900045t15:555" can't be parsed as ISO 8601
+iso	tz	1975-W08-8 07z[Etc/GMT+5]		ERR	unparsable	the input "1975-W08-8 07z[Etc/GMT+5]" can't be parsed as ISO 8601
+iso		+002016-04-01 04:46:18.848237054950550773655473645165+0000		ERR	unparsable	the input "+002016-04-01 04:46:18.848237054950550773655473645165+0000" can't be parsed as ISO 8601
+iso		-275761-01-22t042305+00		ERR	invalid input	
+iso		2016-06-28TT7:51+14:0		ERR	unparsable	the input "2016-06-28TT7:51+14:0" can't be parsed as ISO 8601
+iso	tz	01:16z[Fantasia/Castle]		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+iso		+275760-04-09		OK	8639986435200000	0	UTC
+iso		+123456-10-23		OK	3833753414400000	0	UTC
+iso		0099189 1243		ERR	unparsable	the input "0099189 1243" can't be parsed as ISO 8601
+iso		9999-10-21		OK	253396080000000	0	UTC
+iso		20456+259		ERR	unparsable	the input "20456+259" can't be parsed as ISO 8601
+iso		1900-W50-6		OK	-2178921600000	0	UTC
+iso		2016-02-16		OK	1455580800000	0	UTC
+iso		9999-13-18t2035z		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2000-043		OK	950313600000	0	UTC
+iso		216-W13-2T24:11332.525877354+09:00		ERR	unparsable	the input "216-W13-2T24:11332.525877354+09:00" can't be parsed as ISO 8601
+iso		2024-02-26 10:09:26,4354132759891463452039291928086+0045		ERR	unparsable	the input "2024-02-26 10:09:26,4354132759891463452039291928086+0045" can't be parsed as ISO 8601
+iso		1999-01-22		OK	916963200000	0	UTC
+iso		-1234560 1-23t14:58:53		ERR	unparsable	the input "-1234560 1-23t14:58:53" can't be parsed as ISO 8601
+iso		2016-01 08:44:06,824-00:30		ERR	unparsable	the input "2016-01 08:44:06,824-00:30" can't be parsed as ISO 8601
+iso		9999W424		OK	253396080000000	0	UTC
+iso		19750009T04:02		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2016-W14-6		OK	1460160000000	0	UTC
+iso		05:14:31-00		OK	1594790071000	0	UTC
+iso		2024136		OK	1715731200000	0	UTC
+iso		1900-0707T120523.192147606498-00		OK	-2192788476808	0	UTC
+iso		000107T230022,52-3030		OK	-62119765777480	-1830	UTC-30:30
+iso		1582-00-03t1004		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2020-090 121926.3521		ERR	unparsable	the input "2020-090 121926.3521" can't be parsed as ISO 8601
+iso		2016-W05		OK	1454284800000	0	UTC
+iso		2042T-W45-8 24:36z		ERR	unparsable	the input "2042T-W45-8 24:36z" can't be parsed as ISO 8601
+iso		9999t24:47:46+0900		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016-220		OK	1470528000000	0	UTC
+iso		0001-W26-4T15-1253		OK	-62120117220000	-773	UTC-12:53
+iso		2020-W31-7T18:517.3-01:00		ERR	unparsable	the input "2020-W31-7T18:517.3-01:00" can't be parsed as ISO 8601
+iso		2024-194T103248.6		OK	1720780368600	0	UTC
+iso		1900-028		OK	-2206656000000	0	UTC
+iso		+275761-0-12T15:0:24		ERR	unparsable	the input "+275761-0-12T15:0:24" can't be parsed as ISO 8601
+iso		2024-00-11 21:02+23159		ERR	unparsable	the input "2024-00-11 21:02+23159" can't be parsed as ISO 8601
+iso		202]305		ERR	unparsable	the input "202]305" can't be parsed as ISO 8601
+iso		10:60:15Z		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		-000001-01-090t::40:54,90		ERR	unparsable	the input "-000001-01-090t::40:54,90" can't be parsed as ISO 8601
+iso		2000-05-20T06:49Z		OK	958805340000	0	UTC
+iso		2000-W46-4t00Z		OK	974332800000	0	UTC
+iso		1975W372		OK	179452800000	0	UTC
+iso		2000-350 201935Z		ERR	unparsable	the input "2000-350 201935Z" can't be parsed as ISO 8601
+iso		2016T101602+0059		OK	1451639822000	59	UTC+0:59
+iso	tz	04:03:16,395268745627304263738312724304Z[America/Los_Angeles]		OK	1594810996395	-420	America/Los_Angeles
+iso		1900-144T24:85:30		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016-W12-4		OK	1458777600000	0	UTC
+iso		1900W15T223524Z		OK	-2200440276000	0	UTC
+iso		00:01:39		OK	1594771299000	0	UTC
+iso		+000000-08-21		OK	-62147088000000	0	UTC
+iso		2020-00-13T21:4415		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0001-09-27T1909+01		OK	-62112289860000	60	UTC+1
+iso		+010000-06-05 07:46-23		ERR	unparsable	the input "+010000-06-05 07:46-23" can't be parsed as ISO 8601
+iso		14:12+0530		OK	1594802520000	330	UTC+5:30
+iso		+000000-01-28		OK	-62164886400000	0	UTC
+iso		0001-W49 01:32:11.556+09:00		ERR	unparsable	the input "0001-W49 01:32:11.556+09:00" can't be parsed as ISO 8601
+iso		20200424T18:16:05-0930		OK	1587786365000	-570	UTC-9:30
+iso		1975-162		OK	171676800000	0	UTC
+iso		-123456-06-13t09:5032		OK	-3958048073368000	0	UTC
+iso		9999W332T11:57:48		OK	253390507068000	0	UTC
+iso		0099-W43-6		OK	-59017420800000	0	UTC
+iso		2000-W44-7T17:30:27Z		OK	973445427000	0	UTC
+iso		1999-05-2Tt151010		ERR	unparsable	the input "1999-05-2Tt151010" can't be parsed as ISO 8601
+iso		2020-W20-3T143712.54+13000		ERR	unparsable	the input "2020-W20-3T143712.54+13000" can't be parsed as ISO 8601
+iso		2000-W27-5T074128z		OK	962955688000	0	UTC
+iso		2016-07-06t0904+30:59		OK	1467684300000	1859	UTC+30:59
+iso	tz	08:46:55z[Etc/GMT+5]		OK	1594820815000	-300	Etc/GMT+5
+iso	tz	2024-W42-6 0446[AmTrica/Argentina/Buenos_ires]		ERR	unparsable	the input "2024-W42-6 0446[AmTrica/Argentina/Buenos_ires]" can't be parsed as ISO 8601
+iso		+275761-07-17T23:29+0960		ERR	invalid input	
+iso		1975W06T18:28:56+1460		OK	160630136000	900	UTC+15
+iso		20240609		OK	1717891200000	0	UTC
+iso		2020-07-05		OK	1593907200000	0	UTC
+iso		01305-81406		ERR	unparsable	the input "01305-81406" can't be parsed as ISO 8601
+iso		0001W305T20:33:40Z		OK	-62117637980000	0	UTC
+iso		07:25:44,998-01:59		OK	1594805084998	-119	UTC-1:59
+iso		01:37:35+2359		OK	1594777115000	1439	UTC+23:59
+iso		0001-065		OK	-62130067200000	0	UTC
+iso		20001025		OK	972432000000	0	UTC
+iso		1975-09-00		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+iso		1900102T13:21:08-01:60		OK	-2200207132000	-120	UTC-2
+iso		-0/a001-08-09T13		ERR	unparsable	the input "-0/a001-08-09T13" can't be parsed as ISO 8601
+iso		1975-W33 174204Z		ERR	unparsable	the input "1975-W33 174204Z" can't be parsed as ISO 8601
+iso		2000:07.081406559+30:30		OK	1594819807081	1830	UTC+30:30
+iso		1582-W26t13:28Z		OK	-12228661920000	0	UTC
+iso	tz	2016-W21-8T161056-0900[America/Los_Anegles]		ERR	unsupported zone	the zone "America/Los_Anegles" is not supported
+iso		001-W27-2		ERR	unparsable	the input "001-W27-2" can't be parsed as ISO 8601
+iso		-010000-01-01 03:20:56+3045		ERR	unparsable	the input "-010000-01-01 03:20:56+3045" can't be parsed as ISO 8601
+iso		00990508T235254-01:45		OK	-59031930126000	-105	UTC-1:45
+iso		2024-00t00:22-30		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0099-W19-7 0955		ERR	unparsable	the input "0099-W19-7 0955" can't be parsed as ISO 8601
+iso		0001-W33-6		OK	-62115811200000	0	UTC
+iso		2016W34		OK	1471824000000	0	UTC
+iso		14:33+0554		OK	1594802340000	354	UTC+5:54
+iso		201558Z		OK	1594844158000	0	UTC
+iso		1582-03-11		OK	-12238128000000	0	UTC
+iso		0001-é7-08t043:18:52z		ERR	unparsable	the input "0001-é7-08t043:18:52z" can't be parsed as ISO 8601
+iso		2016-0523T2235:40.484801Z		OK	1464042940484	0	UTC
+iso		2016-09-25T123650		OK	1474807010000	0	UTC
+iso		1582-126 04:19		ERR	unparsable	the input "1582-126 04:19" can't be parsed as ISO 8601
+iso	tz	20:44:29.789z[America/Argentina/Buenos_Aires]		OK	1594856669789	-180	America/Argentina/Buenos_Aires
+iso		19001222 021326,40654427316535666306427030194]+0159		ERR	unparsable	the input "19001222 021326,40654427316535666306427030194]+0159" can't be parsed as ISO 8601
+iso		0001-04-25		OK	-62125747200000	0	UTC
+iso		-271821-10-09		OK	-8639985139200000	0	UTC
+iso		2020-03T011757-14:45		OK	1583078577000	-885	UTC-14:45
+iso		2000-13-09		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		1975-10-25		OK	183427200000	0	UTC
+iso		15]2-0T0406		ERR	unparsable	the input "15]2-0T0406" can't be parsed as ISO 8601
+iso		9999-W06-5T011930+12:45		OK	253374352470000	765	UTC+12:45
+iso		197503T174810-01:00		OK	162931690000	-60	UTC-1
+iso	tz	12:05/:1000[UTC]		ERR	unparsable	the input "12:05/:1000[UTC]" can't be parsed as ISO 8601
+iso		+010000-03-23 241916+0145		ERR	unparsable	the input "+010000-03-23 241916+0145" can't be parsed as ISO 8601
+iso		1975-10-06		OK	181785600000	0	UTC
+iso		11-00		OK	1594810800000	0	UTC
+iso		1999-358t22		OK	946072800000	0	UTC
+iso		1900-13-15		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		20Z		OK	1594843200000	0	UTC
+iso		0132		OK	-58001702400000	0	UTC
+iso		2000-W40t01:43:49+3045		OK	970340329000	1845	UTC+30:45
+iso		2000-05-25t0:906		ERR	unparsable	the input "2000-05-25t0:906" can't be parsed as ISO 8601
+iso		0001T020328+1200		OK	-62135632592000	720	UTC+12
+iso		1975W323 0022+2300		ERR	unparsable	the input "1975W323 0022+2300" can't be parsed as ISO 8601
+iso		1582 22:37:04+14:00		ERR	unparsable	the input "1582 22:37:04+14:00" can't be parsed as ISO 8601
+iso		2016-0717 181525,704171844Z		ERR	unparsable	the input "2016-0717 181525,704171844Z" can't be parsed as ISO 8601
+iso	tz	2016-04-09T11:12+12[UTC]		OK	1460200320000	0	UTC
+iso		-010000-07-21 24:59:52		ERR	unparsable	the input "-010000-07-21 24:59:52" can't be parsed as ISO 8601
+iso		1900-01-30		OK	-2206483200000	0	UTC
+iso		0216W454 17:01:28.94-230		ERR	unparsable	the input "0216W454 17:01:28.94-230" can't be parsed as ISO 8601
+iso		19991227		OK	946252800000	0	UTC
+iso		2016W-31-4T08.635,236-09:00		ERR	unparsable	the input "2016W-31-4T08.635,236-09:00" can't be parsed as ISO 8601
+iso		1734:13.656543		OK	1594834453656	0	UTC
+iso		-275761-06-28 21:39Z		ERR	unparsable	the input "-275761-06-28 21:39Z" can't be parsed as ISO 8601
+iso		1975-09T22:31:46-14:00		OK	178893106000	-840	UTC-14
+iso	tz	2016T02:40:28[America/:New_York]		ERR	unparsable	the input "2016T02:40:28[America/:New_York]" can't be parsed as ISO 8601
+iso		0:5z8		ERR	unparsable	the input "0:5z8" can't be parsed as ISO 8601
+iso		201600é30T16:0a-00:60		ERR	unparsable	the input "201600é30T16:0a-00:60" can't be parsed as ISO 8601
+iso		2016-07t052633Z		OK	1467350793000	0	UTC
+iso		+275760-01-25T1430+05:59		OK	8639979985860000	359	UTC+5:59
+iso		2061W6		ERR	unparsable	the input "2061W6" can't be parsed as ISO 8601
+iso		1999-09-31		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+iso		0001W18T		ERR	unparsable	the input "0001W18T" can't be parsed as ISO 8601
+iso		+271821-09-20T18:13:07z		OK	8515697767987000	0	UTC
+iso		2020-W49-4T06:0327Z		OK	1606975407000	0	UTC
+iso		+000000-06-01		OK	-62154086400000	0	UTC
+iso		-275760-02-19t04:52:10z		ERR	invalid input	
+iso	tz	2016-06-28T07:19:31[America/4NWew_York]		ERR	unsupported zone	the zone "America/4NWew_York" is not supported
+iso		19991321 13:47:06.093190685688-0145		ERR	unparsable	the input "19991321 13:47:06.093190685688-0145" can't be parsed as ISO 8601
+iso		18:27:55,613z		OK	1594837675613	0	UTC
+iso		0099-26T11:16:57+2300		ERR	unit out of range	you specified 26 (of type number) as a month, which is invalid
+iso		9999819T058Z		ERR	unparsable	the input "9999819T058Z" can't be parsed as ISO 8601
+iso		00010901t07Z		OK	-62114576400000	0	UTC
+iso	tz	2024-106 130716Z[America/Argentina/Buenos_Aires]		ERR	unparsable	the input "2024-106 130716Z[America/Argentina/Buenos_Aires]" can't be parsed as ISO 8601
+iso		199913-15		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso	tz	2024-09-22 23:48:59.246415806566-0000[Asia/Kolkata]		ERR	unparsable	the input "2024-09-22 23:48:59.246415806566-0000[Asia/Kolkata]" can't be parsed as ISO 8601
+iso		1:30:55-3030		ERR	unparsable	the input "1:30:55-3030" can't be parsed as ISO 8601
+iso		6:47:56.		ERR	unparsable	the input "6:47:56." can't be parsed as ISO 8601
+iso		+2016-059 0506+0500		ERR	unparsable	the input "+2016-059 0506+0500" can't be parsed as ISO 8601
+iso		179913341		ERR	unparsable	the input "179913341" can't be parsed as ISO 8601
+iso		0609		OK	-42949008000000	0	UTC
+iso		155120,0461		OK	1594828280046	0	UTC
+iso		2160+05:60		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		-010000-11-17 241617.257219073		ERR	unparsable	the input "-010000-11-17 241617.257219073" can't be parsed as ISO 8601
+iso		0099-Z0025		ERR	unparsable	the input "0099-Z0025" can't be parsed as ISO 8601
+iso		0001-0328 01:36:58,445489481781360003062390600538z		ERR	unparsable	the input "0001-0328 01:36:58,445489481781360003062390600538z" can't be parsed as ISO 8601
+iso		1999187T090254.616+1259		OK	931205034616	779	UTC+12:59
+iso		00991321		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		08085,8+0500		ERR	unparsable	the input "08085,8+0500" can't be parsed as ISO 8601
+iso		20160432		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		-000001-01-13		OK	-62197718400000	0	UTC
+iso		-000001-02-17T174955.7Z		OK	-62194630204300	0	UTC
+iso		1999-05-29T14:4-00:30		ERR	unparsable	the input "1999-05-29T14:4-00:30" can't be parsed as ISO 8601
+iso		1:00-11-30		ERR	unparsable	the input "1:00-11-30" can't be parsed as ISO 8601
+iso		0099-W28-1T06602		ERR	unparsable	the input "0099-W28-1T06602" can't be parsed as ISO 8601
+iso		1933-120Z		ERR	unparsable	the input "1933-120Z" can't be parsed as ISO 8601
+iso		125192.8Z		ERR	unit out of range	you specified 92 (of type number) as a second, which is invalid
+iso		1582-W49-3		OK	-12214627200000	0	UTC
+iso		2020-03-30 30028		ERR	unparsable	the input "2020-03-30 30028" can't be parsed as ISO 8601
+iso		-002016-09-21T04+12:00		OK	-125763264000000	720	UTC+12
+iso		2000-02-14T22:22+0100		OK	950563320000	60	UTC+1
+iso		1999-09-05 00:31:11-01		ERR	unparsable	the input "1999-09-05 00:31:11-01" can't be parsed as ISO 8601
+iso		1900-191T19:02:18.541z		OK	-2192504261459	0	UTC
+iso		00010619		OK	-62120995200000	0	UTC
+iso		1999-12-10T01:60Z		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		16:12+1460		OK	1594861920000	900	UTC+15
+iso		1900-331T13:36:21+14:00		OK	-2180478219000	840	UTC+14
+iso		2020-08-14T1040-0030		OK	1597403400000	-30	UTC-0:30
+iso		2020-05-27t20-0000		OK	1590609600000	0	UTC
+iso	tz	2020-W48T22:05-0100[Europe/Paris]		OK	1606165500000	60	Europe/Paris
+iso		0099T08:31:58,6-12:59		OK	-59042917741400	-779	UTC-12:59
+iso		1999-4334T1609+23:0+		ERR	unparsable	the input "1999-4334T1609+23:0+" can't be parsed as ISO 8601
+iso		141815.024		OK	1594822695024	0	UTC
+iso		2016-00-04 13:00z		ERR	unparsable	the input "2016-00-04 13:00z" can't be parsed as ISO 8601
+iso	tz	1999-02-19T014919,309035[America/New_York]		OK	919406959309	-300	America/New_York
+iso		2020-W34 15:00-0030		ERR	unparsable	the input "2020-W34 15:00-0030" can't be parsed as ISO 8601
+iso		1999W481T09-09:00		OK	943898400000	-540	UTC-9
+iso		2024-W02		OK	1704672000000	0	UTC
+iso	tz	09:44-14:30[Europe/Pariss]		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+iso		+123456-07-13		OK	3833744601600000	0	UTC
+iso	tz	08-0530[Europe/Paris[		ERR	unparsable	the input "08-0530[Europe/Paris[" can't be parsed as ISO 8601
+iso		9999-W14		OK	253378886400000	0	UTC
+iso		+002016-10-19T0158+05:00		OK	1476824280000	300	UTC+5
+iso		-002016-10-26T11		OK	-125760171600000	0	UTC
+iso	tz	2000-13-16T212457-00:45[Australia/Lord_Howe]		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2016-249T115559		OK	1473076559000	0	UTC
+iso		09:21+0030		OK	1594803060000	30	UTC+0:30
+iso		2016-W33-3T19:1634		OK	1471461394000	0	UTC
+iso		1900W123t12:37:35z		OK	-2202117745000	0	UTC
+iso		1999-W54-1		ERR	unit out of range	you specified 54 (of type number) as a week, which is invalid
+iso		1582241		OK	-12223353600000	0	UTC
+iso		2016-W40-3		OK	1475625600000	0	UTC
+iso		11-01:30		OK	1594816200000	-90	UTC-1:30
+iso		14:03:25.4599		OK	1594821805459	0	UTC
+iso		+275760-01-10t01:28:37+00		OK	8639978664517000	0	UTC
+iso		2020-04-24		OK	1587686400000	0	UTC
+iso		19000117T0630-09:60		OK	-2207547000000	-600	UTC-10
+iso		1:533+00		ERR	unparsable	the input "1:533+00" can't be parsed as ISO 8601
+iso		010509,054		OK	1594775109054	0	UTC
+iso		2024-11-07 13:25Z		ERR	unparsable	the input "2024-11-07 13:25Z" can't be parsed as ISO 8601
+iso	tz	2016 08:54:48-00:59[Asia/Kolkata]		ERR	unparsable	the input "2016 08:54:48-00:59[Asia/Kolkata]" can't be parsed as ISO 8601
+iso		-00000a1-0-19		ERR	unparsable	the input "-00000a1-0-19" can't be parsed as ISO 8601
+iso		1999-043 193740.010026		ERR	unparsable	the input "1999-043 193740.010026" can't be parsed as ISO 8601
+iso		0099-W28 15:46		ERR	unparsable	the input "0099-W28 15:46" can't be parsed as ISO 8601
+iso		2020-02-05Ta24:36+23:00		ERR	unparsable	the input "2020-02-05Ta24:36+23:00" can't be parsed as ISO 8601
+iso		2000-019t19:+9:5Z3z		ERR	unparsable	the input "2000-019t19:+9:5Z3z" can't be parsed as ISO 8601
+iso	tz	112-05:00[Australia/Lodr_Howe]		ERR	unparsable	the input "112-05:00[Australia/Lodr_Howe]" can't be parsed as ISO 8601
+iso		1999-W50		OK	945043200000	0	UTC
+iso		044507		OK	-48108643200000	0	UTC
+iso		2000-W21-4		OK	959212800000	0	UTC
+iso		-000000-11-28t17:18:55+0900		OK	-62138504465000	540	UTC+9
+iso		-275761-04-04		ERR	invalid input	
+iso		000108-29T03:1-:55.331384		ERR	unparsable	the input "000108-29T03:1-:55.331384" can't be parsed as ISO 8601
+iso		9999-04-01T06:13		OK	253378563180000	0	UTC
+iso		2016-W37-8T17		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		2020074 11:13:37.6251553957234118710222639185634-01		ERR	unparsable	the input "2020074 11:13:37.6251553957234118710222639185634-01" can't be parsed as ISO 8601
+iso		2016-01-29		OK	1454025600000	0	UTC
+iso		9999W052 06:47-23:30		ERR	unparsable	the input "9999W052 06:47-23:30" can't be parsed as ISO 8601
+iso		-123456-03-14		OK	-3958055971200000	0	UTC
+iso		1582 1424z		ERR	unparsable	the input "1582 1424z" can't be parsed as ISO 8601
+iso		0001-0-907		ERR	unparsable	the input "0001-0-907" can't be parsed as ISO 8601
+iso		00:30:04-14:60		OK	1594740604000	-900	UTC-15
+iso		1975235t082902		OK	178014542000	0	UTC
+iso		+275761-07-14T1432Z		ERR	invalid input	
+iso	tz	2016-311T2130[America/Argentina/Buenos_Aires]		OK	1478478600000	-180	America/Argentina/Buenos_Aires
+iso		2020-0927		OK	1601164800000	0	UTC
+iso		1999-243 141643.550740017730978599166092236834+0060		ERR	unparsable	the input "1999-243 141643.550740017730978599166092236834+0060" can't be parsed as ISO 8601
+iso		0001W127 03:14:37Z		ERR	unparsable	the input "0001W127 03:14:37Z" can't be parsed as ISO 8601
+iso		032325.434869+0059		OK	1594779865434	59	UTC+0:59
+iso	tz	01:46[America/Argentina/Buenos_Aires]		OK	1594788360000	-180	America/Argentina/Buenos_Aires
+iso		0001-1é-70		ERR	unparsable	the input "0001-1é-70" can't be parsed as ISO 8601
+iso		1582W47		OK	-12216009600000	0	UTC
+iso		2016052T14:47:29.568229635962+1200		OK	1456022849568	720	UTC+12
+iso	tz	15[2T1234		ERR	unparsable	the input "15[2T1234" can't be parsed as ISO 8601
+iso		-271821-06-11T17:06		OK	-8639995445640000	0	UTC
+iso		2020-08		OK	1596240000000	0	UTC
+iso		1975-011T2238:28.544850838113Z		OK	158711908544	0	UTC
+iso		0099t704440		ERR	unit out of range	you specified 70 (of type number) as a hour, which is invalid
+iso		2016090t1645030,166z		ERR	unparsable	the input "2016090t1645030,166z" can't be parsed as ISO 8601
+iso		0001W4		ERR	unparsable	the input "0001W4" can't be parsed as ISO 8601
+iso		080017,9703-05:45		OK	1594820717970	-345	UTC-5:45
+iso		2024-11-00 21:35:02		ERR	unparsable	the input "2024-11-00 21:35:02" can't be parsed as ISO 8601
+iso		1975-W5082T21:56:47+23		ERR	unparsable	the input "1975-W5082T21:56:47+23" can't be parsed as ISO 8601
+iso		19:19:14-00:45		OK	1594843454000	-45	UTC-0:45
+iso		1999W18 044838.447023287204Z		ERR	unparsable	the input "1999W18 044838.447023287204Z" can't be parsed as ISO 8601
+iso		+123456-08-08		OK	3833746848000000	0	UTC
+iso		2016-04-1T175913-0048		ERR	unparsable	the input "2016-04-1T175913-0048" can't be parsed as ISO 8601
+iso		0001-W20T03:46:19+0000		OK	-62124092021000	0	UTC
+iso		+010000-05-19 19:53		ERR	unparsable	the input "+010000-05-19 19:53" can't be parsed as ISO 8601
+iso		20160707		OK	1467849600000	0	UTC
+iso		1900-230		OK	-2189203200000	0	UTC
+iso		2020163t14:5651-00:59		OK	1591890951000	-59	UTC-0:59
+iso		2024-W02-0t07:55:27,788		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		1999-13-17		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		9999167t15:39z		OK	253385163540000	0	UTC
+iso		13:00z		OK	1594818000000	0	UTC
+iso		0099216T131045		OK	-59024371755000	0	UTC
+iso		2016-W34-7		OK	1472342400000	0	UTC
+iso		2016-W07-1T23:02		OK	1455577320000	0	UTC
+iso	tz	2020-W18-1T1042[America/Argnetina/Buenos_Aires]		ERR	unsupported zone	the zone "America/Argnetina/Buenos_Aires" is not supported
+iso		2000-355T15:27:16.0+0145		OK	977319736000	105	UTC+1:45
+iso		2016-06T0909		OK	1464772140000	0	UTC
+iso		1582-02-28 06:04:38Z		ERR	unparsable	the input "1582-02-28 06:04:38Z" can't be parsed as ISO 8601
+iso		é2016-02-1.		ERR	unparsable	the input "é2016-02-1." can't be parsed as ISO 8601
+iso		1900-02-2924323+0145		ERR	unparsable	the input "1900-02-2924323+0145" can't be parsed as ISO 8601
+iso	tz	00:17:52,391+05:45[UTC]		OK	1594772272391	0	UTC
+iso		1975-W25-4		OK	172368000000	0	UTC
+iso		135610		OK	-19352304000000	0	UTC
+iso		199911T23:00+00:00		OK	941497200000	0	UTC
+iso		2016-054t08:43-00		OK	1456216980000	0	UTC
+iso	tz	1999-W27-6 064859+30:59[Europe/Paris]		ERR	unparsable	the input "1999-W27-6 064859+30:59[Europe/Paris]" can't be parsed as ISO 8601
+iso		2016W233		OK	1465344000000	0	UTC
+iso		1900-W00-7T20:12:54.3394+0060		ERR	unit out of range	you specified 0 (of type number) as a week, which is invalid
+iso		09:24:23.1609209283137463709851885861903		ERR	unparsable	the input "09:24:23.1609209283137463709851885861903" can't be parsed as ISO 8601
+iso		2020-260 15:08-045		ERR	unparsable	the input "2020-260 15:08-045" can't be parsed as ISO 8601
+iso		24+32:54		OK	1594825560000	1974	UTC+32:54
+iso		19991209		OK	944697600000	0	UTC
+iso		+275761-3-13		ERR	unparsable	the input "+275761-3-13" can't be parsed as ISO 8601
+iso		3:41:42		ERR	unparsable	the input "3:41:42" can't be parsed as ISO 8601
+iso		-01:000-0-02 0312		ERR	unparsable	the input "-01:000-0-02 0312" can't be parsed as ISO 8601
+iso		2020T10:06+0530		OK	1577853360000	330	UTC+5:30
+iso		+000001-04-25		OK	-62125747200000	0	UTC
+iso		13:01:15		OK	1594818075000	0	UTC
+iso		-000001002-20 09053:5Z		ERR	unparsable	the input "-000001002-20 09053:5Z" can't be parsed as ISO 8601
+iso		2016-W14-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		12:08:10-0060		OK	1594818490000	-60	UTC-1
+iso		+000000-01-25		OK	-62165145600000	0	UTC
+iso		1975-10-05T08:46		OK	181730760000	0	UTC
+iso		1756		OK	-6753196800000	0	UTC
+iso		1900-W32		OK	-2190240000000	0	UTC
+iso		2000W45 0804-09		ERR	unparsable	the input "2000W45 0804-09" can't be parsed as ISO 8601
+iso		2024-W35T16z		OK	1724688000000	0	UTC
+iso		2016-100T19-00:60		OK	1460232000000	-60	UTC-1
+iso		1582-10-32		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		2024-064T0628:58,217689062z		OK	1709533738217	0	UTC
+iso		04:59:21-2360		OK	1594789161000	-1440	UTC-24
+iso		2020-07-15T2108z		OK	1594847280000	0	UTC
+iso		0099-00718		ERR	unparsable	the input "0099-00718" can't be parsed as ISO 8601
+iso		0001-02-27T16:46+0545		OK	-62130632340000	345	UTC+5:45
+iso		9999-05-16T0858:13		OK	253382461093000	0	UTC
+iso		1582-W50-1T01:18:36.546		OK	-12214190483454	0	UTC
+iso		0099-05T014359+0560		OK	-59032642561000	360	UTC+6
+iso		091520.011630247295488186160350630253z		OK	1594804520011	0	UTC
+iso		+002016-07-09		OK	1468022400000	0	UTC
+iso		0001-W07-4 01:22:54Z		ERR	unparsable	the input "0001-W07-4 01:22:54Z" can't be parsed as ISO 8601
+iso		9999-11-08		OK	253397635200000	0	UTC
+iso		0001-0731T111115-00		OK	-62117326125000	0	UTC
+iso		201-+2-04		ERR	unparsable	the input "201-+2-04" can't be parsed as ISO 8601
+iso		2000-00-32T045147-05:00		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2000 13:04:59		ERR	unparsable	the input "2000 13:04:59" can't be parsed as ISO 8601
+iso		0001146T13:58:60,446890583880z		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		2000-W04-7T01:26:27		OK	949195587000	0	UTC
+iso		1975W297 13:23+0560		ERR	unparsable	the input "1975W297 13:23+0560" can't be parsed as ISO 8601
+iso		9999W02T19-09:00		OK	253371729600000	-540	UTC-9
+iso		08:39+300		ERR	unparsable	the input "08:39+300" can't be parsed as ISO 8601
+iso		2020W49T125513,989+01:00		OK	1606737313989	60	UTC+1
+iso		1900-W16-4T031423		OK	-2199645937000	0	UTC
+iso		20:56+12:60		OK	1594886160000	780	UTC+13
+iso		2016-13-25T08Z		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		1582-W11-3		OK	-12237609600000	0	UTC
+iso		1999W477		OK	943747200000	0	UTC
+iso		1999-W33-8T0204		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		-275761-07-01		ERR	invalid input	
+iso		2024097		OK	1712361600000	0	UTC
+iso		1999-004T31:07:59		ERR	unit out of range	you specified 31 (of type number) as a hour, which is invalid
+iso	tz	2016-08-28t07:45:14.885-12[America/Argentina/Buenos_Aires]		OK	1472381114885	-180	America/Argentina/Buenos_Aires
+iso		+000000-09-04t0721Z		OK	-62145851940000	0	UTC
+iso		2016-00T20:3902.5785		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		000W1263		ERR	unparsable	the input "000W1263" can't be parsed as ISO 8601
+iso		1999-13		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2000-W31-4t14:23+2330		OK	965227980000	1410	UTC+23:30
+iso		0001 16+30		ERR	unparsable	the input "0001 16+30" can't be parsed as ISO 8601
+iso		1975W270Tz1:505:19,442+05		ERR	unparsable	the input "1975W270Tz1:505:19,442+05" can't be parsed as ISO 8601
+iso		2000-W49-2T24:19:58z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		9999-W15T032427+3045		OK	253379392767000	1845	UTC+30:45
+iso		2020-05-2405:50		ERR	unparsable	the input "2020-05-2405:50" can't be parsed as ISO 8601
+iso		2016-W52-1		OK	1482710400000	0	UTC
+iso		23Z		OK	1594854000000	0	UTC
+iso		+000001-10-04T09:5919.9746682756061735059142871403718		ERR	unparsable	the input "+000001-10-04T09:5919.9746682756061735059142871403718" can't be parsed as ISO 8601
+iso		+275761-03-40 -2-0060		ERR	unparsable	the input "+275761-03-40 -2-0060" can't be parsed as ISO 8601
+iso		2024-W10t0205:56.908830711053171779486382041377		OK	1709517956908	0	UTC
+iso		0001-266		OK	-62112700800000	0	UTC
+iso		1900-W168-		ERR	unparsable	the input "1900-W168-" can't be parsed as ISO 8601
+iso		1975-187T245342,949425319		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		206012		OK	2869084800000	0	UTC
+iso		1900-153T10:57:20.2333639904Z01:60		ERR	unparsable	the input "1900-153T10:57:20.2333639904Z01:60" can't be parsed as ISO 8601
+iso		16392		ERR	unparsable	the input "16392" can't be parsed as ISO 8601
+iso		7250:01,421785		ERR	unit out of range	you specified 72 (of type number) as a hour, which is invalid
+iso		1Z2		ERR	unparsable	the input "1Z2" can't be parsed as ISO 8601
+iso		122305		OK	-23562662400000	0	UTC
+iso		03:53:32		OK	1594785212000	0	UTC
+iso		201606		OK	1464739200000	0	UTC
+iso		2000-W31-1T13:43:52,8304545552802163634840976864578-0930		ERR	unparsable	the input "2000-W31-1T13:43:52,8304545552802163634840976864578-0930" can't be parsed as ISO 8601
+iso		1999-357t164133.9942005265623251152515881636839+2360		ERR	unparsable	the input "1999-357t164133.9942005265623251152515881636839+2360" can't be parsed as ISO 8601
+iso		15820309t02		OK	-12238293600000	0	UTC
+iso		2016-06-13T1515+00:60		OK	1465827300000	60	UTC+1
+iso		2000-106t140236.1199		OK	955807356119	0	UTC
+iso		+275760-11-07t11:20z		ERR	invalid input	
+iso	tz	1-75-W46-7t22:2903.46+2330[Australia/Lord_Howe]		ERR	unparsable	the input "1-75-W46-7t22:2903.46+2330[Australia/Lord_Howe]" can't be parsed as ISO 8601
+iso		9999-13 24+2359		ERR	unparsable	the input "9999-13 24+2359" can't be parsed as ISO 8601
+iso		0001-04-12 13:07:01		ERR	unparsable	the input "0001-04-12 13:07:01" can't be parsed as ISO 8601
+iso		1582W278T044442,250224524904		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		2020-294T07:29Z		OK	1603178940000	0	UTC
+iso		00000414		OK	-62158233600000	0	UTC
+iso		-275761-12-06T16:55:54-09		ERR	invalid input	
+iso		-275761-12-27T20T0060		ERR	unparsable	the input "-275761-12-27T20T0060" can't be parsed as ISO 8601
+iso		193411.8-00:60		OK	1594845251800	-60	UTC-1
+iso		2000056t0837		OK	951467820000	0	UTC
+iso		2024-0328 0059+30:00		ERR	unparsable	the input "2024-0328 0059+30:00" can't be parsed as ISO 8601
+iso	tz	2000-W03-4 011513[Asia/Tokyo]		ERR	unparsable	the input "2000-W03-4 011513[Asia/Tokyo]" can't be parsed as ISO 8601
+iso		05:36:30.105+1459		OK	1594823850105	899	UTC+14:59
+iso		2016-W39 05:07		ERR	unparsable	the input "2016-W39 05:07" can't be parsed as ISO 8601
+iso		1582038		OK	-12240892800000	0	UTC
+iso		010903-0959		OK	1594811283000	-599	UTC-9:59
+iso		199T9-0920 161607,553086803876099331915419893798		ERR	unparsable	the input "199T9-0920 161607,553086803876099331915419893798" can't be parsed as ISO 8601
+iso		04		OK	1594785600000	0	UTC
+iso		1999]W03		ERR	unparsable	the input "1999]W03" can't be parsed as ISO 8601
+iso		15821131T0z5		ERR	unparsable	the input "15821131T0z5" can't be parsed as ISO 8601
+iso		999-902		ERR	unparsable	the input "999-902" can't be parsed as ISO 8601
+iso		2000W388T20:30:06.873792210633259707082354780139+30:59		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso	tz	2024 12:33+1430[Europe/Pariss]		ERR	unparsable	the input "2024 12:33+1430[Europe/Pariss]" can't be parsed as ISO 8601
+iso		0a01-017		ERR	unparsable	the input "0a01-017" can't be parsed as ISO 8601
+iso		0099-117 23708-30		ERR	unparsable	the input "0099-117 23708-30" can't be parsed as ISO 8601
+iso		2016-07-26		OK	1469491200000	0	UTC
+iso		19001109		OK	-2182032000000	0	UTC
+iso	tz	07+0045[Australia/Lord_Howe]		OK	1594758600000	630	Australia/Lord_Howe
+iso		120227,5Z		OK	1594814547500	0	UTC
+iso		+010000-07-16		OK	253419321600000	0	UTC
+iso		1999-00-17t2032		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0001-07-t30 11304		ERR	unparsable	the input "0001-07-t30 11304" can't be parsed as ISO 8601
+iso		2000-0008 231756.298+14:60		ERR	unparsable	the input "2000-0008 231756.298+14:60" can't be parsed as ISO 8601
+iso		2024-10-23		OK	1729641600000	0	UTC
+iso		-000001-07-12T01:27:27.975279328355z		OK	-62182161152025	0	UTC
+iso		00010109T20:53+05:59		OK	-62134851960000	359	UTC+5:59
+iso		-275760-12-20		ERR	invalid input	
+iso		1Z58w-12t23:32:11,2		ERR	unparsable	the input "1Z58w-12t23:32:11,2" can't be parsed as ISO 8601
+iso		23-05:00		OK	1594872000000	-300	UTC-5
+iso		+123456-03-21t05:23:40+30:30		OK	3833734661620000	1830	UTC+30:30
+iso		2016-00-03T174450z		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0001-004		OK	-62135337600000	0	UTC
+iso		2a024W305		ERR	unparsable	the input "2a024W305" can't be parsed as ISO 8601
+iso	tz	2020-08-19T2447+00:59[Etc/GMT+5]		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2024-1+1		ERR	unparsable	the input "2024-1+1" can't be parsed as ISO 8601
+iso		020-0711T.13:02-0530		ERR	unparsable	the input "020-0711T.13:02-0530" can't be parsed as ISO 8601
+iso		2000-06t0t		ERR	unparsable	the input "2000-06t0t" can't be parsed as ISO 8601
+iso		-000001-04-01T20z		OK	-62190907200000	0	UTC
+iso		2020W31		OK	1595808000000	0	UTC
+iso		+002016-08z25		ERR	unparsable	the input "+002016-08z25" can't be parsed as ISO 8601
+iso		2016095T013539,233569835174+0530		OK	1459713939233	330	UTC+5:30
+iso	tz	00:27-0160[Nowhere]		ERR	unsupported zone	the zone "Nowhere" is not supported
+iso		16:4855.18203044034197091012154792120683+3045		ERR	unparsable	the input "16:4855.18203044034197091012154792120683+3045" can't be parsed as ISO 8601
+iso		20161119T244310.5481Z0576+1245		ERR	unparsable	the input "20161119T244310.5481Z0576+1245" can't be parsed as ISO 8601
+iso		2024-W01-1 14:46z		ERR	unparsable	the input "2024-W01-1 14:46z" can't be parsed as ISO 8601
+iso		2016t10:6034.446		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		+271821-07-03T02:24+1260		OK	8515690838640000	780	UTC+13
+iso		2024123T00:3400,8978449930920991742177742064416		ERR	unparsable	the input "2024123T00:3400,8978449930920991742177742064416" can't be parsed as ISO 8601
+iso		1975162T28		ERR	unit out of range	you specified 28 (of type number) as a hour, which is invalid
+iso		-000001-10-05 12:10		ERR	unparsable	the input "-000001-10-05 12:10" can't be parsed as ISO 8601
+iso	tz	1975-00-18T15Z[America/New_York]		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		0099-246		OK	-59021827200000	0	UTC
+iso		24:37z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016-W19-6t13+01:45		OK	1463224500000	105	UTC+1:45
+iso		20160927		OK	1474934400000	0	UTC
+iso		2016W228 0538-00:5 9		ERR	unparsable	the input "2016W228 0538-00:5 9" can't be parsed as ISO 8601
+iso		2000W037		OK	948585600000	0	UTC
+iso		1582-W277-T24:53+12		ERR	unparsable	the input "1582-W277-T24:53+12" can't be parsed as ISO 8601
+iso		1582003T16:19		OK	-12243858060000	0	UTC
+iso		1999-W10-8T083431+09:59		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		1999-06 23:44		ERR	unparsable	the input "1999-06 23:44" can't be parsed as ISO 8601
+iso		9999+08T12:38:41z		ERR	unparsable	the input "9999+08T12:38:41z" can't be parsed as ISO 8601
+iso		2016-W35-4T0610		OK	1472710200000	0	UTC
+iso		2016-145 12:37		ERR	unparsable	the input "2016-145 12:37" can't be parsed as ISO 8601
+iso		01:31:01,10+0		ERR	unparsable	the input "01:31:01,10+0" can't be parsed as ISO 8601
+iso	tz	2016T11:54[Fantasia/Castle]		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+iso		-275760-03-25T1242-1430		ERR	invalid input	
+iso		160927,284393709		OK	1594829367284	0	UTC
+iso		0001-02-25 03:57:25		ERR	unparsable	the input "0001-02-25 03:57:25" can't be parsed as ISO 8601
+iso		20241232 07:46:47.0960388934003380546166403838180-00		ERR	unparsable	the input "20241232 07:46:47.0960388934003380546166403838180-00" can't be parsed as ISO 8601
+iso	tz	16:40:42[Fantasia/Catsle		ERR	unparsable	the input "16:40:42[Fantasia/Catsle" can't be parsed as ISO 8601
+iso		2000-0132		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		1582T22z		OK	-12244010400000	0	UTC
+iso		1900-W36		OK	-2187820800000	0	UTC
+iso		99990227T02:4		ERR	unparsable	the input "99990227T02:4" can't be parsed as ISO 8601
+iso		0099W130T09:20-0030		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		05:07:49+23:00		OK	1594793269000	1380	UTC+23
+iso		16+09:59		OK	1594792860000	599	UTC+9:59
+iso		2016-08-32 153911.0133093018836128432422205809509		ERR	unparsable	the input "2016-08-32 153911.0133093018836128432422205809509" can't be parsed as ISO 8601
+iso		21:00:25-0945		OK	1594881925000	-585	UTC-9:45
+iso	tz	2024-07t14:27:35[Australia/Lord_Howe]		OK	1719806255000	630	Australia/Lord_Howe
+iso		2016-032-4 2240+05		ERR	unparsable	the input "2016-032-4 2240+05" can't be parsed as ISO 8601
+iso		17:0908.529+12:00		OK	1594876148529	720	UTC+12
+iso		1900-04		OK	-2201212800000	0	UTC
+iso		15820910		OK	-12222316800000	0	UTC
+iso		19990116T13-0000		OK	916491600000	0	UTC
+iso		2020-040 17:49-0130		ERR	unparsable	the input "2020-040 17:49-0130" can't be parsed as ISO 8601
+iso		202-01-04		ERR	unparsable	the input "202-01-04" can't be parsed as ISO 8601
+iso		00:16Z		OK	1594772160000	0	UTC
+iso		06:w46:46-00:00		ERR	unparsable	the input "06:w46:46-00:00" can't be parsed as ISO 8601
+iso		1582-W07-2t09:28:18,204626037-14		OK	-12240030701796	-840	UTC-14
+iso		2000-13-06 23-12:45		ERR	unparsable	the input "2000-13-06 23-12:45" can't be parsed as ISO 8601
+iso		1582045T01:51:48+14		OK	-12240331692000	840	UTC+14
+iso		1900-1,0-29		ERR	unparsable	the input "1900-1,0-29" can't be parsed as ISO 8601
+iso		-123456-10-05		OK	-3958038259200000	0	UTC
+iso		9999T014426,184970715153Z		OK	253370771066184	0	UTC
+iso		2024W32T192157.4092		OK	1722885717409	0	UTC
+iso		-123456-09-22t13z		OK	-3958039335600000	0	UTC
+iso		19001201 174813		ERR	unparsable	the input "19001201 174813" can't be parsed as ISO 8601
+iso		+271821-11-21t06+2359		OK	8515702994460000	1439	UTC+23:59
+iso		2016-0412t18:10+12:45		OK	1460438700000	765	UTC+12:45
+iso	tz	20-3060[Asia/Tokyo]		OK	1594810800000	540	Asia/Tokyo
+iso		155W448		ERR	unparsable	the input "155W448" can't be parsed as ISO 8601
+iso		13:11:60,2143274182749822315003382093172z		ERR	unparsable	the input "13:11:60,2143274182749822315003382093172z" can't be parsed as ISO 8601
+iso		1975W347T0402Z		OK	178084920000	0	UTC
+iso		009909T14:5619		OK	-59021946221000	0	UTC
+iso		1582-13-27t09:55-12:00		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		+002016-07-15		OK	1468540800000	0	UTC
+iso		+010000-10-02		OK	253426060800000	0	UTC
+iso		19512+05:00		ERR	unparsable	the input "19512+05:00" can't be parsed as ISO 8601
+iso		20240727T2451-3000		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		00:35:08		OK	1594773308000	0	UTC
+iso		13:06:19.84		OK	1594818379840	0	UTC
+iso		1999-W28T052423,981092Z		OK	931757063981	0	UTC
+iso		1999T16:17+30:00		OK	915099420000	1800	UTC+30
+iso		000-1W24-5		ERR	unparsable	the input "000-1W24-5" can't be parsed as ISO 8601
+iso		2016-0722 06		ERR	unparsable	the input "2016-0722 06" can't be parsed as ISO 8601
+iso		-000000-10-14T18:11:01+0900		OK	-62142389339000	540	UTC+9
+iso	tz	1999-00t13:01:31-12[America/Los_Angeles]		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2020-312-04		ERR	unparsable	the input "2020-312-04" can't be parsed as ISO 8601
+iso		-275761-11-12		ERR	invalid input	
+iso		1900-11-08		OK	-2182118400000	0	UTC
+iso		0001-12-03T17:03Z		OK	-62106505020000	0	UTC
+iso		2024-06-29		OK	1719619200000	0	UTC
+iso		-100000-05-25T0023:49-0000		OK	-3217849889771000	0	UTC
+iso		197502-07T06:53:60.5561-0900		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		2020256 09-120t0		ERR	unparsable	the input "2020256 09-120t0" can't be parsed as ISO 8601
+iso		2024-06-04		OK	1717459200000	0	UTC
+iso		0é+09		ERR	unparsable	the input "0é+09" can't be parsed as ISO 8601
+iso	tz	2016-01-01T24:17[America/Argentina/Buenos_Aires0		ERR	unparsable	the input "2016-01-01T24:17[America/Argentina/Buenos_Aires0" can't be parsed as ISO 8601
+iso		0099-07T16:43:33-09:59		OK	-59027260647000	-599	UTC-9:59
+iso		1975-W15-1 05:50z		ERR	unparsable	the input "1975-W15-1 05:50z" can't be parsed as ISO 8601
+iso		2016-124T231726		OK	1462317446000	0	UTC
+iso		2024-267T04:11:4-		ERR	unparsable	the input "2024-267T04:11:4-" can't be parsed as ISO 8601
+iso		1900-10/05T18:08:44,31519122075653593417389123669		ERR	unparsable	the input "1900-10/05T18:08:44,31519122075653593417389123669" can't be parsed as ISO 8601
+iso		+123456-09-06		OK	3833749353600000	0	UTC
+iso		2-02096		ERR	unparsable	the input "2-02096" can't be parsed as ISO 8601
+iso		0001-05-22		OK	-62123414400000	0	UTC
+iso		1999-02-26		OK	919987200000	0	UTC
+iso		-000001-01-08 06+09		ERR	unparsable	the input "-000001-01-08 06+09" can't be parsed as ISO 8601
+iso	tz	02:35:01,327791908491[a/b/c]		ERR	unsupported zone	the zone "a/b/c" is not supported
+iso		12:25:07+0000		OK	1594815907000	0	UTC
+iso		+275761-09-25		ERR	invalid input	
+iso		-010000-02-03t13:48		OK	-377733838320000	0	UTC
+iso		14:23-01:60		OK	1594830180000	-120	UTC-2
+iso		9999-309		OK	253397376000000	0	UTC
+iso		00996017T03:17:		ERR	unparsable	the input "00996017T03:17:" can't be parsed as ISO 8601
+iso		-275761-09-23T20:19:56,251Z		ERR	invalid input	
+iso	tz	+1t23456-11-13 22[America/Argentina/Buenos_Aires]		ERR	unparsable	the input "+1t23456-11-13 22[America/Argentina/Buenos_Aires]" can't be parsed as ISO 8601
+iso		+275761-11-07		ERR	invalid input	
+iso		2000-00-01 1353Z		ERR	unparsable	the input "2000-00-01 1353Z" can't be parsed as ISO 8601
+iso		20241127T072512-0000		OK	1732692312000	0	UTC
+iso		190001t00:55:49.422650250442188078817875341652		OK	-2208985450578	0	UTC
+iso		2016T083749.708753420926905333907483683133z		OK	1451637469708	0	UTC
+iso		19990015T05:31:41-4:00		ERR	unparsable	the input "19990015T05:31:41-4:00" can't be parsed as ISO 8601
+iso		2204-z1-29		ERR	unparsable	the input "2204-z1-29" can't be parsed as ISO 8601
+iso		2024-W34 18:08:60		ERR	unparsable	the input "2024-W34 18:08:60" can't be parsed as ISO 8601
+iso		2016-W23-5T14:08:60.7+30		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+iso		9999-W51T122327,45402243643Z		OK	253401308607454	0	UTC
+iso		1975-35 400		ERR	unparsable	the input "1975-35 400" can't be parsed as ISO 8601
+iso		-5:5:03		ERR	unparsable	the input "-5:5:03" can't be parsed as ISO 8601
+iso		2016-068T22:53:13.43-00:60		OK	1457481193430	-60	UTC-1
+iso		2000-0716		OK	963705600000	0	UTC
+iso	tz	0-02016-04-18t15:11:31-0130[Asia/Kolkata]		ERR	unparsable	the input "0-02016-04-18t15:11:31-0130[Asia/Kolkata]" can't be parsed as ISO 8601
+iso		21Z		OK	1594846800000	0	UTC
+iso		9999-03-08		OK	253376467200000	0	UTC
+iso	tz	00[0-1W37-5		ERR	unparsable	the input "00[0-1W37-5" can't be parsed as ISO 8601
+iso		1975t-W04-8T0:55		ERR	unparsable	the input "1975t-W04-8T0:55" can't be parsed as ISO 8601
+iso		19991316		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		20200004T15t:53:36.974759796670-1460		ERR	unparsable	the input "20200004T15t:53:36.974759796670-1460" can't be parsed as ISO 8601
+iso		+275761-05-16		ERR	invalid input	
+iso		1582-W45-1t182659-14		OK	-12217102381000	-840	UTC-14
+iso		0151:51.36+00:00		OK	1594777911360	0	UTC
+iso		19751015 04:00:39.199Z		ERR	unparsable	the input "19751015 04:00:39.199Z" can't be parsed as ISO 8601
+iso		08:53:11		OK	1594803191000	0	UTC
+iso	tz	23:14:05z[America/Argentina/Buenos_Aires]		OK	1594865645000	-180	America/Argentina/Buenos_Aires
+iso		2020T15:39-0959		OK	1577929080000	-599	UTC-9:59
+iso		03:35:23-00:00		OK	1594784123000	0	UTC
+iso	tz	2000-186T08:15:03.941-30:45[Europe/Pariss]		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+iso		-271821-11-15		OK	-8639981942400000	0	UTC
+iso		1975-09-01T052352+0000		OK	178781032000	0	UTC
+iso		0001-13		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		19000024		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		+000001-11-07 111659,1343		ERR	unparsable	the input "+000001-11-07 111659,1343" can't be parsed as ISO 8601
+iso		9999-W06-7T08:24:41+30		OK	253374488681000	1800	UTC+30
+iso		03:51-14:30		OK	1594750860000	-870	UTC-14:30
+iso		+000001-10-03T21-00:45		OK	-62111758500000	-45	UTC-0:45
+iso		99990405T130500+1459		OK	253378879560000	899	UTC+14:59
+iso		0024-233 01:01:46Z		ERR	unparsable	the input "0024-233 01:01:46Z" can't be parsed as ISO 8601
+iso		08:20:19.4781+30:45		OK	1594776919478	1845	UTC+30:45
+iso		2016-W22T2249:06.9890836930961015618991346582876z		ERR	unparsable	the input "2016-W22T2249:06.9890836930961015618991346582876z" can't be parsed as ISO 8601
+iso		9999-W43-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		2016-W08-6T070355		OK	1456556635000	0	UTC
+iso		0099-123 0023:21+0000		ERR	unparsable	the input "0099-123 0023:21+0000" can't be parsed as ISO 8601
+iso		0+00000-02-0 		ERR	unparsable	the input "0+00000-02-0 " can't be parsed as ISO 8601
+iso		11:40+09		OK	1594780800000	540	UTC+9
+iso	tz	2016 -W47T11:35:06+30:60[America/Argentina/Buenos_Aires]		ERR	unparsable	the input "2016 -W47T11:35:06+30:60[America/Argentina/Buenos_Aires]" can't be parsed as ISO 8601
+iso		2016-331t16:15:58-09		OK	1480209358000	-540	UTC-9
+iso		2011W078		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		215842.670389504		OK	1594850322670	0	UTC
+iso		04:22:19z		OK	1594786939000	0	UTC
+iso		1975-W33-8		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		999-W24		ERR	unparsable	the input "999-W24" can't be parsed as ISO 8601
+iso		-123456-01-28		OK	-3958059945600000	0	UTC
+iso		0099-10-28		OK	-59017075200000	0	UTC
+iso		2024-W3T7211035.365574512381045005551776076143-12		ERR	unparsable	the input "2024-W3T7211035.365574512381045005551776076143-12" can't be parsed as ISO 8601
+iso	tz	2020-06110T112352-01[Asia/Kolkata]		ERR	unparsable	the input "2020-06110T112352-01[Asia/Kolkata]" can't be parsed as ISO 8601
+iso		1582-125 18-23:30		ERR	unparsable	the input "1582-125 18-23:30" can't be parsed as ISO 8601
+iso		2016-00-20		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		20161015		OK	1476489600000	0	UTC
+iso		+123456-10-26		OK	3833753673600000	0	UTC
+iso		2016-W14-7T16-0960		OK	1460340000000	-600	UTC-10
+iso		1999-W44T143722-12:00		OK	941510242000	-720	UTC-12
+iso		2é:21:24.839+05		ERR	unparsable	the input "2é:21:24.839+05" can't be parsed as ISO 8601
+iso		19750903		OK	178934400000	0	UTC
+iso		20161621T5:20:07,494640769Z		ERR	unparsable	the input "20161621T5:20:07,494640769Z" can't be parsed as ISO 8601
+iso		2020-W43-5		OK	1603411200000	0	UTC
+iso		12-09:00		OK	1594846800000	-540	UTC-9
+iso		99-9912055T19:40:45-00:00		ERR	unparsable	the input "99-9912055T19:40:45-00:00" can't be parsed as ISO 8601
+iso		2024-332T163031+1200		OK	1732681831000	720	UTC+12
+iso		2000-07-20 053901-1259		ERR	unparsable	the input "2000-07-20 053901-1259" can't be parsed as ISO 8601
+iso		24:35:45,3670005931865699206543014791,77		ERR	unparsable	the input "24:35:45,3670005931865699206543014791,77" can't be parsed as ISO 8601
+iso		15:1:49-01:54		ERR	unparsable	the input "15:1:49-01:54" can't be parsed as ISO 8601
+iso	tz	2016-W14-0T17:29[Australi/aLord_Howe]		ERR	unsupported zone	the zone "Australi/aLord_Howe" is not supported
+iso		2000-178		OK	961977600000	0	UTC
+iso		9999-W41T18:14:02.4038203971857251057725813776506+0045		ERR	unparsable	the input "9999-W41T18:14:02.4038203971857251057725813776506+0045" can't be parsed as ISO 8601
+iso		1900-10-09 13:00:05+05		ERR	unparsable	the input "1900-10-09 13:00:05+05" can't be parsed as ISO 8601
+iso		14900 07é:47Z		ERR	unparsable	the input "14900 07é:47Z" can't be parsed as ISO 8601
+iso		163117-18:045		ERR	unparsable	the input "163117-18:045" can't be parsed as ISO 8601
+iso		15t82W11 00:31:57.7045363877831035760431422736418-14:00		ERR	unparsable	the input "15t82W11 00:31:57.7045363877831035760431422736418-14:00" can't be parsed as ISO 8601
+iso	tz	2020-00T23Z[Europe/Pariss]		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+iso		2000-W32		OK	965606400000	0	UTC
+iso		2020-05-18T135829-14		OK	1589860709000	-840	UTC-14
+iso		1900-343T16:04		OK	-2179382160000	0	UTC
+iso		20:43:15.602802587-09:45		OK	1594880895602	-585	UTC-9:45
+iso		2020-W29-1T084726Z		OK	1594630046000	0	UTC
+iso		2020-07-03T20:3249z		OK	1593808369000	0	UTC
+iso		01:T10:21.46		ERR	unparsable	the input "01:T10:21.46" can't be parsed as ISO 8601
+iso		1999-W51T01:46:26.1-14:30		OK	945706586100	-870	UTC-14:30
+iso		04:59+0000		OK	1594789140000	0	UTC
+iso		16:06:21.097572961855z		OK	1594829181097	0	UTC
+iso		0099-0332		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		1999-12-13 1852		ERR	unparsable	the input "1999-12-13 1852" can't be parsed as ISO 8601
+iso		2016W381T060753.547871+12:59		OK	1474218533547	779	UTC+12:59
+iso		-275761-09-2116:42+2360		ERR	unparsable	the input "-275761-09-2116:42+2360" can't be parsed as ISO 8601
+iso	tz	2014z[America/New_York]		OK	1594858440000	-240	America/New_York
+iso		03:5t5:379,		ERR	unparsable	the input "03:5t5:379," can't be parsed as ISO 8601
+iso		0099-W3zT02:56:04.8:40-0900		ERR	unparsable	the input "0099-W3zT02:56:04.8:40-0900" can't be parsed as ISO 8601
+iso		023222-00:60		OK	1594783942000	-60	UTC-1
+iso		+002016-10806T01:25:-25		ERR	unparsable	the input "+002016-10806T01:25:-25" can't be parsed as ISO 8601
+iso		0001-W02-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		2020-060T09:18:1Z		ERR	unparsable	the input "2020-060T09:18:1Z" can't be parsed as ISO 8601
+iso		+000001-04-27T22:41-2345		OK	-62125407240000	-1425	UTC-23:45
+iso		0099-146T19:15-0500		OK	-59030379900000	-300	UTC-5
+iso		1900W114T0722:55Z		OK	-2202655025000	0	UTC
+iso		2020-01-11		OK	1578700800000	0	UTC
+iso		200-007-05T10:57:34		ERR	unparsable	the input "200-007-05T10:57:34" can't be parsed as ISO 8601
+iso		2024-04-05T19:05:09,209379128625Z		OK	1712343909209	0	UTC
+iso		9999-W48-0T0453+05:00		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		2016-W45-8t24:17-00:00		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		205t:06+14		ERR	unparsable	the input "205t:06+14" can't be parsed as ISO 8601
+iso		+000000-09-20		OK	-62144496000000	0	UTC
+iso		19990002		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+iso		2024-W26-4 07:42:34-30		ERR	unparsable	the input "2024-W26-4 07:42:34-30" can't be parsed as ISO 8601
+iso		2024-06-03t155120.1178734893446465534702494630073+23:00		ERR	unparsable	the input "2024-06-03t155120.1178734893446465534702494630073+23:00" can't be parsed as ISO 8601
+iso		1582-W14-8		ERR	unit out of range	you specified 8 (of type number) as a weekday, which is invalid
+iso		00991204t172+1459		ERR	unparsable	the input "00991204t172+1459" can't be parsed as ISO 8601
+iso		2024367t20:32:18,203162428658332659788972413853+30:59		ERR	unit out of range	you specified 367 (of type number) as a ordinal, which is invalid
+iso		1975-W42-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		-123456-04-19		OK	-3958052860800000	0	UTC
+iso	tz	2024-08-19T08:16:22.29+1445[Europe/Pariss]		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+iso		09:0613-00:60		OK	1594807573000	-60	UTC-1
+iso		20001328t14		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+iso		2016-W25 11:04:24		ERR	unparsable	the input "2016-W25 11:04:24" can't be parsed as ISO 8601
+iso	tz	03:24-23:30[Asia,/Tokyo]		ERR	unparsable	the input "03:24-23:30[Asia,/Tokyo]" can't be parsed as ISO 8601
+iso		2016-W46-3T19:53		OK	1479325980000	0	UTC
+iso		-000000-09-27t203058.9+00:30		OK	-62143819141100	30	UTC+0:30
+iso		2000-176 0018:43,494308429924-05		ERR	unparsable	the input "2000-176 0018:43,494308429924-05" can't be parsed as ISO 8601
+iso	tz	01[Asai/Kolkata]		ERR	unsupported zone	the zone "Asai/Kolkata" is not supported
+iso		064253-0045		OK	1594798073000	-45	UTC-0:45
+iso		1900-11T0258-00:59		OK	-2182708980000	-59	UTC-0:59
+iso		2016-197T09:55-0030		OK	1468578300000	-30	UTC-0:30
+iso	tz	2020-123T11-2[Nowhere]		ERR	unparsable	the input "2020-123T11-2[Nowhere]" can't be parsed as ISO 8601
+iso	tz	1975-0711:18+01z[Etc/GMT+5]		ERR	unparsable	the input "1975-0711:18+01z[Etc/GMT+5]" can't be parsed as ISO 8601
+iso		40099-W11-4 04-0300		ERR	unparsable	the input "40099-W11-4 04-0300" can't be parsed as ISO 8601
+iso		2016-068T23		OK	1457478000000	0	UTC
+iso		108		ERR	unparsable	the input "108" can't be parsed as ISO 8601
+iso		2020t05:27:04+2345		OK	1577770924000	1425	UTC+23:45
+iso		0099-W22-5t1538:46+0000		OK	-59030151674000	0	UTC
+iso		+271821-05-15t17+12		OK	8515686661200000	720	UTC+12
+iso		0099-01-27 102212-05:45		ERR	unparsable	the input "0099-01-27 102212-05:45" can't be parsed as ISO 8601
+iso		0099-12-12 20		ERR	unparsable	the input "0099-12-12 20" can't be parsed as ISO 8601
+iso		1900-W14-5t22		OK	-2200701600000	0	UTC
+iso		2020-01-30T23+2359		OK	1580338860000	1439	UTC+23:59
+iso		2020-02-07		OK	1581033600000	0	UTC
+iso		2000-W0-2		ERR	unparsable	the input "2000-W0-2" can't be parsed as ISO 8601
+iso	tz	16:34:32[a/b/c]		ERR	unsupported zone	the zone "a/b/c" is not supported
+iso		2020-11-20T14:45:8z		ERR	unparsable	the input "2020-11-20T14:45:8z" can't be parsed as ISO 8601
+iso		20240708T17		OK	1720458000000	0	UTC
+iso		+275761-05-25		ERR	invalid input	
+iso	tz	1975-W25-5 14:13[America/Los_Angeles]		ERR	unparsable	the input "1975-W25-5 14:13[America/Los_Angeles]" can't be parsed as ISO 8601
+iso		-123456-06-11		OK	-3958048281600000	0	UTC
+iso		+002016-04-2t715+00:00		ERR	unparsable	the input "+002016-04-2t715+00:00" can't be parsed as ISO 8601
+iso		1582-241T13:53:02+T360		ERR	unparsable	the input "1582-241T13:53:02+T360" can't be parsed as ISO 8601
+iso		10:07:45+1460		OK	1594840065000	900	UTC+15
+iso		1999-W08-2		OK	919728000000	0	UTC
+iso		183:6-0100		ERR	unparsable	the input "183:6-0100" can't be parsed as ISO 8601
+iso		0435+00		OK	1594787700000	0	UTC
+iso		1999-350		OK	945302400000	0	UTC
+iso		07:t6:17,94z		ERR	unparsable	the input "07:t6:17,94z" can't be parsed as ISO 8601
+iso		1582-06-24T12:49:32,190+2359		OK	-12229096167810	1439	UTC+23:59
+iso		+271821-11-12t10:41		OK	8515702320060000	0	UTC
+iso		7W000-1312		ERR	unparsable	the input "7W000-1312" can't be parsed as ISO 8601
+iso	tz	09:47:32.2z[America/Argentina/Buenos_Aires]		OK	1594817252200	-180	America/Argentina/Buenos_Aires
+iso		+275760-05-23T14:58:06,143770044-23:60		OK	8639990377086143	-1440	UTC-24
+iso	tz	2016-W29-5T042129.7761+3000[Europe/Pariss]		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+iso		07:53:01.9368214148539223187494082455322		ERR	unparsable	the input "07:53:01.9368214148539223187494082455322" can't be parsed as ISO 8601
+iso		+010000-12-14		OK	253432368000000	0	UTC
+iso		158203-13t07:41-2359		OK	-12237841200000	-1439	UTC-23:59
+iso		2016-W50-3		OK	1481673600000	0	UTC
+iso		2020-W34-0		ERR	unit out of range	you specified 0 (of type number) as a weekday, which is invalid
+iso		062243+3000		OK	1594772563000	1800	UTC+30
+iso		0001W22T07:30:0,9745675591851650005021/291104019		ERR	unparsable	the input "0001W22T07:30:0,9745675591851650005021/291104019" can't be parsed as ISO 8601
+iso		-275761-09-07 04:3739.4982198502147988863337230987680Z		ERR	unparsable	the input "-275761-09-07 04:3739.4982198502147988863337230987680Z" can't be parsed as ISO 8601
+iso		2024-W23-4T093452-0530		OK	1717686292000	-330	UTC-5:30
+iso		0001-140		OK	-62123587200000	0	UTC
+iso		1975W106T20:02:04		OK	163540924000	0	UTC
+iso		063620.224629658930		OK	1594794980224	0	UTC
+iso		2016-W02-6T18:36:34.9404645558579357891681628240517		ERR	unparsable	the input "2016-W02-6T18:36:34.9404645558579357891681628240517" can't be parsed as ISO 8601
+iso		141006.311686846301Z		OK	1594822206311	0	UTC
+iso		0099-W37-3t04+05:60		OK	-59021316000000	360	UTC+6
+iso		1900-196T09:31:8,710541054-2300		ERR	unparsable	the input "1900-196T09:31:8,710541054-2300" can't be parsed as ISO 8601
+iso		11:28:03,695303892		OK	1594812483695	0	UTC
+iso	tz	10[UTC]		OK	1594807200000	0	UTC
+iso		2016-11-17		OK	1479340800000	0	UTC
+iso		0001-193T03Z		OK	-62118997200000	0	UTC
+iso		13:53:28+05:00		OK	1594803208000	300	UTC+5
+iso		0099-01-07		OK	-59042476800000	0	UTC
+iso		-0Z0000-12-16T121247,688997479751038109167648183215Z		ERR	unparsable	the input "-0Z0000-12-16T121247,688997479751038109167648183215Z" can't be parsed as ISO 8601
+iso		1582-07-30T2324z		OK	-12225861360000	0	UTC
+iso		15221201T2:31+00:59		ERR	unparsable	the input "15221201T2:31+00:59" can't be parsed as ISO 8601
+iso		+010000-10-28t24:09:30.7090481057233612538094937692065z		ERR	unparsable	the input "+010000-10-28t24:09:30.7090481057233612538094937692065z" can't be parsed as ISO 8601
+iso		1999-05106		ERR	unparsable	the input "1999-05106" can't be parsed as ISO 8601
+iso		205317,33		OK	1594846397330	0	UTC
+iso		00010-8		ERR	unparsable	the input "00010-8" can't be parsed as ISO 8601
+iso		99990832T05-00:30		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso	tz	2020-314T205229.468-1459[a/b/c]		ERR	unsupported zone	the zone "a/b/c" is not supported
+iso	tz	2020-09-05 032[America/Los_Angeles]		ERR	unparsable	the input "2020-09-05 032[America/Los_Angeles]" can't be parsed as ISO 8601
+iso		1900-07-32T0348z		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+iso		1975-1118 06:35:51		ERR	unparsable	the input "1975-1118 06:35:51" can't be parsed as ISO 8601
+iso		12+05:59		OK	1594792860000	359	UTC+5:59
+iso		0001-10-20T164252+0530		OK	-62110327628000	330	UTC+5:30
+iso		1975-07T2008:10		OK	173477290000	0	UTC
+iso		0001-289		OK	-62110713600000	0	UTC
+iso		1999309 212502,0976188376793756945264365976574		ERR	unparsable	the input "1999309 212502,0976188376793756945264365976574" can't be parsed as ISO 8601
+iso	tz	24+01045[America/Los_Angeles]		ERR	unparsable	the input "24+01045[America/Los_Angeles]" can't be parsed as ISO 8601
+iso		99990617t04:0536.211757234224880416355212272981-0500		OK	253385226336211	-300	UTC-5
+iso		040-0		ERR	unparsable	the input "040-0" can't be parsed as ISO 8601
+iso		+123456-01-15T194448-00		OK	3833729120688000	0	UTC
+iso		1900-281t000220		OK	-2184796660000	0	UTC
+iso		-271821-21-19		ERR	unit out of range	you specified 21 (of type number) as a month, which is invalid
+iso		-000001-09-01		OK	-62177760000000	0	UTC
+iso		+002016-04-11		OK	1460332800000	0	UTC
+iso		+010000-11-08		OK	253429257600000	0	UTC
+iso		12:T618.165418+23		ERR	unparsable	the input "12:T618.165418+23" can't be parsed as ISO 8601
+iso		00010825t08:60+0560		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+iso		1975-030t2459		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+iso		2016W54T1459:29,5920884061207119529219849138656+09		ERR	unparsable	the input "2016W54T1459:29,5920884061207119529219849138656+09" can't be parsed as ISO 8601
+iso		+271821-05-1a3 013516.01+14		ERR	unparsable	the input "+271821-05-1a3 013516.01+14" can't be parsed as ISO 8601
+iso		06		OK	1594792800000	0	UTC
+iso		012055.567		OK	1594776055567	0	UTC
+iso		1999-1/		ERR	unparsable	the input "1999-1/" can't be parsed as ISO 8601
+iso		020022		ERR	unit out of range	you specified 22 (of type number) as a month, which is invalid
+iso		2104-1260		ERR	unit out of range	you specified 60 (of type number) as a day, which is invalid
+iso		2000-02-17		OK	950745600000	0	UTC
+iso		2016W413T22:29:06+23:30		OK	1476226746000	1410	UTC+23:30

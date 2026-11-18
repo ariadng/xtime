@@ -1,0 +1,520 @@
+macro		8/6/2014, 1:07 PM	f	OK	1407330420000	0	UTC
+macro		August 6, 2014 at 1:07 PM EDT	fff	ERR	unparsable	the input "August 6, 2014 at 1:07 PM EDT" can't be parsed as format fff
+macro		8/6/2014	D	OK	1407283200000	0	UTC
+macro		Aug 6, 2014	DD	OK	1407283200000	0	UTC
+macro		August 6, 2014	DDD	OK	1407283200000	0	UTC
+macro		Wednesday, August 6, 2014	DDDD	OK	1407283200000	0	UTC
+macro		1:07 PM	t	OK	1594818420000	0	UTC
+macro		13:07	T	OK	1594818420000	0	UTC
+macro		1:07:04 PM	tt	OK	1594818424000	0	UTC
+macro		13:07:04	TT	OK	1594818424000	0	UTC
+macro		2014-08-06T13:07:04.054	yyyy-MM-ddTHH:mm:ss.SSS	ERR	unparsable	the input "2014-08-06T13:07:04.054" can't be parsed as format yyyy-MM-ddTHH:mm:ss.SSS
+macro		2014-08-06T13:07	yyyy-MM-ddT	ERR	unparsable	the input "2014-08-06T13:07" can't be parsed as format yyyy-MM-ddT
+macro	loc=en-GB	Wednesday, 6 August 2014	DDDD	OK	1407283200000	0	UTC
+macro	loc=en-GB	06/08/2014, 13:07	f	OK	1407330420000	0	UTC
+macro		8/6/2014, 1:07 PM	f	ERR	unparsable	the input "8/6/2014, 1:07 PM" can't be parsed as format f
+macro		8/6/2014, 1:07PM	f	ERR	unparsable	the input "8/6/2014, 1:07PM" can't be parsed as format f
+macro		8/6/14	D	ERR	unparsable	the input "8/6/14" can't be parsed as format D
+macro		08/06/2014	D	OK	1407283200000	0	UTC
+macro		1:07 pm	t	OK	1594818420000	0	UTC
+macro		13:07 PM	t	ERR	the 12-hour value "13" is not in the [1, 12] range	
+macro		February 8, 1986	DDD	OK	508204800000	0	UTC
+macro		x Saturday, June 3, 2006 12:57:02	'x' DDDD TT	OK	1149339422000	0	UTC
+macro	loc=en-GB	17:244:319	TT	ERR	unparsable	the input "17:244:319" can't be parsed as format TT
+macro		Mar 21, 1991, 1:10 PM	ff	OK	669561000000	0	UTC
+macro		22:07:03	TT	OK	1594850823000	0	UTC
+macro	loc=en-GB	25 Aug 1991, 19:03:13	FF	OK	683146993000	0	UTC
+macro		9/22/1989, 14:28	D, T	OK	622477680000	0	UTC
+macro	loc=en-GB	26 May 1996, 12:00	DD, T	OK	833112000000	0	UTC
+macro		Apr 4, 1996, 18:33:18	DD, TT	OK	828642798000	0	UTC
+macro		APRIL 16, 2019	DDD	OK	1555372800000	0	UTC
+macro	loc=en-GB	21 Dec 19794	DD	OK	562501756800000	0	UTC
+macro	loc=en-GB	7 September 1993	DDD	OK	747360000000	0	UTC
+macro		06:10	T	OK	1594793400000	0	UTC
+macro	loc=en-GB	5/08/1982	D	OK	397353600000	0	UTC
+macro		x July 19, 1978	'x' DDD	OK	269654400000	0	UTC
+macro		16:13:46	TT	OK	1594829626000	0	UTC
+macro		4/27/2012, 3:13:06 AM	F	OK	1335496386000	0	UTC
+macro	loc=en-GB	21/01/1998, 08:49	f	OK	885372540000	0	UTC
+macro		JUL 9, 1976, 3:27:54 AM	FF	OK	205730874000	0	UTC
+macro		x Sep 21, 2009 at 23:00:38	'x' DD 'at' TT	OK	1253574038000	0	UTC
+macro		9P.14/1981	D	ERR	unparsable	the input "9P.14/1981" can't be parsed as format D
+macro		WEDNESDAY, JANUARY 11, 1984	DDDD	OK	442627200000	0	UTC
+macro		7/28/2019 13:18	D T	OK	1564319880000	0	UTC
+macro	loc=en-GB	20 July 2004 13:39	DDD T	OK	1090330740000	0	UTC
+macro	loc=en-GB	15/06/2019 23:22	D t	OK	1560640920000	0	UTC
+macro	loc=en-GB	2 October 2024	DDD	OK	1727827200000	0	UTC
+macro	loc=en-GB	THU 15 MAY 2008 AT 11:44	EEE DD 'at' T	OK	1210851840000	0	UTC
+macro	loc=en-GB	22/01/1983, 01:06:00	F	OK	412045560000	0	UTC
+macro		July 19, 1979 16:14	DDD T	OK	301248840000	0	UTC
+macro		July 15, 1995, 04:52	DDD, T	OK	805783920000	0	UTC
+macro		August 25, 2014 10:29:21 PM	DDD tt	OK	1409005761000	0	UTC
+macro	loc=en-GB	Thursday, 8 October 2021	DDDD	ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2021-10-08T00:00:00.000Z
+macro	loc=en-GB	26 Aug 1990, 01:54:12	FF	OK	651635652000	0	UTC
+macro		15:30	T	OK	1594827000000	0	UTC
+macro	loc=en-GB	27/02/1990	D	OK	636076800000	0	UTC
+macro	loc=en-GB	19/05/2016, 20:36:13	F	OK	1463690173000	0	UTC
+macro		4:05:09 AM	tt	OK	1594785909000	0	UTC
+macro		SEPTEMBER 19, 2004	DDD	OK	1095552000000	0	UTC
+macro	loc=en-GB	20 Dec 1976	DD	OK	219888000000	0	UTC
+macro		7:44 AM	t	OK	1594799040000	0	UTC
+macro	loc=en-GB	14 Oct 1989, 10:08:39	FF	OK	624362919000	0	UTC
+macro		5:41 AM	t	OK	1594791660000	0	UTC
+macro		Feb 4, 2002 at 09:09	DD 'at' T	OK	1012813740000	0	UTC
+macro		4/17/2023, 5:23:20 AM	F	OK	1681709000000	0	UTC
+macro		August 23, 2022, 04:01	DDD, T	OK	1661227260000	0	UTC
+macro	loc=en-GB	 8,ov 1993, 19:46	DD, T	ERR	unparsable	the input " 8,ov 1993, 19:46" can't be parsed as format DD, T
+macro		Saturday, March 15, 1975, 01:56	DDDD, T	OK	164080560000	0	UTC
+macro		06:35	T	OK	1594794900000	0	UTC
+macro		10:42 PM	t	OK	1594852920000	0	UTC
+macro		9:51:06 AM	tt	OK	1594806666000	0	UTC
+macro	loc=en-GB	x 2 April 2010	'x' DDD	OK	1270166400000	0	UTC
+macro		Mar 3, 2014, 5:05 AM	DD, t	OK	1393823100000	0	UTC
+macro		x 12/26/1987, 115:41 AM	'x' f	ERR	unparsable	the input "x 12/26/1987, 115:41 AM" can't be parsed as format 'x' f
+macro		November 1, 1998	DDD	OK	909878400000	0	UTC
+macro		04:53:20	TT	OK	1594788800000	0	UTC
+macro		AUGUST 20, 2009	DDD	OK	1250726400000	0	UTC
+macro	loc=en-GB	Monday, 7 November 2005 08:16	DDDD t	OK	1131351360000	0	UTC
+macro		Apr 28, 2022, 10:06 PM	ff	OK	1651183560000	0	UTC
+macro		6/27/2012 at 1:29:48 AM	D 'at' tt	OK	1340760588000	0	UTC
+macro	loc=en-GB	20 December 2023	DDD	OK	1703030400000	0	UTC
+macro		May 17, 1981, 7:33 AM	ff	OK	358932780000	0	UTC
+macro		6/10/1994 14:56:49	D TT	OK	771260209000	0	UTC
+macro		1/27/1989, 4:51 PM	f	OK	601923060000	0	UTC
+macro		12:29:34 A/	tt	ERR	unparsable	the input "12:29:34 A/" can't be parsed as format tt
+macro		Jun 3, 5976	DD	OK	126430416000000	0	UTC
+macro		Feb 10, 2006 at 2:54:11.AM	DD 'at' tt	ERR	unparsable	the input "Feb 10, 2006 at 2:54:11.AM" can't be parsed as format DD 'at' tt
+macro		Apr 27, 2014 at 8:06:54 AM	DD 'at' tt	OK	1398586014000	0	UTC
+macro		Dec 7, 1985 23:06:40	DD TT	OK	502844800000	0	UTC
+macro	loc=en-GB	25 2Mar 16986	DD	ERR	unparsable	the input "25 2Mar 16986" can't be parsed as format DD
+macro	loc=en-GB	07/07199	D	ERR	unparsable	the input "07/07199" can't be parsed as format D
+macro	loc=en-GB	-hursday, 2 July 1987 at 09:00	DDDD 'at' T	ERR	unparsable	the input "-hursday, 2 July 1987 at 09:00" can't be parsed as format DDDD 'at' T
+macro		x 4/11/1982, 5:15 PM	'x' f	OK	387393300000	0	UTC
+macro	loc=en-GB	Mon 18:22:10	EEE TT	OK	1594664530000	0	UTC
+macro		Saturday,F ebruary a8, 2017	DDDD	ERR	unparsable	the input "Saturday,F ebruary a8, 2017" can't be parsed as format DDDD
+macro		Sunday, April 14, 2019 at 1:54 PM	DDDD 'at' t	OK	1555250040000	0	UTC
+macro	loc=en-GB	2 Feb 1986, 09:04	DD, t	OK	507719040000	0	UTC
+macro		1/12/2012	D	OK	1326326400000	0	UTC
+macro		3:28 AM	t	OK	1594783680000	0	UTC
+macro		March 10, 1997 2:53:43 AMa	DDD tt	ERR	unparsable	the input "March 10, 1997 2:53:43 AMa" can't be parsed as format DDD tt
+macro		2:05 AM	t	OK	1594778700000	0	UTC
+macro	loc=en-GB	16/10/1975, 042:4:49	F	ERR	unparsable	the input "16/10/1975, 042:4:49" can't be parsed as format F
+macro	loc=en-GB	x 10 Aug 2021, 01:21	'x' ff	OK	1628558460000	0	UTC
+macro		Fri 8/7/2015 02:55:36	EEE D TT	OK	1438916136000	0	UTC
+macro		Wed 22:12	EEE T	OK	1594851120000	0	UTC
+macro		23:49:08	TT	OK	1594856948000	0	UTC
+macro	loc=en-GB	17:49:34	tt	OK	1594835374000	0	UTC
+macro		9:18 PM	t	OK	1594847880000	0	UTC
+macro	loc=en-GB	6 Apr 2013, 09:23	ff	OK	1365240180000	0	UTC
+macro		May 9, 2015	DDD	OK	1431129600000	0	UTC
+macro	loc=en-GB	9 Jan 2004 a 16:47:38	DD 'at' tt	ERR	unparsable	the input "9 Jan 2004 a 16:47:38" can't be parsed as format DD 'at' tt
+macro	loc=en-GB	27 January 1982, 19:57	DDD, T	OK	381009420000	0	UTC
+macro		12:15:10	TT	OK	1594815310000	0	UTC
+macro		Monday, Otcober 8, 1979 at 21:3	DDDD 'at' T	ERR	unparsable	the input "Monday, Otcober 8, 1979 at 21:3" can't be parsed as format DDDD 'at' T
+macro	loc=en-GB	x 1512/1976, 00:50m	'x' f	ERR	unparsable	the input "x 1512/1976, 00:50m" can't be parsed as format 'x' f
+macro		11/7/1976 00:52:55	D TT	OK	216175975000	0	UTC
+macro		6/6/001	D	ERR	unparsable	the input "6/6/001" can't be parsed as format D
+macro		Friday, July 8,2 016	DDDD	ERR	unparsable	the input "Friday, July 8,2 016" can't be parsed as format DDDD
+macro	loc=en-GB	62:5/:30	TT	ERR	unparsable	the input "62:5/:30" can't be parsed as format TT
+macro		4:32 AM	t	OK	1594787520000	0	UTC
+macro		Sat Feb 27, 1999, 17:27:42	EEE DD, TT	OK	920136462000	0	UTC
+macro	loc=en-GB	25 3Nov 1.98, 05:21	ff	ERR	unparsable	the input "25 3Nov 1.98, 05:21" can't be parsed as format ff
+macro		Sat September 19, 1992	EEE DDD	OK	716860800000	0	UTC
+macro		1/25/1995 at 00:09:30	D 'at' TT	OK	790992570000	0	UTC
+macro		10/26/2018, 11:41 AM	f	OK	1540554060000	0	UTC
+macro		Mar 2, 1981, 9:36 AM	ff	OK	352373760000	0	UTC
+macro	loc=en-GB	2 February 2010 at 18:27:05	DDD 'at' TT	OK	1265135225000	0	UTC
+macro		11/6/1998, 00:35:07	D, TT	OK	910312507000	0	UTC
+macro		July 19, 1980	DDD	OK	332812800000	0	UTC
+macro	loc=en-GB	22 Jul 2010, 08:01:09	FF	OK	1279785669000	0	UTC
+macro		WED WEDNESDAY, FEBRUARY 27, 2008	EEE DDDD	OK	1204070400000	0	UTC
+macro		Aug 12, 2014	DD	OK	1407801600000	0	UTC
+macro		April 4, 1987	DDD	OK	544492800000	0	UTC
+macro	loc=en-GB	26/03/1975, 03:26	f	OK	165036360000	0	UTC
+macro	loc=en-GB	Thu 09:46	EEE t	OK	1594892760000	0	UTC
+macro		9/12/1997	D	OK	874022400000	0	UTC
+macro		21:55:34	TT	OK	1594850134000	0	UTC
+macro		60:3	T	ERR	unit out of range	you specified 60 (of type number) as a hour, which is invalid
+macro	loc=en-GB	Tuesday, 8 August 2023 02:42:38	DDDD tt	OK	1691462558000	0	UTC
+macro	loc=en-GB	05:34	t	OK	1594791240000	0	UTC
+macro	loc=en-GB	3 September 1989 at 10:01:57	DDD 'at' tt	OK	620820117000	0	UTC
+macro		11:44:44 PM	tt	OK	1594856684000	0	UTC
+macro		July 13, 199 1at 9:44 AM	DDD 'at' t	ERR	unparsable	the input "July 13, 199 1at 9:44 AM" can't be parsed as format DDD 'at' t
+macro		6:26:57 PM	tt	OK	1594837617000	0	UTC
+macro		10/9/1976 at 02:22:39	D 'at' TT	OK	213675759000	0	UTC
+macro	loc=en-GB	12 September 2018, 01:50	DDD, t	OK	1536717000000	0	UTC
+macro		Wednesday, September 17, 2014	DDDD	OK	1410912000000	0	UTC
+macro	loc=en-GB	Saturday, 7 August 2021 11:50	DDDD T	OK	1628337000000	0	UTC
+macro		June 8, 1976 08:03:19	DDD TT	OK	203068999000	0	UTC
+macro		1/22/2000, 10:49:03 PM	F	OK	948581343000	0	UTC
+macro		22:48:13	TT	OK	1594853293000	0	UTC
+macro		Dec 9, 1987, 1:37:22 AM	DD, tt	OK	566012242000	0	UTC
+macro	loc=en-GB	3 July 1996 at 06:12:28	DDD 'at' TT	OK	836374348000	0	UTC
+macro	loc=en-GB	1 FEB 2000, 06:08:12	FF	OK	949385292000	0	UTC
+macro	loc=en-GB	2 July 2024	DDD	OK	1719878400000	0	UTC
+macro		Thursday, February 4, 1999 at 7:59 PM	DDDD 'at' t	OK	918158340000	0	UTC
+macro		Aug 6, 1982	DD	OK	397440000000	0	UTC
+macro	loc=en-GB	24 Sept 1989, 16:39:40	FF	OK	622658380000	0	UTC
+macro		Oct 6, 1978, 9:43 AM	ff	OK	276514980000	0	UTC
+macro	loc=en-GB	19 APRIL 1993, 07:22	DDD, t	OK	735204120000	0	UTC
+macro	loc=en-GB	THU 25 APR 1985, 19:37	EEE ff	OK	483305820000	0	UTC
+macro	loc=en-GB	19:13:20	tt	OK	1594840400000	0	UTC
+macro		3:42:02A M	tt	ERR	unparsable	the input "3:42:02A M" can't be parsed as format tt
+macro		Nov 18, 2003, 7:21 PM	ff	OK	1069183260000	0	UTC
+macro		May 20, 1976	DDD	OK	201398400000	0	UTC
+macro		4/14/2007, 2:05 PM	D, t	OK	1176559500000	0	UTC
+macro		1986 Sunday, July 20, 1986, 09:25:51	yyyy DDDD, TT	OK	522235551000	0	UTC
+macro	loc=en-GB	03:18	t	OK	1594783080000	0	UTC
+macro		Mon Feb 17, 2003, 6:38 AM	EEE ff	OK	1045463880000	0	UTC
+macro		Feb0 19, 1985, 00:m1	DD, T	ERR	unparsable	the input "Feb0 19, 1985, 00:m1" can't be parsed as format DD, T
+macro		2014 Aug 20, 2014, 7:17 AM	yyyy ff	OK	1408519020000	0	UTC
+macro		1/5/2003, 3:21 AM	f	OK	1041736860000	0	UTC
+macro		Nov 8, 1989	DD	OK	626486400000	0	UTC
+macro	loc=en-GB	09/10/1977	D	OK	245203200000	0	UTC
+macro		7/8/2020, 5:35 PM	f	OK	1594229700000	0	UTC
+macro	loc=en-GB	10/09/2022	D	OK	1662768000000	0	UTC
+macro	loc=en-GB	2 Apr 1993 at 00:32	DD 'at' t	OK	733710720000	0	UTC
+macro		Wed 2/53/1997, 4:06:463 AM	EEE D, tt	ERR	unparsable	the input "Wed 2/53/1997, 4:06:463 AM" can't be parsed as format EEE D, tt
+macro		MAY 15, 1992, 2:19 AM	ff	OK	705896340000	0	UTC
+macro		MONDAY, NOVEMBER 19, 1979	DDDD	OK	311817600000	0	UTC
+macro		February 27, 1988	DDD	OK	572918400000	0	UTC
+macro	loc=en-GB	Saturday, 9 April 2011	DDDD	OK	1302307200000	0	UTC
+macro		2/24/1996, 8:55 PM	f	OK	825195300000	0	UTC
+macro		11/22/1992	D	OK	722390400000	0	UTC
+macro		9/15/2010	D	OK	1284508800000	0	UTC
+macro	loc=en-GB	13 Jan a1986 06:0:02	DD tt	ERR	unparsable	the input "13 Jan a1986 06:0:02" can't be parsed as format DD tt
+macro		12 3 PM	t	ERR	unparsable	the input "12 3 PM" can't be parsed as format t
+macro		10/13/2001, 7:54:56 PM	F	OK	1003002896000	0	UTC
+macro		1/13/1981	D	OK	348192000000	0	UTC
+macro	loc=en-GB	23 Apr 1996, 05:09	ff	OK	830236140000	0	UTC
+macro		2008 OCT 3, 2008 21:58:11	yyyy DD TT	OK	1223071091000	0	UTC
+macro		5/15/1982, 9:15 AM	f	OK	390302100000	0	UTC
+macro		3/10/7p1977 3:51:38 PM	D tt	ERR	unparsable	the input "3/10/7p1977 3:51:38 PM" can't be parsed as format D tt
+macro	loc=en-GB	18 May 1994 10:22	DD t	OK	769256520000	0	UTC
+macro	loc=en-GB	3 February 2023	DDD	OK	1675382400000	0	UTC
+macro		September 13, 1987 at 9:48:24 AM	DDD 'at' tt	OK	558524904000	0	UTC
+macro		2023 Feb 22, 2023	yyyy DD	OK	1677024000000	0	UTC
+macro		Tue May 9, 1995 5:24 PM	EEE DD t	OK	800040240000	0	UTC
+macro		4:30:50 PM	tt	OK	1594830650000	0	UTC
+macro	loc=en-GB	18 JUN 1981	DD	OK	361670400000	0	UTC
+macro		11/11/2001, 6:31:36 AM	F	OK	1005460296000	0	UTC
+macro		3/9/2005	D	OK	1110326400000	0	UTC
+macro		155:	T	ERR	unparsable	the input "155:" can't be parsed as format T
+macro		9:02:57 PM	tt	OK	1594846977000	0	UTC
+macro	loc=en-GB	2 May 20 9 at 093:19	DD 'at' t	ERR	unparsable	the input "2 May 20 9 at 093:19" can't be parsed as format DD 'at' t
+macro	loc=en-GB	25 May 1999, 02:58:02	FF	OK	927601082000	0	UTC
+macro		Oct 5, 2018	DD	OK	1538697600000	0	UTC
+macro		Sep 19,  2017 5:27:32 MA	DD tt	ERR	unparsable	the input "Sep 19,  2017 5:27:32 MA" can't be parsed as format DD tt
+macro		Mar 26, 1959, 642 PM	ff	ERR	unparsable	the input "Mar 26, 1959, 642 PM" can't be parsed as format ff
+macro	loc=en-GB	2009 18 Feb 2009, 07:16	yyyy ff	OK	1234941360000	0	UTC
+macro		Mar 24, 2003, 11:51:55 AM	FF	OK	1048506715000	0	UTC
+macro	loc=en-GB	05/04/2007, 08:56:12	F	OK	1175763372000	0	UTC
+macro		Aug  0, 1979, 2:15:56 PM	FF	ERR	unparsable	the input "Aug  0, 1979, 2:15:56 PM" can't be parsed as format FF
+macro		January 25, 2007, 02:43:52	DDD, TT	OK	1169693032000	0	UTC
+macro		December 14, 1983, 12:38 PM	DDD, t	OK	440253480000	0	UTC
+macro		3/17/1979 at 08:36:38	D 'at' TT	OK	290507798000	0	UTC
+macro		9/6/1981 at 11:28:19 AM	D 'at' tt	OK	368623699000	0	UTC
+macro	loc=en-GB	Tuesday, 5 November 2024, 17:06	DDDD, t	OK	1730826360000	0	UTC
+macro		1:41 AM	t	OK	1594777260000	0	UTC
+macro		2002 1043 AM	yyyy t	ERR	unparsable	the input "2002 1043 AM" can't be parsed as format yyyy t
+macro		Oct 21, 2014	DD	OK	1413849600000	0	UTC
+macro		Tue Tuesday, March 2, 1976	EEE DDDD	OK	194572800000	0	UTC
+macro	loc=en-GB	Tuesday, 26 August 2014	DDDD	OK	1409011200000	0	UTC
+macro		3/4/1986 AT 22:46	D 'at' T	OK	510360360000	0	UTC
+macro		/11/201A9 23:35	D T	ERR	unparsable	the input "/11/201A9 23:35" can't be parsed as format D T
+macro	loc=en-GB	06:58	t	OK	1594796280000	0	UTC
+macro	loc=en-GB	23/07/1988	D	OK	585619200000	0	UTC
+macro	loc=en-GB	24/04/1999, 00:08	f	OK	924912480000	0	UTC
+macro	loc=en-GB	6 Apr 1995, 17:38	ff	OK	797189880000	0	UTC
+macro		6/15/1982, 2:12 PM	f	OK	392998320000	0	UTC
+macro		Mar 6, 1975, 11:39:14 PM	FF	OK	163381154000	0	UTC
+macro		x April 5, 1989 at 8:04 AM	'x' DDD 'at' t	OK	607766640000	0	UTC
+macro		2/26/1980, 7:40 PM	f	OK	320442000000	0	UTC
+macro		3:19:48 PM	tt	OK	1594826388000	0	UTC
+macro		MAR 8, 2001	DD	OK	984009600000	0	UTC
+macro		11:54:38 AM	tt	OK	1594814078000	0	UTC
+macro		Mond0y, September 17, 2012 at 14:25:45	DDDD 'at' TT	ERR	unparsable	the input "Mond0y, September 17, 2012 at 14:25:45" can't be parsed as format DDDD 'at' TT
+macro		1/20/1983 at 1:34:39 PM	D 'at' tt	OK	411917679000	0	UTC
+macro		Mar 16, 19913 11:58 A6M	DD t	ERR	unparsable	the input "Mar 16, 19913 11:58 A6M" can't be parsed as format DD t
+macro	loc=en-GB	19:21:18	TT	OK	1594840878000	0	UTC
+macro		58:46 PM	t	ERR	the 12-hour value "58" is not in the [1, 12] range	
+macro		Saturday, February 9, 2008	DDDD	OK	1202515200000	0	UTC
+macro		7/10/1982	D	OK	395107200000	0	UTC
+macro		Oct 2, 1994	DD	OK	781056000000	0	UTC
+macro		6:43 AM	t	OK	1594795380000	0	UTC
+macro	loc=en-GB	06/04/2000, 06:20	f	OK	955002000000	0	UTC
+macro		February 28, 2005 at 11:52:24 PM	DDD 'at' tt	OK	1109634744000	0	UTC
+macro		April 19, 2001	DDD	OK	987638400000	0	UTC
+macro		11/24/1990, 3:02:05 PM	F	OK	659458925000	0	UTC
+macro		Oct 27, 1996, 4:23 AM	ff	OK	846390180000	0	UTC
+macro	loc=en-GB	15 Jan 2014	DD	OK	1389744000000	0	UTC
+macro		July 4, 2011 at 9:32:29 PM	DDD 'at' tt	OK	1309815149000	0	UTC
+macro		x August 7, 1986 01:46	'x' DDD T	OK	523763160000	0	UTC
+macro		3/3/2001, 4:25:13 AM	D, tt	OK	983593513000	0	UTC
+macro	loc=en-GB	197 902:12	yyyy T	ERR	unparsable	the input "197 902:12" can't be parsed as format yyyy T
+macro		Tuesday, July 10, 1984	DDDD	OK	458265600000	0	UTC
+macro	loc=en-GB	09:07:08	tt	OK	1594804028000	0	UTC
+macro		W8d23:08	EEE T	ERR	unparsable	the input "W8d23:08" can't be parsed as format EEE T
+macro		Nov 10, 2003, 9:12 AM	ff	OK	1068455520000	0	UTC
+macro	loc=en-GB	15:22	t	OK	1594826520000	0	UTC
+macro		8:55 PM	t	OK	1594846500000	0	UTC
+macro		1977 12/26/1977	yyyy D	OK	251942400000	0	UTC
+macro	loc=en-GB	2 Augus  1978 23:33	DDD t	ERR	unparsable	the input "2 Augus  1978 23:33" can't be parsed as format DDD t
+macro		Apr 21, 1975, 2:58 PM	ff	OK	167324280000	0	UTC
+macro		Mar 23, 1987	DD	OK	543456000000	0	UTC
+macro	loc=en-GB	Thursday, 4 September 2003	DDDD	OK	1062633600000	0	UTC
+macro		Tuesday, June 12, 1990 3:55 PM	DDDD t	OK	645206100000	0	UTC
+macro		6/28/2006	D	OK	1151452800000	0	UTC
+macro		X JAN 27, 2008 03:07:57	'x' DD TT	OK	1201403277000	0	UTC
+macro		 19:28	T	ERR	unparsable	the input " 19:28" can't be parsed as format T
+macro		8:51 AM	t	OK	1594803060000	0	UTC
+macro		x 11:27:19 AM	'x' tt	OK	1594812439000	0	UTC
+macro	loc=en-GB	15:21:10	TT	OK	1594826470000	0	UTC
+macro		Sep 18, 2004, 6:19 PM	ff	OK	1095531540000	0	UTC
+macro		03:10:06	TT	OK	1594782606000	0	UTC
+macro	loc=en-GB	Tues6ay, 8 June 1928	DDDD	ERR	unparsable	the input "Tues6ay, 8 June 1928" can't be parsed as format DDDD
+macro		Tuesday, February 1,3 2018 at 11:37:17 AM	DDDD 'at' tt	ERR	unparsable	the input "Tuesday, February 1,3 2018 at 11:37:17 AM" can't be parsed as format DDDD 'at' tt
+macro		February 22, 1997 01:05	DDD T	OK	856573500000	0	UTC
+macro		5/424/1975, 4:09:56 AM	F	ERR	unparsable	the input "5/424/1975, 4:09:56 AM" can't be parsed as format F
+macro	loc=en-GB	14:3:51	tt	OK	1594821831000	0	UTC
+macro		July 11, 2004	DDD	OK	1089504000000	0	UTC
+macro		Monday, December 25, 1978 at 18:08	DDDD 'at' T	OK	283457280000	0	UTC
+macro	loc=en-GB	16/02/2000, 11:01:41	F	OK	950698901000	0	UTC
+macro		3:3 aAM	t	ERR	unparsable	the input "3:3 aAM" can't be parsed as format t
+macro		MARCH 4, 2004 00:46:09	DDD TT	OK	1078361169000	0	UTC
+macro		10/22/1999	D	OK	940550400000	0	UTC
+macro	loc=en-GB	Thursday, 2 Aguuts 2001	DDDD	ERR	unparsable	the input "Thursday, 2 Aguuts 2001" can't be parsed as format DDDD
+macro	loc=en-GB	14 Jul 1985, 12:41	ff	OK	490192860000	0	UTC
+macro		1980 9/22/1980	yyyy D	OK	338428800000	0	UTC
+macro		9:27 AM	t	OK	1594805220000	0	UTC
+macro	loc=en-GB	0:841	T	ERR	unparsable	the input "0:841" can't be parsed as format T
+macro		5/10/1997, 5:46 PM	f	OK	863286360000	0	UTC
+macro	loc=en-GB	10 Jul 2018 at 02:54	DD 'at' T	OK	1531191240000	0	UTC
+macro		Jul 10, 1997	DD	OK	868492800000	0	UTC
+macro	loc=en-GB	17/12/2015	D	OK	1450310400000	0	UTC
+macro	loc=en-GB	16:18	T	OK	1594829880000	0	UTC
+macro	loc=en-GB	04/08/1996	D	OK	839116800000	0	UTC
+macro		Oct 5, 1977	DD	OK	244857600000	0	UTC
+macro		Thursday, June 24, 1976 22:11:538	DDDD TT	ERR	unparsable	the input "Thursday, June 24, 1976 22:11:538" can't be parsed as format DDDD TT
+macro		11:29:00	TT	OK	1594812540000	0	UTC
+macro		Tuesday, Dceember 26, 2023/ 4:53:17 PM	DDDD tt	ERR	unparsable	the input "Tuesday, Dceember 26, 2023/ 4:53:17 PM" can't be parsed as format DDDD tt
+macro	loc=en-GB	1 Jun 1986, 13:21:57	FF	OK	518016117000	0	UTC
+macro	loc=en-GB	14 March 2002	DDD	OK	1016064000000	0	UTC
+macro	loc=en-GB	Tue 19:25:21	EEE TT	OK	1594754721000	0	UTC
+macro	loc=en-GB	13/09/2007, 04:36	D, t	OK	1189658160000	0	UTC
+macro		May 1, 2010 at 2:31 AM	DD 'at' t	OK	1272681060000	0	UTC
+macro		Mar 25, 2016, 10:04 AM	ff	OK	1458900240000	0	UTC
+macro		1986 1/25/1986	yyyy D	OK	506995200000	0	UTC
+macro	loc=en-GB	280April 17999	DDD	ERR	unparsable	the input "280April 17999" can't be parsed as format DDD
+macro	loc=en-GB	06:59:28	TT	OK	1594796368000	0	UTC
+macro		14:45	T	OK	1594824300000	0	UTC
+macro		3/17/1986	D	OK	511401600000	0	UTC
+macro		6/15/2013 12:55 AM	D t	OK	1371257700000	0	UTC
+macro		FRIDAY, SEPTEMBER 15, 2023, 15:18	DDDD, T	OK	1694791080000	0	UTC
+macro		06:06:52	TT	OK	1594793212000	0	UTC
+macro		Nov 21, 1997	DD	OK	880070400000	0	UTC
+macro		August 4, 1985	DDD	OK	491961600000	0	UTC
+macro		Sunday, :ay 26, 19961 10:19	DDDD, T	ERR	unparsable	the input "Sunday, :ay 26, 19961 10:19" can't be parsed as format DDDD, T
+macro		Jun 27, 1985, 6:29:32 AM	FF	OK	488701772000	0	UTC
+macro		6/8/2006 at 5:02:35 AM	D 'at' tt	OK	1149742955000	0	UTC
+macro		Wed Wednesday, July 27, 1977	EEE DDDD	OK	238809600000	0	UTC
+macro		Feb 8, 1988, 2:29 PM	ff	OK	571328940000	0	UTC
+macro		9:08:41 A	tt	ERR	unparsable	the input "9:08:41 A" can't be parsed as format tt
+macro		Jun 7, 1994, 3:20 AM	ff	OK	770959200000	0	UTC
+macro	loc=en-GB	Mon 02/08/19976, 23:04	EEE f	OK	568233011040000	0	UTC
+macro		Nov 1, 1979, 5:48 PM	ff	OK	310326480000	0	UTC
+macro	loc=en-GB	14/02/1975, 06:55:59	F	OK	161592959000	0	UTC
+macro	loc=en-GB	8 Jan 2,001	DD	ERR	unparsable	the input "8 Jan 2,001" can't be parsed as format DD
+macro	loc=en-GB	04:54:32	tt	OK	1594788872000	0	UTC
+macro		Mon 8/7/2017 at 10:43:43	EEE D 'at' TT	OK	1502102623000	0	UTC
+macro		Oct :4, 2015 11:54	DD T	ERR	unparsable	the input "Oct :4, 2015 11:54" can't be parsed as format DD T
+macro	loc=en-GB	26/02/1994, 03:09	f	OK	762232140000	0	UTC
+macro		4:20 AM	t	OK	1594786800000	0	UTC
+macro		February 14, 2024	DDD	OK	1707868800000	0	UTC
+macro		10/9/2013, 7:09:30 AM	D, tt	OK	1381302570000	0	UTC
+macro		Feb 15, 1987	DD	OK	540345600000	0	UTC
+macro		JUNE 12, 2009 AT 12:28:34 PM	DDD 'at' tt	OK	1244809714000	0	UTC
+macro	loc=en-GB	15 Mar 2013, 21:3-4	ff	ERR	unparsable	the input "15 Mar 2013, 21:3-4" can't be parsed as format ff
+macro	loc=en-GB	2:114	T	ERR	unparsable	the input "2:114" can't be parsed as format T
+macro		Nov 7, 1992, 2:43:26 PM	FF	OK	721147406000	0	UTC
+macro	loc=en-GB	09/11/2020	D	OK	1604880000000	0	UTC
+macro		Jun 25, 1978, 5:08 AM	ff	OK	267599280000	0	UTC
+macro		Tue 8/21/2001, 11:33 M	EEE f	ERR	unparsable	the input "Tue 8/21/2001, 11:33 M" can't be parsed as format EEE f
+macro	loc=en-GB	19:16	T	OK	1594840560000	0	UTC
+macro		22:26	T	OK	1594851960000	0	UTC
+macro		Wednesday, April 23, 2008 19:08:14	DDDD TT	OK	1208977694000	0	UTC
+macro	loc=en-GB	07/05/1989, 12:06	D, T	OK	610545960000	0	UTC
+macro	loc=en-GB	06/02/2014 at 21:08:44	D 'at' TT	OK	1391720924000	0	UTC
+macro	loc=en-GB	14/:4/1988, 81:32	f	ERR	unparsable	the input "14/:4/1988, 81:32" can't be parsed as format f
+macro		12/18/ 992, 6:37 AM	f	ERR	unparsable	the input "12/18/ 992, 6:37 AM" can't be parsed as format f
+macro		4/19/1999 at 8:01:00 AM	D 'at' tt	OK	924508860000	0	UTC
+macro		OCT 8, 1978, 12:03 AM	DD, t	OK	276652980000	0	UTC
+macro		4/20/1996, 2:25:41 AM	F	OK	829967141000	0	UTC
+macro	loc=en-GB	20:07:58	TT	OK	1594843678000	0	UTC
+macro		Jul 19, 1997, 2:30 AM	ff	OK	869279400000	0	UTC
+macro		May 14, 1976, 1:29 PM	DD, t	OK	200928540000	0	UTC
+macro	loc=en-GB	Mon Monday, 12 June 2017	EEE DDDD	OK	1497225600000	0	UTC
+macro		Oct 14, 1992 2:20 PM	DD t	OK	719072400000	0	UTC
+macro	loc=en-GB	22/01/1982, 06:27:13	F	OK	380528833000	0	UTC
+macro	loc=en-GB	Friday, 17 October 2003, 23:10	DDDD, T	OK	1066432200000	0	UTC
+macro		MAY 17, 2002	DDD	OK	1021593600000	0	UTC
+macro		Aug 14, 1975 8:11 AM	DD t	OK	177235860000	0	UTC
+macro	loc=en-GB	18/08/198,3 17:3	f	ERR	unparsable	the input "18/08/198,3 17:3" can't be parsed as format f
+macro		December 27, 202	DDD	ERR	unparsable	the input "December 27, 202" can't be parsed as format DDD
+macro		Wednesday, October 4, 1978, 08:36:53	DDDD, TT	OK	276338213000	0	UTC
+macro		4:36:19 AM	tt	OK	1594787779000	0	UTC
+macro		Jun 4, 2020 04:29	DD T	OK	1591244940000	0	UTC
+macro		8/17/2020, 6:42 AM	f	OK	1597646520000	0	UTC
+macro		9:37:10 AM	tt	OK	1594805830000	0	UTC
+macro		9/3/2009, 4:31 AM	D, t	OK	1251952260000	0	UTC
+macro		3/10/1988 at 15:19:04	D 'at' TT	OK	574010344000	0	UTC
+macro		Aug 25, 2017, 12:48:34 PM	DD, tt	OK	1503665314000	0	UTC
+macro		2/20/2102, .:26 AM	D, t	ERR	unparsable	the input "2/20/2102, .:26 AM" can't be parsed as format D, t
+macro		Mar 16, 1990 at 16:51	DD 'at' T	OK	637606260000	0	UTC
+macro		Sunday, July 12, 1998	DDDD	OK	900201600000	0	UTC
+macro		2/23/1994, 4:15 AM	f	OK	761976900000	0	UTC
+macro		x 3/22/2020 23:43:28	'x' D TT	OK	1584920608000	0	UTC
+macro	loc=en-GB	22:15	T	OK	1594851300000	0	UTC
+macro		January 11, 1981 08:30:21	DDD TT	OK	348049821000	0	UTC
+macro		MONDAY, NOVEMBER 10, 1986	DDDD	OK	531964800000	0	UTC
+macro		x Saturday, March 24, 2018, 4:06 PM	'x' DDDD, t	OK	1521907560000	0	UTC
+macro		Jun 19, 1981, 11:35:45 AM	FF	OK	361798545000	0	UTC
+macro		Wed Wednesday, October 8, 1986, 13:16	EEE DDDD, T	OK	529161360000	0	UTC
+macro	loc=en-GB	Tuesday, 6 February 2001 11:52:17	DDDD TT	OK	981460337000	0	UTC
+macro		7/18/2011	D	OK	1310947200000	0	UTC
+macro		x 12:58:/17	'x' TT	ERR	unparsable	the input "x 12:58:/17" can't be parsed as format 'x' TT
+macro	loc=en-GB	11/01/2001	D	OK	979171200000	0	UTC
+macro		Saturday, September 1, 2004	DDDD	ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2004-09-01T00:00:00.000Z
+macro	loc=en-GB	16:29	t	OK	1594830540000	0	UTC
+macro		6/25/1986, 2:50 PM	f	OK	520095000000	0	UTC
+macro		1990 8/18/1990 1:58:28 PM	yyyy D tt	OK	650987908000	0	UTC
+macro		00:53	T	OK	1594774380000	0	UTC
+macro		May 15, 2015	DDD	OK	1431648000000	0	UTC
+macro	loc=en-GB	28 September 2008, 02:25:47	DDD, TT	OK	1222568747000	0	UTC
+macro		61:6:38	TT	ERR	unit out of range	you specified 61 (of type number) as a hour, which is invalid
+macro	loc=en-GB	x Wednesday, 15 September 2021, 02:19:24	'x' DDDD, TT	OK	1631672364000	0	UTC
+macro		2023 7/18/2023, 9:22:03 AM	yyyy F	OK	1689672123000	0	UTC
+macro		Feb 12, 2004	DD	OK	1076544000000	0	UTC
+macro		12/19/1982, 5:51:08 PM	F	OK	409168268000	0	UTC
+macro		3:11:14 PM	tt	OK	1594825874000	0	UTC
+macro		6:29:18 AM	tt	OK	1594794558000	0	UTC
+macro		9/18/1986, 11:17 PM	f	OK	527469420000	0	UTC
+macro		1977 4/18/1977	yyyy D	OK	230169600000	0	UTC
+macro	loc=en-GB	15/04/2032	D	OK	1965600000000	0	UTC
+macro		x Jun 24, 1975, 10:21 PM	'x' ff	OK	172880460000	0	UTC
+macro		20:34	T	OK	1594845240000	0	UTC
+macro		1993 7/20/1993 01:30:30	yyyy D TT	OK	743131830000	0	UTC
+macro		September 5, 2016	DDD	OK	1473033600000	0	UTC
+macro		1989 11:13:30 AM	yyyy tt	OK	599656410000	0	UTC
+macro		September 14, 2001 4:34 PM	DDD t	OK	1000485240000	0	UTC
+macro		x 16:46:23	'x' TT	OK	1594831583000	0	UTC
+macro	loc=en-GB	17/09/1981, 16:31:17	F	OK	369592277000	0	UTC
+macro		1980 Jul 7, 1980	yyyy DD	OK	331776000000	0	UTC
+macro		4/19/2022, 3:03:26 PM	F	OK	1650380606000	0	UTC
+macro	loc=en-GB	19:56:59	tt	OK	1594843019000	0	UTC
+macro		August 5, 2002	DDD	OK	1028505600000	0	UTC
+macro	loc=en-GB	18:18:57	tt	OK	1594837137000	0	UTC
+macro	loc=en-GB	22 Jan 2003, 07:05:12	FF	OK	1043219112000	0	UTC
+macro	loc=en-GB	26 Oct 2023, 05:48	ff	OK	1698299280000	0	UTC
+macro	loc=en-GB	807:1:32	tt	ERR	unparsable	the input "807:1:32" can't be parsed as format tt
+macro		Jl 13, 220, 03:50	DD, T	ERR	unparsable	the input "Jl 13, 220, 03:50" can't be parsed as format DD, T
+macro		TUE MAY 20, 1975, 10:22 PM	EEE ff	OK	169856520000	0	UTC
+macro		7/10/2014 3t 02:54:42	D 'at' TT	ERR	unparsable	the input "7/10/2014 3t 02:54:42" can't be parsed as format D 'at' TT
+macro		Monday, January 10, 2005, 11:44:50 PM	DDDD, tt	OK	1105400690000	0	UTC
+macro		2004 5/3/20044	yyyy D	OK	570370982400000	0	UTC
+macro		7:13 AM	t	OK	1594797180000	0	UTC
+macro	loc=en-GB	19 Apr 2020 23:54	DD T	OK	1587340440000	0	UTC
+macro		November 21, 1997	DDD	OK	880070400000	0	UTC
+macro		13:40	T	OK	1594820400000	0	UTC
+macro	loc=en-GB	Thursday, 7 November 2002	DDDD	OK	1036627200000	0	UTC
+macro		Jun 6, 1990, 1:23 AM	ff	OK	644635380000	0	UTC
+macro	loc=en-GB	22:933	tt	ERR	unparsable	the input "22:933" can't be parsed as format tt
+macro	loc=en-GB	23/10/2019, 10:12	f	OK	1571825520000	0	UTC
+macro		Thu Nov 63, 2003	EEE DD	ERR	unit out of range	you specified 63 (of type number) as a day, which is invalid
+macro		3:42 AM	t	OK	1594784520000	0	UTC
+macro	loc=en-GB	Saturday, 6 February 2021 at 16:08	DDDD 'at' t	OK	1612627680000	0	UTC
+macro		Sat 6:05 PM	EEE t	OK	1595095500000	0	UTC
+macro		Jul 11, 1992	DD	OK	710812800000	0	UTC
+macro	loc=en-GB	MONDAY, 9 JUNE 2003 16:54:56	DDDD tt	OK	1055177696000	0	UTC
+macro	loc=en-GB	2 April 1984 21:18:03	DDD TT	OK	449788683000	0	UTC
+macro		19:35	T	OK	1594841700000	0	UTC
+macro		5/13/1998, 1:20:17 AM	F	OK	895022417000	0	UTC
+macro		8/101976, 6:14 AM	f	ERR	unparsable	the input "8/101976, 6:14 AM" can't be parsed as format f
+macro		Monday, June 26, 2023	DDDD	OK	1687737600000	0	UTC
+macro	loc=en-GB	28 JULY 2023, 03:36:29	DDD, tt	OK	1690515389000	0	UTC
+macro	loc=en-GB	28/2/19802 10:52	f	ERR	unparsable	the input "28/2/19802 10:52" can't be parsed as format f
+macro		13:38.A02	TT	ERR	unparsable	the input "13:38.A02" can't be parsed as format TT
+macro	loc=en-GB	20 Mar 2000, 11:04:04	FF	OK	953550244000	0	UTC
+macro		12/20/2016, 09:13	D, T	OK	1482225180000	0	UTC
+macro		5/4/1991	D	OK	673315200000	0	UTC
+macro		August 5, 2024	DDD	OK	1722816000000	0	UTC
+macro	loc=en-GB	12/09/2010 at 11:43:36	D 'at' TT	OK	1284291816000	0	UTC
+macro	loc=en-GB	Thursday, 10 March 1994, 15:23	DDDD, t	OK	763312980000	0	UTC
+macro		Sunday, January 19, 1992, 9:41 AM	DDDD, t	OK	695814060000	0	UTC
+macro		Sep 22, 2023, 3:23:16 PM	FF	OK	1695396196000	0	UTC
+macro	loc=en-GB	10/09/1999, 12:49:01	F	OK	936967741000	0	UTC
+macro		x 2/5/2022, 12:59:02 PM	'x' F	OK	1644065942000	0	UTC
+macro		21:47	T	OK	1594849620000	0	UTC
+macro		71:45:53	TT	ERR	unit out of range	you specified 71 (of type number) as a hour, which is invalid
+macro		August 12, 1999 at 23:34	DDD 'at' T	OK	934500840000	0	UTC
+macro		11/5/2006 at 13:55	D 'at' T	OK	1162734900000	0	UTC
+macro		1993 Wednesday, Februarym 10,1993	yyyy DDDD	ERR	unparsable	the input "1993 Wednesday, Februarym 10,1993" can't be parsed as format yyyy DDDD
+macro		MARCH 25, 1985	DDD	OK	480556800000	0	UTC
+macro	loc=en-GB	23/05/2014, 22:41	D, t	OK	1400884860000	0	UTC
+macro		May 26, 2013 at3 02,06:36	DDD 'at' TT	ERR	unparsable	the input "May 26, 2013 at3 02,06:36" can't be parsed as format DDD 'at' TT
+macro		Jun 28, 1996, 10:10:46 AM	DD, tt	OK	835956646000	0	UTC
+macro	loc=en-GB	4 Jan 2009 at 11:13	DD 'at' t	OK	1231067580000	0	UTC
+macro		Mar 5, 2017, 8:32 :53 PM	DD, tt	ERR	unparsable	the input "Mar 5, 2017, 8:32 :53 PM" can't be parsed as format DD, tt
+macro		OCT 14, 1987, 1:59:42 AM	FF	OK	561175182000	0	UTC
+macro	loc=en-GB	17 Apr 1999	DD	OK	924307200000	0	UTC
+macro		X AUG 27, 1978, 14:17	'x' DD, T	OK	273075420000	0	UTC
+macro		November 2, 1980, 3:25:45 PM	DDD, tt	OK	342026745000	0	UTC
+macro		3:39:35 PM	tt	OK	1594827575000	0	UTC
+macro		5/2/2021 at 1:15 PM	D 'at' t	OK	1619961300000	0	UTC
+macro		Mar 10, 1989, 9:22 AM	ff	OK	605524920000	0	UTC
+macro		Wednesday, November 5, 2003	DDDD	OK	1067990400000	0	UTC
+macro		08:06:41	TT	OK	1594800401000	0	UTC
+macro	loc=en-GB	12:40	T	OK	1594816800000	0	UTC
+macro	loc=en-GB	1 Sept 209	DD	ERR	unparsable	the input "1 Sept 209" can't be parsed as format DD
+macro	loc=en-GB	x 07 32:2a	'x' tt	ERR	unparsable	the input "x 07 32:2a" can't be parsed as format 'x' tt
+macro		Sep 9, 2008	DD	OK	1220918400000	0	UTC
+macro	loc=en-GB	26 Apr 2018, 20:48:43	FF	OK	1524775723000	0	UTC
+macro		Tuesday, June 14, 1983 at 11:04 AM	DDDD 'at' t	OK	424436640000	0	UTC
+macro		11/20/2019 1:29 AM	D t	OK	1574213340000	0	UTC
+macro		10/9/1991, 18:43:34	D, TT	OK	687033814000	0	UTC
+macro		Sat Mar 13, 1999, 1:15:14 PM	EEE DD, tt	OK	921330914000	0	UTC
+macro		Monday, September 25, 2023 04:16:10	DDDD TT	OK	1695615370000	0	UTC
+macro		Apr 16, 2012, 1:57:43 PM	FF	OK	1334584663000	0	UTC
+macro		Jul 4, 1977 6:56 PM	DD t	OK	236890560000	0	UTC
+macro	loc=en-GB	14 Setember 1980	DDD	ERR	unparsable	the input "14 Setember 1980" can't be parsed as format DDD
+macro		Tue November 42 2008 at 6:06 A4M	EEE DDD 'at' t	ERR	unparsable	the input "Tue November 42 2008 at 6:06 A4M" can't be parsed as format EEE DDD 'at' t
+macro		MONDAY, SEPTEMBER 2, 2002	DDDD	OK	1030924800000	0	UTC
+macro		January 12 , 2021 at 14:21:38	DDD 'at' TT	ERR	unparsable	the input "January 12 , 2021 at 14:21:38" can't be parsed as format DDD 'at' TT
+macro	loc=en-GB	04/02/2012	D	OK	1328313600000	0	UTC
+macro	loc=en-GB	2 Oct 2015, 01:08	ff	OK	1443748080000	0	UTC
+macro	loc=en-GB	1980 8 Apr 1980, 13:58:39	yyyy FF	OK	324050319000	0	UTC
+macro		11/26/1990, 9:24:41 PM	F	OK	659654681000	0	UTC
+macro		Nov 8, 2014	DD	OK	1415404800000	0	UTC
+macro		Jan 1, 1988, 5:29:06 AM	FF	OK	568013346000	0	UTC
+macro		11/11/2011, 3:34:07 PM	F	OK	1321025647000	0	UTC
+macro		Fridmy, January 1,5, 2016	DDDD	ERR	unparsable	the input "Fridmy, January 1,5, 2016" can't be parsed as format DDDD
+macro	loc=en-GB	19/05/0211, 22:07	f	OK	-55496713980000	0	UTC
+macro		12/14/2p011, 6:34 AM	f	ERR	unparsable	the input "12/14/2p011, 6:34 AM" can't be parsed as format f
+macro		August 6, 2020 10:48:6 PM	DDD tt	OK	1596754086000	0	UTC
+macro		Sunday, November 18, 2007, 9:35:56 AM	DDDD, tt	OK	1195378556000	0	UTC
+macro	loc=en-GB	2009 21 January 2009 16:49:27	yyyy DDD tt	OK	1232556567000	0	UTC
+macro	loc=en-GB	10/04/2022, 23:27:32	F	OK	1649633252000	0	UTC
+macro		JUL 26, 2024, 5:49 PM	ff	OK	1722016140000	0	UTC
+macro	loc=en-GB	Tuesday, 16 May 1978 at 14:40:06	DDDD 'at' tt	OK	264177606000	0	UTC
+macro		1/17/2020, 10:02:57 PM	F	OK	1579298577000	0	UTC
+macro		Dec 23, 1975, 6:01:24 AM	FF	OK	188546484000	0	UTC
+macro		Aug 26, 2021, 9:45:58 AM	FF	OK	1629971158000	0	UTC
+macro		Dec 7, 2014, 9:15 PM	ff	OK	1417986900000	0	UTC
+macro		x 3/6/2008	'x' D	OK	1204761600000	0	UTC
+macro		5/12/20524, 3:48:39 AM	F	OK	585519076119000	0	UTC
+macro	loc=en-GB	18 Dec 1978	DD	OK	282787200000	0	UTC
+macro		6/23/1979 at 10:28:29 AM	D 'at' tt	OK	298981709000	0	UTC
+macro	loc=en-GB	19 MAR 1989, 17:36	ff	OK	606332160000	0	UTC
+macro	loc=en-GB	14:53	t	OK	1594824780000	0	UTC
+macro		6/3/2005, 6:49:47 PM	D, tt	OK	1117824587000	0	UTC
+macro		Jul 6, 2002	DD	OK	1025913600000	0	UTC

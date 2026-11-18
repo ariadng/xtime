@@ -1,0 +1,610 @@
+http		Sun, 06 Nov 1994 08:49:37 GMT		OK	784111777000	0	UTC
+http		Sunday, 06-Nov-94 08:49:37 GMT		OK	784111777000	0	UTC
+http		Sun Nov  6 08:49:37 1994		OK	784111777000	0	UTC
+http		Sun Nov 16 08:49:37 1994		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1994-11-16T08:49:37.000Z
+http				ERR	unparsable	the input "" can't be parsed as HTTP
+http	tz	Sun, 06 Nov 1994 08:49:37 UTC		ERR	unparsable	the input "Sun, 06 Nov 1994 08:49:37 UTC" can't be parsed as HTTP
+http		Sunday, 06-Nov-60 08:49:37 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2060-11-06T08:49:37.000Z
+http		Monday, 06-Nov-61 08:49:37 GMT		OK	-257267423000	0	UTC
+http		Sun, 06 Nov 1994 24:00:00 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1994-11-07T00:00:00.000Z
+http		Sun Nov 06 08:49:37 1994		OK	784111777000	0	UTC
+http		Thu, 25 nar 2038 1:442:49 GMT		ERR	unparsable	the input "Thu, 25 nar 2038 1:442:49 GMT" can't be parsed as HTTP
+http		Wed, 28 Jun 2000 14:18:15 GMT		OK	962201895000	0	UTC
+http		Sat Mar 26 18:17:09 2016		OK	1459016229000	0	UTC
+http		Sat, 10 Apr 2038 08:06:54 GMT		OK	2154499614000	0	UTC
+http		Wednesday, 05-Oct-16 02:35:34GMT		ERR	unparsable	the input "Wednesday, 05-Oct-16 02:35:34GMT" can't be parsed as HTTP
+http		Friday, 21-Jan-94 08:28:42 GMT		OK	759140922000	0	UTC
+http		Wednesday, 12-Aug-70 14:17:32 GMT		OK	19318652000	0	UTC
+http		Fri Oct 28 09:23:36 1994		OK	783336216000	0	UTC
+http		Sat Apr 23 06:30:34 1994		OK	767082634000	0	UTC
+http		Sun, 27 Feb 1994 05:54:47 GMT		OK	762328487000	0	UTC
+http		Mon, 28 Nov 2016 23:17:12 GMT		OK	1480375032000	0	UTC
+http		Fri, 09 Jan 1994 15:38:48 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1994-01-09T15:38:48.000Z
+http		Thu, 28 Sep 2000 05:10:41 GMT		OK	970117841000	0	UTC
+http		Sun, 23 Jan 2000 04:06:43 GMT		OK	948600403000	0	UTC
+http		Wed Oct 21 22:52:03 1970		OK	25397523000	0	UTC
+http		Fri, 01 May 1970 02:20:50 GMT		OK	10376450000	0	UTC
+http		Thu Dec 15 1:2:08 1994		ERR	unparsable	the input "Thu Dec 15 1:2:08 1994" can't be parsed as HTTP
+http		Thu May  6 01:43:432 035		ERR	unparsable	the input "Thu May  6 01:43:432 035" can't be parsed as HTTP
+http		Sun, 18 Dec 2000 10:40:18 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2000-12-18T10:40:18.000Z
+http		Wed Mar 1 222:54:27 2000		ERR	unparsable	the input "Wed Mar 1 222:54:27 2000" can't be parsed as HTTP
+http		Wed Aug 25 00:57:05 2038		OK	2166310625000	0	UTC
+http		Wed Aug 20 17:40:22 2000		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2000-08-20T17:40:22.000Z
+http		Thu, 05 May 19954 22T:39:27 GMT		ERR	unparsable	the input "Thu, 05 May 19954 22T:39:27 GMT" can't be parsed as HTTP
+http		Wednesday, 06-Apr-16 10:45:41 GMT		OK	1459939541000	0	UTC
+http		Monday, 07-Feb-94 11:53:19 GMT		OK	760621999000	0	UTC
+http		Mon Jan  4 05:05:37 2016		OK	1451883937000	0	UTC
+http		Thu, 07 Jul 2016 20:16:40 GMT		OK	1467922600000	0	UTC
+http		Sat, 09 Apr 2016 04:03:51 GMT		OK	1460174631000	0	UTC
+http		Sun, 07 Jun 1970 20:14:12 GMT		OK	13637652000	0	UTC
+http		Fri, 09 Jan 1970 02:29:38 GMT		OK	700178000	0	UTC
+http		Tue Oct 05 12:16:35 2038		OK	2169893795000	0	UTC
+http		Snu, 14 Nov 1038 05:38:01 GMT		ERR	unparsable	the input "Snu, 14 Nov 1038 05:38:01 GMT" can't be parsed as HTTP
+http		Mon Mar 16 21:60:34 1970		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+http		Sun May 22 03:13:17 2016		OK	1463886797000	0	UTC
+http		Thursday, 09-Apr-70 10:44:41 GMT		OK	8505881000	0	UTC
+http		Mon, 18 Oct 0238 06:15:01 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0238-10-18T06:15:01.000Z
+http		Thu Jan  8 19:38:38 1970		OK	675518000	0	UTC
+http		Wed, 184 Feb 1994 20:30:32 GMT		ERR	unparsable	the input "Wed, 184 Feb 1994 20:30:32 GMT" can't be parsed as HTTP
+http		Sun Jan 16 00:11:52 2000		OK	947981512000	0	UTC
+http		Wed Sep  7 19:16:27 199		ERR	unparsable	the input "Wed Sep  7 19:16:27 199" can't be parsed as HTTP
+http		Fri Nov  4 19:45:44 2016		OK	1478288744000	0	UTC
+http		Sat, 02 Jul 1994 13:35:01 GMT		OK	773156101000	0	UTC
+http		Sun Mar  6 05:46:322016		ERR	unparsable	the input "Sun Mar  6 05:46:322016" can't be parsed as HTTP
+http		Fri Jun  5 04:10:15 1970		OK	13407015000	0	UTC
+http		Mon, 15 May 2000 02:48:35 GMT		OK	958358915000	0	UTC
+http		Mon Apr 18 08:11:41 2016		OK	1460967101000	0	UTC
+http		Tue Dec  6 14:00:25 2016		OK	1481032825000	0	UTC
+http		Sun, 26 May 2000 22:1:02 GMT		ERR	unparsable	the input "Sun, 26 May 2000 22:1:02 GMT" can't be parsed as HTTP
+http		Wed Apr 07 10:32:57 2038		OK	2154249177000	0	UTC
+http		Sunday, 16-Apr-00 13:31:19 GMT		OK	955891879000	0	UTC
+http		Tue Feb 16 11:28:02 2038		OK	2149932482000	0	UTC
+http		Tuesday, 09-Mao-38 08:+09:13 GMT		ERR	unparsable	the input "Tuesday, 09-Mao-38 08:+09:13 GMT" can't be parsed as HTTP
+http		Tuesday, 04-Jan-94 11:12:39 GMT		OK	757681959000	0	UTC
+http		Mon Oct 17 24:22:36 2016		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Wednesday, 14-Dec-16 22:47:33 GMT		OK	1481755653000	0	UTC
+http		Sun Jul 10 13:42:52 2016		OK	1468158172000	0	UTC
+http		Sun, )18 Dce 1994 14:19:24 GMT		ERR	unparsable	the input "Sun, )18 Dce 1994 14:19:24 GMT" can't be parsed as HTTP
+http		Sun Dec 04 18:33:16 2016		OK	1480876396000	0	UTC
+http		Fri Jun 10 05:37:11 1994		OK	771226631000	0	UTC
+http		Sat, 14 Mar 1970 +:47:36 GMT		ERR	unparsable	the input "Sat, 14 Mar 1970 +:47:36 GMT" can't be parsed as HTTP
+http		Fri Ma 1111:57:53 1994		ERR	unparsable	the input "Fri Ma 1111:57:53 1994" can't be parsed as HTTP
+http		Tuesday, 04-Jan-94 07:32:38 GMT		OK	757668758000	0	UTC
+http		Tuesday, 07-Jun-94 20:04:50 GMT		OK	771019490000	0	UTC
+http		Thu, 06 Jan 2000 18:36:01 GMT		OK	947183761000	0	UTC
+http		Fri Sep 10 07:33:00 1970		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1970-09-10T07:33:00.000Z
+http		Sun, 06 Dec 1970 22:50:50 GMT		OK	29371850000	0	UTC
+http		TJursday, 08-Sep-16 0:224:18 GMT		ERR	unparsable	the input "TJursday, 08-Sep-16 0:224:18 GMT" can't be parsed as HTTP
+http		Thu May 12 02:38:12 2016		OK	1463020692000	0	UTC
+http		2Friday, 12Aug-94 10:18:21 GMT		ERR	unparsable	the input "2Friday, 12Aug-94 10:18:21 GMT" can't be parsed as HTTP
+http		Thu Nov 24 08:47:42 1994		OK	785666862000	0	UTC
+http		Wed, 25 Feb 1970 12:59:37 GMT		OK	4798777000	0	UTC
+http		Mon Sep 28 17:06:21 1970		OK	23389581000	0	UTC
+http		Fri Sep 04 16:56:27 197 		ERR	unparsable	the input "Fri Sep 04 16:56:27 197 " can't be parsed as HTTP
+http		Sunday, 21-Mar-38 04:51:08 GMT		OK	2152759868000	0	UTC
+http		Fr, 21 Apr 2000 20:58:59 GMT		ERR	unparsable	the input "Fr, 21 Apr 2000 20:58:59 GMT" can't be parsed as HTTP
+http		Fri Mar  2 21:29:20 2016		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2016-03-02T21:29:20.000Z
+http		6un Jan 02 01:43:27 1994		ERR	unparsable	the input "6un Jan 02 01:43:27 1994" can't be parsed as HTTP
+http		Tue Aug 23 14:44:02 2016		OK	1471963442000	0	UTC
+http		Saturday, 08-Aug-70 08:18:05 GMT		OK	18951485000	0	UTC
+http		Friday, 01-Jan-16 10:23:8 GMT		ERR	unparsable	the input "Friday, 01-Jan-16 10:23:8 GMT" can't be parsed as HTTP
+http		Thu, 14 Sep 2000 23:02:27 GMT		OK	968972547000	0	UTC
+http		Wednesday, 01-Aug-38 20:19:34 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2038-08-01T20:19:34.000Z
+http		Fri, 04 Jun 2038 13:40:24 GMT		OK	2159271624000	0	UTC
+http		Mon Apr 20 1857:19 1970		ERR	unparsable	the input "Mon Apr 20 1857:19 1970" can't be parsed as HTTP
+http		Wednesday, 07-Sep-94 12:06:59 GT		ERR	unparsable	the input "Wednesday, 07-Sep-94 12:06:59 GT" can't be parsed as HTTP
+http		We Dec 1 421:33:35 2016		ERR	unparsable	the input "We Dec 1 421:33:35 2016" can't be parsed as HTTP
+http		Saturday, 28-Feb-70 04:51:25 GMT		OK	5028685000	0	UTC
+http		Wednesday, 03-Feb-16 17:54:10 GMT		OK	1454522050000	0	UTC
+http		Tue Aug 16 09:14:22 199U		ERR	unparsable	the input "Tue Aug 16 09:14:22 199U" can't be parsed as HTTP
+http		Mon Aug 14 20:28:59 2000		OK	966284939000	0	UTC
+http		Sat Mar 13 00:1047 2038		ERR	unparsable	the input "Sat Mar 13 00:1047 2038" can't be parsed as HTTP
+http		Friday, 15-Jul-94 17:35:29 GMT		OK	774293729000	0	UTC
+http		Wed Feb  2 07:42:17 2000		OK	949477337000	0	UTC
+http		Fri, 16 Sep 2016 09:15:10GTM		ERR	unparsable	the input "Fri, 16 Sep 2016 09:15:10GTM" can't be parsed as HTTP
+http		Wed Oct  5 10:21:41 20a160		ERR	unparsable	the input "Wed Oct  5 10:21:41 20a160" can't be parsed as HTTP
+http		Sat Sep  3 13:10:10 1994		OK	778597810000	0	UTC
+http		Thu Feb  3 01:02:07 20\t00		ERR	unparsable	the input "Thu Feb  3 01:02:07 20\t00" can't be parsed as HTTP
+http		Mon, 15 May 2000 01:18:40 GMT		OK	958353520000	0	UTC
+http		Wed, 26 Oct 2016 22:06:36 GMT		OK	1477519596000	0	UTC
+http		Fri Jan 28 11:47:47 1994		OK	759757667000	0	UTC
+http		Thu Oct 05 19:00:50 2000		OK	970772450000	0	UTC
+http		Saturday, 23-May-70 11:31:23 GMT		OK	12310283000	0	UTC
+http		Wed, 01 Nov 2000 03:03:53 GMT		OK	973047833000	0	UTC
+http		Saturday, 18-Dec-38 08:45:57 GMT		OK	2176274757000	0	UTC
+http		Wed Jan 27 15:32:41 2038		OK	2148219161000	0	UTC
+http		Fri Sep 18 09:26:01 1970		OK	22497961000	0	UTC
+http		Sat, 28 Feb 1970 03:56:15 GMT		OK	5025375000	0	UTC
+http		Thursday, 12-Jul-38 24:13:36 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Tue, 41 Sep 2038 13:07:18 GMT		ERR	unit out of range	you specified 41 (of type number) as a day, which is invalid
+http		Sat, 05 Jun 2038 19:39:21 GMT		OK	2159379561000	0	UTC
+http		Fri, 13 Jun 1994 10:06:02 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1994-06-13T10:06:02.000Z
+http		Mon Aug 01 04:32:37 1994		OK	775715557000	0	UTC
+http		Tue Jan 26 14:14:33 2016		OK	1453817673000	0	UTC
+http		Tue Oct 11 20:18:28 1994		OK	781906708000	0	UTC
+http		Wed, 21 Jul 2038 05:21:46 GMT		OK	2163302506000	0	UTC
+http		Sunday, 06-Feb-94 03:22:52 GMT		OK	760504972000	0	UTC
+http		Monday, 17-Aug-70 18:38:07 GMT		OK	19766287000	0	UTC
+http		Thursday, 249Dec-70 24:55:7 GMT		ERR	unparsable	the input "Thursday, 249Dec-70 24:55:7 GMT" can't be parsed as HTTP
+http		Mon, 06 Apr 1970 11:49:50 GMT		OK	8250590000	0	UTC
+http		Thursday, 01-Dec94 19n39:13 GMT		ERR	unparsable	the input "Thursday, 01-Dec94 19n39:13 GMT" can't be parsed as HTTP
+http		Fri Oct 18 12:33:31 1994		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1994-10-18T12:33:31.000Z
+http		Tu, 12 Mar 1970 05:07:54 G7T		ERR	unparsable	the input "Tu, 12 Mar 1970 05:07:54 G7T" can't be parsed as HTTP
+http		Thrusday, 24-Mar-16 12:56:60 GMT		ERR	unparsable	the input "Thrusday, 24-Mar-16 12:56:60 GMT" can't be parsed as HTTP
+http		Monday, 04-May-00 01:40:03 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 2000-05-04T01:40:03.000Z
+http		Wed Jan  7 22:02:14 1994		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1994-01-07T22:02:14.000Z
+http		Tue, 13 Sep 2016 18:59:42 GMT		OK	1473793182000	0	UTC
+http		Monday, 07-Nov-16 0(:33:30 GMT		ERR	unparsable	the input "Monday, 07-Nov-16 0(:33:30 GMT" can't be parsed as HTTP
+http		Sun, 13 Feb 2000 05:00:51 GMT		OK	950418051000	0	UTC
+http		Sun Aug 28 20:44:31 1994		OK	778106671000	0	UTC
+http		Saturday, 15-Oct-94 02:37:54 GMT		OK	782188674000	0	UTC
+http		Saturday, 15-Aug-70 03:01:04 GMT		OK	19537264000	0	UTC
+http		Wednesday, 16-Nov-70 13:57:33 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1970-11-16T13:57:33.000Z
+http		Sun, 24 Aug 2000 05:44:40 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2000-08-24T05:44:40.000Z
+http		Sunday, 28-Feb-16 22:60:40 GMT		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+http		Wed Mar  4 06:04:54 2000		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2000-03-04T06:04:54.000Z
+http		Thu Jul 16 11:31:23 1970		OK	16975883000	0	UTC
+http		Mo,n 10 JanT 2000 02:42:58 GMT		ERR	unparsable	the input "Mo,n 10 JanT 2000 02:42:58 GMT" can't be parsed as HTTP
+http		GSunday, 24-Jul-94 01:3731 GMT		ERR	unparsable	the input "GSunday, 24-Jul-94 01:3731 GMT" can't be parsed as HTTP
+http		Mon, 16 Oct 1994 07:45:09 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 1994-10-16T07:45:09.000Z
+http		Fri Nov  5 17:n10:52 G2038		ERR	unparsable	the input "Fri Nov  5 17:n10:52 G2038" can't be parsed as HTTP
+http		Sunday, 13-Feb-94 17:28:07 GMT		OK	761160487000	0	UTC
+http		Tue Jul03 24:0716 1970		ERR	unparsable	the input "Tue Jul03 24:0716 1970" can't be parsed as HTTP
+http		Wednesday, 27-Dec-00 21:59:49 GMT		OK	977954389000	0	UTC
+http		Sat Aug 13 04:41:48 1994		OK	776752908000	0	UTC
+http		Tuesday, 25-May-38 07:58:51 GMT		OK	2158387131000	0	UTC
+http		Wed, 10 Feb 2016 17:30:09 GMT		OK	1455125409000	0	UTC
+http		Wed Nov 16 08:24:10 2016		OK	1479284650000	0	UTC
+http		Wednesday, 26-Apr-00 10:02:50 GMT		OK	956743370000	0	UTC
+http		Tue, 06 Sep 2016 20:05:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Thu Dec 15 13:19:59 1994		OK	787497599000	0	UTC
+http		Sat, 09 Oct 2038 22:52:35 GMT		OK	2170277555000	0	UTC
+http		Wednesday, 21-Sep-16 07:51:29 GMT		OK	1474444289000	0	UTC
+http		Tue, 06 Apr 203+ 092:52:58 GMT		ERR	unparsable	the input "Tue, 06 Apr 203+ 092:52:58 GMT" can't be parsed as HTTP
+http		Tue Jun 13 07:29:47 2000		OK	960881387000	0	UTC
+http		Fri, 27 Mar 1970 22:05:57 GMT		OK	7423557000	0	UTC
+http		Wed, 06 May 1970 18:29:21 GMT		OK	10866561000	0	UTC
+http		Thu Jul 28 24:35:19 1994		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Wed Nov 23 05:36:11 1994		OK	785568971000	0	UTC
+http		Sat, 21 Feb 1970 20:25:26 GMT		OK	4479926000	0	UTC
+http		Tuesday, 19-Sep-00 14:25:37 GMT		OK	969373537000	0	UTC
+http		Sunday, 07-Nov-38 16:10:13 GMT		OK	2172759013000	0	UTC
+http		Tue Apr 19 08:10:28 2016		OK	1461053428000	0	UTC
+http		Tue, 10 Mar 1970 10:3U5:28 GMT		ERR	unparsable	the input "Tue, 10 Mar 1970 10:3U5:28 GMT" can't be parsed as HTTP
+http		Sat Jun 12 21:03:26 2038		OK	2159989406000	0	UTC
+http		Tue Sep 27 14:48:23 2016		OK	1474987703000	0	UTC
+http		Sunday, 11-Jul6-38 09:31:25 GMT		ERR	unparsable	the input "Sunday, 11-Jul6-38 09:31:25 GMT" can't be parsed as HTTP
+http		Fri, 22 Sep 2000 02:28:47 GMT		OK	969589727000	0	UTC
+http		Mon, 10 Aug 1970 11:05:38 GMT		OK	19134338000	0	UTC
+http		Tue Jan  6 20:43:42 1970		OK	506622000	0	UTC
+http		Wednesday, 16-Dec-70 16:37:25 GMT		OK	30213445000	0	UTC
+http		Thursday, 16-Jun-94 15:07:23 GMT		OK	771779243000	0	UTC
+http		Sun Jan  2 07:14:42 1994		OK	757494882000	0	UTC
+http		Sat, 24 Sep 2016 11:27:25 GMT		OK	1474716445000	0	UTC
+http		Sat Jan  4 17:22:52 2000		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2000-01-04T17:22:52.000Z
+http		Sun, 02 Jan 1994 20:36:58 GMT		OK	757543018000	0	UTC
+http		Wed, 01 Jul 1970 01:05:30 GMT		OK	15642330000	0	UTC
+http		Thu, 05 Nov 1970 07:05:34 GM-		ERR	unparsable	the input "Thu, 05 Nov 1970 07:05:34 GM-" can't be parsed as HTTP
+http		Tuesday, 26-Apr-94 13:30:o24 GMT		ERR	unparsable	the input "Tuesday, 26-Apr-94 13:30:o24 GMT" can't be parsed as HTTP
+http		Sun Jan 17 00:34:12 2038		OK	2147301252000	0	UTC
+http		Wed, 24 Aug 2016 18:17:13 GMT		OK	1472062633000	0	UTC
+http		Monday, 25-May-70 20:19:53 GMT		OK	12514793000	0	UTC
+http		Sunday, 28-Aug-94 04:49:39 GMT		OK	778049379000	0	UTC
+http		Wed, 25 Aug 2038 20:46:18 GMT		OK	2166381978000	0	UTC
+http		Wednesday, 17-Jun-70 13:32:52 GMT		OK	14477572000	0	UTC
+http		Mon Oct 02 22:28:16 2000		OK	970525696000	0	UTC
+http		Saturday, 05-Mar-16 24:13:32 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Wednesday, 17-Nov-38 14:53:05 GMT		OK	2173618385000	0	UTC
+http		Fri Sep 10 17:10:13 2038		OK	2167751413000	0	UTC
+http		Tue Aug 15 07:38:56 2000		OK	966325136000	0	UTC
+http		Wed, 27 Apr 2016 00:17:56 GMT		OK	1461716276000	0	UTC
+http		Fri, 28 Feb 2016 02:32:44 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2016-02-28T02:32:44.000Z
+http		Sunday, 13-Nov-16 07:33:50 GMT		OK	1479022430000	0	UTC
+http		Mon, 10 Jan 200 04:58:23 GMT		ERR	unparsable	the input "Mon, 10 Jan 200 04:58:23 GMT" can't be parsed as HTTP
+http		Saturday, 07-Aug-38 23:24:09 GMT		OK	2164836249000	0	UTC
+http		Monday, 26-Dec-16 19:10:02 GMT		OK	1482779402000	0	UTC
+http		Sunday, 06-Feb-94 14:12:15 \tGMT		ERR	unparsable	the input "Sunday, 06-Feb-94 14:12:15 \tGMT" can't be parsed as HTTP
+http		Tue, 18 Apr 2000 14:45:55 GMT		OK	956069155000	0	UTC
+http		Tue, 14 Jun 2016 08:44:13 GMT		OK	1465893853000	0	UTC
+http		Tuesday, 12-Apr-94 23:33:37 GMT		OK	766193617000	0	UTC
+http		Thu, 14 Jan 2038 16:57:58 GMT		OK	2147101078000	0	UTC
+http		Fri Oct 15 22:13:48 2038		OK	2170793628000	0	UTC
+http		Sat Aug 13 00:17:34 1994		OK	776737054000	0	UTC
+http		Thu Dec 19 24:46:24 2038		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Sun, 28 Mar 2038 20:27:34 GMT		OK	2153420854000	0	UTC
+http		Wednesday, 28-Dec-16 01:09:45 GMT		OK	1482887385000	0	UTC
+http		Fri ov 13 07:20:57 1970		ERR	unparsable	the input "Fri ov 13 07:20:57 1970" can't be parsed as HTTP
+http		Tue, 12 Jul 2016:01:43:39 GMT		ERR	unparsable	the input "Tue, 12 Jul 2016:01:43:39 GMT" can't be parsed as HTTP
+http		Sat, 21 Mar\t 1970 17:03:17 GM)		ERR	unparsable	the input "Sat, 21 Mar\t 1970 17:03:17 GM)" can't be parsed as HTTP
+http		Thursday, 11-May-00 01:3:06 GM		ERR	unparsable	the input "Thursday, 11-May-00 01:3:06 GM" can't be parsed as HTTP
+http		Sat, 16 Sep 2000 15:11:21 GMT		OK	969117081000	0	UTC
+http		Sat, 01 Jan 1970 22:57:47 GMT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 1970-01-01T22:57:47.000Z
+http		Tue, 08 Nov 2016 02:47:46 GMT		OK	1478573266000	0	UTC
+http		Su9,0 3 May 1970 11:47:27 GMT		ERR	unparsable	the input "Su9,0 3 May 1970 11:47:27 GMT" can't be parsed as HTTP
+http		Waed Jan 20 1:138:16 2038		ERR	unparsable	the input "Waed Jan 20 1:138:16 2038" can't be parsed as HTTP
+http		Sat, 14A ug)2038 01:11:10 GMT		ERR	unparsable	the input "Sat, 14A ug)2038 01:11:10 GMT" can't be parsed as HTTP
+http		Fri, 27 Dec 1994 19:27:40 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1994-12-27T19:27:40.000Z
+http		Thu, 09 Jul 1970 20:55:39 GMT		OK	16404939000	0	UTC
+http		Tuesday, 18-Aug-70 14:57:42 GMT		OK	19839462000	0	UTC
+http		Sunday, 02-Mar-38 15:38:45 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2038-03-02T15:38:45.000Z
+http		Monday, 23-Aug-38 02:00:03 GMT		OK	2166141603000	0	UTC
+http		Friday, 15-Jan-16 18:15:54 GMT		OK	1452881754000	0	UTC
+http		Tue, 15 Jun 2038 05:01:09 MGT		ERR	unparsable	the input "Tue, 15 Jun 2038 05:01:09 MGT" can't be parsed as HTTP
+http		Thu, 25 Jul 2038 13:20:02 GMT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2038-07-25T13:20:02.000Z
+http		Sat Aug 14 13:52:54 2038		OK	2165406774000	0	UTC
+http		Mon Oct 24 15:27:04 1994		OK	783012424000	0	UTC
+http		Wed4 Apr  8 04:21:191994		ERR	unparsable	the input "Wed4 Apr  8 04:21:191994" can't be parsed as HTTP
+http		Fri May 13 01:56:21 1994		OK	768794181000	0	UTC
+http		Saurday, 18-Apr-70 21:18:24 GMT		ERR	unparsable	the input "Saurday, 18-Apr-70 21:18:24 GMT" can't be parsed as HTTP
+http		Sun, 07 Jul 1970 11:15:12 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1970-07-07T11:15:12.000Z
+http		WeU, 21 Dec 1994 10:08:56 GMT		ERR	unparsable	the input "WeU, 21 Dec 1994 10:08:56 GMT" can't be parsed as HTTP
+http		Sun, 01 Aug 1970 07:54:33 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1970-08-01T07:54:33.000Z
+http		Friday, (4-Dec-700 4:27:06 GMT		ERR	unparsable	the input "Friday, (4-Dec-700 4:27:06 GMT" can't be parsed as HTTP
+http		Tuesday, 04-Jul-00 10:05:24 GMT		OK	962705124000	0	UTC
+http		Wednesday, 10-Nov-38 19:01:48 GMT		OK	2173028508000	0	UTC
+http		Tuesday, 11-May-38 16:47:40 GMT		OK	2157209260000	0	UTC
+http		Friday, 02-ep-94(17:30:01 GMT		ERR	unparsable	the input "Friday, 02-ep-94(17:30:01 GMT" can't be parsed as HTTP
+http		Tue, 13 Dec 1994 05:51:47 GMT		OK	787297907000	0	UTC
+http		Wed, 05 Apr 200 12:70:25 GMT		ERR	unparsable	the input "Wed, 05 Apr 200 12:70:25 GMT" can't be parsed as HTTP
+http		Mon, 12 eSp 1994 06 50:28 GMT		ERR	unparsable	the input "Mon, 12 eSp 1994 06 50:28 GMT" can't be parsed as HTTP
+http		Thu Nov 17 03:29:12 1970		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1970-11-17T03:29:12.000Z
+http		Tue an  5 2J:42:14 2038		ERR	unparsable	the input "Tue an  5 2J:42:14 2038" can't be parsed as HTTP
+http		Thu,+09 Jun 1994 20:44:34 GMT		ERR	unparsable	the input "Thu,+09 Jun 1994 20:44:34 GMT" can't be parsed as HTTP
+http		Wed Jan 61a2 12:32:35 2000		ERR	unparsable	the input "Wed Jan 61a2 12:32:35 2000" can't be parsed as HTTP
+http		Saturday, 06-Jun-00 03:34:31 GMT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2000-06-06T03:34:31.000Z
+http		Sat, 27 Mar 2038 02:38:46 GMT		OK	2153270326000	0	UTC
+http		Thu, 10 Dec 1970 20:53:00 GMT		OK	29710380000	0	UTC
+http		Thursday, 06-Apr-00 05:05:14 GMT		OK	954997514000	0	UTC
+http		Tue May 10 12:29:12 2016		OK	1462883352000	0	UTC
+http		Sun Mar 28 06:05:48 2038		OK	2153369148000	0	UTC
+http		Wed, 03 Feb 2016 24:48:19 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Tue, 04O ct 1o94 06:03:58 GMT		ERR	unparsable	the input "Tue, 04O ct 1o94 06:03:58 GMT" can't be parsed as HTTP
+http		Wed May 25 18:19:59 1994		OK	769889999000	0	UTC
+http		Sunday, 14-Jun-70 14:53:22 GMT		OK	14223202000	0	UTC
+http		Friday, 02-Oct-70 14:57:37 GMT		OK	23727457000	0	UTC
+http		Tuesday, 08-Dec-38 03:53:59 GMT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2038-12-08T03:53:59.000Z
+http		Wednesday, 08-Sep-38 09:45:44 GMT		OK	2167551944000	0	UTC
+http		Sun 25 Apr 203809:50:51 GMT		ERR	unparsable	the input "Sun 25 Apr 203809:50:51 GMT" can't be parsed as HTTP
+http		Mon Jun 12 19:58:43 2000		OK	960839923000	0	UTC
+http		Wednesday, 23-Feb-00 22:19:21 GMT		OK	951344361000	0	UTC
+http		We, 10 Feb 2038 19:06:15 GMT		ERR	unparsable	the input "We, 10 Feb 2038 19:06:15 GMT" can't be parsed as HTTP
+http		Sun Mar 241 5:13:47 2000		ERR	unparsable	the input "Sun Mar 241 5:13:47 2000" can't be parsed as HTTP
+http		Fri Nov 06 16:60:52 1970		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+http		Sun Jul (05 05:06:29 1970		ERR	unparsable	the input "Sun Jul (05 05:06:29 1970" can't be parsed as HTTP
+http		Wednesday, T2-Nov-16 05:40:03 GMT		ERR	unparsable	the input "Wednesday, T2-Nov-16 05:40:03 GMT" can't be parsed as HTTP
+http		Wed, 18 May 1994 23:10:29 GMT		OK	769302629000	0	UTC
+http		Sat Dec 03 19:43:09 2016		OK	1480794189000	0	UTC
+http		Tue Oct 25 15:05:30 1994		OK	783097530000	0	UTC
+http		Saturday, 09-Jan-16 05:06:20 GMT		OK	1452315980000	0	UTC
+http		Saturday, 27-Aug-16 24:52:27 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Sat, 08 Jul 2016 21:06:08 GMT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2016-07-08T21:06:08.000Z
+http		Fri Nov 18 24:29:14 1994		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Wed Nov 11 22:10:11 1970		OK	27209411000	0	UTC
+http		Sat Sep 24 19:08:22 2016		OK	1474744102000	0	UTC
+http		Thursday, 27-Oct-16 10:51:49 GMT		OK	1477565509000	0	UTC
+http		Sun JTn 27T02:05:54 1994		ERR	unparsable	the input "Sun JTn 27T02:05:54 1994" can't be parsed as HTTP
+http		Fri, 04 Sep 1970 11:59:34 GMT		OK	21297574000	0	UTC
+http		Tue Feb  9 18:09:14 2038		OK	2149351754000	0	UTC
+http		Sunday, 25-Oct-70 14:06:52 GMT		OK	25711612000	0	UTC
+http		Fri Nov 18 02:43:9 1914		ERR	unparsable	the input "Fri Nov 18 02:43:9 1914" can't be parsed as HTTP
+http		Monday, 28-May-70 23:16:15 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 1970-05-28T23:16:15.000Z
+http		Tue, 11 Jan 1994 23:47:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Mon Jan 03 07:56:18 1994		OK	757583778000	0	UTC
+http		Wednesday, 13-Apr-16 06:24:23 GMT		OK	1460528663000	0	UTC
+http		Sunday, 04-Sep-16 23:26:18 GMT		OK	1473031578000	0	UTC
+http		Mon, 25 Apr 2016 09:34:49 GMT		OK	1461576889000	0	UTC
+http		Wed Oct 13 10:05:30 2038		OK	2170577130000	0	UTC
+http		Mon, 23 Aug 2038 17:06:17 GMT		OK	2166195977000	0	UTC
+http		Wed Oct 20 03:00:15 2016		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2016-10-20T03:00:15.000Z
+http		Saturday, 16-Jul-38 17:22:08 GMT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2038-07-16T17:22:08.000Z
+http		Friday, 05-Mar-38 23:29:39 GMT		OK	2151444579000	0	UTC
+http		Saturday, 04-Dec-38 0:803:02 GMT		ERR	unparsable	the input "Saturday, 04-Dec-38 0:803:02 GMT" can't be parsed as HTTP
+http		Sunday, 25-Se-p94 14:58:12 GMT		ERR	unparsable	the input "Sunday, 25-Se-p94 14:58:12 GMT" can't be parsed as HTTP
+http		Monday, 26-Jun-00 18:37:0 GMT		ERR	unparsable	the input "Monday, 26-Jun-00 18:37:0 GMT" can't be parsed as HTTP
+http		2ue, 15 Jun 2038 12:20:48 GMT		ERR	unparsable	the input "2ue, 15 Jun 2038 12:20:48 GMT" can't be parsed as HTTP
+http		Sat Apr 16T12:40:17 2000		ERR	unparsable	the input "Sat Apr 16T12:40:17 2000" can't be parsed as HTTP
+http		Sun Sep  4 22:43:17 194		ERR	unparsable	the input "Sun Sep  4 22:43:17 194" can't be parsed as HTTP
+http		Sun, 12 Dec12038 08:59:05 GMT		ERR	unparsable	the input "Sun, 12 Dec12038 08:59:05 GMT" can't be parsed as HTTP
+http		Monday, 23-Jul-94 17:13:10 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 1994-07-23T17:13:10.000Z
+http		Wed, 14 Dec 2016 04:29:33 GMT		OK	1481689773000	0	UTC
+http		Wed,16 Nov 20n6 03:53:57 GMT		ERR	unparsable	the input "Wed,16 Nov 20n6 03:53:57 GMT" can't be parsed as HTTP
+http		Wed Jun  2 03:59:13 2038		OK	2159063953000	0	UTC
+http		Sat, 28 Oct 2000 03:25:43 GMT		OK	972703543000	0	UTC
+http		Thu, 23 Mar 2000 21:50:22 GMT		OK	953848222000	0	UTC
+http		Thu Apr  2 07:18:56 1970		OK	7888736000	0	UTC
+http		Saturday, 15-Feb-94 21:08:16 GMT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 1994-02-15T21:08:16.000Z
+http		Thursday, 25-Jun-70 24:50:11 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Mon Jul 20 08:48:077 1970		ERR	unparsable	the input "Mon Jul 20 08:48:077 1970" can't be parsed as HTTP
+http		Friday, 03-Dec-38 04:01:15 GMT		OK	2174961675000	0	UTC
+http		Mon Mar  9 07:29:05 197\t		ERR	unparsable	the input "Mon Mar  9 07:29:05 197\t" can't be parsed as HTTP
+http		Monday, 20-Apr-70 15:40:20 GMT		OK	9474020000	0	UTC
+http		Fri Jun  9 10:58:50 2000		OK	960548330000	0	UTC
+http		Sat 02 Jul 1994 09:21:31 GMT		ERR	unparsable	the input "Sat 02 Jul 1994 09:21:31 GMT" can't be parsed as HTTP
+http		Friday, 06-Mar-70 19:59:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Thu Jun 23 21:60:28 1994		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+http		Sat Feb 05 12:16:29 1994		OK	760450589000	0	UTC
+http		Tue, 19 Apr 1994 22:46:a0 GMT		ERR	unparsable	the input "Tue, 19 Apr 1994 22:46:a0 GMT" can't be parsed as HTTP
+http		Sunday, 06-Nov-16 07:08:18 GMT		OK	1478416098000	0	UTC
+http		Fri Jan 08 09:42:03 2038		OK	2146556523000	0	UTC
+http		Mon, 22 Jan 2016 16:24:54 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 2016-01-22T16:24:54.000Z
+http		Tue Jan 06 07:39:40 1970		OK	459580000	0	UTC
+http		Tue, 25 Apr 2000 08:17:13 GMT		OK	956650633000	0	UTC
+http		Thu Apr 14 16:33:12 1994		OK	766341192000	0	UTC
+http		Tue, 22 Jun 2038 03:53:44 GMT		OK	2160791624000	0	UTC
+http		Fri Sep 16 04:28:31 1994		OK	779689711000	0	UTC
+http		Fri, 11 Feb 2000 09:41:11 GMT		OK	950262071000	0	UTC
+http		Thursday, 18-Mar-38 21:03:39 GMT		OK	2152559019000	0	UTC
+http		Thu Jun 09J01:30:13 194		ERR	unparsable	the input "Thu Jun 09J01:30:13 194" can't be parsed as HTTP
+http		Saturday, 13-Feb-00 20:14:37 GMT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2000-02-13T20:14:37.000Z
+http		Fri Oct 21 01:39:38 2016		OK	1477013978000	0	UTC
+http		Fri Jan 28 21:0-:24 2000		ERR	unparsable	the input "Fri Jan 28 21:0-:24 2000" can't be parsed as HTTP
+http		Thursday, 19-May-94 01:00:11 GMT		OK	769309211000	0	UTC
+http		Fri, 04 Feb 1994 13:25:12 GMT		OK	760368312000	0	UTC
+http		Fri, 09 Jun 2000 14:34:09 GMT		OK	960561249000	0	UTC
+http		Sat, 16 Oct 2038 02:58:45 GMT		OK	2170810725000	0	UTC
+http		Thu Nov 04 7:28:53 2038		ERR	unparsable	the input "Thu Nov 04 7:28:53 2038" can't be parsed as HTTP
+http		Saturday, 03-Dec-16 16:46:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Mon, 16 Aug 2038 09:32:00 GMT		OK	2165563920000	0	UTC
+http		Thu Sep 21 06:52:06 2000		OK	969519126000	0	UTC
+http		Monday, 27-Jun-94 04:02:59 GMT		OK	772689779000	0	UTC
+http		Sunday, 04-Jul-38 13:13:25 GMT		OK	2161862005000	0	UTC
+http		Saturday, 2ZApr-38 02:42:49 GMT		ERR	unparsable	the input "Saturday, 2ZApr-38 02:42:49 GMT" can't be parsed as HTTP
+http		Mon, 19 Jul 2000 02:20:28 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 2000-07-19T02:20:28.000Z
+http		Sun, 11 Jan 1970 15:00:08 GMT		OK	918008000	0	UTC
+http		Sat, 14M ay 2016 20:+03:28 GMT		ERR	unparsable	the input "Sat, 14M ay 2016 20:+03:28 GMT" can't be parsed as HTTP
+http		Sunday, 20-Aug-00 15:38:10 GMT		OK	966785890000	0	UTC
+http		Tue, 18 Aug 1970 17:19:33 GMT		OK	19847973000	0	UTC
+http		Friday, 07-Oct-16 14:13:49 GMT		OK	1475849629000	0	UTC
+http		Sat Jun 18 01:14:46 1994		OK	771902086000	0	UTC
+http		Sun Dec 13 03:11:42 1970		OK	29905902000	0	UTC
+http		Thu, 25 Sp 2000 15:32::10 GMT		ERR	unparsable	the input "Thu, 25 Sp 2000 15:32::10 GMT" can't be parsed as HTTP
+http		Saturday, 10a-Dec-16 15:20:17 GMT		ERR	unparsable	the input "Saturday, 10a-Dec-16 15:20:17 GMT" can't be parsed as HTTP
+http		Sat Dec 24 15:30:08 2016		OK	1482593408000	0	UTC
+http		Wednesday, 09-Nov-16 17:26:56 GMT		OK	1478712416000	0	UTC
+http		Sat Mar 12 20:60:471994		ERR	unparsable	the input "Sat Mar 12 20:60:471994" can't be parsed as HTTP
+http		Tuesday, 23-Nov-38 17:31:38 GMT		OK	2174146298000	0	UTC
+http		Sat, 26 Sep 1970 09:58:13 GMT		OK	23191093000	0	UTC
+http		Sa, 28 eFb 1970 13:45:27 GMT		ERR	unparsable	the input "Sa, 28 eFb 1970 13:45:27 GMT" can't be parsed as HTTP
+http		Friday, 16-Mar-70 08:24:31 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1970-03-16T08:24:31.000Z
+http		Sat Nvo  7 08:20:16 1970		ERR	unparsable	the input "Sat Nvo  7 08:20:16 1970" can't be parsed as HTTP
+http		Monday, 03-Apr-00 14:04:45 GMT		OK	954770685000	0	UTC
+http		Sat Feb 27 07:17:52 2016		OK	1456557472000	0	UTC
+http		Tue, 21 Mar 2000 24:54:14 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Tue Mar 24 19:45:12 1970		OK	7155912000	0	UTC
+http		Sat Jan 17 10:23:22 1970		OK	1419802000	0	UTC
+http		Wed, 11 Aug 2038 22:57:35 GMT		OK	2165180255000	0	UTC
+http		Sunday, 16-Aug-70 06:43:36 GMT		OK	19637016000	0	UTC
+http		Fri Dec 10 03:55:50 1970		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1970-12-10T03:55:50.000Z
+http		Wednesday, 27-Apr-16 05:32:38 GMT		OK	1461735158000	0	UTC
+http		Tuesday, 04-Jul-00 17:11:44 GMT		OK	962730704000	0	UTC
+http		Tue, 25 Oct 2016 11:11:23 GMT		OK	1477393883000	0	UTC
+http		Mon Dec 11 24:00:30 2000		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Wed, 02 May 1994 15:41:53 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1994-05-02T15:41:53.000Z
+http		Mon, 15 Feb 2016 22:47:23 GMT		OK	1455576443000	0	UTC
+http		Sunday, 25-Jul-38 20:47:12 GMT		OK	2163703632000	0	UTC
+http		Friday, 20-MaU-16 13:01:44 GZMT		ERR	unparsable	the input "Friday, 20-MaU-16 13:01:44 GZMT" can't be parsed as HTTP
+http		Saturday, 26-Nov-94 16:14:16 GMT		OK	785866456000	0	UTC
+http		Tue, 25 Feb 1994 14:50:58 GMT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 1994-02-25T14:50:58.000Z
+http		Sat Nov  4 00:43:40 2016		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2016-11-04T00:43:40.000Z
+http		Wed Oct  6 05:52:57 2038		OK	2169957177000	0	UTC
+http		Sun, 19 Dec 2038 20:53:58 GMT		OK	2176404838000	0	UTC
+http		Wednesday, 04-Feb-70 20:35:51 GMT		OK	3011751000	0	UTC
+http		Wd Dec  8 01:57:\t19 2038		ERR	unparsable	the input "Wd Dec  8 01:57:\t19 2038" can't be parsed as HTTP
+http		Wednesday, 06-Oct-38 13:04:36 GMT		OK	2169983076000	0	UTC
+http		Fri Apr 21 08:08:48 2000		OK	956304528000	0	UTC
+http		Fri, 04 Jun 2038 08:35:26 GMT		OK	2159253326000	0	UTC
+http		Mon, 05 Apr 2038 21:23:00 GMT		OK	2154115380000	0	UTC
+http		Saturday, 21-May-94 19:38:23 GMT		OK	769549103000	0	UTC
+http		Thu, 16 Dec 2038 03:38:30 GMT		OK	2176083510000	0	UTC
+http		Sat Oct 15 00:43:57 2016		OK	1476492237000	0	UTC
+http		Thursday, 02-Jul-16 13:38:30 GMT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2016-07-02T13:38:30.000Z
+http		Saturday, 25-Sep-38 02:58:33 GMT		OK	2168996313000	0	UTC
+http		Tue, 26 Apr 1994 22:13:57 GMT		OK	767398437000	0	UTC
+http		Tue, 12 Apr 1994 00:47:31 GMT		OK	766111651000	0	UTC
+http		Sun Jun 1 23:46:31 2000		ERR	unparsable	the input "Sun Jun 1 23:46:31 2000" can't be parsed as HTTP
+http		Jun, a20 Mar 2016 06:39:26 GMT		ERR	unparsable	the input "Jun, a20 Mar 2016 06:39:26 GMT" can't be parsed as HTTP
+http		Sunday, 17-Sep-00 17:15:18 GMT		OK	969210918000	0	UTC
+http		Sat Sep 10 \t02:5:210 1994		ERR	unparsable	the input "Sat Sep 10 \t02:5:210 1994" can't be parsed as HTTP
+http		Sat, 01 Oct 1994 07:52:59 GMT		OK	780997979000	0	UTC
+http		SundayT, 02-Oct-94 04:32:14 GM2		ERR	unparsable	the input "SundayT, 02-Oct-94 04:32:14 GM2" can't be parsed as HTTP
+http		MWed Mar 18 07:42:37 1970		ERR	unparsable	the input "MWed Mar 18 07:42:37 1970" can't be parsed as HTTP
+http		Fri, 13 Aug 2038 13:15:59 GMT		OK	2165318159000	0	UTC
+http		Wed May) 18 09:37:57 2016		ERR	unparsable	the input "Wed May) 18 09:37:57 2016" can't be parsed as HTTP
+http		Wed, 12 Oct 2016 16:28:08 GMT		OK	1476289688000	0	UTC
+http		Wed, 25 May 2016 12:58:46 GMT		OK	1464181126000	0	UTC
+http		Sun Apr 19 00:21:31 2016		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2016-04-19T00:21:31.000Z
+http		Sun May 01 04:60:56 2016		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+http		Thu Feb 18 24:23:42 2038		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Thu, 10 Sep 1970 09:17:2 9G2MT		ERR	unparsable	the input "Thu, 10 Sep 1970 09:17:2 9G2MT" can't be parsed as HTTP
+http		Thursday, 28-Sep-00 15:48:11 GMT		OK	970156091000	0	UTC
+http		Sat Apr 17 07:18:46 2038		OK	2155101526000	0	UTC
+http		Wdenesday, 21-Sep-84 23:05:15 GMT		ERR	unparsable	the input "Wdenesday, 21-Sep-84 23:05:15 GMT" can't be parsed as HTTP
+http		Wed, 11 Oct 2000 17:12:26 GMT		OK	971284346000	0	UTC
+http		Thu, 02 Jun 2016 24:16:03 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Thursday, 22-Dec-16 16:51:44 GMT		OK	1482425504000	0	UTC
+http		MUn, 03 Oct31994 15:36:24 GMT		ERR	unparsable	the input "MUn, 03 Oct31994 15:36:24 GMT" can't be parsed as HTTP
+http		ThuA pr  7 14:29:10 2016		ERR	unparsable	the input "ThuA pr  7 14:29:10 2016" can't be parsed as HTTP
+http		Mon Feb  7 01:44:28 2000		OK	949887868000	0	UTC
+http		Thu, 15 Dec 1994 16:10:48 GMT		OK	787507848000	0	UTC
+http		Thu, 08 Jul 2038 07:00:27 GMT		OK	2162185227000	0	UTC
+http		Thursday, 22-Jul-38 01:43:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Sunday, 20-Feb-94 19:16:20 GMT		OK	761771780000	0	UTC
+http		Thursday, 06-Sep-94 02:00:37 GMT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1994-09-06T02:00:37.000Z
+http		Mon Jan 17 6:335:5 1994		ERR	unparsable	the input "Mon Jan 17 6:335:5 1994" can't be parsed as HTTP
+http		Sat Dec 04 22:10:54 2038		OK	2175113454000	0	UTC
+http		Sunday, 22-May-94 12:42:00 GMT		OK	769610520000	0	UTC
+http		Saturday, 20-May-00 16:54:35 GMT		OK	958841675000	0	UTC
+http		Fri May  8 03:57:44 1970		OK	10987064000	0	UTC
+http		Sun Feb 13 23:08:51 2000		OK	950483331000	0	UTC
+http		Sat Dec 25 09:41:47 2038		OK	2176882907000	0	UTC
+http		Sun, 21 Oct 1949 15:45:56 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1949-10-21T15:45:56.000Z
+http		Mon, 17 Jan2n00 07:39:09 GMT		ERR	unparsable	the input "Mon, 17 Jan2n00 07:39:09 GMT" can't be parsed as HTTP
+http		Sun, 28 Aug 1994 06:40:54 GMT		OK	778056054000	0	UTC
+http		Wed Jan 13 15:34):51 2038		ERR	unparsable	the input "Wed Jan 13 15:34):51 2038" can't be parsed as HTTP
+http		Mon, 09 May 1994 12:50:27 GMT		OK	768487827000	0	UTC
+http		Sat, 14 Aug 2038 11:23:11 GMT		OK	2165397791000	0	UTC
+http		W3ed, 09 Spe 1970 21:28:04 GMT		ERR	unparsable	the input "W3ed, 09 Spe 1970 21:28:04 GMT" can't be parsed as HTTP
+http		Monday, 18-Oct-38 24:39:03 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Wed, 26 Aug 1970 24:26:23 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Wed, n08 eDc 2038 09:32:06 GMT		ERR	unparsable	the input "Wed, n08 eDc 2038 09:32:06 GMT" can't be parsed as HTTP
+http		Wednesday, 12-Jan-00 11:18:20 GMT		OK	947675900000	0	UTC
+http		Wed, 28 Sep 2016 16:58:25 GMT		OK	1475081905000	0	UTC
+http		Sat, 24 Apr 2038 12:15:59 GMT		OK	2155724159000	0	UTC
+http		Tuesday, 02-Aug-16 09:24:35 GMT		OK	1470129875000	0	UTC
+http		Monday, 07-Mar-16 02:20:33 GMT		OK	1457317233000	0	UTC
+http		Monday,15-Feb-16 19:06:45 GMT		ERR	unparsable	the input "Monday,15-Feb-16 19:06:45 GMT" can't be parsed as HTTP
+http		Friday, 18-Aug-00 10:59:24 GMT		OK	966596364000	0	UTC
+http		Tuesday, 12-Jul-94 13:55:52 GMT		OK	774021352000	0	UTC
+http		Friday, 17-Sep-38 04:04:08 GMT		OK	2168309048000	0	UTC
+http		Sun, 25 Jan 1970 04:40:14 GMT		OK	2090414000	0	UTC
+http		Wednesday, 09-Sep-7 18:251:7 GMT		ERR	unparsable	the input "Wednesday, 09-Sep-7 18:251:7 GMT" can't be parsed as HTTP
+http		Friday, 13-Feb-70 09:13:55 GMT		OK	3748435000	0	UTC
+http		Thu, 10 Feb 2000 04:32:16 GMT		OK	950157136000	0	UTC
+http		Sat Dec  5 16:39:04 2016		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2016-12-05T16:39:04.000Z
+http		Wed, 02 Sep 1970 18:33:12 GMT		OK	21148392000	0	UTC
+http		Tue Apr 12 22:54:10 2016		OK	1460501650000	0	UTC
+http		Friday, 24-Apr-70 23:57:10 GMT		OK	9849430000	0	UTC
+http		Thursday, 12-Aug-38 15:03:51 GMT		OK	2165238231000	0	UTC
+http		Thu Oct 15 15:24:16 1970		OK	24852256000	0	UTC
+http		Tu6 Mar  8 06:08:49 1949		ERR	unparsable	the input "Tu6 Mar  8 06:08:49 1949" can't be parsed as HTTP
+http		Te Nov 21 00:53:34 2000		ERR	unparsable	the input "Te Nov 21 00:53:34 2000" can't be parsed as HTTP
+http		Sat, 15 Apr 2000 11:32:24 GMT		OK	955798344000	0	UTC
+http		Mon May  2 02:19:05 1994		OK	767845145000	0	UTC
+http		Tue, 14 Jun 2016 06:03:07 GMT		OK	1465884187000	0	UTC
+http		Thu Aug 25 22:22:13 2016		OK	1472163733000	0	UTC
+http		Fri Feb 19 11:02:29 2038		OK	2150190149000	0	UTC
+http		Sat, 13 Feb 2038 10:38:59 GMT		OK	2149670339000	0	UTC
+http		Sun, 12 Apr 1970 14:46:56 GMT		OK	8779616000	0	UTC
+http		Thu, 19 Mar 2000 13:44:27 GMT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2000-03-19T13:44:27.000Z
+http		Sun, 06 Sep 170 20:48:34 GMT		ERR	unparsable	the input "Sun, 06 Sep 170 20:48:34 GMT" can't be parsed as HTTP
+http		Wednesday, 06-Feb-70 21:09:07 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1970-02-06T21:09:07.000Z
+http		Tuesday, 20-Dec-38 00:37:47 GMT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2038-12-20T00:37:47.000Z
+http		Thu Jul  9 01:44:03 1970		OK	16335843000	0	UTC
+http		Tuesday, 16-Mar-38 22:54:36 GMT		OK	2152392876000	0	UTC
+http		Fri Nov 28 06:58:44 2000		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2000-11-28T06:58:44.000Z
+http		Tue Sep 27 21:44:37 2016		OK	1475012677000	0	UTC
+http		Sun Aug 16 13:21:03 1970		OK	19660863000	0	UTC
+http		Saturday, 25-Nov-00 13:29:13 GMT		OK	975158953000	0	UTC
+http		Sun, 17 Jan 2016 05:29:47 GMT		OK	1453008587000	0	UTC
+http		Sunday, 24-Apr-94 10:50:46 GMT		OK	767184646000	0	UTC
+http		Saturday, 04-Dec-38 17:52:59 GMT		OK	2175097979000	0	UTC
+http		Tuesday, 14-Dec-38 24:08:06 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Mon Feb 05 24:15:09 1970		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		GWed Aug 25 18:18:4 22038		ERR	unparsable	the input "GWed Aug 25 18:18:4 22038" can't be parsed as HTTP
+http		Sat, 15 Jan 1994 05:93:15 G4MT		ERR	unparsable	the input "Sat, 15 Jan 1994 05:93:15 G4MT" can't be parsed as HTTP
+http		Saturday, 12-Aug-00 07:21:853M GMT		ERR	unparsable	the input "Saturday, 12-Aug-00 07:21:853M GMT" can't be parsed as HTTP
+http		Sun, 21 Feb 2038 05:57:24 GMT		OK	2150344644000	0	UTC
+http		Mon Apr 06 152:13 1970		ERR	unparsable	the input "Mon Apr 06 152:13 1970" can't be parsed as HTTP
+http		Sunady, 15-May-16 00:04:21 GMT		ERR	unparsable	the input "Sunady, 15-May-16 00:04:21 GMT" can't be parsed as HTTP
+http		Saturday, 16-Jul-16 00:29:19 GMT		OK	1468628959000	0	UTC
+http		Sun, 08 Mara1970 17:25:09 GMT		ERR	unparsable	the input "Sun, 08 Mara1970 17:25:09 GMT" can't be parsed as HTTP
+http		Mon, 13 Jun 2016 04:30:02 GMT		OK	1465792202000	0	UTC
+http		Thursday, 04-May-70 06:20:09 GMT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1970-05-04T06:20:09.000Z
+http		Tue Dec 03 24:45:45 1970		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Saturday, 0-Jan-38 16::30:16 GMT		ERR	unparsable	the input "Saturday, 0-Jan-38 16::30:16 GMT" can't be parsed as HTTP
+http		Fri, 19 Aug 2016 01:14:45 GMT		OK	1471569285000	0	UTC
+http		Sun Jul 26 10:14:15 1970		OK	17835255000	0	UTC
+http		Wed, 21 Dec 1994 08:20:25 GMT		OK	787998025000	0	UTC
+http		Thu, 15 Jul 1994 24:35:55 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Sun Aug 09 10:06:56 1970		OK	19044416000	0	UTC
+http		Wed, 06 Jan 2038 02:44:57 GMT		OK	2146358697000	0	UTC
+http		Tue Mar  3 01:54:01 1970		OK	5277241000	0	UTC
+http		Wed Oct 26 22:42:24 1994		OK	783211344000	0	UTC
+http		Thursday, 22-Dec-16 03:U30:47 GM		ERR	unparsable	the input "Thursday, 22-Dec-16 03:U30:47 GM" can't be parsed as HTTP
+http		Mon, 23 -r 2000 16:48:03 GMT		ERR	unparsable	the input "Mon, 23 -r 2000 16:48:03 GMT" can't be parsed as HTTP
+http		Tuesday, 06-Jun-00 06:36:23 GMT		OK	960273383000	0	UTC
+http		Fri Feb  4 0251:41 2000		ERR	unparsable	the input "Fri Feb  4 0251:41 2000" can't be parsed as HTTP
+http		Sunday, 03-Apr-94 19:16:18 GMT		OK	765400578000	0	UTC
+http		Sun, 23 Aug 2000 09:34:40 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2000-08-23T09:34:40.000Z
+http		Sun, 19 Dec 2038 04:34:03 GMT		OK	2176346043000	0	UTC
+http		Tue Mar 16 20:52:20 2038		OK	2152385540000	0	UTC
+http		Thu, 03 Aug 2000 21:24:52 GMT		OK	965337892000	0	UTC
+http		Friday, 19-Feb-16 11:48:34 GMT		OK	1455882514000	0	UTC
+http		Tue Nvo 15 13:51:26 2n16		ERR	unparsable	the input "Tue Nvo 15 13:51:26 2n16" can't be parsed as HTTP
+http		Wed Jul  6 03:15:07 2016		OK	1467774907000	0	UTC
+http		Thu Jan 2006:54:412 1994		ERR	unparsable	the input "Thu Jan 2006:54:412 1994" can't be parsed as HTTP
+http		Thu, 09 Mar 2000 21:04:14 GMT		OK	952635854000	0	UTC
+http		Thu Mar  4 16:36:15 2038		OK	2151333375000	0	UTC
+http		Tuesday, 19-Apr-94 07:11:52 GMT		OK	766739512000	0	UTC
+http		Wed, 21 Jul 1970 12:56:55 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1970-07-21T12:56:55.000Z
+http		Fri, 01 Jul 1994 16:59:27 GMT		OK	773081967000	0	UTC
+http		Sun, 06 Sep 1970 21:09:58 GMT		OK	21503398000	0	UTC
+http		Sun, 21 Feb 2016 08:30:44 GMT		OK	1456043444000	0	UTC
+http		Sun, 13 Feb 1994 06:34:40 GMT		OK	761121280000	0	UTC
+http		Saturday, 12-:eb-94 19:41:28 GMT		ERR	unparsable	the input "Saturday, 12-:eb-94 19:41:28 GMT" can't be parsed as HTTP
+http		Mon, 17 Jan 1994 00:31:25 GMT		OK	758766685000	0	UTC
+http		Thursday, 21-Jul-94 09:09:31 GMT		OK	774781771000	0	UTC
+http		Tue, 10 Feb 1970 10:16:17 GMT		OK	3492977000	0	UTC
+http		Sat Feb  5 13:31:05 000		ERR	unparsable	the input "Sat Feb  5 13:31:05 000" can't be parsed as HTTP
+http		Sat, 06 Mar 2038 06:53M:25 GMT		ERR	unparsable	the input "Sat, 06 Mar 2038 06:53M:25 GMT" can't be parsed as HTTP
+http		Friday,3 13-Feb-70 05:56:07 GMT		ERR	unparsable	the input "Friday,3 13-Feb-70 05:56:07 GMT" can't be parsed as HTTP
+http		Tue, 23 Feb 2016 21:242:45 GMT		ERR	unparsable	the input "Tue, 23 Feb 2016 21:242:45 GMT" can't be parsed as HTTP
+http		Friday, 27-Feb-70 01:31:30 GMT		OK	4930290000	0	UTC
+http		Thu, 14 Jan 2038 09:23:55 GMT		OK	2147073835000	0	UTC
+http		Tuesday, 12-Oct-38 19:32:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Tue, 24 May 1994 22:15:45 GMT		OK	769817745000	0	UTC
+http		Mon, 28 Dec 1970 06:19:55 GMT		OK	31213195000	0	UTC
+http		Mon 26 Apr 2038 18:05:00 GMT		ERR	unparsable	the input "Mon 26 Apr 2038 18:05:00 GMT" can't be parsed as HTTP
+http		hTursday, 17-Nov-16 21:22:46 GMT		ERR	unparsable	the input "hTursday, 17-Nov-16 21:22:46 GMT" can't be parsed as HTTP
+http		Tue, 20 Jun 2000 24:45:06 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		FiSep 23 17:13:46 1994		ERR	unparsable	the input "FiSep 23 17:13:46 1994" can't be parsed as HTTP
+http		FriFeb 2 15:15:11 1970		ERR	unparsable	the input "FriFeb 2 15:15:11 1970" can't be parsed as HTTP
+http		Mon, 23 Apr 2038 17:59:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Fri, 28 Aug 1970 17:60:31 GMT		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+http		Mon, 24 A0r 2000 11:5(:57 GMT		ERR	unparsable	the input "Mon, 24 A0r 2000 11:5(:57 GMT" can't be parsed as HTTP
+http		Th( Dec 11 23:3\t:17 2038		ERR	unparsable	the input "Th( Dec 11 23:3\t:17 2038" can't be parsed as HTTP
+http		Sunday, 15-Nov-70:19:53:3M GMT		ERR	unparsable	the input "Sunday, 15-Nov-70:19:53:3M GMT" can't be parsed as HTTP
+http		Sat, 08 Jan 2000 21:26:58 GMT		OK	947366818000	0	UTC
+http		Tuesday, 14-Apr-70 05:19:53 GMT		OK	8918393000	0	UTC
+http		Wednesday, 02-Oct-70 04:32:54 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1970-10-02T04:32:54.000Z
+http		Tuesday, 22-Mar-94 03:11:13 GMT		OK	764305873000	0	UTC
+http		Sat Jul 23 03:33:03 2016		OK	1469244783000	0	UTC
+http		Sun, 25 Jul 2038 20:35:43 GMT		OK	2163702943000	0	UTC
+http		Wed, 08 Jun 1994 24:37:03 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Saturday, 07-Feb-70 24:10:31 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Friday, 25-Feb-00 02:42:o5 GMT		ERR	unparsable	the input "Friday, 25-Feb-00 02:42:o5 GMT" can't be parsed as HTTP
+http		Tue, 18 Apr 2000 03:28:03 GMT		OK	956028483000	0	UTC
+http		Monday, 04-Sep-00 16:29:34 GMT		OK	968084974000	0	UTC
+http		Wed Oct 28 16:49:25 1970		OK	25980565000	0	UTC
+http		Saturday, 42-Dec-70 08:094:6 GMT		ERR	unparsable	the input "Saturday, 42-Dec-70 08:094:6 GMT" can't be parsed as HTTP
+http		Sun Apr  3 02:29:60 1994		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+http		Tue Aug 17 09:47:36 2038		OK	2165651256000	0	UTC
+http		Tue Jan 26 23:56:56 2038		OK	2148163016000	0	UTC
+http		Mon, 21 Nov 1994 03:30:30 GMT		OK	785388630000	0	UTC
+http		Saturday, 03-Dec-16 24:27:60 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Tuesday, 18-Oct-16 16:47:52 GMT		OK	1476809272000	0	UTC
+http		Tuesday, 23-Feb-38 06:49:05 GMT		OK	2150520545000	0	UTC
+http		Wed, 10 Sep 1970 17:37:31 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1970-09-10T17:37:31.000Z
+http		Thursday, 21-Jul-16 04:10:16 GMT		OK	1469074216000	0	UTC
+http		Thu Feb 26 15:22:07 1970		OK	4893727000	0	UTC
+http		Wed Jan 06 15:07:21 2038		OK	2146403241000	0	UTC
+http		Wednesday, 13-DeZc-00 09:03:49 GMT		ERR	unparsable	the input "Wednesday, 13-DeZc-00 09:03:49 GMT" can't be parsed as HTTP
+http		Saturday, 15-Jan-70 00:41:36 GMT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 1970-01-15T00:41:36.000Z
+http		Fri Oct  9 24:55:33 1970		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Thu Aug 17 24:10:24 2000		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+http		Friday, 1-Apr-94 06:59:60 GMT		ERR	unparsable	the input "Friday, 1-Apr-94 06:59:60 GMT" can't be parsed as HTTP
+http		Wednesday, 07-Jul-38 23:26:38 GMT		OK	2162157998000	0	UTC
+http		Fri, 14 Oct 2000 22:56:52 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2000-10-14T22:56:52.000Z
+http		Sunday, 13-Sep-70 17:58:51 GMT		OK	22096731000	0	UTC
+http		Wednesday, 24-Nov-38 19:55:34 GMT		OK	2174241334000	0	UTC
+http		Friday, 04-Jun-38 19:04:44 GMT		OK	2159291084000	0	UTC
+http		Thursday, 27-Nov-94 04:45:18 GMT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1994-11-27T04:45:18.000Z
+http		Thursday, 23Mar-00 07:23:49 GM+		ERR	unparsable	the input "Thursday, 23Mar-00 07:23:49 GM+" can't be parsed as HTTP
+http		Sunday, 15-Feb-70 06:33:24 GMT		OK	3911604000	0	UTC
+http		Sat, 14 Oct 2000 11:50:23 GMT		OK	971524223000	0	UTC
+http		Tue Jun 20 18:08:50 2000		OK	961524530000	0	UTC
+http		Thu, 20 Jan 2000 07:27:52 GMT		OK	948353272000	0	UTC
+http		Saturday, 06-Feb-38 22:53:14 GMT		OK	2149109594000	0	UTC
+http		Sun Jan 28 16:21:25 2016		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2016-01-28T16:21:25.000Z
+http		Friday, 210-Apr-00 20:18:00GMT		ERR	unparsable	the input "Friday, 210-Apr-00 20:18:00GMT" can't be parsed as HTTP
+http		Fri Jan 21 16:32:04 1994		OK	759169924000	0	UTC
+http		Fri Sep  2 16:60:25 194		ERR	unparsable	the input "Fri Sep  2 16:60:25 194" can't be parsed as HTTP
+http		Wed Mar 11 03:05:29 1970		OK	5972729000	0	UTC
+http		Sat, 09 May 1970 05:47:04 GMT		OK	11080024000	0	UTC
+http		Thu, 2 Mar 2000 14:52:04 GMT		ERR	unparsable	the input "Thu, 2 Mar 2000 14:52:04 GMT" can't be parsed as HTTP
+http		Sun Aug 21 12:35:18 1994		OK	777472518000	0	UTC
+http		Thursday, 06-Aug-70 16:18:50 GMT		OK	18807530000	0	UTC
+http		Wed, 18 Feb 1970 13:37:36 GMT		OK	4196256000	0	UTC
+http		Thursday, 18-Nov-38 15:01:27 GMT		OK	2173705287000	0	UTC
+http		Wednesday, 23-Nov-94 06:19:17 GMT		OK	785571557000	0	UTC
+http		Mon Mar 27 00:13:26 2000		OK	954116006000	0	UTC
