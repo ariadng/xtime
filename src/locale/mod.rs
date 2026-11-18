@@ -138,6 +138,12 @@ pub struct PresetPatterns {
     pub time_12_simple: S,
     /// 12-hour time with seconds, used when `hour12` is forced.
     pub time_12_with_seconds: S,
+    /// `TIME_WITH_SECONDS` as written next to a zone name. ICU drops the
+    /// leading zero of the hour there in many locales (`en-GB`:
+    /// `3:04:05 GMT-5`, but `03:04:05` on its own).
+    pub time_with_seconds_zoned: S,
+    /// `TIME_24_WITH_SECONDS` as written next to a zone name.
+    pub time_24_with_seconds_zoned: S,
     /// Joins a time and a zone name: `"{0} {1}"`.
     pub zone_join: S,
     /// Joins date `{1}` and time `{0}` for the short presets: `"{1}, {0}"`.
@@ -302,6 +308,8 @@ impl PresetPatterns {
         time_24_with_seconds: EMPTY,
         time_12_simple: EMPTY,
         time_12_with_seconds: EMPTY,
+        time_with_seconds_zoned: EMPTY,
+        time_24_with_seconds_zoned: EMPTY,
         zone_join: EMPTY,
         datetime_join_short: EMPTY,
         datetime_join_med: EMPTY,
