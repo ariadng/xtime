@@ -1,0 +1,21 @@
+[package]
+name = "xtime"
+version = "2026.11.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Dates, times, durations and intervals with time zones and locales, modelled on Luxon and built on std only."
+license = "GPL-3.0-only"
+keywords = ["date", "time", "datetime", "timezone", "luxon"]
+categories = ["date-and-time"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE", "NOTICE", "docs/parity.md"]
+
+[features]
+default = ["embedded-tzdb", "locales"]
+# Embeds a snapshot of the IANA time zone database (about 0.3 MB).
+embedded-tzdb = []
+# Builds in the locales de, fr, es, it, pt-BR, nl, ru and ja (en-US and en-GB are always present).
+locales = []
+
+[lib]
+name = "xtime"
+path = "src/lib.rs"

@@ -1,0 +1,1235 @@
+// OWNER: P0 (foundation; complete, change only through the orchestrator)
+//! Locales: the data model, the built-in and registered locales, tag
+//! parsing, and the per-value locale configuration.
+#![allow(dead_code)] // SKELETON: remove once every item has a user
+
+pub(crate) mod calendar;
+#[cfg(feature = "locales")]
+pub(crate) mod data;
+pub(crate) mod en;
+pub(crate) mod numbering;
+pub(crate) mod plural;
+pub(crate) mod week;
+
+use crate::error::{Error, Result, echo};
+use crate::limits::{MAX_LOCALE_TAG, MAX_LOCALES};
+use crate::options::{HourCycle, LocaleOptions};
+use crate::settings::Ctx;
+use crate::util::{read_lock, write_lock};
+pub use numbering::NumberingSystem;
+use std::borrow::Cow;
+use std::collections::BTreeMap;
+use std::str::FromStr;
+use std::sync::{Arc, RwLock};
+
+/// String type of locale data: borrowed for built-in tables, owned for
+/// registered ones.
+pub(crate) type S = Cow<'static, str>;
+
+/// All data xtime needs for one locale.
+///
+/// Built-in locales are statics; locales passed to [`Locale::register`] own
+/// their strings. The struct is `#[non_exhaustive]`: start from an existing
+/// locale and change what differs.
+///
+/// ```
+/// use xtime::Locale;
+/// let mut data = Locale::resolve("en-US").data().clone();
+/// data.tag = "en-XA".into();
+/// data.meridiems = ["a.m.".into(), "p.m.".into()];
+/// assert_eq!(data.months.format.long[0], "January");
+/// ```
+#[derive(Debug, Clone)]
+#[non_exhaustive]
+pub struct LocaleData {
+    /// BCP-47 tag, such as `"en-US"`.
+    pub tag: S,
+    /// Month names, January first.
+    pub months: NameForms<12>,
+    /// Weekday names, Monday first.
+    pub weekdays: NameForms<7>,
+    /// AM and PM markers.
+    pub meridiems: [S; 2],
+    /// Era names: `[short, long, narrow]` × `[BC, AD]`.
+    pub eras: [[S; 2]; 3],
+    /// Week settings of the locale's main region.
+    pub week: WeekSettings,
+    /// Default numbering system.
+    pub numbering: NumberingSystem,
+    /// Default hour cycle (`H12` or `H23`).
+    pub hour_cycle: HourCycle,
+    /// Decimal separator.
+    pub decimal_separator: char,
+    /// Grouping separator.
+    pub group_separator: S,
+    /// Minimum number of digits before grouping applies (1 for English, 2
+    /// for Spanish).
+    pub min_grouping_digits: u8,
+    /// Patterns of the 22 format presets.
+    pub patterns: PresetPatterns,
+    /// Relative-time patterns.
+    pub relative: RelativeData,
+    /// Unit patterns (`to_human`).
+    pub units: UnitData,
+    /// List patterns: long, short, narrow.
+    pub lists: [ListPattern; 3],
+    /// Plural rule.
+    pub plural: PluralRule,
+}
+
+/// Names in their two grammatical forms.
+///
+/// ```
+/// let data = xtime::Locale::resolve("en").data().clone();
+/// assert_eq!(data.weekdays.standalone.short[0], "Mon");
+/// ```
+#[derive(Debug, Clone)]
+pub struct NameForms<const N: usize> {
+    /// Form used inside a date (Russian `августа`).
+    pub format: Widths<N>,
+    /// Form used on its own (Russian `август`).
+    pub standalone: Widths<N>,
+}
+
+/// Names in three widths.
+///
+/// ```
+/// let data = xtime::Locale::resolve("en").data().clone();
+/// assert_eq!(data.months.format.narrow[0], "J");
+/// ```
+#[derive(Debug, Clone)]
+pub struct Widths<const N: usize> {
+    /// Full names.
+    pub long: [S; N],
+    /// Abbreviated names.
+    pub short: [S; N],
+    /// One-letter names.
+    pub narrow: [S; N],
+}
+
+/// Patterns of the format presets, in xtime token syntax (the `to_format`
+/// tokens, quotes for literals, no macro tokens).
+///
+/// ```
+/// let data = xtime::Locale::resolve("en").data().clone();
+/// let _patterns: xtime::PresetPatterns = data.patterns;
+/// ```
+#[derive(Debug, Clone)]
+pub struct PresetPatterns {
+    /// `DATE_SHORT`
+    pub date_short: S,
+    /// `DATE_MED`
+    pub date_med: S,
+    /// `DATE_MED_WITH_WEEKDAY`
+    pub date_med_with_weekday: S,
+    /// `DATE_FULL`
+    pub date_full: S,
+    /// `DATE_HUGE`
+    pub date_huge: S,
+    /// `TIME_SIMPLE` in the locale's default hour cycle.
+    pub time_simple: S,
+    /// `TIME_WITH_SECONDS` in the locale's default hour cycle.
+    pub time_with_seconds: S,
+    /// `TIME_24_SIMPLE`
+    pub time_24_simple: S,
+    /// `TIME_24_WITH_SECONDS`
+    pub time_24_with_seconds: S,
+    /// 12-hour time, used when `hour12` is forced.
+    pub time_12_simple: S,
+    /// 12-hour time with seconds, used when `hour12` is forced.
+    pub time_12_with_seconds: S,
+    /// Joins a time and a zone name: `"{0} {1}"`.
+    pub zone_join: S,
+    /// Joins date `{1}` and time `{0}` for the short presets: `"{1}, {0}"`.
+    pub datetime_join_short: S,
+    /// Joins date and time for the medium presets.
+    pub datetime_join_med: S,
+    /// Joins date and time for the full presets: `"{1} 'at' {0}"`.
+    pub datetime_join_full: S,
+    /// Joins date and time for the huge presets.
+    pub datetime_join_huge: S,
+    /// Date part of `DATETIME_MED_WITH_WEEKDAY`.
+    pub datetime_med_with_weekday: S,
+    /// Separator of a formatted range: `" – "`.
+    pub range_separator: S,
+}
+
+/// A CLDR plural category.
+///
+/// ```
+/// assert_ne!(xtime::PluralCategory::One, xtime::PluralCategory::Other);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PluralCategory {
+    /// `zero`
+    Zero,
+    /// `one`
+    One,
+    /// `two`
+    Two,
+    /// `few`
+    Few,
+    /// `many`
+    Many,
+    /// `other`
+    Other,
+}
+
+/// How a locale picks a plural category.
+///
+/// ```
+/// let data = xtime::Locale::resolve("en").data().clone();
+/// assert!(matches!(data.plural, xtime::PluralRule::OneOther));
+/// ```
+#[derive(Debug, Clone, Copy)]
+pub enum PluralRule {
+    /// `one` for exactly 1, else `other` (English, German, …).
+    OneOther,
+    /// `one` for 0 and 1 (French, Brazilian Portuguese).
+    ZeroOneIsOne,
+    /// `one`, `few`, `many`, `other` (Russian).
+    Slavic,
+    /// Always `other` (Japanese).
+    NoPlural,
+    /// A caller-supplied rule.
+    Custom(fn(f64) -> PluralCategory),
+}
+
+/// One string per plural category; a missing category falls back to `other`.
+///
+/// ```
+/// let forms = xtime::PluralForms {
+///     zero: None, one: Some("{0} day".into()), two: None, few: None, many: None,
+///     other: "{0} days".into(),
+/// };
+/// assert_eq!(forms.other, "{0} days");
+/// ```
+#[derive(Debug, Clone)]
+pub struct PluralForms {
+    /// Form for `zero`.
+    pub zero: Option<S>,
+    /// Form for `one`.
+    pub one: Option<S>,
+    /// Form for `two`.
+    pub two: Option<S>,
+    /// Form for `few`.
+    pub few: Option<S>,
+    /// Form for `many`.
+    pub many: Option<S>,
+    /// Form for `other` and for every missing category.
+    pub other: S,
+}
+
+/// Relative-time patterns of a locale.
+///
+/// ```
+/// let data = xtime::Locale::resolve("en").data().clone();
+/// let _relative: xtime::RelativeData = data.relative;
+/// ```
+#[derive(Debug, Clone)]
+pub struct RelativeData {
+    /// Future patterns: `[years, quarters, months, weeks, days, hours,
+    /// minutes, seconds]` × `[long, short, narrow]`; `{0}` is the number.
+    pub future: [[PluralForms; 3]; 8],
+    /// Past patterns, same layout.
+    pub past: [[PluralForms; 3]; 8],
+    /// Words for −1, 0 and +1 (`yesterday`, `today`, `tomorrow`):
+    /// `[years, quarters, months, weeks, days]` × `[long, short, narrow]` ×
+    /// `[-1, 0, +1]`.
+    pub auto: [[[Option<S>; 3]; 3]; 5],
+}
+
+/// Unit patterns of a locale.
+///
+/// ```
+/// let data = xtime::Locale::resolve("en").data().clone();
+/// let _units: xtime::UnitData = data.units;
+/// ```
+#[derive(Debug, Clone)]
+pub struct UnitData {
+    /// Nine units in `Unit` order (quarters unused) × `[long, short,
+    /// narrow]`; `{0}` is the number.
+    pub units: [[PluralForms; 3]; 9],
+}
+
+/// A list pattern (`Intl.ListFormat`): `{0}` and `{1}` are the items.
+///
+/// ```
+/// let p = xtime::ListPattern {
+///     pair: "{0} and {1}".into(), start: "{0}, {1}".into(),
+///     middle: "{0}, {1}".into(), end: "{0}, and {1}".into(),
+/// };
+/// assert_eq!(p.pair, "{0} and {1}");
+/// ```
+#[derive(Debug, Clone)]
+pub struct ListPattern {
+    /// Exactly two items.
+    pub pair: S,
+    /// First two of three or more.
+    pub start: S,
+    /// Middle items.
+    pub middle: S,
+    /// Last two of three or more.
+    pub end: S,
+}
+
+const EMPTY: S = Cow::Borrowed("");
+
+impl PluralForms {
+    /// Placeholder with empty patterns.
+    pub(crate) const EMPTY: PluralForms = PluralForms {
+        zero: None,
+        one: None,
+        two: None,
+        few: None,
+        many: None,
+        other: EMPTY,
+    };
+    const EMPTY_WIDTHS: [PluralForms; 3] = [PluralForms::EMPTY; 3];
+}
+
+impl PresetPatterns {
+    /// Placeholder with empty patterns.
+    pub(crate) const EMPTY: PresetPatterns = PresetPatterns {
+        date_short: EMPTY,
+        date_med: EMPTY,
+        date_med_with_weekday: EMPTY,
+        date_full: EMPTY,
+        date_huge: EMPTY,
+        time_simple: EMPTY,
+        time_with_seconds: EMPTY,
+        time_24_simple: EMPTY,
+        time_24_with_seconds: EMPTY,
+        time_12_simple: EMPTY,
+        time_12_with_seconds: EMPTY,
+        zone_join: EMPTY,
+        datetime_join_short: EMPTY,
+        datetime_join_med: EMPTY,
+        datetime_join_full: EMPTY,
+        datetime_join_huge: EMPTY,
+        datetime_med_with_weekday: EMPTY,
+        range_separator: EMPTY,
+    };
+}
+
+impl RelativeData {
+    const NO_WORD: Option<S> = None;
+    const NO_WORDS: [Option<S>; 3] = [RelativeData::NO_WORD; 3];
+    const NO_WIDTHS: [[Option<S>; 3]; 3] = [RelativeData::NO_WORDS; 3];
+    /// Placeholder with empty patterns.
+    pub(crate) const EMPTY: RelativeData = RelativeData {
+        future: [PluralForms::EMPTY_WIDTHS; 8],
+        past: [PluralForms::EMPTY_WIDTHS; 8],
+        auto: [RelativeData::NO_WIDTHS; 5],
+    };
+}
+
+impl UnitData {
+    /// Placeholder with empty patterns.
+    pub(crate) const EMPTY: UnitData = UnitData {
+        units: [PluralForms::EMPTY_WIDTHS; 9],
+    };
+}
+
+impl ListPattern {
+    /// Placeholder with empty patterns.
+    pub(crate) const EMPTY: ListPattern = ListPattern {
+        pair: EMPTY,
+        start: EMPTY,
+        middle: EMPTY,
+        end: EMPTY,
+    };
+}
+
+/// A calendar for locale-aware output.
+///
+/// ```
+/// use xtime::Calendar;
+/// assert_eq!("gregory".parse::<Calendar>().unwrap(), Calendar::Gregory);
+/// assert!("islamic".parse::<Calendar>().is_err());
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum Calendar {
+    /// Gregorian calendar.
+    Gregory,
+    /// ISO 8601 calendar (Gregorian with ISO conventions).
+    Iso8601,
+    /// Thai Buddhist calendar (Gregorian year + 543).
+    Buddhist,
+    /// Republic of China (Minguo) calendar (Gregorian year − 1911).
+    Roc,
+}
+
+impl Calendar {
+    /// The CLDR identifier.
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Calendar::Gregory => "gregory",
+            Calendar::Iso8601 => "iso8601",
+            Calendar::Buddhist => "buddhist",
+            Calendar::Roc => "roc",
+        }
+    }
+}
+
+impl FromStr for Calendar {
+    type Err = Error;
+
+    /// Parses a CLDR calendar identifier, ignoring ASCII case. Calendars
+    /// that are not built in give [`Error::UnsupportedCalendar`].
+    fn from_str(s: &str) -> Result<Calendar> {
+        const NAMES: [(&str, Calendar); 5] = [
+            ("gregory", Calendar::Gregory),
+            ("gregorian", Calendar::Gregory),
+            ("iso8601", Calendar::Iso8601),
+            ("buddhist", Calendar::Buddhist),
+            ("roc", Calendar::Roc),
+        ];
+        NAMES
+            .into_iter()
+            .find(|(name, _)| s.eq_ignore_ascii_case(name))
+            .map(|(_, cal)| cal)
+            .ok_or_else(|| Error::UnsupportedCalendar(echo(s)))
+    }
+}
+
+/// Week rules: first day of the week, minimal days in the first week, and
+/// the weekend days. Weekdays are ISO numbers, 1 = Monday … 7 = Sunday.
+///
+/// ```
+/// use xtime::WeekSettings;
+/// let us = WeekSettings::new(7, 1, &[6, 7]).unwrap();
+/// assert_eq!((us.first_day(), us.minimal_days(), us.weekend()), (7, 1, vec![6, 7]));
+/// assert!(WeekSettings::new(0, 1, &[6, 7]).is_err());
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct WeekSettings {
+    first_day: u8,
+    minimal_days: u8,
+    /// Bit `n - 1` is set when ISO weekday `n` is a weekend day.
+    weekend: u8,
+}
+
+impl WeekSettings {
+    /// ISO 8601 weeks: Monday first, four minimal days, Saturday and Sunday
+    /// weekend.
+    pub const ISO: WeekSettings = WeekSettings {
+        first_day: 1,
+        minimal_days: 4,
+        weekend: 0b110_0000,
+    };
+
+    /// United States weeks: Sunday first, one minimal day.
+    pub(crate) const US: WeekSettings = WeekSettings {
+        first_day: 7,
+        minimal_days: 1,
+        weekend: 0b110_0000,
+    };
+
+    /// Validated constructor (Luxon `validateWeekSettings`): `first_day` and
+    /// `minimal_days` in 1..=7, every weekend day in 1..=7. Anything else is
+    /// `InvalidArgument("Invalid week settings")`.
+    ///
+    /// ```
+    /// assert!(xtime::WeekSettings::new(1, 4, &[6, 7]).is_ok());
+    /// assert!(xtime::WeekSettings::new(1, 8, &[6, 7]).is_err());
+    /// ```
+    pub fn new(first_day: u8, minimal_days: u8, weekend: &[u8]) -> Result<WeekSettings> {
+        let invalid = || Error::InvalidArgument("Invalid week settings".to_string());
+        if !(1..=7).contains(&first_day) || !(1..=7).contains(&minimal_days) {
+            return Err(invalid());
+        }
+        let mut mask = 0u8;
+        for day in weekend {
+            if !(1..=7).contains(day) {
+                return Err(invalid());
+            }
+            // day - 1 is in 0..=6.
+            mask |= 1u8 << (day - 1);
+        }
+        Ok(WeekSettings {
+            first_day,
+            minimal_days,
+            weekend: mask,
+        })
+    }
+
+    /// Unvalidated constructor for built-in tables. Values must satisfy the
+    /// rules of [`WeekSettings::new`]; `weekend_mask` has bit `n - 1` set for
+    /// ISO weekday `n`.
+    pub(crate) const fn from_parts(
+        first_day: u8,
+        minimal_days: u8,
+        weekend_mask: u8,
+    ) -> WeekSettings {
+        WeekSettings {
+            first_day,
+            minimal_days,
+            weekend: weekend_mask & 0b111_1111,
+        }
+    }
+
+    /// First day of the week, 1 = Monday … 7 = Sunday.
+    ///
+    /// ```
+    /// assert_eq!(xtime::WeekSettings::ISO.first_day(), 1);
+    /// ```
+    pub fn first_day(self) -> u8 {
+        self.first_day
+    }
+
+    /// Minimal number of days of a year's first week that lie in that year.
+    ///
+    /// ```
+    /// assert_eq!(xtime::WeekSettings::ISO.minimal_days(), 4);
+    /// ```
+    pub fn minimal_days(self) -> u8 {
+        self.minimal_days
+    }
+
+    /// The weekend days in ascending order.
+    ///
+    /// ```
+    /// assert_eq!(xtime::WeekSettings::ISO.weekend(), vec![6, 7]);
+    /// ```
+    pub fn weekend(self) -> Vec<u8> {
+        (1u8..=7).filter(|day| self.is_weekend(*day)).collect()
+    }
+
+    /// `true` when ISO weekday `iso_weekday` is a weekend day.
+    pub(crate) fn is_weekend(self, iso_weekday: u8) -> bool {
+        (1..=7).contains(&iso_weekday) && self.weekend & (1u8 << (iso_weekday - 1)) != 0
+    }
+}
+
+/// Region subtag of a locale, stored inline.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Region {
+    bytes: [u8; 3],
+    len: u8,
+}
+
+impl Region {
+    const NONE: Region = Region {
+        bytes: [0; 3],
+        len: 0,
+    };
+
+    fn new(region: Option<&str>) -> Region {
+        let Some(region) = region else {
+            return Region::NONE;
+        };
+        let mut bytes = [0u8; 3];
+        let mut len = 0u8;
+        for (slot, b) in bytes.iter_mut().zip(region.bytes()) {
+            *slot = b.to_ascii_uppercase();
+            len = len.saturating_add(1);
+        }
+        Region { bytes, len }
+    }
+
+    fn as_str(&self) -> Option<&str> {
+        if self.len == 0 {
+            return None;
+        }
+        std::str::from_utf8(self.bytes.get(..usize::from(self.len))?).ok()
+    }
+}
+
+#[derive(Debug, Clone)]
+enum DataRef {
+    Static(&'static LocaleData),
+    Shared(Arc<LocaleData>),
+}
+
+/// A resolved locale: the tag that was asked for plus the data that serves
+/// it.
+///
+/// ```
+/// use xtime::Locale;
+/// let loc = Locale::resolve("en-AU");
+/// assert_eq!(loc.tag(), "en-AU");            // what was asked for
+/// assert_eq!(loc.data().tag, "en-US");       // what serves it
+/// assert!(Locale::is_available("en-GB"));
+/// ```
+#[derive(Debug, Clone)]
+pub struct Locale {
+    tag: Arc<str>,
+    data: DataRef,
+    region: Region,
+}
+
+static REGISTRY: RwLock<BTreeMap<String, Arc<LocaleData>>> = RwLock::new(BTreeMap::new());
+
+/// Built-in data for an exact lower-case tag.
+fn builtin(key: &str) -> Option<&'static LocaleData> {
+    match key {
+        "en" | "en-us" => Some(&en::EN_US),
+        "en-gb" => Some(&en::EN_GB),
+        _ => {
+            #[cfg(feature = "locales")]
+            {
+                data::builtin(key)
+            }
+            #[cfg(not(feature = "locales"))]
+            {
+                None
+            }
+        }
+    }
+}
+
+/// Registered or built-in data for a lower-case tag, dropping subtags from
+/// the right until something matches (`en-au` → `en`).
+fn lookup(key_lowercase: &str) -> Option<DataRef> {
+    let mut key = key_lowercase;
+    // Bounded by the number of subtags (at most MAX_LOCALE_TAG / 2).
+    loop {
+        if key.is_empty() {
+            return None;
+        }
+        let registered = read_lock(&REGISTRY).get(key).cloned();
+        if let Some(data) = registered {
+            return Some(DataRef::Shared(data));
+        }
+        if let Some(data) = builtin(key) {
+            return Some(DataRef::Static(data));
+        }
+        let idx = key.rfind('-')?;
+        key = key.get(..idx).unwrap_or("");
+    }
+}
+
+impl Locale {
+    /// The `en-US` locale.
+    pub(crate) fn en_us() -> Locale {
+        Locale {
+            tag: Arc::from("en-US"),
+            data: DataRef::Static(&en::EN_US),
+            region: Region::new(Some("US")),
+        }
+    }
+
+    fn from_parsed(parsed: &ParsedTag) -> Locale {
+        let data = lookup(&parsed.base.to_ascii_lowercase()).unwrap_or(DataRef::Static(&en::EN_US));
+        Locale {
+            tag: Arc::from(parsed.tag.as_str()),
+            data,
+            region: Region::new(parsed.region.as_deref()),
+        }
+    }
+
+    /// Resolves a BCP-47 tag. Never fails: the lookup ignores case, strips a
+    /// `-x-` suffix, drops subtags from the right (`en-AU` → `en`) and
+    /// finally falls back to `en-US`. [`Locale::tag`] still reports the tag
+    /// that was asked for; a malformed tag is reported as `en-US`.
+    ///
+    /// ```
+    /// use xtime::Locale;
+    /// assert_eq!(Locale::resolve("EN-gb").data().tag, "en-GB");
+    /// assert_eq!(Locale::resolve("tlh").data().tag, "en-US");
+    /// assert_eq!(Locale::resolve("not a tag!").tag(), "en-US");
+    /// ```
+    pub fn resolve(tag: &str) -> Locale {
+        match parse_locale_tag(tag) {
+            Ok(parsed) => Locale::from_parsed(&parsed),
+            Err(_) => Locale::en_us(),
+        }
+    }
+
+    /// Adds a locale, or replaces the one with the same tag. Registered
+    /// locales take precedence over built-in ones.
+    ///
+    /// Fails with `InvalidArgument` when the tag is malformed or the
+    /// registry already holds 1 024 locales.
+    ///
+    /// ```
+    /// use xtime::Locale;
+    /// let mut data = Locale::resolve("en-US").data().clone();
+    /// data.tag = "tlh".into();
+    /// assert!(Locale::register(data.clone()).is_ok());
+    /// assert!(Locale::is_available("tlh"));
+    /// data.tag = "not a tag".into();
+    /// assert!(Locale::register(data).is_err());
+    /// ```
+    pub fn register(data: LocaleData) -> Result<()> {
+        let parsed = parse_locale_tag(&data.tag)?;
+        let key = parsed.base.to_ascii_lowercase();
+        let mut registry = write_lock(&REGISTRY);
+        if !registry.contains_key(&key) && registry.len() >= MAX_LOCALES {
+            return Err(Error::InvalidArgument(
+                "the locale registry is full".to_string(),
+            ));
+        }
+        registry.insert(key, Arc::new(data));
+        Ok(())
+    }
+
+    /// `true` when the tag resolves to registered or built-in data without
+    /// the final `en-US` fallback.
+    ///
+    /// ```
+    /// use xtime::Locale;
+    /// assert!(Locale::is_available("en"));
+    /// assert!(Locale::is_available("en-AU"));
+    /// assert!(!Locale::is_available("tlh"));
+    /// ```
+    pub fn is_available(tag: &str) -> bool {
+        match parse_locale_tag(tag) {
+            Ok(parsed) => lookup(&parsed.base.to_ascii_lowercase()).is_some(),
+            Err(_) => false,
+        }
+    }
+
+    /// The tag that was asked for (without any `-x-` suffix).
+    ///
+    /// ```
+    /// assert_eq!(xtime::Locale::resolve("en-GB-x-private").tag(), "en-GB");
+    /// ```
+    pub fn tag(&self) -> &str {
+        &self.tag
+    }
+
+    /// The data that serves this locale.
+    ///
+    /// ```
+    /// assert_eq!(xtime::Locale::resolve("en").data().meridiems[0], "AM");
+    /// ```
+    pub fn data(&self) -> &LocaleData {
+        match &self.data {
+            DataRef::Static(data) => data,
+            DataRef::Shared(data) => data,
+        }
+    }
+
+    /// The region subtag in upper case, when the tag has one.
+    pub(crate) fn region(&self) -> Option<&str> {
+        self.region.as_str()
+    }
+}
+
+/// Tags of every available locale: built-in ones in canonical case, then
+/// registered ones.
+pub(crate) fn available_tags() -> Vec<String> {
+    let mut out: Vec<String> = vec!["en-US".to_string(), "en-GB".to_string()];
+    #[cfg(feature = "locales")]
+    out.extend(data::TAGS.iter().map(|t| (*t).to_string()));
+    let registry = read_lock(&REGISTRY);
+    for data in registry.values() {
+        let tag = data.tag.to_string();
+        if !out.iter().any(|t| t.eq_ignore_ascii_case(&tag)) {
+            out.push(tag);
+        }
+    }
+    out
+}
+
+/// A parsed BCP-47 tag.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct ParsedTag {
+    /// The tag as given, without any `-x-` suffix.
+    pub tag: String,
+    /// Language, script, region and variants, as given (no extensions).
+    pub base: String,
+    /// Language subtag in lower case.
+    pub language: String,
+    /// Script subtag as given.
+    pub script: Option<String>,
+    /// Region subtag in upper case.
+    pub region: Option<String>,
+    /// `-u-nu-` value when it names a known numbering system.
+    pub numbering: Option<NumberingSystem>,
+    /// `-u-ca-` value in lower case.
+    pub calendar: Option<String>,
+}
+
+fn is_alpha(s: &str) -> bool {
+    !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphabetic())
+}
+
+fn is_digit(s: &str) -> bool {
+    !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// Strict BCP-47 tag grammar: language, optional script, optional region,
+/// variants, extensions. A `-x-` private-use suffix is stripped; `-u-nu-`
+/// and `-u-ca-` keywords are extracted.
+///
+/// Errors are `InvalidArgument("Invalid locale tag …")`.
+pub(crate) fn parse_locale_tag(tag: &str) -> Result<ParsedTag> {
+    let bad = || Error::InvalidArgument(format!("Invalid locale tag {}", echo(tag)));
+    if tag.is_empty() || tag.len() > MAX_LOCALE_TAG || !tag.is_ascii() {
+        return Err(bad());
+    }
+    // At most MAX_LOCALE_TAG / 2 + 1 subtags.
+    let mut subtags = tag.split('-').peekable();
+    for subtag in tag.split('-') {
+        if subtag.is_empty()
+            || subtag.len() > 8
+            || !subtag.bytes().all(|b| b.is_ascii_alphanumeric())
+        {
+            return Err(bad());
+        }
+    }
+    let language = subtags.next().ok_or_else(bad)?;
+    if !is_alpha(language) || language.len() < 2 || language.len() == 4 {
+        return Err(bad());
+    }
+    let mut base = language.to_string();
+    let mut script = None;
+    let mut region = None;
+    if let Some(next) = subtags.next_if(|s| s.len() == 4 && is_alpha(s)) {
+        base.push('-');
+        base.push_str(next);
+        script = Some(next.to_string());
+    }
+    if let Some(next) =
+        subtags.next_if(|s| (s.len() == 2 && is_alpha(s)) || (s.len() == 3 && is_digit(s)))
+    {
+        base.push('-');
+        base.push_str(next);
+        region = Some(next.to_ascii_uppercase());
+    }
+    while let Some(next) = subtags.next_if(|s| {
+        s.len() >= 5 || (s.len() == 4 && s.bytes().next().is_some_and(|b| b.is_ascii_digit()))
+    }) {
+        base.push('-');
+        base.push_str(next);
+    }
+    let mut kept = base.clone();
+    let mut numbering = None;
+    let mut calendar = None;
+    while let Some(singleton) = subtags.next() {
+        if singleton.len() != 1 {
+            return Err(bad());
+        }
+        if singleton.eq_ignore_ascii_case("x") {
+            // Private use: the rest is dropped (it must not be empty).
+            if subtags.peek().is_none() {
+                return Err(bad());
+            }
+            break;
+        }
+        kept.push('-');
+        kept.push_str(singleton);
+        let is_unicode_ext = singleton.eq_ignore_ascii_case("u");
+        let mut count = 0usize;
+        let mut key: Option<String> = None;
+        while let Some(part) = subtags.next_if(|s| s.len() >= 2) {
+            kept.push('-');
+            kept.push_str(part);
+            count = count.saturating_add(1);
+            if !is_unicode_ext {
+                continue;
+            }
+            if part.len() == 2 {
+                key = Some(part.to_ascii_lowercase());
+            } else if let Some(k) = key.take() {
+                // Only the first value subtag of a keyword is used.
+                match k.as_str() {
+                    "nu" => numbering = part.parse().ok(),
+                    "ca" => calendar = Some(part.to_ascii_lowercase()),
+                    _ => {}
+                }
+            }
+        }
+        if count == 0 {
+            return Err(bad());
+        }
+    }
+    Ok(ParsedTag {
+        tag: kept,
+        base,
+        language: language.to_ascii_lowercase(),
+        script,
+        region,
+        numbering,
+        calendar,
+    })
+}
+
+/// Per-value locale configuration carried by `DateTime` and `Duration`
+/// (Luxon's internal `Locale` object).
+#[derive(Debug, Clone)]
+pub(crate) struct LocaleConfig {
+    /// Resolved handle.
+    pub locale: Locale,
+    /// Luxon `specifiedLocale != null`: the locale was given explicitly (in
+    /// options or through the default-locale setting).
+    pub specified: bool,
+    /// Explicit numbering system.
+    pub numbering: Option<NumberingSystem>,
+    /// Explicit output calendar.
+    pub calendar: Option<Calendar>,
+    /// Explicit week settings.
+    pub week: Option<WeekSettings>,
+}
+
+impl LocaleConfig {
+    /// `en-US` with nothing specified.
+    pub(crate) fn en_us() -> LocaleConfig {
+        LocaleConfig {
+            locale: Locale::en_us(),
+            specified: false,
+            numbering: None,
+            calendar: None,
+            week: None,
+        }
+    }
+
+    fn build(o: &LocaleOptions, ctx: &Ctx) -> (LocaleConfig, Option<String>) {
+        // R§2.5 steps 1-4. xtime's "system locale" is always en-US.
+        let (locale, specified, parsed) = match &o.locale {
+            Some(tag) => match parse_locale_tag(tag) {
+                Ok(parsed) => (Locale::from_parsed(&parsed), true, Some(parsed)),
+                Err(_) => (Locale::en_us(), true, None),
+            },
+            None => match &ctx.default_locale {
+                Some(locale) => (locale.clone(), true, parse_locale_tag(locale.tag()).ok()),
+                None => (Locale::en_us(), false, None),
+            },
+        };
+        let tag_numbering = parsed.as_ref().and_then(|p| p.numbering);
+        let tag_calendar = parsed.and_then(|p| p.calendar);
+        let numbering = o
+            .numbering_system
+            .or(ctx.default_numbering)
+            .or(tag_numbering);
+        let explicit_calendar = o.output_calendar.or(ctx.default_calendar);
+        let mut unsupported = None;
+        let calendar = match (explicit_calendar, tag_calendar) {
+            (Some(cal), _) => Some(cal),
+            (None, Some(name)) => match name.parse::<Calendar>() {
+                Ok(cal) => Some(cal),
+                Err(_) => {
+                    unsupported = Some(name);
+                    None
+                }
+            },
+            (None, None) => None,
+        };
+        let week = o.week_settings.or(ctx.default_week);
+        (
+            LocaleConfig {
+                locale,
+                specified,
+                numbering,
+                calendar,
+                week,
+            },
+            unsupported,
+        )
+    }
+
+    /// Luxon `Locale.fromOpts` / `Locale.create` (R§2.5): explicit options,
+    /// then the settings defaults, then `-u-` keywords of the tag.
+    ///
+    /// Fails with `UnsupportedCalendar` when the tag asks (through `-u-ca-`)
+    /// for a calendar that is not built in and nothing overrides it.
+    pub(crate) fn from_options(o: &LocaleOptions, ctx: &Ctx) -> Result<LocaleConfig> {
+        match LocaleConfig::build(o, ctx) {
+            (config, None) => Ok(config),
+            (_, Some(name)) => Err(Error::UnsupportedCalendar(echo(&name))),
+        }
+    }
+
+    /// The configuration of the context's defaults. Infallible: a default
+    /// locale that asks for an unsupported calendar gets the Gregorian one.
+    pub(crate) fn from_ctx(ctx: &Ctx) -> LocaleConfig {
+        LocaleConfig::build(&LocaleOptions::default(), ctx).0
+    }
+
+    /// Luxon `Locale#clone(alts)`: empty options return a copy; otherwise
+    /// each missing option falls back to this configuration's value.
+    pub(crate) fn merged(&self, o: &LocaleOptions, ctx: &Ctx) -> Result<LocaleConfig> {
+        if o.is_empty() {
+            return Ok(self.clone());
+        }
+        let combined = LocaleOptions {
+            locale: o.locale.clone().or_else(|| {
+                if self.specified {
+                    Some(self.locale.tag().to_string())
+                } else {
+                    None
+                }
+            }),
+            numbering_system: o.numbering_system.or(self.numbering),
+            output_calendar: o.output_calendar.or(self.calendar),
+            week_settings: o.week_settings.or(self.week),
+        };
+        LocaleConfig::from_options(&combined, ctx)
+    }
+
+    /// Luxon `Locale#equals`: tag, numbering system and output calendar.
+    /// Week settings are not compared (quirk 22).
+    pub(crate) fn equals(&self, other: &LocaleConfig) -> bool {
+        self.locale.tag() == other.locale.tag()
+            && self.numbering == other.numbering
+            && self.calendar == other.calendar
+    }
+
+    /// The numbering system in effect: the explicit one, else the locale's.
+    pub(crate) fn numbering_system(&self) -> NumberingSystem {
+        self.numbering.unwrap_or(self.data().numbering)
+    }
+
+    /// The digits of the numbering system in effect.
+    pub(crate) fn digits(&self) -> [char; 10] {
+        self.numbering_system().digits()
+    }
+
+    /// The week settings in effect: the explicit ones, else those of the
+    /// tag's region, else those of the locale data.
+    pub(crate) fn week_settings(&self) -> WeekSettings {
+        if let Some(week) = self.week {
+            return week;
+        }
+        match self.locale.region() {
+            Some(region) => week::week_settings_for_region(Some(region)),
+            None => self.data().week,
+        }
+    }
+
+    /// The locale data.
+    pub(crate) fn data(&self) -> &LocaleData {
+        self.locale.data()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::settings::ctx;
+
+    #[test]
+    fn tag_parsing() {
+        let p = parse_locale_tag("en-US").unwrap();
+        assert_eq!(
+            (p.tag.as_str(), p.base.as_str(), p.language.as_str()),
+            ("en-US", "en-US", "en")
+        );
+        assert_eq!(p.region.as_deref(), Some("US"));
+        let p = parse_locale_tag("zh-Hant-tw").unwrap();
+        assert_eq!(p.script.as_deref(), Some("Hant"));
+        assert_eq!(p.region.as_deref(), Some("TW"));
+        let p = parse_locale_tag("es-419").unwrap();
+        assert_eq!(p.region.as_deref(), Some("419"));
+        let p = parse_locale_tag("en-US-u-nu-arab-ca-islamic").unwrap();
+        assert_eq!(p.tag, "en-US-u-nu-arab-ca-islamic");
+        assert_eq!(p.base, "en-US");
+        assert_eq!(p.numbering, Some(NumberingSystem::Arab));
+        assert_eq!(p.calendar.as_deref(), Some("islamic"));
+        let p = parse_locale_tag("de-DE-x-private-stuff").unwrap();
+        assert_eq!(p.tag, "de-DE");
+        let p = parse_locale_tag("en-u-ca-buddhist-x-foo").unwrap();
+        assert_eq!(p.tag, "en-u-ca-buddhist");
+        assert_eq!(p.calendar.as_deref(), Some("buddhist"));
+        let p = parse_locale_tag("ca-valencia").unwrap();
+        assert_eq!(p.base, "ca-valencia");
+        let p = parse_locale_tag("de-1996").unwrap();
+        assert_eq!((p.base.as_str(), p.region), ("de-1996", None));
+        let p = parse_locale_tag("en-t-ja-u-nu-thai").unwrap();
+        assert_eq!(p.numbering, Some(NumberingSystem::Thai));
+        let p = parse_locale_tag("en-u-nu-bogus").unwrap();
+        assert_eq!(p.numbering, None);
+    }
+
+    #[test]
+    fn bad_tags() {
+        let long = format!("en-{}", "abcdefgh-".repeat(10));
+        for bad in [
+            "",
+            "e",
+            "en_US",
+            "en-",
+            "-en",
+            "en--US",
+            "en-US-",
+            "123",
+            "en-toolongsubtag",
+            "en us",
+            "en-u",
+            "en-x",
+            "en-US-a",
+            "é",
+            "en-\u{0}",
+            "abcd",
+            long.as_str(),
+            "en-u-",
+            "c",
+        ] {
+            let e = parse_locale_tag(bad).unwrap_err();
+            assert!(e.reason().starts_with("Invalid locale tag"), "{bad}");
+        }
+    }
+
+    #[test]
+    fn resolution() {
+        assert_eq!(Locale::resolve("en").data().tag, "en-US");
+        assert_eq!(Locale::resolve("en-us").tag(), "en-us");
+        assert_eq!(Locale::resolve("EN-GB").data().tag, "en-GB");
+        assert_eq!(Locale::resolve("en-AU").data().tag, "en-US");
+        assert_eq!(Locale::resolve("en-AU").region(), Some("AU"));
+        assert_eq!(Locale::resolve("en").region(), None);
+        assert_eq!(Locale::resolve("xx-YY").data().tag, "en-US");
+        assert_eq!(Locale::resolve("xx-YY").tag(), "xx-YY");
+        assert_eq!(Locale::resolve("").tag(), "en-US");
+        assert_eq!(Locale::resolve(&"x".repeat(5000)).tag(), "en-US");
+        assert!(Locale::is_available("en-GB-oxendict"));
+        assert!(!Locale::is_available("xx"));
+        assert!(!Locale::is_available("%%"));
+    }
+
+    #[test]
+    fn registry() {
+        let mut data = en::EN_US.clone();
+        data.tag = "tlh-QO".into();
+        data.meridiems = ["bef".into(), "aft".into()];
+        assert!(!Locale::is_available("tlh-QO"));
+        Locale::register(data.clone()).unwrap();
+        assert!(Locale::is_available("TLH-qo"));
+        assert!(!Locale::is_available("tlh"));
+        let loc = Locale::resolve("tlh-qo-u-nu-latn");
+        assert_eq!(loc.data().meridiems[0], "bef");
+        assert_eq!(loc.tag(), "tlh-qo-u-nu-latn");
+        // Replacing keeps one entry.
+        data.meridiems = ["x".into(), "y".into()];
+        Locale::register(data.clone()).unwrap();
+        assert_eq!(Locale::resolve("tlh-QO").data().meridiems[0], "x");
+        assert!(available_tags().iter().any(|t| t == "tlh-QO"));
+        assert!(available_tags().iter().any(|t| t == "en-US"));
+        data.tag = "bad tag".into();
+        assert!(Locale::register(data).is_err());
+    }
+
+    #[test]
+    fn calendars_and_week_settings() {
+        assert_eq!("GREGORY".parse::<Calendar>().unwrap(), Calendar::Gregory);
+        assert_eq!("gregorian".parse::<Calendar>().unwrap(), Calendar::Gregory);
+        assert_eq!("iso8601".parse::<Calendar>().unwrap(), Calendar::Iso8601);
+        assert_eq!("buddhist".parse::<Calendar>().unwrap(), Calendar::Buddhist);
+        assert_eq!("roc".parse::<Calendar>().unwrap(), Calendar::Roc);
+        let e = "islamic".parse::<Calendar>().unwrap_err();
+        assert_eq!(e, Error::UnsupportedCalendar("islamic".to_string()));
+        assert_eq!(Calendar::Roc.name(), "roc");
+
+        assert_eq!(WeekSettings::new(1, 4, &[6, 7]).unwrap(), WeekSettings::ISO);
+        assert_eq!(
+            WeekSettings::new(7, 1, &[7, 6, 6]).unwrap(),
+            WeekSettings::US
+        );
+        assert_eq!(WeekSettings::from_parts(7, 1, 0b110_0000), WeekSettings::US);
+        assert_eq!(
+            WeekSettings::new(6, 1, &[5, 6]).unwrap().weekend(),
+            vec![5, 6]
+        );
+        assert_eq!(
+            WeekSettings::new(1, 1, &[]).unwrap().weekend(),
+            Vec::<u8>::new()
+        );
+        for (f, m, w) in [
+            (0u8, 1u8, &[6u8][..]),
+            (8, 1, &[6]),
+            (1, 0, &[6]),
+            (1, 8, &[6]),
+            (1, 1, &[0]),
+            (1, 1, &[8]),
+        ] {
+            let e = WeekSettings::new(f, m, w).unwrap_err();
+            assert_eq!(e.reason(), "Invalid week settings");
+        }
+        assert!(WeekSettings::ISO.is_weekend(6) && WeekSettings::ISO.is_weekend(7));
+        assert!(!WeekSettings::ISO.is_weekend(5) && !WeekSettings::ISO.is_weekend(0));
+        assert!(!WeekSettings::ISO.is_weekend(200));
+    }
+
+    #[test]
+    fn locale_config() {
+        let ctx = ctx();
+        let c = LocaleConfig::from_ctx(&ctx);
+        assert_eq!(c.locale.tag(), "en-US");
+        assert!(!c.specified);
+        assert_eq!(c.digits(), NumberingSystem::Latn.digits());
+        assert_eq!(c.week_settings(), WeekSettings::US);
+        assert!(c.equals(&LocaleConfig::en_us()));
+
+        let o = LocaleOptions::new().locale("en-GB");
+        let gb = LocaleConfig::from_options(&o, &ctx).unwrap();
+        assert!(gb.specified);
+        assert_eq!(gb.data().tag, "en-GB");
+        assert_eq!(gb.week_settings(), WeekSettings::ISO);
+        assert!(!gb.equals(&c));
+
+        // -u- keywords are used unless an explicit option overrides them.
+        let o = LocaleOptions::new().locale("en-u-nu-arab-ca-buddhist");
+        let u = LocaleConfig::from_options(&o, &ctx).unwrap();
+        assert_eq!(u.numbering, Some(NumberingSystem::Arab));
+        assert_eq!(u.calendar, Some(Calendar::Buddhist));
+        assert_eq!(u.digits()[1], '١');
+        let o = o
+            .numbering_system(NumberingSystem::Thai)
+            .output_calendar(Calendar::Roc);
+        let u = LocaleConfig::from_options(&o, &ctx).unwrap();
+        assert_eq!(u.numbering, Some(NumberingSystem::Thai));
+        assert_eq!(u.calendar, Some(Calendar::Roc));
+
+        let o = LocaleOptions::new().locale("en-u-ca-islamic");
+        assert_eq!(
+            LocaleConfig::from_options(&o, &ctx).unwrap_err(),
+            Error::UnsupportedCalendar("islamic".to_string())
+        );
+        let o = o.output_calendar(Calendar::Gregory);
+        assert!(LocaleConfig::from_options(&o, &ctx).is_ok());
+
+        // A malformed tag falls back to en-US.
+        let o = LocaleOptions::new().locale("???");
+        assert_eq!(
+            LocaleConfig::from_options(&o, &ctx).unwrap().locale.tag(),
+            "en-US"
+        );
+    }
+
+    #[test]
+    fn merging() {
+        let ctx = ctx();
+        let base = LocaleConfig::from_options(
+            &LocaleOptions::new()
+                .locale("en-GB")
+                .numbering_system(NumberingSystem::Beng),
+            &ctx,
+        )
+        .unwrap();
+        let same = base.merged(&LocaleOptions::new(), &ctx).unwrap();
+        assert!(same.equals(&base));
+        let m = base
+            .merged(
+                &LocaleOptions::new().output_calendar(Calendar::Buddhist),
+                &ctx,
+            )
+            .unwrap();
+        assert_eq!(m.locale.tag(), "en-GB");
+        assert_eq!(m.numbering, Some(NumberingSystem::Beng));
+        assert_eq!(m.calendar, Some(Calendar::Buddhist));
+        let m = base
+            .merged(&LocaleOptions::new().locale("en-US"), &ctx)
+            .unwrap();
+        assert_eq!(m.locale.tag(), "en-US");
+        assert_eq!(m.numbering, Some(NumberingSystem::Beng));
+        // Week settings are carried but not compared.
+        let w = base
+            .merged(&LocaleOptions::new().week_settings(WeekSettings::US), &ctx)
+            .unwrap();
+        assert_eq!(w.week_settings(), WeekSettings::US);
+        assert!(w.equals(&base));
+        // An unspecified locale stays unspecified.
+        let plain = LocaleConfig::en_us();
+        let m = plain
+            .merged(
+                &LocaleOptions::new().numbering_system(NumberingSystem::Arab),
+                &ctx,
+            )
+            .unwrap();
+        assert!(!m.specified);
+    }
+}
