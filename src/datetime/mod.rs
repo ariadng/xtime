@@ -1,10 +1,11 @@
 // OWNER: WP2
 //! `DateTime`: an instant, a zone and a locale configuration.
 //!
-//! Phase 0 defines the struct, the crate-internal accessors and the
-//! instant-only comparison traits. Everything marked `STUB` or returning
-//! `util::stub()` is WP2's.
-#![allow(dead_code, unused_variables)] // SKELETON: remove once implemented
+//! This file holds the struct, the raw constructors, the crate-internal
+//! accessors, and the comparison and operator traits. Creation is in
+//! `create`, local-time resolution in `resolve`, getters in `fields`,
+//! `set`/`plus`/`start_of` and zone changes in `arith`, `diff` and the
+//! comparisons in `diff`.
 
 pub(crate) mod arith;
 pub(crate) mod create;
@@ -14,8 +15,9 @@ pub(crate) mod resolve;
 
 use crate::duration::Duration;
 use crate::error::{Error, Result};
+use crate::limits::MAX_TS;
 use crate::locale::LocaleConfig;
-use crate::math::{Civil, WeekDate, gregorian_to_week, local_ms_from_civil};
+use crate::math::{Civil, WeekDate, civil_from_local_ms, gregorian_to_week, local_ms_from_civil};
 use crate::zone::TimeZone;
 use std::cmp::Ordering;
 use std::hash::{Hash, Hasher};
@@ -26,6 +28,20 @@ use std::time::SystemTime;
 ///
 /// `==`, ordering and hashing compare the instant only. Luxon's stricter
 /// `equals` (instant, zone and locale) is [`DateTime::equals`].
+///
+/// ```
+/// use xtime::{DateTime, DurationObject, Unit};
+/// let dt = DateTime::utc(2017, 1, 31, 9, 30, 0, 0).unwrap();
+/// assert_eq!((dt.year(), dt.month(), dt.day(), dt.hour()), (2017, 1, 31, 9));
+/// // Calendar math clamps to the end of the month.
+/// let next = dt.plus(DurationObject::new().months(1)).unwrap();
+/// assert_eq!((next.month(), next.day()), (2, 28));
+/// assert_eq!(next.start_of(Unit::Month).unwrap().day(), 1);
+/// // The same instant in another zone is equal, but not `equals`.
+/// let shifted = dt.to_utc_offset(120).unwrap();
+/// assert_eq!(shifted.hour(), 11);
+/// assert!(shifted == dt && !shifted.equals(&dt));
+/// ```
 #[derive(Clone)]
 pub struct DateTime {
     /// Epoch milliseconds, within ±8.64e15.
@@ -43,44 +59,82 @@ pub struct DateTime {
 }
 
 impl DateTime {
-    /// The only raw constructor. Checks `|ts| <= MAX_TS`, computes the
-    /// offset (validated) and the civil fields.
+    /// The only raw constructor. Checks `|ts| <= MAX_TS` (`InvalidInput`
+    /// otherwise, as Luxon), computes the offset (validated) and the civil
+    /// fields.
     pub(crate) fn from_ts(ts: i64, zone: TimeZone, loc: LocaleConfig) -> Result<DateTime> {
-        crate::util::stub()
+        if !(-MAX_TS..=MAX_TS).contains(&ts) {
+            return Err(Error::InvalidInput);
+        }
+        let offset = zone.offset_checked(ts)?;
+        Ok(DateTime::from_parts(ts, zone, offset, loc, false))
     }
 
-    /// 1970-01-01T00:00:00.000Z in `en-US`: the value infallible stubs
-    /// return. Remove with the last stub.
-    pub(crate) fn placeholder() -> DateTime {
+    /// Assembles a value from an instant and the offset the zone has there.
+    /// The caller guarantees `|ts| <= MAX_TS` and an offset that passed
+    /// `TimeZone::offset_checked`; both are clamped here so that the local
+    /// time stays inside the domain of the calendar functions regardless.
+    pub(super) fn from_parts(
+        ts: i64,
+        zone: TimeZone,
+        offset: i32,
+        loc: LocaleConfig,
+        was_hole: bool,
+    ) -> DateTime {
+        let ts = ts.clamp(-MAX_TS, MAX_TS);
+        let offset = offset.clamp(
+            -crate::limits::MAX_OFFSET_SECS,
+            crate::limits::MAX_OFFSET_SECS,
+        );
+        // |ts| <= 8.64e15 and |offset * 1000| < 3.6e8: no overflow, and the
+        // sum is within MAX_LOCAL_MS.
+        let c = civil_from_local_ms(ts + i64::from(offset) * 1000);
         DateTime {
-            ts: 0,
-            zone: TimeZone::UTC,
-            offset: 0,
-            c: Civil {
-                year: 1970,
-                month: 1,
-                day: 1,
-                hour: 0,
-                minute: 0,
-                second: 0,
-                millisecond: 0,
-            },
-            loc: LocaleConfig::en_us(),
-            was_hole: false,
+            ts,
+            zone,
+            offset,
+            c,
+            loc,
+            was_hole,
         }
     }
 
+    /// A copy at another instant of the same zone, with the offset already
+    /// known (from `resolve`). `InvalidInput` outside the representable
+    /// range.
+    pub(super) fn at(&self, ts: i64, offset: i32, was_hole: bool) -> Result<DateTime> {
+        if !(-MAX_TS..=MAX_TS).contains(&ts) {
+            return Err(Error::InvalidInput);
+        }
+        Ok(DateTime::from_parts(
+            ts,
+            self.zone.clone(),
+            offset,
+            self.loc.clone(),
+            was_hole,
+        ))
+    }
+
+    /// 1970-01-01T00:00:00.000Z in `en-US`. `Interval::placeholder` builds
+    /// on it until the last interval stub is gone.
+    pub(crate) fn placeholder() -> DateTime {
+        DateTime::from_parts(0, TimeZone::UTC, 0, LocaleConfig::en_us(), false)
+    }
+
     /// Epoch milliseconds.
+    #[allow(dead_code)] // interface for the format, parse and interval layers
     pub(crate) fn ts(&self) -> i64 {
         self.ts
     }
 
     /// The cached local fields.
+    #[allow(dead_code)] // interface for the format, parse and interval layers
     pub(crate) fn civil(&self) -> &Civil {
         &self.c
     }
 
     /// The locale configuration.
+    #[allow(dead_code)] // interface for the format, parse and interval layers
     pub(crate) fn loc(&self) -> &LocaleConfig {
         &self.loc
     }

@@ -234,7 +234,6 @@ impl DateTimeOptions {
     }
 
     /// The zone to use: the configured one, or the context's default.
-    #[allow(dead_code)] // SKELETON: remove once used
     pub(crate) fn resolved_zone(&self, ctx: &Ctx) -> Result<TimeZone> {
         match &self.zone {
             Some(zone) => zone.clone(),
@@ -243,7 +242,6 @@ impl DateTimeOptions {
     }
 
     /// The disambiguation policy to use.
-    #[allow(dead_code)] // SKELETON: remove once used
     pub(crate) fn resolved_disambiguation(&self, ctx: &Ctx) -> Disambiguation {
         self.disambiguation.unwrap_or(ctx.disambiguation)
     }
