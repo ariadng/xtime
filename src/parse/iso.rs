@@ -286,7 +286,7 @@ pub(super) fn parse_iso(text: &str, ctx: &Ctx) -> Result<Option<IsoParsed>> {
 /// `Ok(None)` when the text does not match; `Err` when it matches but
 /// names a zone that cannot be used (`UnsupportedZone`, or
 /// `InvalidZoneOffset` for an offset beyond ±99:59).
-#[allow(dead_code)] // first used by the interval package (WP6)
+#[cfg_attr(not(test), allow(dead_code))] // exercised by the unit tests only
 pub(crate) fn parse_iso_date_time(text: &str, ctx: &Ctx) -> Result<Option<ParsedFields>> {
     Ok(parse_iso(text, ctx)?.map(|p| p.parsed))
 }
@@ -295,7 +295,6 @@ pub(crate) fn parse_iso_date_time(text: &str, ctx: &Ctx) -> Result<Option<Parsed
 /// the abbreviated forms first, then a full date-time.
 ///
 /// Returns like [`parse_iso_date_time`].
-#[allow(dead_code)] // first used by the interval package (WP6)
 pub(crate) fn parse_iso_interval_end(text: &str, ctx: &Ctx) -> Result<Option<ParsedFields>> {
     if text.len() > MAX_TEXT_INPUT {
         return Ok(None);

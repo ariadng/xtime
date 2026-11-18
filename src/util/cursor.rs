@@ -163,6 +163,7 @@ impl<'a> Cursor<'a> {
     }
 
     /// Number of unread bytes.
+    #[cfg_attr(not(test), allow(dead_code))] // exercised by the unit tests only
     pub(crate) fn remaining(&self) -> usize {
         self.bytes.len().saturating_sub(self.pos)
     }

@@ -1,23 +1,13 @@
 // OWNER: P0 (foundation; complete, change only through the orchestrator)
 //! Small shared helpers: number formatting, the byte cursor, ASCII helpers,
-//! the stub marker, poison-tolerant locking and the environment reader.
-#![allow(dead_code)] // SKELETON: remove once every helper has a user
+//! poison-tolerant locking and the environment reader.
 
 pub(crate) mod ascii;
 pub(crate) mod cursor;
 pub(crate) mod num;
 
-use crate::error::{Error, Result};
 use crate::limits::MAX_ENV_VALUE;
 use std::sync::{PoisonError, RwLock, RwLockReadGuard, RwLockWriteGuard};
-
-/// Body of every fallible function that is not implemented yet.
-///
-/// `tools/check.sh` counts the call sites; the count must reach zero before
-/// a release.
-pub(crate) fn stub<T>() -> Result<T> {
-    Err(Error::InvalidArgument("not implemented".into()))
-}
 
 /// Read lock that recovers from poisoning.
 pub(crate) fn read_lock<T>(lock: &RwLock<T>) -> RwLockReadGuard<'_, T> {
@@ -44,12 +34,6 @@ pub(crate) fn env_var(name: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn stub_is_an_error() {
-        let r: Result<u8> = stub();
-        assert_eq!(r, Err(Error::InvalidArgument("not implemented".into())));
-    }
 
     #[test]
     fn locks_recover_from_poison() {

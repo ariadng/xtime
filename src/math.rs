@@ -10,7 +10,6 @@
 //! ±[`MAX_MATH_YEAR`] (400 000) wherever a day number is computed, so day
 //! numbers stay below 1.5e8 in magnitude and millisecond values below
 //! 1.3e16, far inside `i64`.
-#![allow(dead_code)] // SKELETON: remove once every function has a user
 
 use crate::error::Error;
 use crate::limits::{MAX_LOCAL_MS, MAX_MATH_YEAR};

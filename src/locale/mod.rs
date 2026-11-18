@@ -1,7 +1,6 @@
 // OWNER: P0 (foundation; complete, change only through the orchestrator)
 //! Locales: the data model, the built-in and registered locales, tag
 //! parsing, and the per-value locale configuration.
-#![allow(dead_code)] // SKELETON: remove once every item has a user
 
 pub(crate) mod calendar;
 #[cfg(feature = "locales")]
@@ -279,76 +278,6 @@ pub struct ListPattern {
     pub end: S,
 }
 
-const EMPTY: S = Cow::Borrowed("");
-
-impl PluralForms {
-    /// Placeholder with empty patterns.
-    pub(crate) const EMPTY: PluralForms = PluralForms {
-        zero: None,
-        one: None,
-        two: None,
-        few: None,
-        many: None,
-        other: EMPTY,
-    };
-    const EMPTY_WIDTHS: [PluralForms; 3] = [PluralForms::EMPTY; 3];
-}
-
-impl PresetPatterns {
-    /// Placeholder with empty patterns.
-    pub(crate) const EMPTY: PresetPatterns = PresetPatterns {
-        date_short: EMPTY,
-        date_med: EMPTY,
-        date_med_with_weekday: EMPTY,
-        date_full: EMPTY,
-        date_huge: EMPTY,
-        time_simple: EMPTY,
-        time_with_seconds: EMPTY,
-        time_24_simple: EMPTY,
-        time_24_with_seconds: EMPTY,
-        time_12_simple: EMPTY,
-        time_12_with_seconds: EMPTY,
-        time_with_seconds_zoned: EMPTY,
-        time_24_with_seconds_zoned: EMPTY,
-        zone_join: EMPTY,
-        datetime_join_short: EMPTY,
-        datetime_join_med: EMPTY,
-        datetime_join_full: EMPTY,
-        datetime_join_huge: EMPTY,
-        datetime_med_with_weekday: EMPTY,
-        range_separator: EMPTY,
-    };
-}
-
-impl RelativeData {
-    const NO_WORD: Option<S> = None;
-    const NO_WORDS: [Option<S>; 3] = [RelativeData::NO_WORD; 3];
-    const NO_WIDTHS: [[Option<S>; 3]; 3] = [RelativeData::NO_WORDS; 3];
-    /// Placeholder with empty patterns.
-    pub(crate) const EMPTY: RelativeData = RelativeData {
-        future: [PluralForms::EMPTY_WIDTHS; 8],
-        past: [PluralForms::EMPTY_WIDTHS; 8],
-        auto: [RelativeData::NO_WIDTHS; 5],
-    };
-}
-
-impl UnitData {
-    /// Placeholder with empty patterns.
-    pub(crate) const EMPTY: UnitData = UnitData {
-        units: [PluralForms::EMPTY_WIDTHS; 9],
-    };
-}
-
-impl ListPattern {
-    /// Placeholder with empty patterns.
-    pub(crate) const EMPTY: ListPattern = ListPattern {
-        pair: EMPTY,
-        start: EMPTY,
-        middle: EMPTY,
-        end: EMPTY,
-    };
-}
-
 /// A calendar for locale-aware output.
 ///
 /// ```
@@ -429,6 +358,7 @@ impl WeekSettings {
     };
 
     /// United States weeks: Sunday first, one minimal day.
+    #[cfg_attr(not(test), allow(dead_code))] // exercised by the unit tests only
     pub(crate) const US: WeekSettings = WeekSettings {
         first_day: 7,
         minimal_days: 1,

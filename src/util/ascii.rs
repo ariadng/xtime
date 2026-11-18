@@ -1,23 +1,6 @@
 // OWNER: P0 (foundation; complete, change only through the orchestrator)
 //! ASCII and character-class helpers.
 
-/// ASCII case-insensitive equality of two strings.
-pub(crate) fn eq_ignore_case(a: &str, b: &str) -> bool {
-    a.eq_ignore_ascii_case(b)
-}
-
-/// `true` when `s` starts with `prefix`, ignoring ASCII case.
-pub(crate) fn starts_with_ignore_case(s: &str, prefix: &str) -> bool {
-    let mut it = s.bytes();
-    for p in prefix.bytes() {
-        match it.next() {
-            Some(b) if b.eq_ignore_ascii_case(&p) => {}
-            _ => return false,
-        }
-    }
-    true
-}
-
 /// ECMAScript `\s`: the characters JavaScript regular expressions treat as
 /// white space.
 pub(crate) fn is_js_whitespace(c: char) -> bool {
@@ -51,15 +34,6 @@ pub(crate) fn truncate_chars(s: &str, max_chars: usize) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn case_helpers() {
-        assert!(eq_ignore_case("UTC", "utc"));
-        assert!(!eq_ignore_case("UTC", "utc0"));
-        assert!(starts_with_ignore_case("Utc+5", "UTC"));
-        assert!(!starts_with_ignore_case("Ut", "UTC"));
-        assert!(starts_with_ignore_case("x", ""));
-    }
 
     #[test]
     fn whitespace() {

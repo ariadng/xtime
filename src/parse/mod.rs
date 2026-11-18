@@ -54,7 +54,6 @@ const MAX_NAME_COMPONENT: usize = 256;
 /// Luxon `parseDataToDateTime` (R§5.6): builds the `DateTime` from parsed
 /// fields, applying the zone rules of the string parsers. `None` gives
 /// `Unparsable` with the input and format name of `cp`.
-#[allow(dead_code)] // first used by the interval package (WP6)
 pub(crate) fn parse_data_to_date_time(
     parsed: Option<ParsedFields>,
     cp: &CreateParams<'_>,

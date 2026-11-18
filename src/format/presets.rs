@@ -690,6 +690,7 @@ pub(crate) fn pattern_items(fmt: &FormatOptions, loc: &LocaleConfig) -> Vec<Item
 
 /// Writes literal text in pattern syntax: quoted when it holds letters,
 /// with `''` for a quote character.
+#[cfg_attr(not(test), allow(dead_code))] // exercised by the unit tests only
 fn write_literal(out: &mut String, text: &str) {
     for (i, segment) in text.split('\'').enumerate() {
         if i > 0 {
@@ -710,7 +711,7 @@ fn write_literal(out: &mut String, text: &str) {
 
 /// The token pattern of a preset (or of any option bag that matches one) in
 /// a locale; `None` when the options match no pattern.
-#[allow(dead_code)] // interface for the parse and interval layers
+#[cfg_attr(not(test), allow(dead_code))] // exercised by the unit tests only
 pub(crate) fn preset_pattern(fmt: &FormatOptions, loc: &LocaleConfig) -> Option<String> {
     let items = pattern_items(fmt, loc);
     if items.is_empty() {

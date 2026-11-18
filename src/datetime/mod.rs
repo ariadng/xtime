@@ -115,26 +115,17 @@ impl DateTime {
         ))
     }
 
-    /// 1970-01-01T00:00:00.000Z in `en-US`. `Interval::placeholder` builds
-    /// on it until the last interval stub is gone.
-    pub(crate) fn placeholder() -> DateTime {
-        DateTime::from_parts(0, TimeZone::UTC, 0, LocaleConfig::en_us(), false)
-    }
-
     /// Epoch milliseconds.
-    #[allow(dead_code)] // interface for the format, parse and interval layers
     pub(crate) fn ts(&self) -> i64 {
         self.ts
     }
 
     /// The cached local fields.
-    #[allow(dead_code)] // interface for the format, parse and interval layers
     pub(crate) fn civil(&self) -> &Civil {
         &self.c
     }
 
     /// The locale configuration.
-    #[allow(dead_code)] // interface for the format, parse and interval layers
     pub(crate) fn loc(&self) -> &LocaleConfig {
         &self.loc
     }
@@ -263,8 +254,8 @@ mod tests {
     use std::collections::hash_map::DefaultHasher;
 
     #[test]
-    fn placeholder_and_accessors() {
-        let dt = DateTime::placeholder();
+    fn epoch_and_accessors() {
+        let dt = DateTime::from_parts(0, TimeZone::UTC, 0, LocaleConfig::en_us(), false);
         assert_eq!(dt.ts(), 0);
         assert_eq!(dt.local_ms(), 0);
         assert_eq!(dt.civil().year, 1970);
