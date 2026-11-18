@@ -367,7 +367,6 @@ impl Error {
         }
     }
 
-    #[allow(dead_code)] // SKELETON: remove once used
     /// `Unparsable` with the input and format truncated and escaped.
     /// `format` is Luxon's wording, for example `"ISO 8601"` or
     /// `"format yyyy-MM-dd"`.

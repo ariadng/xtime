@@ -1,62 +1,414 @@
 // OWNER: WP3
 //! Unit conversion: `shift_to`, `normalize`, `rescale`, `as_unit`,
 //! `to_millis` (R§4.3 to R§4.5).
-#![allow(dead_code, unused_variables)] // SKELETON: remove once implemented
+//!
+//! `shift_values` is Luxon 3.7.2's `Duration#shiftTo`, pass for pass and
+//! operation for operation, so the results are bit-identical for the same
+//! input. The only freedom Luxon leaves is the iteration order of its
+//! working object; xtime starts from the canonical unit order (years
+//! first) and, like a JavaScript object, appends a unit the first time it
+//! is written.
 
-use super::Duration;
+use super::{ConversionMatrix, Duration};
 use crate::unit::{Unit, UnitSet};
+
+/// Luxon `durationToMillis`.
+fn millis_with(matrix: &ConversionMatrix, values: &[Option<f64>; 9]) -> f64 {
+    let mut sum = values
+        .get(Unit::Millisecond.index())
+        .copied()
+        .flatten()
+        .unwrap_or(0.0);
+    // seconds, minutes, … years: Luxon's `reverseUnits.slice(1)`.
+    for unit in Unit::ALL.into_iter().rev().skip(1) {
+        if let Some(v) = values.get(unit.index()).copied().flatten() {
+            if v != 0.0 {
+                sum += v * matrix.conv(unit, Unit::Millisecond);
+            }
+        }
+    }
+    sum
+}
 
 /// `to_millis` of raw values with the casual matrix (used by
 /// `DateTime::plus` for the time part).
+#[allow(dead_code)] // called from the datetime module only
 pub(crate) fn casual_millis(values: &[Option<f64>; 9]) -> f64 {
-    // STUB
-    0.0
+    millis_with(&ConversionMatrix::CASUAL, values)
+}
+
+/// Luxon `snapFloatingPoint`: the nearest integer when the value is within
+/// a few ulps of it.
+fn snap_floating_point(val: f64) -> f64 {
+    let r = crate::util::num::js_round(val);
+    if (val - r).abs() < 4.0 * f64::EPSILON * r.abs().max(1.0) {
+        r
+    } else {
+        val
+    }
+}
+
+/// JavaScript `Math.sign` reduced to what pass 2 needs: −1, 0 or 1 (NaN
+/// counts as 0).
+fn sign(v: f64) -> i8 {
+    if v > 0.0 {
+        1
+    } else if v < 0.0 {
+        -1
+    } else {
+        0
+    }
+}
+
+/// Keeps the "every value is finite" invariant when a conversion overflows
+/// (Luxon would store `Infinity` or `NaN`).
+fn finite(v: f64) -> f64 {
+    if v.is_nan() {
+        0.0
+    } else if v == f64::INFINITY {
+        f64::MAX
+    } else if v == f64::NEG_INFINITY {
+        f64::MIN
+    } else {
+        v
+    }
+}
+
+fn slot(built: &[Option<f64>; 9], unit: Unit) -> Option<f64> {
+    built.get(unit.index()).copied().flatten()
+}
+
+fn add_to(built: &mut [Option<f64>; 9], unit: Unit, delta: f64) {
+    if let Some(Some(v)) = built.get_mut(unit.index()) {
+        *v += delta;
+    }
+}
+
+fn put(built: &mut [Option<f64>; 9], unit: Unit, value: f64) {
+    if let Some(s) = built.get_mut(unit.index()) {
+        *s = Some(value);
+    }
+}
+
+/// Luxon `Duration#shiftTo` on raw values. `units` must not be empty.
+fn shift_values(
+    values: &[Option<f64>; 9],
+    units: UnitSet,
+    matrix: &ConversionMatrix,
+) -> [Option<f64>; 9] {
+    // `accumulated`: the working copy, in JavaScript key order.
+    let mut accumulated: Vec<(Unit, f64)> = Vec::with_capacity(Unit::ALL.len());
+    for unit in Unit::ALL {
+        if let Some(v) = values.get(unit.index()).copied().flatten() {
+            accumulated.push((unit, v));
+        }
+    }
+    let mut built: [Option<f64>; 9] = [None; 9];
+
+    // Pass 1: build the target units, largest first. Each takes what it can
+    // from everything still in `accumulated`; the running total in the
+    // smallest unit so far gives the overall sign.
+    let mut last_unit: Option<Unit> = None;
+    let mut last_unit_total = 0.0_f64;
+    for k in Unit::ALL {
+        if !units.contains(k) {
+            continue;
+        }
+        if let Some(last) = last_unit {
+            last_unit_total *= matrix.conv(last, k);
+        }
+        last_unit = Some(k);
+
+        let mut own = 0.0_f64;
+        for (ak, av) in &mut accumulated {
+            if *ak == k {
+                own += *av;
+            } else if k.index() > ak.index() {
+                // A larger unit: whatever is left of it did not fit into
+                // a higher target unit, so it is converted down.
+                own += matrix.conv(*ak, k) * *av;
+                *av = 0.0;
+            } else {
+                // A smaller unit: take its whole multiples.
+                let conv = matrix.conv(k, *ak);
+                let to_convert = (*av / conv).trunc();
+                *av -= to_convert * conv;
+                own += to_convert;
+            }
+        }
+
+        own = snap_floating_point(own);
+        // The fraction waits in `accumulated` for a smaller unit.
+        // (An overflowed total has no fraction; Luxon would carry NaN.)
+        let fraction = if own.is_finite() { own % 1.0 } else { 0.0 };
+        match accumulated.iter_mut().find(|(ak, _)| *ak == k) {
+            Some((_, av)) => *av = fraction,
+            None => accumulated.push((k, fraction)),
+        }
+        put(&mut built, k, own.trunc());
+        last_unit_total += own.trunc();
+    }
+    let Some(last_unit) = last_unit else {
+        return *values;
+    };
+
+    // Leftovers go into the last unit (not snapped, as in Luxon).
+    for (key, value) in &accumulated {
+        if *value != 0.0 {
+            let to_add = if *key == last_unit {
+                *value
+            } else {
+                *value / matrix.conv(last_unit, *key)
+            };
+            add_to(&mut built, last_unit, to_add);
+            last_unit_total += to_add;
+        }
+    }
+
+    // Pass 2: make every unit agree with the overall sign by borrowing
+    // from the next larger target unit.
+    let overall_sign = sign(last_unit_total);
+    if overall_sign != 0 {
+        for (i, unit) in Unit::ALL.into_iter().rev().enumerate() {
+            let Some(unit_value) = slot(&built, unit) else {
+                continue;
+            };
+            let unit_sign = sign(unit_value);
+            if unit_sign == 0 || unit_sign == overall_sign {
+                continue;
+            }
+            let higher = Unit::ALL
+                .into_iter()
+                .rev()
+                .skip(i.saturating_add(1))
+                .find(|h| slot(&built, *h).is_some());
+            if let Some(higher) = higher {
+                let conv = matrix.conv(higher, unit);
+                // Integer division by `conv`, rounded away from zero.
+                let to_borrow = ((unit_value + (conv - 1.0) * f64::from(unit_sign)) / conv).trunc();
+                add_to(&mut built, higher, to_borrow);
+                add_to(&mut built, unit, -(to_borrow * conv));
+            }
+        }
+    }
+
+    // Pass 3: push fractions created by pass 2 down again. The last unit
+    // keeps its fraction.
+    for (i, unit) in Unit::ALL.into_iter().enumerate() {
+        if unit == last_unit {
+            continue;
+        }
+        let Some(unit_value) = slot(&built, unit) else {
+            continue;
+        };
+        if unit_value.is_finite() && unit_value.fract() == 0.0 {
+            continue;
+        }
+        let smaller = Unit::ALL
+            .into_iter()
+            .skip(i.saturating_add(1))
+            .find(|s| slot(&built, *s).is_some());
+        if let Some(smaller) = smaller {
+            let conv = matrix.conv(unit, smaller);
+            let unit_frac = unit_value % 1.0;
+            put(&mut built, unit, unit_value.trunc());
+            add_to(&mut built, smaller, unit_frac * conv);
+        }
+    }
+
+    // Pass 4: carry overflow of the smaller units up, smallest target
+    // first.
+    for unit in Unit::ALL.into_iter().rev() {
+        if !units.contains(unit) {
+            continue;
+        }
+        for ak in Unit::ALL {
+            if ak.index() <= unit.index() {
+                continue;
+            }
+            let Some(av) = slot(&built, ak) else {
+                continue;
+            };
+            let conv = matrix.conv(unit, ak);
+            let to_convert = (av / conv).trunc();
+            add_to(&mut built, unit, to_convert);
+            add_to(&mut built, ak, -(to_convert * conv));
+        }
+    }
+
+    for v in built.iter_mut().flatten() {
+        *v = finite(*v);
+    }
+    built
 }
 
 impl Duration {
+    /// The units that are set.
+    fn unit_set(&self) -> UnitSet {
+        Unit::ALL
+            .into_iter()
+            .filter(|u| self.has(*u))
+            .fold(UnitSet::EMPTY, UnitSet::with)
+    }
+
     /// Luxon `Duration#as`: the whole duration expressed in one unit.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject, Unit};
+    /// assert_eq!(Duration::from_hours(60).as_unit(Unit::Day), 2.5);
+    /// assert_eq!(Duration::from_years(1).as_unit(Unit::Day), 365.0);
+    /// let d = Duration::from_object(DurationObject::new().months(4).weeks(2).days(6)).unwrap();
+    /// assert_eq!(d.as_unit(Unit::Day), 140.0);
+    /// ```
     pub fn as_unit(&self, unit: Unit) -> f64 {
-        // STUB
-        0.0
+        self.shift_to(unit).get(unit)
     }
 
     /// Luxon `Duration#shiftTo`: the same duration expressed in exactly the
-    /// given units.
+    /// given units. Larger units take whole amounts, the smallest unit
+    /// keeps the fraction, and every unit gets the sign of the whole.
+    ///
+    /// An empty set means "the units the duration already has", like
+    /// Luxon's `shiftTo()` without arguments. A result too large for a
+    /// float is stored as the largest finite number.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject, Unit};
+    /// let d = Duration::from_object(DurationObject::new().hours(1).seconds(30)).unwrap();
+    /// let s = d.shift_to(Unit::Minute | Unit::Millisecond);
+    /// assert_eq!(s.to_object(), DurationObject::new().minutes(60).milliseconds(30000));
+    /// let s = Duration::from_minutes(-125).shift_to(Unit::Hour | Unit::Minute);
+    /// assert_eq!(s.to_object(), DurationObject::new().hours(-2).minutes(-5));
+    /// ```
     pub fn shift_to(&self, units: impl Into<UnitSet>) -> Duration {
-        // STUB
-        self.clone()
+        let mut units: UnitSet = units.into();
+        if units.is_empty() {
+            units = self.unit_set();
+        }
+        if units.is_empty() {
+            return self.clone();
+        }
+        self.with_values(shift_values(self.values(), units, self.matrix()))
     }
 
     /// Luxon `Duration#shiftToAll`: shifted to every unit except quarters.
+    ///
+    /// ```
+    /// use xtime::{Duration, Unit};
+    /// let d = Duration::from_millis(90_000).shift_to_all();
+    /// assert_eq!((d.minutes(), d.seconds()), (1.0, 30.0));
+    /// assert!(d.has(Unit::Year) && !d.has(Unit::Quarter));
+    /// ```
     pub fn shift_to_all(&self) -> Duration {
-        // STUB
-        self.clone()
+        self.shift_to(UnitSet::ALL_EXCEPT_QUARTERS)
     }
 
     /// Luxon `Duration#normalize`: the same units with values carried
     /// (`{hours: 2, minutes: 90}` becomes `{hours: 3, minutes: 30}`).
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// let d = Duration::from_object(DurationObject::new().hours(2).minutes(90)).unwrap();
+    /// assert_eq!(d.normalize().to_object(), DurationObject::new().hours(3).minutes(30));
+    /// let d = Duration::from_object(DurationObject::new().hours(12).minutes(-45)).unwrap();
+    /// assert_eq!(d.normalize().to_object(), DurationObject::new().hours(11).minutes(15));
+    /// ```
     pub fn normalize(&self) -> Duration {
-        // STUB
-        self.clone()
+        self.shift_to(UnitSet::EMPTY)
     }
 
-    /// Luxon `Duration#rescale`: zero units removed, then shifted to the
-    /// largest fitting units.
+    /// Luxon `Duration#rescale`: shifted to all units, then the zero units
+    /// removed.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// let d = Duration::from_millis(90_000).rescale();
+    /// assert_eq!(d.to_object(), DurationObject::new().minutes(1).seconds(30));
+    /// ```
     pub fn rescale(&self) -> Duration {
-        // STUB
-        self.clone()
+        self.shift_to_all().remove_zeros()
     }
 
     /// Luxon `Duration#removeZeros`: a copy without the units that are zero.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// let d = Duration::from_object(DurationObject::new().years(2).days(0)).unwrap();
+    /// assert_eq!(d.remove_zeros().to_object(), DurationObject::new().years(2));
+    /// ```
     pub fn remove_zeros(&self) -> Duration {
-        // STUB
-        self.clone()
+        let mut values = *self.values();
+        for slot in &mut values {
+            if *slot == Some(0.0) {
+                *slot = None;
+            }
+        }
+        self.with_values(values)
     }
 
     /// Luxon `Duration#toMillis`: the total in milliseconds under the
     /// duration's conversion matrix.
+    ///
+    /// The sum is plain floating point, as in Luxon: for values beyond
+    /// about 1e298 it can be infinite, or NaN when huge values of opposite
+    /// sign meet.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// assert_eq!(Duration::from_months(1).to_millis(), 2_592_000_000.0);
+    /// let d = Duration::from_object(DurationObject::new().hours(1.5).minutes(-30)).unwrap();
+    /// assert_eq!(d.to_millis(), 3_600_000.0);
+    /// ```
     pub fn to_millis(&self) -> f64 {
-        // STUB
-        0.0
+        millis_with(self.matrix(), self.values())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::unit::DurationObject;
+
+    #[test]
+    fn snap_and_sign() {
+        assert_eq!(snap_floating_point(17.999999999999996), 18.0);
+        assert_eq!(snap_floating_point(2.400000000000002), 2.400000000000002);
+        assert_eq!(snap_floating_point(-0.5), -0.5);
+        assert_eq!(snap_floating_point(1e-17), 0.0);
+        assert_eq!(sign(f64::NAN), 0);
+        assert_eq!(sign(-0.0), 0);
+        assert_eq!((sign(-3.0), sign(2.0)), (-1, 1));
+        assert_eq!(finite(f64::INFINITY), f64::MAX);
+        assert_eq!(finite(f64::NEG_INFINITY), f64::MIN);
+        assert_eq!(finite(f64::NAN), 0.0);
+    }
+
+    #[test]
+    fn casual_millis_ignores_the_duration_matrix() {
+        let values = DurationObject::new().years(1).milliseconds(1).to_array();
+        assert_eq!(casual_millis(&values), 31_536_000_001.0);
+        assert_eq!(casual_millis(&[None; 9]), 0.0);
+        let values = DurationObject::new().days(1.5).hours(-12).to_array();
+        assert_eq!(casual_millis(&values), 86_400_000.0);
+    }
+
+    #[test]
+    fn overflow_stays_finite() {
+        let d = Duration::from_object(DurationObject::new().years(1e300)).unwrap();
+        let s = d.shift_to(Unit::Millisecond);
+        assert_eq!(s.milliseconds(), f64::MAX);
+        assert!(d.as_unit(Unit::Second).is_finite());
+        assert_eq!(d.to_millis(), f64::INFINITY);
+        let d = Duration::from_object(DurationObject::new().years(-1e300).days(1e305)).unwrap();
+        for unit in Unit::ALL {
+            assert!(d.as_unit(unit).is_finite());
+            assert!(
+                d.shift_to_all()
+                    .values()
+                    .iter()
+                    .flatten()
+                    .all(|v| v.is_finite())
+            );
+        }
     }
 }
