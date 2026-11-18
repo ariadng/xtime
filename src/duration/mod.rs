@@ -22,7 +22,7 @@ use crate::locale::numbering::NumberingSystem;
 use crate::options::LocaleOptions;
 use crate::settings::ctx;
 use crate::unit::{DurationObject, Unit};
-use crate::util::num::js_number_to_string;
+use crate::util::num::{f64_to_i64_trunc, js_number_to_string};
 use std::fmt;
 use std::sync::Arc;
 
@@ -781,9 +781,27 @@ impl TryFrom<&Duration> for std::time::Duration {
     /// let std_d = std::time::Duration::try_from(&Duration::from_minutes(2)).unwrap();
     /// assert_eq!(std_d, std::time::Duration::from_secs(120));
     /// assert!(std::time::Duration::try_from(&Duration::from_minutes(-2)).is_err());
+    /// // Whole milliseconds convert exactly.
+    /// let std_d = std::time::Duration::try_from(&Duration::from_millis(21_418_012_558)).unwrap();
+    /// assert_eq!(std_d, std::time::Duration::from_millis(21_418_012_558));
     /// ```
     fn try_from(d: &Duration) -> Result<std::time::Duration> {
-        std::time::Duration::try_from_secs_f64(d.to_millis() / 1000.0).map_err(|_| {
+        let millis = d.to_millis();
+        // Whole milliseconds are converted as integers: dividing by 1000 in
+        // floating point first would lose the last digits (12.558 s would
+        // become 12.557999998 s).
+        if millis >= 0.0 {
+            if let Some(whole) = f64_to_i64_trunc(millis).and_then(|ms| u64::try_from(ms).ok()) {
+                // 0 <= fraction < 1, so the nanoseconds are in 0..=1_000_000.
+                let fraction = millis - millis.trunc();
+                let nanos = f64_to_i64_trunc((fraction * 1_000_000.0).round())
+                    .and_then(|n| u64::try_from(n).ok())
+                    .unwrap_or(0);
+                return Ok(std::time::Duration::from_millis(whole)
+                    .saturating_add(std::time::Duration::from_nanos(nanos)));
+            }
+        }
+        std::time::Duration::try_from_secs_f64(millis / 1000.0).map_err(|_| {
             Error::InvalidArgument(
                 "the duration is negative or too long for std::time::Duration".to_string(),
             )

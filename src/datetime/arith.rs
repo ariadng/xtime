@@ -549,7 +549,9 @@ impl DateTime {
     }
 
     /// [`DateTime::end_of`] with options (locale weeks). As in Luxon this
-    /// is `plus` one unit, `start_of`, `minus` one millisecond.
+    /// is `plus` one unit, `start_of`, `minus` one millisecond. Unlike
+    /// Luxon, the result is always the end of the period this value is in,
+    /// also next to a day that the zone skipped.
     ///
     /// ```
     /// use xtime::{DateTime, StartOfOptions, Unit};
@@ -566,8 +568,33 @@ impl DateTime {
         if let Some(slot) = minus_one_ms.get_mut(Unit::Millisecond.index()) {
             *slot = -1.0;
         }
-        self.adjust(&one)?
+        let end = self
+            .adjust(&one)?
             .start_of_with(unit, opts)?
-            .adjust(&minus_one_ms)
+            .adjust(&minus_one_ms)?;
+        // Where a zone skipped a whole day (Kiritimati had no 31 December
+        // 1994), `plus` one unit from late in a period can land in the gap
+        // and be moved into the period after the next, which makes Luxon's
+        // recipe return the end of the wrong period. The end found must
+        // lie in a period that starts at or before this value; if not, the
+        // unit is added to the start of the period instead.
+        let calendar_unit = matches!(
+            unit,
+            Unit::Year | Unit::Quarter | Unit::Month | Unit::Week | Unit::Day
+        );
+        // (At the first instant of the time line the start of the period may
+        // not be representable; there is nothing to correct then.)
+        let overshot = calendar_unit
+            && end
+                .start_of_with(unit, opts)
+                .is_ok_and(|start| start.ts() > self.ts());
+        if overshot {
+            return self
+                .start_of_with(unit, opts)?
+                .adjust(&one)?
+                .start_of_with(unit, opts)?
+                .adjust(&minus_one_ms);
+        }
+        Ok(end)
     }
 }

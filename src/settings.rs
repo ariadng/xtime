@@ -23,7 +23,7 @@ use crate::options::Disambiguation;
 use crate::util::{env_var, read_lock, write_lock};
 use crate::zone::Zone as _;
 use crate::zone::{TimeZone, ToZone, TzSource, ZoneKind};
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::fmt;
 use std::marker::PhantomData;
 use std::sync::{Arc, RwLock};
@@ -50,24 +50,71 @@ impl fmt::Debug for Clock {
     }
 }
 
+/// How deeply a custom clock may call back into itself (through
+/// `Settings::now`, `DateTime::now`, a parser, …) on one thread before the
+/// system clock answers instead.
+const MAX_CLOCK_DEPTH: u32 = 8;
+
+thread_local! {
+    static CLOCK_DEPTH: Cell<u32> = const { Cell::new(0) };
+}
+
+/// Marks one running custom clock on this thread; the count goes down again
+/// when it drops, also when the clock panics.
+struct ClockCall;
+
+impl ClockCall {
+    /// `None` when the custom clocks on this thread are nested too deeply.
+    fn enter() -> Option<ClockCall> {
+        CLOCK_DEPTH
+            .try_with(|depth| {
+                let current = depth.get();
+                if current >= MAX_CLOCK_DEPTH {
+                    return None;
+                }
+                // current < MAX_CLOCK_DEPTH, so the sum cannot overflow.
+                depth.set(current + 1);
+                Some(ClockCall)
+            })
+            .ok()
+            .flatten()
+    }
+}
+
+impl Drop for ClockCall {
+    fn drop(&mut self) {
+        let _ = CLOCK_DEPTH.try_with(|depth| depth.set(depth.get().saturating_sub(1)));
+    }
+}
+
+fn system_now() -> i64 {
+    match SystemTime::now().duration_since(UNIX_EPOCH) {
+        Ok(d) => i64::try_from(d.as_millis()).unwrap_or(i64::MAX),
+        Err(e) => i64::try_from(e.duration().as_millis())
+            .map(|ms| -ms)
+            .unwrap_or(i64::MIN),
+    }
+}
+
 impl Clock {
     /// The current time in epoch milliseconds, clamped to ±`MAX_TS`.
     fn now(&self) -> i64 {
         let raw = match self {
-            Clock::System => match SystemTime::now().duration_since(UNIX_EPOCH) {
-                Ok(d) => i64::try_from(d.as_millis()).unwrap_or(i64::MAX),
-                Err(e) => i64::try_from(e.duration().as_millis())
-                    .map(|ms| -ms)
-                    .unwrap_or(i64::MIN),
-            },
+            Clock::System => system_now(),
             Clock::Fixed(ms) => *ms,
-            Clock::Custom(f) => f(),
+            // A clock that asks xtime for the time (directly, or by parsing
+            // or building a value) would call itself without end and
+            // exhaust the stack. Past a small depth the system clock
+            // answers, so the recursion always ends.
+            Clock::Custom(f) => match ClockCall::enter() {
+                Some(_call) => f(),
+                None => system_now(),
+            },
         };
         raw.clamp(-MAX_TS, MAX_TS)
     }
 }
 
-/// The stored settings of one layer, fully specified.
 #[derive(Clone)]
 struct SettingsData {
     clock: Clock,
@@ -627,6 +674,11 @@ impl SettingsOverride {
     /// Replaces the clock with a function returning epoch milliseconds. Its
     /// result is clamped to the valid range.
     ///
+    /// The clock may use xtime itself. If it asks for the current time
+    /// again (directly, or through a parser or constructor that fills
+    /// missing fields from "now"), the nested calls are answered by the
+    /// system clock after eight levels, so the recursion ends.
+    ///
     /// ```
     /// use xtime::{Settings, SettingsOverride};
     /// let _guard = Settings::scoped(SettingsOverride::new().clock(|| i64::MAX));
@@ -886,6 +938,31 @@ mod tests {
             i64::from(Settings::default_zone().offset_seconds(0)) + 9
         }));
         assert_eq!(Settings::now(), 9);
+    }
+
+    #[test]
+    fn clock_that_asks_for_the_time_does_not_recurse_forever() {
+        // Without the depth limit this exhausts the stack.
+        use std::sync::atomic::{AtomicU32, Ordering};
+        static CALLS: AtomicU32 = AtomicU32::new(0);
+        let _g = Settings::scoped(SettingsOverride::new().clock(|| {
+            CALLS.fetch_add(1, Ordering::Relaxed);
+            Settings::now() + 1
+        }));
+        let now = Settings::now();
+        assert_eq!(CALLS.load(Ordering::Relaxed), MAX_CLOCK_DEPTH);
+        // The innermost call was answered by the system clock.
+        assert!(now > 1_600_000_000_000);
+        // The depth is released again, also after a panic in the clock.
+        CALLS.store(0, Ordering::Relaxed);
+        let _ = Settings::now();
+        assert_eq!(CALLS.load(Ordering::Relaxed), MAX_CLOCK_DEPTH);
+        let _p = Settings::scoped(SettingsOverride::new().clock(|| panic!("clock")));
+        assert!(std::panic::catch_unwind(Settings::now).is_err());
+        drop(_p);
+        CALLS.store(0, Ordering::Relaxed);
+        let _ = Settings::now();
+        assert_eq!(CALLS.load(Ordering::Relaxed), MAX_CLOCK_DEPTH);
     }
 
     #[test]

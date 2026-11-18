@@ -89,12 +89,42 @@ pub(super) fn build(
             ));
         }
     }
+    in_requested_zone(inst, cp)
+}
+
+/// The last step of every parser: the value stays in the zone of the text
+/// with `set_zone`, and moves to the zone of the options otherwise.
+fn in_requested_zone(inst: DateTime, cp: &CreateParams<'_>) -> Result<DateTime> {
     if cp.opts.set_zone {
         Ok(inst)
     } else {
         let zone = cp.opts.resolved_zone(cp.ctx)?;
         inst.set_zone(&zone)
     }
+}
+
+/// [`parse_data_to_date_time`] for text that has a numeric offset next to
+/// a bracketed zone (`…+10:30[Australia/Lord_Howe]`), outside the strict
+/// mode. The zone decides, as in Luxon, but when the wall time occurs
+/// twice in the zone and the offset names one of the two instants, that
+/// instant is taken, so that `to_iso` with the bracketed zone reads back
+/// to the same instant. An offset the zone does not have at that time is
+/// ignored as before. `Disambiguation::LuxonCompat` keeps Luxon's rule.
+pub(super) fn build_with_offset_hint(
+    parsed: ParsedFields,
+    cp: &CreateParams<'_>,
+    hint: i32,
+) -> Result<DateTime> {
+    if cp.opts.resolved_disambiguation(cp.ctx) != crate::options::Disambiguation::LuxonCompat {
+        let mut hinted = parsed.clone();
+        hinted.specific_offset = Some(hint);
+        if let Ok(inst) = from_fields(&hinted, cp) {
+            if inst.offset_seconds() == hint && !inst.was_hole() {
+                return in_requested_zone(inst, cp);
+            }
+        }
+    }
+    build(Some(parsed), cp, None)
 }
 
 /// `InputTooLong` when `text` is longer than `max` bytes.

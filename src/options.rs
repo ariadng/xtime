@@ -222,7 +222,8 @@ impl DateTimeOptions {
     }
 
     /// Reject text whose numeric offset disagrees with its bracketed zone
-    /// (extension; Luxon ignores the offset).
+    /// (extension; Luxon ignores the offset). Without it such an offset
+    /// only chooses between the two instants of a repeated wall time.
     ///
     /// ```
     /// let _ = xtime::DateTimeOptions::new().strict_offset(true);
