@@ -4,7 +4,6 @@
 //! Each function appends to a `String` and cannot fail. They sit below the
 //! `DateTime` layer so that `Duration::to_iso_time` and error messages can
 //! use them without depending on `DateTime`.
-#![allow(dead_code)] // SKELETON: remove once every writer has a user
 
 use crate::math::Civil;
 use crate::options::OffsetStyle;
