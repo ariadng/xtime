@@ -918,14 +918,23 @@ impl LocaleConfig {
     }
 
     /// The week settings in effect: the explicit ones, else those of the
-    /// tag's region, else those of the locale data.
+    /// tag's region, else those of the data found for its language, else
+    /// those of the language's likely region.
     pub(crate) fn week_settings(&self) -> WeekSettings {
         if let Some(week) = self.week {
             return week;
         }
-        match self.locale.region() {
-            Some(region) => week::week_settings_for_region(Some(region)),
-            None => self.data().week,
+        if let Some(region) = self.locale.region() {
+            return week::week_settings_for_region(Some(region));
+        }
+        // No region: the data found for this language knows its week; a
+        // language served by fallback data uses its likely region instead.
+        let language = |tag: &str| tag.split('-').next().unwrap_or("").to_ascii_lowercase();
+        let asked = language(self.locale.tag());
+        if asked == language(&self.data().tag) {
+            self.data().week
+        } else {
+            week::week_settings_for_language(&asked)
         }
     }
 
