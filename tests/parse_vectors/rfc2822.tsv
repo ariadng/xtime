@@ -1,0 +1,1017 @@
+rfc2822		Fri, 25 Nov 2016 13:23:12 +0600		OK	1480058592000	360	UTC+6
+rfc2822		25 Nov 2016 13:23:12 GMT		OK	1480080192000	0	UTC
+rfc2822		25 Nov 2016 13:23 Z		OK	1480080180000	0	UTC
+rfc2822		Tue, 01 Nov 2016 13:23:12 EDT		OK	1478020992000	-240	UTC-4
+rfc2822		1 Nov 16 13:23:12 PST		OK	1478035392000	-480	UTC-8
+rfc2822		Tue, 01 Nov 2016 13:23:12 +0630 (comment)		OK	1477983192000	390	UTC+6:30
+rfc2822		Tue,  01 Nov 2016 13:23:12 +0630		OK	1477983192000	390	UTC+6:30
+rfc2822		Wed, 01 Nov 2016 13:23:12 +0600		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2016-11-01T13:23:12.000+06:00
+rfc2822		01 Nov 2016 13:23:12 -0000		OK	1478006592000	0	UTC
+rfc2822		01 Nov 2016 13:23:12 -0030		OK	1478008392000	-30	UTC-0:30
+rfc2822				ERR	unparsable	the input "" can't be parsed as RFC 2822
+rfc2822		Tue, 01 Nov 2016 24:00:00 +0000		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2016-11-02T00:00:00.000Z
+rfc2822		Tue, 31 Nov 2016 13:23:12 +0000		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+rfc2822		(c) Tue, 01 Nov 2016 13:23:12 +0000 (d)		OK	1478006592000	0	UTC
+rfc2822		Tue,\t01 Nov 2016\n 13:23:12 +0000		OK	1478006592000	0	UTC
+rfc2822		Tue, 01 Nov 2016 13:23:12 +0000 (a (nested) b)		ERR	unparsable	the input "Tue, 01 Nov 2016 13:23:12 +0000 (a (nested) b)" can't be parsed as RFC 2822
+rfc2822		Tue, 01 Nov 2016 13:23:60 +0000		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+rfc2822		25 Jan 999 06:57:14 gmt		ERR	unparsable	the input "25 Jan 999 06:57:14 gmt" can't be parsed as RFC 2822
+rfc2822	tz	Thu,  18 Aug 1994 20:47:57 UTC\n		ERR	unparsable	the input "Thu,  18 Aug 1994 20:47:57 UTC\n" can't be parsed as RFC 2822
+rfc2822		Wed,\t18 Aug 2038 09:56 +1230		OK	2165693160000	750	UTC+12:30
+rfc2822		Tue, 11 May 99 24:22:22 gmt		ERR	unparsable	the input "Tue, 11 May 99 24:22:22 gmt" can't be parsed as RFC 2822
+rfc2822		11 Feb 0099 15:51 GMT (a (b) c)		ERR	unparsable	the input "11 Feb 0099 15:51 GMT (a (b) c)" can't be parsed as RFC 2822
+rfc2822		06 Jul 099 09:18:33 Z		OK	-59026891287000	0	UTC
+rfc2822		22 Jul 99 17:25:30 CST		OK	932685930000	-360	UTC-6
+rfc2822		12 Apr 999 20:13:36 MDT		OK	-30632939184000	-360	UTC-6
+rfc2822		Thu,  11 Feb 160 19:32:16 CST		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0160-02-11T19:32:16.000-06:00
+rfc2822		Thu,  30 May 0016 24:16 -0145		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Mon, 25 Sep 61 09:19:33 z		OK	-260894427000	0	UTC
+rfc2822		Tue,  13 Dec 16 10:31 gmt		ERR	unparsable	the input "Tue,  13 Dec 16 10:31 gmt" can't be parsed as RFC 2822
+rfc2822		Thu,  30 Jan 999 07:48:28 CDT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0999-01-30T07:48:28.000-05:00
+rfc2822		2 Aug 60 11:29:00 +1400		OK	2858621340000	840	UTC+14
+rfc2822		22  Nov 0061 20:18:04 CST		OK	-60213966116000	-360	UTC-6
+rfc2822		Fri, 20 Sep 999 16:27 -0600 (comment)		OK	-30619042380000	-360	UTC-6
+rfc2822		26 Nov 60 00:40:19 +0000		OK	2868655219000	0	UTC
+rfc2822		Wed,  15 Apr 1994 03:22:15 -0030		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1994-04-15T03:22:15.000-00:30
+rfc2822		Fri, 14 Nov 160 00:48 +1245		OK	-57090657420000	765	UTC+12:45
+rfc2822		Sun,\t13 Feb 1994 15:31:57 +0600		OK	761131917000	360	UTC+6
+rfc2822		Tue,  20 Apr 0060 03:06:55 		ERR	unparsable	the input "Tue,  20 Apr 0060 03:06:55 " can't be parsed as RFC 2822
+rfc2822		Fri,  10 Sep 2038 01:43:31 gmt		ERR	unparsable	the input "Fri,  10 Sep 2038 01:43:31 gmt" can't be parsed as RFC 2822
+rfc2822		Fri, 24 Jun 1994 15:14 -1230\n		OK	772515840000	-750	UTC-12:30
+rfc2822		29 Jan 00 01:59 +0630		OK	949087740000	390	UTC+6:30
+rfc2822		Tue,  Aug 00 :2:01 PST		ERR	unparsable	the input "Tue,  Aug 00 :2:01 PST" can't be parsed as RFC 2822
+rfc2822		Sun, 2 Jan 2000 19:27 +06:00		ERR	unparsable	the input "Sun, 2 Jan 2000 19:27 +06:00" can't be parsed as RFC 2822
+rfc2822	tz	27-Nov 02016 14:30:21 UTC		ERR	unparsable	the input "27-Nov 02016 14:30:21 UTC" can't be parsed as RFC 2822
+rfc2822		10 Dec 160 20:2:42 A		ERR	unparsable	the input "10 Dec 160 20:2:42 A" can't be parsed as RFC 2822
+rfc2822		14 Jun 160 15:30:35 EDT		OK	-57103763365000	-240	UTC-4
+rfc2822		25 May 99 02:23:52 +0645		OK	927574732000	405	UTC+6:45
+rfc2822		Sun, 27 Dec 1970 21:51:06 gmt		ERR	unparsable	the input "Sun, 27 Dec 1970 21:51:06 gmt" can't be parsed as RFC 2822
+rfc2822		25 Oct 099 09:15:18 -1445		OK	-59017247982000	-885	UTC-14:45
+rfc2822		Sun, 17 May 1970 01:42 CDT		OK	11774520000	-300	UTC-5
+rfc2822	tz	Wed,  31 Dec 00 00:00:51 UTC		ERR	unparsable	the input "Wed,  31 Dec 00 00:00:51 UTC" can't be parsed as RFC 2822
+rfc2822		Sun,\t13 Aug 2000 09:40:37 -1245		OK	966205537000	-765	UTC-12:45
+rfc2822		Tue, 1 Feb 1994 08:55:31 gmt		ERR	unparsable	the input "Tue, 1 Feb 1994 08:55:31 gmt" can't be parsed as RFC 2822
+rfc2822		Sat,\t18 Mar 20+0 02:22:0 -1430(x)		ERR	unparsable	the input "Sat,\t18 Mar 20+0 02:22:0 -1430(x)" can't be parsed as RFC 2822
+rfc2822		Sat,\t8 Oct 1994 02:51:54 CST(x)		OK	781606314000	-360	UTC-6
+rfc2822		30 Nov 1970 18:54:47 +0645		OK	28814987000	405	UTC+6:45
+rfc2822		Wed,\t03 Aug 2016 02:31:31 -0630 (a (b) c)		ERR	unparsable	the input "Wed,\t03 Aug 2016 02:31:31 -0630 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		28 Mar 00 10:60:487 -1245		ERR	unparsable	the input "28 Mar 00 10:60:487 -1245" can't be parsed as RFC 2822
+rfc2822		8 Dec 16 01:07:233oUT		ERR	unparsable	the input "8 Dec 16 01:07:233oUT" can't be parsed as RFC 2822
+rfc2822		Fri, 30 May 99 03:18:12 +1400		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1999-05-30T03:18:12.000+14:00
+rfc2822		22 Feb 060 11:44:28 +0100		OK	-60269231732000	60	UTC+1
+rfc2822		Wed, 11 May 2016 03:54 GMT		OK	1462938840000	0	UTC
+rfc2822		Sat,  26 May 160 01:18:25 -0500		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 0160-05-26T01:18:25.000-05:00
+rfc2822		Sat, 11 Jul 1970 02:02 UT		OK	16509720000	0	UTC
+rfc2822		21 Feb 1994 01:10:30 +0000		OK	761793030000	0	UTC
+rfc2822		Sun, 13 Sep 1970 15:00:18 EST		OK	22104018000	-300	UTC-5
+rfc2822		Sat,  15 Jun 999 24:34 -0100 ( 		ERR	unparsable	the input "Sat,  15 Jun 999 24:34 -0100 ( " can't be parsed as RFC 2822
+rfc2822		Sat, 10 Jun 2000 08:02 +0030		OK	960622320000	30	UTC+0:30
+rfc2822	tz	1 Aug 016 02:60:28 UTC		ERR	unparsable	the input "1 Aug 016 02:60:28 UTC" can't be parsed as RFC 2822
+rfc2822		Sun,\t29\tNov 1994 04:45:41 -0030(x)		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1994-11-29T04:45:41.000-00:30
+rfc2822		Thu,  30 Oct 60 12:40:27 EST (a (b) c)		ERR	unparsable	the input "Thu,  30 Oct 60 12:40:27 EST (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Tue, 9 Mar 099 20:17 EDT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0099-03-09T20:17:00.000-04:00
+rfc2822		19 May 060 10:23 EST		OK	-60261698220000	-300	UTC-5
+rfc2822		Mon, 22 Nov 0099 09:27:01G GMT		ERR	unparsable	the input "Mon, 22 Nov 0099 09:27:01G GMT" can't be parsed as RFC 2822
+rfc2822		7 Feb 00 07:54:15 CDT		OK	949928055000	-300	UTC-5
+rfc2822		Thu,  27 May 099 09:29 EST		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0099-05-27T09:29:00.000-05:00
+rfc2822		4 Sep 0000 07:39:14 z		OK	-62145850846000	0	UTC
+rfc2822		Sun,\t26 Nov 061 13:44 GMT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0061-11-26T13:44:00.000Z
+rfc2822		Sat,\t20 Feb 2016 08:54:23 UT(x)		OK	1455958463000	0	UTC
+rfc2822		12 Sep 601 22:o41 Z		ERR	unparsable	the input "12 Sep 601 22:o41 Z" can't be parsed as RFC 2822
+rfc2822		14 Oct 999 17:44:44 GMT		OK	-30616985716000	0	UTC
+rfc2822		27 Jun 2038 40:48:15 GMT		ERR	unit out of range	you specified 40 (of type number) as a hour, which is invalid
+rfc2822		Thu,\t31 Jul 0000 07:15:55 EDT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0000-07-31T07:15:55.000-04:00
+rfc2822		Sat, 06 Feb 016 00:12:16 -0645		OK	-61659162164000	-405	UTC-6:45
+rfc2822		Fri, 14 Oct 2038 09:42:44 +0100		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2038-10-14T09:42:44.000+01:00
+rfc2822		Sun,\t19 Nov 061 23:36:34 MST		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0061-11-19T23:36:34.000-07:00
+rfc2822		Sun, 12 Feb 061 01:29 -0000		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0061-02-12T01:29:00.000Z
+rfc2822		23 Mar 2038 05:54:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+rfc2822		Fri,  10 Sep 0099 21:02 -0000 (comment)		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0099-09-10T21:02:00.000Z
+rfc2822		Wed,  9 Oct 999 01:60:15 MDT		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+rfc2822		1 Jun 2016 24:36:04 +1400		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Thu,  10 Jul 1994 05:15:41 EDT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1994-07-10T05:15:41.000-04:00
+rfc2822		Thu, 28 Nov 999 06:07:57 -0500		OK	-30613121523000	-300	UTC-5
+rfc2822		19 Aug 2016 24:16 +0045		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Thu, 21 Dec 00 11:55:14 Z\n		OK	977399714000	0	UTC
+rfc2822		Wed, 24 uln 999 08:52:27 z		ERR	unparsable	the input "Wed, 24 uln 999 08:52:27 z" can't be parsed as RFC 2822
+rfc2822		Sat,  17 Jan 1970 16:18:10 +0500		OK	1423090000	300	UTC+5
+rfc2822		Fri, 2 Jul 99 10:25:17 MDT		OK	930932717000	-360	UTC-6
+rfc2822		Mon, 13 Jun 0016 13:23:29 GMT		OK	-61648079791000	0	UTC
+rfc2822		Sun, 05 Dec 060 08:35 +1245		OK	-60244488600000	765	UTC+12:45
+rfc2822		15 Apr 160 19:43 MDT		OK	-57108925020000	-360	UTC-6
+rfc2822		18 Feb 1970 23:04:43MDT		ERR	unparsable	the input "18 Feb 1970 23:04:43MDT" can't be parsed as RFC 2822
+rfc2822		Tue,  15 Jan 160 10:29 -0100		OK	-57116838660000	-60	UTC-1
+rfc2822		Tue,  30 May 000 03:40:39 MDT		OK	-62154224361000	-360	UTC-6
+rfc2822		Wed,   30 Dec 60 07:30 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2060-12-30T07:30:00.000Z
+rfc2822		Sat, 12 Jan 160 10:34:33 PDT		OK	-57117075927000	-420	UTC-7
+rfc2822		Mon, 08 Sep 999 06:37 GMT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0999-09-08T06:37:00.000Z
+rfc2822		Wed,  7 Dec 016 20:45:51 +1245		OK	-61632806349000	765	UTC+12:45
+rfc2822		29 Aug 1970 01:28:57 -0000		OK	20741337000	0	UTC
+rfc2822		Mon, 13 Nov 61 14:48:38 +06(x)		ERR	unparsable	the input "Mon, 13 Nov 61 14:48:38 +06(x)" can't be parsed as RFC 2822
+rfc2822		Mon,\t5 Dec 1994 10:07:38 CDT		OK	786640058000	-300	UTC-5
+rfc2822		Mon, 17 May 060 24:51:15 BST		ERR	unparsable	the input "Mon, 17 May 060 24:51:15 BST" can't be parsed as RFC 2822
+rfc2822		Tue,  26 May 1970 21:56:08 CDT (a (b) c)		ERR	unparsable	the input "Tue,  26 May 1970 21:56:08 CDT (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Mon,\t12 Jun 2000 00:47:45 EDT		OK	960785265000	-240	UTC-4
+rfc2822		Mon,  31 May 1994 14:31 PST		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 1994-05-31T14:31:00.000-08:00
+rfc2822		Thu,\t15 Jun 2000 00:08:49 +06		ERR	unparsable	the input "Thu,\t15 Jun 2000 00:08:49 +06" can't be parsed as RFC 2822
+rfc2822		Wed,  13 Jan 2016 1:16:18 PST (a (b) c)		ERR	unparsable	the input "Wed,  13 Jan 2016 1:16:18 PST (a (b) c)" can't be parsed as RFC 2822
+rfc2822		11 (c) Sep 2000 03:03:53 +0545		OK	968620733000	345	UTC+5:45
+rfc2822		Thu, 07 Jan 99 4:02:59 GMT		ERR	unparsable	the input "Thu, 07 Jan 99 4:02:59 GMT" can't be parsed as RFC 2822
+rfc2822		28 Jan 2038 17:31 A		ERR	unparsable	the input "28 Jan 2038 17:31 A" can't be parsed as RFC 2822
+rfc2822		Mon,  19 May 160 10:41:39 -0000		OK	-57106041501000	0	UTC
+rfc2822		Sun, 28 Feb 2038 11:554+06		ERR	unparsable	the input "Sun, 28 Feb 2038 11:554+06" can't be parsed as RFC 2822
+rfc2822		9 Mar 16 20:41 +0545		OK	1457535360000	345	UTC+5:45
+rfc2822		20 Feb 099 134:5  (commen+)		ERR	unparsable	the input "20 Feb 099 134:5  (commen+)" can't be parsed as RFC 2822
+rfc2822		16 Sep 2038 16:26:41 -1230		OK	2168312201000	-750	UTC-12:30
+rfc2822		17 Sep 16 15:54:02 PST		OK	1474156442000	-480	UTC-8
+rfc2822		Mon,\t26 Sep 2016 23:49:57 -1400		OK	1474984197000	-840	UTC-14
+rfc2822		Fri,\t14 May 2038 08:34:48 gmt		ERR	unparsable	the input "Fri,\t14 May 2038 08:34:48 gmt" can't be parsed as RFC 2822
+rfc2822		Wed, 01 Nov 0000 12:48:27 -0100		OK	-62140817493000	-60	UTC-1
+rfc2822		S6un, 18 Jul 099 05:5:613 EST		ERR	unparsable	the input "S6un, 18 Jul 099 05:5:613 EST" can't be parsed as RFC 2822
+rfc2822		1 Jun 1970 09:56:84 z		ERR	unit out of range	you specified 84 (of type number) as a second, which is invalid
+rfc2822		2 Oct 160 03:48:34 -0000		OK	-57094315886000	0	UTC
+rfc2822		Thu,\n 25 May 2000 14:21:09 A		ERR	unparsable	the input "Thu,\n 25 May 2000 14:21:09 A" can't be parsed as RFC 2822
+rfc2822		Sun,\t08 Mar 1970 08:41:34 CST		OK	5755294000	-360	UTC-6
+rfc2822		16 Oct 60 05:31:27 gmt		ERR	unparsable	the input "16 Oct 60 05:31:27 gmt" can't be parsed as RFC 2822
+rfc2822		10 Dec 2016 17:00:49 +0000		OK	1481389249000	0	UTC
+rfc2822		Fri, 3 Sep 2038 24:56:06 MST		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Mon,\t13 Nov 000 24:44:11 PDT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		21 Aug 2000 03:46:40 EDT		OK	966844000000	-240	UTC-4
+rfc2822		Sun, 13 Aug 00 14:49:08 +0045(x)		OK	966175448000	45	UTC+0:45
+rfc2822	tz	23 May 999 16:21:59 UTC		ERR	unparsable	the input "23 May 999 16:21:59 UTC" can't be parsed as RFC 2822
+rfc2822		Mon,\t31 Oct 000 21:47 CDT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0000-10-31T21:47:00.000-05:00
+rfc2822		Tue,\t30 Dec 60 03:52:02 CST		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2060-12-30T03:52:02.000-06:00
+rfc2822		Sun,\t22 Nov 1970 18:58:16 -0530		OK	28168096000	-330	UTC-5:30
+rfc2822		Thu, 10 Feb 2000 21:60 GMT		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+rfc2822		17 Mar 2016 15:60 -0045		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+rfc2822		Tue, (c)  11 Jan 2000 03:06 +1245		OK	947514060000	765	UTC+12:45
+rfc2822		Fri,  28 Mar 2016 11:56:22 UT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2016-03-28T11:56:22.000Z
+rfc2822		Sun, 11 Jul 060 16:10:00 -0130 ( 		ERR	unparsable	the input "Sun, 11 Jul 060 16:10:00 -0130 ( " can't be parsed as RFC 2822
+rfc2822		Mon,\t11 Jan 16 09:31 CDT		OK	1452522660000	-300	UTC-5
+rfc2822		21 Apr 60 19:46 PDT		OK	2849827560000	-420	UTC-7
+rfc2822		29 Dec 999 08:45 EST		OK	-30610433700000	-300	UTC-5
+rfc2822		Wed,\t29 Aug 1994 05:40:35 +0545		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1994-08-29T05:40:35.000+05:45
+rfc2822	tz	Sat,  20 Aug 16 19:44:24 UTC		ERR	unparsable	the input "Sat,  20 Aug 16 19:44:24 UTC" can't be parsed as RFC 2822
+rfc2822		Sun,\t11 Dec 1994 15:30 -0145		OK	787166100000	-105	UTC-1:45
+rfc2822		Tue, 29 Sep 2016 04:30:05 PST		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2016-09-29T04:30:05.000-08:00
+rfc2822		18 Jun 2016 09:53 +0600		OK	1466221980000	360	UTC+6
+rfc2822		Fri, 31 Mar 0060 18:35:14 +06		ERR	unparsable	the input "Fri, 31 Mar 0060 18:35:14 +06" can't be parsed as RFC 2822
+rfc2822	tz	6 May 2038 11:41:60 UTC\n		ERR	unparsable	the input "6 May 2038 11:41:60 UTC\n" can't be parsed as RFC 2822
+rfc2822		Fri,\t28\n Jan 1994 17:25 MDT(x)		OK	759799500000	-360	UTC-6
+rfc2822		Sat,\t31 Jan 1994 18:57:16 +06:00		ERR	unparsable	the input "Sat,\t31 Jan 1994 18:57:16 +06:00" can't be parsed as RFC 2822
+rfc2822		Mon, (c)  12 Jan 99 07:27:45 PDT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 1999-01-12T07:27:45.000-07:00
+rfc2822		Mon, 06 Nov 0000 22:57:03 EST		OK	-62140334577000	-300	UTC-5
+rfc2822		19 Nov 2016 23:26 +06:00\n		ERR	unparsable	the input "19 Nov 2016 23:26 +06:00\n" can't be parsed as RFC 2822
+rfc2822		08 Jun 099 18:24:59 GMT		OK	-59029277701000	0	UTC
+rfc2822		Wed, 29 Jul 2038 07:13:21 -0000		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2038-07-29T07:13:21.000Z
+rfc2822		Wed,\t13  Feb 999 22:27:14 MST		OK	-30637938766000	-420	UTC-7
+rfc2822		Mon, 19 May 160 01:27 gmt		ERR	unparsable	the input "Mon, 19 May 160 01:27 gmt" can't be parsed as RFC 2822
+rfc2822		Sat, 21 May 2016 08:53:08 gmt(x)		ERR	unparsable	the input "Sat, 21 May 2016 08:53:08 gmt(x)" can't be parsed as RFC 2822
+rfc2822		29 Sep 1970 01:29:47 MST		OK	23444987000	-420	UTC-7
+rfc2822		Tue,  7 Jun 1994 16:33:49 -1200		OK	771050029000	-720	UTC-12
+rfc2822		Fri, 6 Sep 00 17:28:25 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2000-09-06T17:28:25.000Z
+rfc2822		12 Sep 160 12:27:53 +06		ERR	unparsable	the input "12 Sep 160 12:27:53 +06" can't be parsed as RFC 2822
+rfc2822		Fri,\t8 (c) Sep 000 19:10 CST		OK	-62145442200000	-360	UTC-6
+rfc2822		26 Oct 2038 24:15:17 -0000		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Tue, 21 Dec 0060 15:19:07 -0000		OK	-60243036053000	0	UTC
+rfc2822		Tue, 27 Jun 000 01:15:41 gmt		ERR	unparsable	the input "Tue, 27 Jun 000 01:15:41 gmt" can't be parsed as RFC 2822
+rfc2822		Tue,  8Sep 1970 14:45:42 MT		ERR	unparsable	the input "Tue,  8Sep 1970 14:45:42 MT" can't be parsed as RFC 2822
+rfc2822		Wed, 01 Apr 1970 09:16:25 -0045		OK	7812085000	-45	UTC-0:45
+rfc2822		30 Mar 2000 14:23:10 +0000		OK	954426190000	0	UTC
+rfc2822		25 Nov 2016 01:43:23 -0000		OK	1480038203000	0	UTC
+rfc2822		27\n Dec 2000 21:71:59 		ERR	unparsable	the input "27\n Dec 2000 21:71:59 " can't be parsed as RFC 2822
+rfc2822		Sun, 12 Mar 0061 12:07 EST		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0061-03-12T12:07:00.000-05:00
+rfc2822		2 Ot 61 21:33:39 -0054 (comment)		ERR	unparsable	the input "2 Ot 61 21:33:39 -0054 (comment)" can't be parsed as RFC 2822
+rfc2822		12 Jul 0060 15:30 UT		OK	-60257032200000	0	UTC
+rfc2822		1 7Dec 000 00:13:58 EDT		ERR	unparsable	the input "1 7Dec 000 00:13:58 EDT" can't be parsed as RFC 2822
+rfc2822		Thu, 5 May 1994 07:45:01 -1200		OK	768167101000	-720	UTC-12
+rfc2822		Tue,  15 Nov 2016 05:40:42 EDT		OK	1479202842000	-240	UTC-4
+rfc2822		Wed,\t16 Sep 1970 15:35:29 UT		OK	22347329000	0	UTC
+rfc2822		Thu,  13 Apr 00 07:01:14 +0000		OK	955609274000	0	UTC
+rfc2822		Sat, 21 May 0016 11:22:18 +0030		OK	-61650076062000	30	UTC+0:30
+rfc2822	tz	23 Jan 0061 10:10:40 UTC		ERR	unparsable	the input "23 Jan 0061 10:10:40 UTC" can't be parsed as RFC 2822
+rfc2822		26\n Mar 0060 14:01:10 BST		ERR	unparsable	the input "26\n Mar 0060 14:01:10 BST" can't be parsed as RFC 2822
+rfc2822		Sat,  26 Feb 2000 04:32:20 +0600		OK	951517940000	360	UTC+6
+rfc2822		20 Dec 1970 17:48:10 +0530		OK	30543490000	330	UTC+5:30
+rfc2822		Tue,\t08 Aug 2016 03:45:43 PDT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2016-08-08T03:45:43.000-07:00
+rfc2822		Thu, 10 Feb 1994 16:18:58 oDT\n		ERR	unparsable	the input "Thu, 10 Feb 1994 16:18:58 oDT\n" can't be parsed as RFC 2822
+rfc2822		Mon, 07 Jun 0099 15:56:26 +06		ERR	unparsable	the input "Mon, 07 Jun 0099 15:56:26 +06" can't be parsed as RFC 2822
+rfc2822		Sat, (c) 02 Oct 2038 18:10:47 +0045		OK	2169653147000	45	UTC+0:45
+rfc2822		Sat, 25 Dec 99 06:20:00 UT		OK	946102800000	0	UTC
+rfc2822		Sat,  10 Jun 2000 00:19:40 +0045		OK	960593680000	45	UTC+0:45
+rfc2822		Wed, 14 Tul 60 11:49:24 UT		ERR	unparsable	the input "Wed, 14 Tul 60 11:49:24 UT" can't be parsed as RFC 2822
+rfc2822		Sun,\t06 Jun 0060 18:08 +06:00		ERR	unparsable	the input "Sun,\t06 Jun 0060 18:08 +06:00" can't be parsed as RFC 2822
+rfc2822		Sat, 18 Sep 099 05:20 Z		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 0099-09-18T05:20:00.000Z
+rfc2822		15 Nov 999 24:36:56 MDT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Fri,  9 Jan 060 11:34 gmt		ERR	unparsable	the input "Fri,  9 Jan 060 11:34 gmt" can't be parsed as RFC 2822
+rfc2822		12 Dec 016 04:21:22 z		OK	-61632387518000	0	UTC
+rfc2822		Mon,  9 Nov 1970 04:48:55 +1430		OK	26921935000	870	UTC+14:30
+rfc2822		2 Mar 999 23:53:06 +0600		OK	-30636511614000	360	UTC+6
+rfc2822		20 Aug6 016 21:4:846 +1200		ERR	unparsable	the input "20 Aug6 016 21:4:846 +1200" can't be parsed as RFC 2822
+rfc2822		Sat, 19 Jan 999 04:40 EST (comment)		OK	-30640170000000	-300	UTC-5
+rfc2822		29 Jun 1970 10:21:25 -0030		OK	15504685000	-30	UTC-0:30
+rfc2822		Thu,  21 Dec 61 02:11 +0500 (a (b) c)		ERR	unparsable	the input "Thu,  21 Dec 61 02:11 +0500 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Thu, 24 Feb 00 08:04:39 +0530		OK	951359679000	330	UTC+5:30
+rfc2822		23 Nov 999 13:26 EST		OK	-30613527240000	-300	UTC-5
+rfc2822		Sun, 29 Nov 160 14:02:50 EDT		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0160-11-29T14:02:50.000-04:00
+rfc2822		16 Jan 00003:11 0+6:00		ERR	unparsable	the input "16 Jan 00003:11 0+6:00" can't be parsed as RFC 2822
+rfc2822		Mon,\t18 Jan 0099 18:39 BST		ERR	unparsable	the input "Mon,\t18 Jan 0099 18:39 BST" can't be parsed as RFC 2822
+rfc2822	tz	03 Dec 160 12:44 UTC		ERR	unparsable	the input "03 Dec 160 12:44 UTC" can't be parsed as RFC 2822
+rfc2822		27 Dec 1994 08:21 CDT		OK	788534460000	-300	UTC-5
+rfc2822		Sat, 13 Feb 2038 07:33:46 gmt		ERR	unparsable	the input "Sat, 13 Feb 2038 07:33:46 gmt" can't be parsed as RFC 2822
+rfc2822		Wed,\t4 Jun 160 04:01 -0545		OK	-57104662440000	-345	UTC-5:45
+rfc2822		Sat,  30 Jul 0060 02:27 z		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 0060-07-30T02:27:00.000Z
+rfc2822		Mon,\t17 Jul 2000 21:49:30 -0100		OK	963874170000	-60	UTC-1
+rfc2822		1M8 Dec 16 01:)22:36 EDT		ERR	unparsable	the input "1M8 Dec 16 01:)22:36 EDT" can't be parsed as RFC 2822
+rfc2822		Sat,  27Jun 1970 04:4Z MDT		ERR	unparsable	the input "Sat,  27Jun 1970 04:4Z MDT" can't be parsed as RFC 2822
+rfc2822		Thu, 30 Jul 2016 01:37 PST		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2016-07-30T01:37:00.000-08:00
+rfc2822		Mon, 30 Mar 061 12:56:21 -1400		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0061-03-30T12:56:21.000-14:00
+rfc2822		Wed, 14 Dec 1994 09:01 -0545 (comment)		OK	787416360000	-345	UTC-5:45
+rfc2822		Thu,\t11 Aug 1994 10:42:37 GMT		OK	776601757000	0	UTC
+rfc2822		05 Ap,r 1994 16:09:46 +0010		ERR	unparsable	the input "05 Ap,r 1994 16:09:46 +0010" can't be parsed as RFC 2822
+rfc2822		22 Feb 1970 10:56:50 -0600		OK	4553810000	-360	UTC-6
+rfc2822		Thu, 1 Sep 016 03:37:17 CST		OK	-61641181363000	-360	UTC-6
+rfc2822		Mon, 14 Feb 2000 14:05 MDT		OK	950558700000	-360	UTC-6
+rfc2822		14 Jun 9399 02:50:28 -1245		OK	234450862528000	-765	UTC-12:45
+rfc2822		29 Aug 1994 09:14:16 z		OK	778151656000	0	UTC
+rfc2822		09 1Aug 099 04:49:44 PDT		ERR	unparsable	the input "09 1Aug 099 04:49:44 PDT" can't be parsed as RFC 2822
+rfc2822		29 Mar 9+9 085:7 MST		ERR	unparsable	the input "29 Mar 9+9 085:7 MST" can't be parsed as RFC 2822
+rfc2822		2 Apr 1970 10:21 PDT		OK	7924860000	-420	UTC-7
+rfc2822		Wed,\t01 Sep 2038 15:13:27 +0000		OK	2166966807000	0	UTC
+rfc2822		Sun,\t21 Aug 1994 T0:37:47 +0145		ERR	unparsable	the input "Sun,\t21 Aug 1994 T0:37:47 +0145" can't be parsed as RFC 2822
+rfc2822		05 Sep 06121:38:57 CDT(x)		ERR	unparsable	the input "05 Sep 06121:38:57 CDT(x)" can't be parsed as RFC 2822
+rfc2822		Wed, 06 Apr 16 15:10:58 EDT		OK	1459969858000	-240	UTC-4
+rfc2822		Tue, 10 Dec 999 15:19:19 MST		OK	-30612044441000	-420	UTC-7
+rfc2822		Thu,\t23 Sep 2038 10:29 +0000		OK	2168850540000	0	UTC
+rfc2822		Wed, 16 Feb 16 15:23:51 +1430		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2016-02-16T15:23:51.000+14:30
+rfc2822		19 Jul 1970 04:09:58 +06:00		ERR	unparsable	the input "19 Jul 1970 04:09:58 +06:00" can't be parsed as RFC 2822
+rfc2822		29 May 160 08:42:16 PST		OK	-57105155864000	-480	UTC-8
+rfc2822		2 Nov 1970 06:33:46 +06:00		ERR	unparsable	the input "2 Nov 1970 06:33:46 +06:00" can't be parsed as RFC 2822
+rfc2822		Sat,\t30 Jun 2016 12:12 		ERR	unparsable	the input "Sat,\t30 Jun 2016 12:12 " can't be parsed as RFC 2822
+rfc2822		23 Mar 000 20:39 EST		OK	-62160042060000	-300	UTC-5
+rfc2822		Wed,  31 Sep 999 05:58:39 GMT		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+rfc2822		Wed,\t31 Jan 1970 18:47 +0045		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1970-01-31T18:47:00.000+00:45
+rfc2822		Sun,\t17 Jan 16 07:19:35 +0100		OK	1453011575000	60	UTC+1
+rfc2822		Tue, 12 Jan 2038 14:33 -0500		OK	2146937580000	-300	UTC-5
+rfc2822		Sat,\t08 May 99 23:42 CST (a (b) c)		ERR	unparsable	the input "Sat,\t08 May 99 23:42 CST (a (b) c)" can't be parsed as RFC 2822
+rfc2822		02 Apr 60 08:59 +0630 (comment)		OK	2848098540000	390	UTC+6:30
+rfc2822		Wed, 08 Sep 60 07:24:23 CDT		OK	2861871863000	-300	UTC-5
+rfc2822		4 Feb 160 10:24:10 gmt		ERR	unparsable	the input "4 Feb 160 10:24:10 gmt" can't be parsed as RFC 2822
+rfc2822		Thu, 12 Oct 2000 01:32:20 A		ERR	unparsable	the input "Thu, 12 Oct 2000 01:32:20 A" can't be parsed as RFC 2822
+rfc2822		4 Sep 060 00:3Z1:515 -0630		ERR	unparsable	the input "4 Sep 060 00:3Z1:515 -0630" can't be parsed as RFC 2822
+rfc2822		Sat, 9 Sep 000)03:1:145 CST		ERR	unparsable	the input "Sat, 9 Sep 000)03:1:145 CST" can't be parsed as RFC 2822
+rfc2822		Fri, 5 Mar 0099 00:15:37 PST (a (b) c)		ERR	unparsable	the input "Fri, 5 Mar 0099 00:15:37 PST (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Sat, 07 Jun 160 07:48 +0600		OK	-57104431920000	360	UTC+6
+rfc2822		Th7, 7 Dec 23000 20:23:43 -0645		ERR	unparsable	the input "Th7, 7 Dec 23000 20:23:43 -0645" can't be parsed as RFC 2822
+rfc2822		5 Mar 2000 12:16:27 PST (a (b) c)		ERR	unparsable	the input "5 Mar 2000 12:16:27 PST (a (b) c)" can't be parsed as RFC 2822
+rfc2822		15 Mar 201\t 15:03:54 CDT		OK	-55817870166000	-300	UTC-5
+rfc2822		18 Mar 2016 01:08 +0600\n		OK	1458241680000	360	UTC+6
+rfc2822		Wed,  22 Jun 016 13:07:06 +0045		OK	-61647305874000	45	UTC+0:45
+rfc2822		28 May 160 17:48:27 +0600		OK	-57105259893000	360	UTC+6
+rfc2822		Mon,\t02 Feb 1970 05:38 -0045		OK	2787780000	-45	UTC-0:45
+rfc2822		Fri,\t7 Jul 160 19:26 MDT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0160-07-07T19:26:00.000-06:00
+rfc2822		Wed,  2 Apr 99 18:02:15 +143((x)o		ERR	unparsable	the input "Wed,  2 Apr 99 18:02:15 +143((x)o" can't be parsed as RFC 2822
+rfc2822		30 Apr 0000 05:10:01 +0145		OK	-62156838899000	105	UTC+1:45
+rfc2822		5 Aug 2038 06:30:30 CST		OK	2164624230000	-360	UTC-6
+rfc2822		Mon,  05 Aug 160 24:58 EST		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		28 Dec o016 04:36:12 +0130		ERR	unparsable	the input "28 Dec o016 04:36:12 +0130" can't be parsed as RFC 2822
+rfc2822		31 Jul 2000 15:39:49 EST		OK	965075989000	-300	UTC-5
+rfc2822		Thu,  10 Feb 2000 05:58 z		OK	950162280000	0	UTC
+rfc2822		22\n May 1970 03:52:14 -1245\n		OK	12242234000	-765	UTC-12:45
+rfc2822		Tue, 20 Apr 99 09:12:60 -0030		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+rfc2822		27 Aug 2038 2:159:42 -0630		ERR	unparsable	the input "27 Aug 2038 2:159:42 -0630" can't be parsed as RFC 2822
+rfc2822		1U5 Aug 2016 09:35 GMT		ERR	unparsable	the input "1U5 Aug 2016 09:35 GMT" can't be parsed as RFC 2822
+rfc2822		29 May 061 15:56 Z		OK	-60229296240000	0	UTC
+rfc2822		Thu,\t9 (c) J\tul 1970 02:33:14 BST		ERR	unparsable	the input "Thu,\t9 (c) J\tul 1970 02:33:14 BST" can't be parsed as RFC 2822
+rfc2822	tz	Thu,\t13 May 60 00:12:43 UTC (comment)		ERR	unparsable	the input "Thu,\t13 May 60 00:12:43 UTC (comment)" can't be parsed as RFC 2822
+rfc2822	tz	 5 Aug 0060 091:7 UTC		ERR	unparsable	the input " 5 Aug 0060 091:7 UTC" can't be parsed as RFC 2822
+rfc2822		Wed, 03 Jul 999 05:17:22 BST (comment)		ERR	unparsable	the input "Wed, 03 Jul 999 05:17:22 BST (comment)" can't be parsed as RFC 2822
+rfc2822		Mon,  28 Jan 160 15:31:58 BST(x)		ERR	unparsable	the input "Mon,  28 Jan 160 15:31:58 BST(x)" can't be parsed as RFC 2822
+rfc2822		WedZ 06 Oct 2038 09:39:28 -0000		ERR	unparsable	the input "WedZ 06 Oct 2038 09:39:28 -0000" can't be parsed as RFC 2822
+rfc2822	tz	Sun,\t27 Jun 2016 12:10:20 UTC		ERR	unparsable	the input "Sun,\t27 Jun 2016 12:10:20 UTC" can't be parsed as RFC 2822
+rfc2822		15 Jan 2038 24:36:57 +0500		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Sun,\t2 Apr 0000 14:19:44 Z		OK	-62159218816000	0	UTC
+rfc2822		Sat,\t05 Nov,2016 22:42 -0645 ( 		ERR	unparsable	the input "Sat,\t05 Nov,2016 22:42 -0645 ( " can't be parsed as RFC 2822
+rfc2822		Tue,  02 Nov 99 17:44:08 A		ERR	unparsable	the input "Tue,  02 Nov 99 17:44:08 A" can't be parsed as RFC 2822
+rfc2822		Fri,  1 Oct 0099 18:40:49 MDT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0099-10-01T18:40:49.000-06:00
+rfc2822		05 Aug 99 11:10:00 EDT		OK	933865800000	-240	UTC-4
+rfc2822		14 Jun 000 03:46:49 EDT		OK	-62152935191000	-240	UTC-4
+rfc2822		18 Sep 999 06:44:21 CDT (comment)		OK	-30619253739000	-300	UTC-5
+rfc2822		Sun,  26 Nov 00 23:55:40 GMT		OK	975282940000	0	UTC
+rfc2822		Sun, 6 Feb 000 10:24:T24 GMT		ERR	unparsable	the input "Sun, 6 Feb 000 10:24:T24 GMT" can't be parsed as RFC 2822
+rfc2822		Sun, 11 May160 13:16 Z		ERR	unparsable	the input "Sun, 11 May160 13:16 Z" can't be parsed as RFC 2822
+rfc2822		15 Nov 2000 11:46:00 BST		ERR	unparsable	the input "15 Nov 2000 11:46:00 BST" can't be parsed as RFC 2822
+rfc2822		27 Sep 2000 08:48:18 +06		ERR	unparsable	the input "27 Sep 2000 08:48:18 +06" can't be parsed as RFC 2822
+rfc2822		Thu,  06 Jul 0000 04:48 EST		OK	-62151027120000	-300	UTC-5
+rfc2822		20 Jun 2016 19:39:05 +1230		OK	1466406545000	750	UTC+12:30
+rfc2822		Sa,  21 Jan 061 14:36:49+0500		ERR	unparsable	the input "Sa,  21 Jan 061 14:36:49+0500" can't be parsed as RFC 2822
+rfc2822		Sat,  17 Jan 1970 00:20:52 +0145		OK	1377352000	105	UTC+1:45
+rfc2822		07 Aug 2016 02:32:54 +0000		OK	1470537174000	0	UTC
+rfc2822		21 Jul 99 10:1n:17 -1400		ERR	unparsable	the input "21 Jul 99 10:1n:17 -1400" can't be parsed as RFC 2822
+rfc2822		Sat, 18 Jul 1970 05:31:09 -0145\n		OK	17133369000	-105	UTC-1:45
+rfc2822		10 Sep 0016 15:07 +0030		OK	-61640385780000	30	UTC+0:30
+rfc2822		Thu,\t27 Apr 00 20:57:14 EDT		OK	956883434000	-240	UTC-4
+rfc2822		Fri,  24 Jul 1970 01:50:38 Z		OK	17632238000	0	UTC
+rfc2822		Mon, 6 Nov 2000 10356:11 -0145		ERR	unparsable	the input "Mon, 6 Nov 2000 10356:11 -0145" can't be parsed as RFC 2822
+rfc2822		Tue,\t20 Jun 2000 02:39 BST		ERR	unparsable	the input "Tue,\t20 Jun 2000 02:39 BST" can't be parsed as RFC 2822
+rfc2822		Sun,  05 Apr 1970 07:55:02 +0100		OK	8146502000	60	UTC+1
+rfc2822		1 Mar 2038 11:21:60 PDT		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+rfc2822		Wed,\t17 Nov 2038 21:55:31 +0000		OK	2173643731000	0	UTC
+rfc2822		Thu,  10 Nov 16 04:16:39 CST		OK	1478772999000	-360	UTC-6
+rfc2822		Sat, 12Nov 16 00:13:41 CST		ERR	unparsable	the input "Sat, 12Nov 16 00:13:41 CST" can't be parsed as RFC 2822
+rfc2822		Thu,  5 Mar 1970 06:19:12 -1200		OK	5509152000	-720	UTC-12
+rfc2822		09 May 1994 23:17:49 UT		OK	768525469000	0	UTC
+rfc2822		Sun,\t10 Sep 2000 20:10:51 +1200		OK	968573451000	720	UTC+12
+rfc2822		Fri,  18 Feb 000 11:12:36 +1245		OK	-62163077544000	765	UTC+12:45
+rfc2822		28 Aug 16 21:32:51 +06:00		ERR	unparsable	the input "28 Aug 16 21:32:51 +06:00" can't be parsed as RFC 2822
+rfc2822		26 May 2016 04:34:05 -1230		OK	1464282245000	-750	UTC-12:30
+rfc2822		10 Dec 160 03:55 -1430		OK	-57088301700000	-870	UTC-14:30
+rfc2822		1 May 2038 20:39:06 -0030		OK	2156360946000	-30	UTC-0:30
+rfc2822		Sat,  01 Jul 00 22:17:48 MZT		ERR	unparsable	the input "Sat,  01 Jul 00 22:17:48 MZT" can't be parsed as RFC 2822
+rfc2822		04 May 016 05:45:03 GMT		OK	-61651563297000	0	UTC
+rfc2822		Mo,n23 May 2016 04:12 MST		ERR	unparsable	the input "Mo,n23 May 2016 04:12 MST" can't be parsed as RFC 2822
+rfc2822		Fri,\t3 Mar 2000 03:56 BST		ERR	unparsable	the input "Fri,\t3 Mar 2000 03:56 BST" can't be parsed as RFC 2822
+rfc2822		18 Jun 099 22:21:06 +0130		OK	-59028404934000	90	UTC+1:30
+rfc2822		Fri,\n -8 Jul 0016 00:23:27 -0000		ERR	unparsable	the input "Fri,\n -8 Jul 0016 00:23:27 -0000" can't be parsed as RFC 2822
+rfc2822		Thu, 24 Jun 60 03:22:37 -0500		OK	2855290957000	-300	UTC-5
+rfc2822		Mon,  26 Nov 061 07:46:10 		ERR	unparsable	the input "Mon,  26 Nov 061 07:46:10 " can't be parsed as RFC 2822
+rfc2822		Wed,\t24 Sep 16 06:31:16 PST		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2016-09-24T06:31:16.000-08:00
+rfc2822		27 Dec 999 10:06:51 gmt		ERR	unparsable	the input "27 Dec 999 10:06:51 gmt" can't be parsed as RFC 2822
+rfc2822		Sun, 29 Mar 2016 17:37 -1445		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2016-03-29T17:37:00.000-14:45
+rfc2822		14 Apr 160 14:25:59 +1445		OK	-57109105141000	885	UTC+14:45
+rfc2822		30 Feb 1970 04:15 +1200 (a (b) c)		ERR	unparsable	the input "30 Feb 1970 04:15 +1200 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		30 May 00 08:26:33 -1430 (comment)		OK	959727393000	-870	UTC-14:30
+rfc2822		U16 Ma\t 2000 08:47 +0030(x)		ERR	unparsable	the input "U16 Ma\t 2000 08:47 +0030(x)" can't be parsed as RFC 2822
+rfc2822		08 Jan 2160 0U3:15:54 -0545(x)		ERR	unparsable	the input "08 Jan 2160 0U3:15:54 -0545(x)" can't be parsed as RFC 2822
+rfc2822		Wed,  11 Feb 1970 ,22:5 5UT		ERR	unparsable	the input "Wed,  11 Feb 1970 ,22:5 5UT" can't be parsed as RFC 2822
+rfc2822	tz	30 Feb12038 21:08 UTC		ERR	unparsable	the input "30 Feb12038 21:08 UTC" can't be parsed as RFC 2822
+rfc2822		Thu,  31 2Jan 199 12:48 CDT		ERR	unparsable	the input "Thu,  31 2Jan 199 12:48 CDT" can't be parsed as RFC 2822
+rfc2822		25 Oct 2016 22:14:38 -0545		OK	1477454378000	-345	UTC-5:45
+rfc2822		2\t Jan 0,16 12:04:53 UT		ERR	unparsable	the input "2\t Jan 0,16 12:04:53 UT" can't be parsed as RFC 2822
+rfc2822		 Apr 999 20:44:60 -060		ERR	unparsable	the input " Apr 999 20:44:60 -060" can't be parsed as RFC 2822
+rfc2822		Sat,  11 Feb 061 01:03:52 UT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 0061-02-11T01:03:52.000Z
+rfc2822		Thu, 30 Sep 1970 09:35:21 PST\n		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1970-09-30T09:35:21.000-08:00
+rfc2822		Sat,  30 Aug 16 19:06:00 +06		ERR	unparsable	the input "Sat,  30 Aug 16 19:06:00 +06" can't be parsed as RFC 2822
+rfc2822		28 Sep 2000 23:16 +06:00		ERR	unparsable	the input "28 Sep 2000 23:16 +06:00" can't be parsed as RFC 2822
+rfc2822		Wed, (c) 15 Nov 2000 03:56 -0000		OK	974260560000	0	UTC
+rfc2822		Wed,\t17 Aug 1994 05:17:28 +0045		OK	777097948000	45	UTC+0:45
+rfc2822		Tue, 16 Nov 0016 07:34 -0030		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0016-11-16T07:34:00.000-00:30
+rfc2822		Fri, 03 Dec 2038 13:10:12 +4100		OK	2174847012000	2460	UTC+41
+rfc2822		Tue,  06 Nov 999 06:39 -1430		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0999-11-06T06:39:00.000-14:30
+rfc2822		Fri,\n  10 Sep 0060 02:48 PTD		ERR	unparsable	the input "Fri,\n  10 Sep 0060 02:48 PTD" can't be parsed as RFC 2822
+rfc2822		Mon,   26 Jun 099 11:18:40 +06		ERR	unparsable	the input "Mon,   26 Jun 099 11:18:40 +06" can't be parsed as RFC 2822
+rfc2822		18 Oct 2000 22:16:53 -0600		OK	971929013000	-360	UTC-6
+rfc2822		17 Jun 2038 07:01:23 +0545		OK	2160350183000	345	UTC+5:45
+rfc2822		Mon,  07 Feb 2000 16:02:48 A		ERR	unparsable	the input "Mon,  07 Feb 2000 16:02:48 A" can't be parsed as RFC 2822
+rfc2822		Fri,  11 Jan 160 07:57:45 +0045		OK	-57117199635000	45	UTC+0:45
+rfc2822		29 Apr 0061 16:25:27 +1400		OK	-60231936873000	840	UTC+14
+rfc2822		Fri,  12 Mar 2038 19:55:20 -0100		OK	2152040120000	-60	UTC-1
+rfc2822		16 De c1970 03:31 CST		ERR	unparsable	the input "16 De c1970 03:31 CST" can't be parsed as RFC 2822
+rfc2822		Thu,\t15 Jul 6013:18 PDT		ERR	unparsable	the input "Thu,\t15 Jul 6013:18 PDT" can't be parsed as RFC 2822
+rfc2822	tz	4 Oct 999 06:45:56 UTC		ERR	unparsable	the input "4 Oct 999 06:45:56 UTC" can't be parsed as RFC 2822
+rfc2822		Fri,\t22 Oct 99 06:38:55 +1400		OK	940523935000	840	UTC+14
+rfc2822		Tue,\t4 Apr 06 113:45 PST		ERR	unparsable	the input "Tue,\t4 Apr 06 113:45 PST" can't be parsed as RFC 2822
+rfc2822		14 Dec 1970 33:38:57 1445		ERR	unparsable	the input "14 Dec 1970 33:38:57 1445" can't be parsed as RFC 2822
+rfc2822		Tue, 16 Mar 0099 00:10:0 7-0630		ERR	unparsable	the input "Tue, 16 Mar 0099 00:10:0 7-0630" can't be parsed as RFC 2822
+rfc2822		19 Nov 099 21:33 +1245		OK	-59015142720000	765	UTC+12:45
+rfc2822		Mon, 5 Jul 99 03:30 CDT ( 		ERR	unparsable	the input "Mon, 5 Jul 99 03:30 CDT ( " can't be parsed as RFC 2822
+rfc2822		Sun,  19 Mar 0061 11:10:55 +0130		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0061-03-19T11:10:55.000+01:30
+rfc2822		Mon,\t05 Sep 0016 20:17:35 MST		OK	-61640772145000	-420	UTC-7
+rfc2822		30 Jan 2000 0:553:43 MDT		ERR	unparsable	the input "30 Jan 2000 0:553:43 MDT" can't be parsed as RFC 2822
+rfc2822		Thu, 16 Sep 1970 16:43 +0645		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1970-09-16T16:43:00.000+06:45
+rfc2822		Sun,  24 May 1970 21:19:54 PST		OK	12460794000	-480	UTC-8
+rfc2822		26 Oct 60 23:47 PDT		OK	2866085220000	-420	UTC-7
+rfc2822		04 Jun 2000 24:60:52 +06Z30		ERR	unparsable	the input "04 Jun 2000 24:60:52 +06Z30" can't be parsed as RFC 2822
+rfc2822		15 4ov 16 20:42 +06		ERR	unparsable	the input "15 4ov 16 20:42 +06" can't be parsed as RFC 2822
+rfc2822		13 Feb 999 05:55:10 z		OK	-30638023490000	0	UTC
+rfc2822		Wed, 17 Nov 99 18:43:25 Z		OK	942864205000	0	UTC
+rfc2822		Sat,\n  08 Jun 999 20:30 PDT		OK	-30628009800000	-420	UTC-7
+rfc2822		Sun,\t5 Jun 1994 08:22:23 +0500		OK	770786543000	300	UTC+5
+rfc2822		hTu, 29 May 0Z1 09:38 +0000		ERR	unparsable	the input "hTu, 29 May 0Z1 09:38 +0000" can't be parsed as RFC 2822
+rfc2822		Sun, 08 Oct 00 22:37:55 CST		OK	971066275000	-360	UTC-6
+rfc2822		Tue,  6 Jul 099 04:12:29 Z		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0099-07-06T04:12:29.000Z
+rfc2822		Wed,  02 May 160 01:45 CST		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 0160-05-02T01:45:00.000-06:00
+rfc2822		08 AprG16 01:58 +0545		ERR	unparsable	the input "08 AprG16 01:58 +0545" can't be parsed as RFC 2822
+rfc2822		22 Jun 160 18:17 -0630		OK	-57103053180000	-390	UTC-6:30
+rfc2822		Mon, 20 Mar 61 17:17:22 Z		OK	-277195358000	0	UTC
+rfc2822		Thu, 20 Aug 1970 18:49:25 -0100 (a (b) c)		ERR	unparsable	the input "Thu, 20 Aug 1970 18:49:25 -0100 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Tue, 20 Apr 061 10:16:12 -0000		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0061-04-20T10:16:12.000Z
+rfc2822		Sun,\t15 Feb 60 17:24:06 +1445 (a (b) c)		ERR	unparsable	the input "Sun,\t15 Feb 60 17:24:06 +1445 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Thu, 31 Aug 99 23:58:16 -0145		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1999-08-31T23:58:16.000-01:45
+rfc2822		12 Mar 999 01:05:33 MDT		OK	-30635686467000	-360	UTC-6
+rfc2822		06 Oct 099 17:37:27 BST		ERR	unparsable	the input "06 Oct 099 17:37:27 BST" can't be parsed as RFC 2822
+rfc2822	tz	10 Mar 160 14:33:16 UTC		ERR	unparsable	the input "10 Mar 160 14:33:16 UTC" can't be parsed as RFC 2822
+rfc2822		Thu,  14 Feb 160 16:29 EDT		OK	-57114214260000	-240	UTC-4
+rfc2822		Sun, 21 Jun 1970 08:38:11 EDT\n		OK	14819891000	-240	UTC-4
+rfc2822		Mon, 14 Oct 999 04:04:24 -0545 (a (b) c)		ERR	unparsable	the input "Mon, 14 Oct 999 04:04:24 -0545 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Wed, 18 Oct 0000 05:29 MST		OK	-62142031860000	-420	UTC-7
+rfc2822		12 Feb 0099 18:15 MST		OK	-59039275500000	-420	UTC-7
+rfc2822		Sat, (c) 3 Jul 60 06:33 		ERR	unparsable	the input "Sat, (c) 3 Jul 60 06:33 " can't be parsed as RFC 2822
+rfc2822		Sun, 13 Aug 000 09:40:55 +0045		OK	-62147747045000	45	UTC+0:45
+rfc2822		29 Feb 0099 01:39:46 EDT		ERR	unit out of range	you specified 29 (of type number) as a day, which is invalid
+rfc2822		22\tOct 99 16:38:02 Z		OK	940610282000	0	UTC
+rfc2822		Wed,  07 Jul 0060 03:04:29 +0045		OK	-60257511631000	45	UTC+0:45
+rfc2822		Wed, 30 Nov 1994 14:20:56 		ERR	unparsable	the input "Wed, 30 Nov 1994 14:20:56 " can't be parsed as RFC 2822
+rfc2822		23  Aug 0016 19:43:18 CST		OK	-61641901002000	-360	UTC-6
+rfc2822		Sun, 21 Feb 99 18:38:53 UT		OK	919622333000	0	UTC
+rfc2822		Fri,  07 Dec 61 19:06:27 CDT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1961-12-07T19:06:27.000-05:00
+rfc2822		Sat, 31 Oct 160 10:57:10 -0600		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 0160-10-31T10:57:10.000-06:00
+rfc2822		T4e( 13 Jul 99 13:24 -0045		ERR	unparsable	the input "T4e( 13 Jul 99 13:24 -0045" can't be parsed as RFC 2822
+rfc2822		20 uAg 00 20133 +0100		ERR	unparsable	the input "20 uAg 00 20133 +0100" can't be parsed as RFC 2822
+rfc2822		Sun,  17 Feb 9990 3:32:46 Z		ERR	unparsable	the input "Sun,  17 Feb 9990 3:32:46 Z" can't be parsed as RFC 2822
+rfc2822		Mon,  13 Mar 2000 14:56 +0130		OK	952953960000	90	UTC+1:30
+rfc2822		+Wed, 25 Dec 000 00:60:12 PD		ERR	unparsable	the input "+Wed, 25 Dec 000 00:60:12 PD" can't be parsed as RFC 2822
+rfc2822		4 Jul 1970 03:04 PST		OK	15937440000	-480	UTC-8
+rfc2822		Sun, 31 Apr 2038 09:36:54 -1400		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+rfc2822		Sun, 3 Mar 999 14:41:42 -0145		OK	-30636430398000	-105	UTC-1:45
+rfc2822		7 Apr 2000 13:13:55 +1445		OK	955060135000	885	UTC+14:45
+rfc2822		14 Nov 61 13:18 -0000		OK	-256560120000	0	UTC
+rfc2822		28 Dec 2000 18:29:07 		ERR	unparsable	the input "28 Dec 2000 18:29:07 " can't be parsed as RFC 2822
+rfc2822		09 Jan 0099 07:28:32 -0545 ( 		ERR	unparsable	the input "09 Jan 0099 07:28:32 -0545 ( " can't be parsed as RFC 2822
+rfc2822		Mon, 04 Sep 61 15:47:60 BST		ERR	unparsable	the input "Mon, 04 Sep 61 15:47:60 BST" can't be parsed as RFC 2822
+rfc2822		Sat,  11 O3t 160 09:07 +0000		ERR	unparsable	the input "Sat,  11 O3t 160 09:07 +0000" can't be parsed as RFC 2822
+rfc2822		Sat, 20 Feb 99 10:05:08 PST		OK	919533908000	-480	UTC-8
+rfc2822		Tue, 13 Jun 2000 20:31:42 MDTM		ERR	unparsable	the input "Tue, 13 Jun 2000 20:31:42 MDTM" can't be parsed as RFC 2822
+rfc2822		Fri,  16 Jul 06 04:09:31 +1430		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 2006-07-16T04:09:31.000+14:30
+rfc2822		13 Dec 999 11:16:44 -0000		OK	-30611824996000	0	UTC
+rfc2822		Wed, 5J an 2000 11:31:33 z		ERR	unparsable	the input "Wed, 5J an 2000 11:31:33 z" can't be parsed as RFC 2822
+rfc2822		Tue, 24 Dec 999 15:55:24 -1230		OK	-30610812876000	-750	UTC-12:30
+rfc2822		16 Mar 1970 00:01 +0100		OK	6390060000	60	UTC+1
+rfc2822		Mon,1  31 Apr 060 07:40:15 MSa		ERR	unparsable	the input "Mon,1  31 Apr 060 07:40:15 MSa" can't be parsed as RFC 2822
+rfc2822		8 Sep 999 10:41 -0100		OK	-30620117940000	-60	UTC-1
+rfc2822		Wed,  17 Feb 160 19:54:26 +0630		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 0160-02-17T19:54:26.000+06:30
+rfc2822		11 Jun 2016 01:03:03 PDT		OK	1465632183000	-420	UTC-7
+rfc2822		Mon, 26 Oct 1970 22:45:55 -0100		OK	25832755000	-60	UTC-1
+rfc2822		Tue, 22 Sep 1970 21:12:17 MST		OK	22911137000	-420	UTC-7
+rfc2822		21 Mar 0016 16:06 +06:00		ERR	unparsable	the input "21 Mar 0016 16:06 +06:00" can't be parsed as RFC 2822
+rfc2822		Sat,  8 Aug 1970 22:31:44 CDT		OK	19020704000	-300	UTC-5
+rfc2822		Sat, 26 Nov 1994 07:20 BST		ERR	unparsable	the input "Sat, 26 Nov 1994 07:20 BST" can't be parsed as RFC 2822
+rfc2822		22 Dec 00 12:38:39 -1445		OK	977541819000	-885	UTC-14:45
+rfc2822		16 Mar 60 11:05:01 -1445(x)		OK	2846713801000	-885	UTC-14:45
+rfc2822		20 Apr 00 18:11:47  (comment)		ERR	unparsable	the input "20 Apr 00 18:11:47  (comment)" can't be parsed as RFC 2822
+rfc2822		25 Jun 160 17:46:22 -0500		OK	-57102801218000	-300	UTC-5
+rfc2822		Thu,\t17 Nov 1994 13:55:30 -0130		OK	785085930000	-90	UTC-1:30
+rfc2822		03 Sep 1994 17:07:12 +1400		OK	778561632000	840	UTC+14
+rfc2822		24 Mar 60 09:21:45 EDT		OK	2847360105000	-240	UTC-4
+rfc2822		19 May 2 038 19:02:60 CST (comment)		ERR	unparsable	the input "19 May 2 038 19:02:60 CST (comment)" can't be parsed as RFC 2822
+rfc2822		16\t Apr 0000 07:320:18 UT		ERR	unparsable	the input "16\t Apr 0000 07:320:18 UT" can't be parsed as RFC 2822
+rfc2822		Tue,\t017 Sep 099 22:45:32 +06x()		ERR	unparsable	the input "Tue,\t017 Sep 099 22:45:32 +06x()" can't be parsed as RFC 2822
+rfc2822	tz	05 Mar 099 12:19:33 UTC		ERR	unparsable	the input "05 Mar 099 12:19:33 UTC" can't be parsed as RFC 2822
+rfc2822		Sun,\t29 Jan 1994 11:10:44 +0030		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1994-01-29T11:10:44.000+00:30
+rfc2822		5 Jan 1994 16:03 MST		OK	757810980000	-420	UTC-7
+rfc2822		Sat, 05 Nov 1994 09:42:22 MDT		OK	784050142000	-360	UTC-6
+rfc2822		01 Nov 0016 00:38:09 EDT		OK	-61635928911000	-240	UTC-4
+rfc2822		22 Feb 999 08:06:10 Z		OK	-30637238030000	0	UTC
+rfc2822		22 Oct 16 05:05 MST		OK	1477137900000	-420	UTC-7
+rfc2822		Sat, 16 Sep12000 10:2o1 +06:00		ERR	unparsable	the input "Sat, 16 Sep12000 10:2o1 +06:00" can't be parsed as RFC 2822
+rfc2822		Fri,\t16 Jan 1970 06:06 +1230		OK	1272960000	750	UTC+12:30
+rfc2822		30 Jul 999 02:17 EDT		OK	-30623593380000	-240	UTC-4
+rfc2822		Sat,\t23 Jan 16 02:57:34 +1400\n		OK	1453467454000	840	UTC+14
+rfc2822		04 Jan 0016U03M38:57 GMT		ERR	unparsable	the input "04 Jan 0016U03M38:57 GMT" can't be parsed as RFC 2822
+rfc2822		17\tOct 61 07:01:27 		ERR	unparsable	the input "17\tOct 61 07:01:27 " can't be parsed as RFC 2822
+rfc2822		Wed,  18 Apr 2016 02:35:53 GMT		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2016-04-18T02:35:53.000Z
+rfc2822		Sun, 20 \tAug 2000 02:42 +0000		OK	966739320000	0	UTC
+rfc2822		Thu,\t21 Nov 999 20:52 +0545		OK	-30613711980000	345	UTC+5:45
+rfc2822		Tu,e  26 Aug 1 60 15:17:33 -0130		ERR	unparsable	the input "Tu,e  26 Aug 1 60 15:17:33 -0130" can't be parsed as RFC 2822
+rfc2822		7hu, 15 Oct 1970 02:19:44 PDT		ERR	unparsable	the input "7hu, 15 Oct 1970 02:19:44 PDT" can't be parsed as RFC 2822
+rfc2822		Tue,\t27 May 160 23:07:18 +06:00		ERR	unparsable	the input "Tue,\t27 May 160 23:07:18 +06:00" can't be parsed as RFC 2822
+rfc2822		Wed, 23 Nov 1994 19:19:59 -1230		OK	785663399000	-750	UTC-12:30
+rfc2822		18 Nov 1994 21:09:32 +1430		OK	785140772000	870	UTC+14:30
+rfc2822		20  Feb 16 08:50:48 CDT		OK	1455976248000	-300	UTC-5
+rfc2822		01 Jan 016 06:07:53 MDT		OK	-61662253927000	-360	UTC-6
+rfc2822		Mon, 31 May 99 01:05:52 EDG		ERR	unparsable	the input "Mon, 31 May 99 01:05:52 EDG" can't be parsed as RFC 2822
+rfc2822		Sun,  02 No v 160 00:24:12 Z0		ERR	unparsable	the input "Sun,  02 No v 160 00:24:12 Z0" can't be parsed as RFC 2822
+rfc2822		Sat,  30 Mar 000 02:45:56 BST		ERR	unparsable	the input "Sat,  30 Mar 000 02:45:56 BST" can't be parsed as RFC 2822
+rfc2822		Thu,\t26 Nov 1970 12:10 CST		OK	28491000000	-360	UTC-6
+rfc2822		Thu,\t26 Oct 60 03:34 -0000		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2060-10-26T03:34:00.000Z
+rfc2822		31 Jul 0061 14:01:45 +1245		OK	-60223905795000	765	UTC+12:45
+rfc2822		Tue, 22 Jan 999 05:08:15 +05-00		ERR	unparsable	the input "Tue, 22 Jan 999 05:08:15 +05-00" can't be parsed as RFC 2822
+rfc2822		Sun, 22 Nov 1994 11:43 PDT (comment)		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1994-11-22T11:43:00.000-07:00
+rfc2822		Wed, 17 Jun 1970 04:52:49 +0500		OK	14428369000	300	UTC+5
+rfc2822		21 Fb 2038 21:50:12 -0050		ERR	unparsable	the input "21 Fb 2038 21:50:12 -0050" can't be parsed as RFC 2822
+rfc2822		Tue,\t31 Jan 00 14:42 gmt		ERR	unparsable	the input "Tue,\t31 Jan 00 14:42 gmt" can't be parsed as RFC 2822
+rfc2822		Tue, 02 Jul 999 18:58:13 +0145		OK	-30625973207000	105	UTC+1:45
+rfc2822		Tue,  05 Dec 0000 07:51:24 EST		OK	-62137883316000	-300	UTC-5
+rfc2822		Mon,  12 Jul 999 01:12:33 -0000		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0999-07-12T01:12:33.000Z
+rfc2822		Mon, 253Oct 060 16:35:39 BST (comment)		ERR	unparsable	the input "Mon, 253Oct 060 16:35:39 BST (comment)" can't be parsed as RFC 2822
+rfc2822		27 Mar 61 09:18:47 BST		ERR	unparsable	the input "27 Mar 61 09:18:47 BST" can't be parsed as RFC 2822
+rfc2822		22 Sep 2000 05:20:54 MDT		OK	969621654000	-360	UTC-6
+rfc2822		04 Aug 1994 10:03 -0645		OK	776018880000	-405	UTC-6:45
+rfc2822		16 Nov 000 10:57 -1400(x)		OK	-62139481380000	-840	UTC-14
+rfc2822		6 Jan 1970 00:17:53 -0500		OK	451073000	-300	UTC-5
+rfc2822		Tue, 22 Jun 2038 21:33:02 -0500		OK	2160873182000	-300	UTC-5
+rfc2822		Sun, 29 Jun 99 10:14:15 -0000		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1999-06-29T10:14:15.000Z
+rfc2822		Fri,\t30 Aug 1970 22:31:37 +06 ( 		ERR	unparsable	the input "Fri,\t30 Aug 1970 22:31:37 +06 ( " can't be parsed as RFC 2822
+rfc2822		Wed,  27 Mar 999 00:05:54 +0045		OK	-30634418346000	45	UTC+0:45
+rfc2822		Sat, 13 Apr 999 10:22 -1245		OK	-30632863980000	-765	UTC-12:45
+rfc2822		Mon,\t15 May 61 24:15:09 PST		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Sun, 1 Sep 999 13:33 EDT		OK	-30620701620000	-240	UTC-4
+rfc2822		Sun,  29 Jul 1970 11:21 BST		ERR	unparsable	the input "Sun,  29 Jul 1970 11:21 BST" can't be parsed as RFC 2822
+rfc2822		Mon,  28 May 2038 12:16:27 CTD		ERR	unparsable	the input "Mon,  28 May 2038 12:16:27 CTD" can't be parsed as RFC 2822
+rfc2822		20\tApr 060 20:09 +1200 (a (b) c)		ERR	unparsable	the input "20\tApr 060 20:09 +1200 (a (b) c)" can't be parsed as RFC 2822
+rfc2822	tz	Sat,  10 Jul 0060 21:54:40 UTC		ERR	unparsable	the input "Sat,  10 Jul 0060 21:54:40 UTC" can't be parsed as RFC 2822
+rfc2822		0 5Feb 0061 09:18:18- 0130(x)		ERR	unparsable	the input "0 5Feb 0061 09:18:18- 0130(x)" can't be parsed as RFC 2822
+rfc2822		Wed,  20 May 1970 03:19 gmt		ERR	unparsable	the input "Wed,  20 May 1970 03:19 gmt" can't be parsed as RFC 2822
+rfc2822		18 Aug 061 04:43 +06		ERR	unparsable	the input "18 Aug 061 04:43 +06" can't be parsed as RFC 2822
+rfc2822		Mon,  23 Sep 00 20:42:31 -0100		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 2000-09-23T20:42:31.000-01:00
+rfc2822		13 May 160 20:34 MST		OK	-57106499160000	-420	UTC-7
+rfc2822		26 Apr 1994 12:17:32 A		ERR	unparsable	the input "26 Apr 1994 12:17:32 A" can't be parsed as RFC 2822
+rfc2822		27 May 99 24:20:07 		ERR	unparsable	the input "27 May 99 24:20:07 " can't be parsed as RFC 2822
+rfc2822		Th,u 22 Sep 016 04:24:53 +1400		ERR	unparsable	the input "Th,u 22 Sep 016 04:24:53 +1400" can't be parsed as RFC 2822
+rfc2822		Mon,\t17 Jul 0000 21:07 +0000(x)		OK	-62150035980000	0	UTC
+rfc2822		27 Sep 999 04:38 +0145		OK	-30618508020000	105	UTC+1:45
+rfc2822		Thu, 14 Jan 2016 05:37:20 +1230		OK	1452704840000	750	UTC+12:30
+rfc2822		Fri,  25 Feb 1994 24:47 +1430		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Tue,  19 Sep 00 22:32 +0645		OK	969378420000	405	UTC+6:45
+rfc2822		Wed,212 Oct 16 300:04:43 EDT		ERR	unparsable	the input "Wed,212 Oct 16 300:04:43 EDT" can't be parsed as RFC 2822
+rfc2822		Tue, 5 Aug 160 03:59:06 -1230		OK	-57099281454000	-750	UTC-12:30
+rfc2822		Tue,\t12 Dec 00 07:07 -0130		OK	976610220000	-90	UTC-1:30
+rfc2822		Tue,  23 Jul 2016 23:38 MDT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2016-07-23T23:38:00.000-06:00
+rfc2822		22 (c) May 60 19:45:07 +1445 (comment)		OK	2852427607000	885	UTC+14:45
+rfc2822		Fri,  08 Apr 1994 03:49 +0100		OK	765773340000	60	UTC+1
+rfc2822		Fri, 29 Feb 2038 03:0J:81 EST		ERR	unparsable	the input "Fri, 29 Feb 2038 03:0J:81 EST" can't be parsed as RFC 2822
+rfc2822		Wed,4  07 May 160 23:00:27 +06:00		ERR	unparsable	the input "Wed,4  07 May 160 23:00:27 +06:00" can't be parsed as RFC 2822
+rfc2822		Sat, 30 Jan 2038 17:17:24 +0530		OK	2148464844000	330	UTC+5:30
+rfc2822		Thu, 03 Mar 2016 18:34:50 -1400		OK	1457080490000	-840	UTC-14
+rfc2822		4 Oct 2016 03:29 -0130		OK	1475557140000	-90	UTC-1:30
+rfc2822		13 Aug 0061 11:15:57 -1400		OK	-60222696243000	-840	UTC-14
+rfc2822		Tue, 25 Oct 23016 19:18:28 +0600		ERR	unparsable	the input "Tue, 25 Oct 23016 19:18:28 +0600" can't be parsed as RFC 2822
+rfc2822		Fri,  14 Oct 2016 11:19 +06:00		ERR	unparsable	the input "Fri,  14 Oct 2016 11:19 +06:00" can't be parsed as RFC 2822
+rfc2822		07 Se(p 00 08:41 BST		ERR	unparsable	the input "07 Se(p 00 08:41 BST" can't be parsed as RFC 2822
+rfc2822		Tue,\t09 Nov 2038 19:44:55 +0000		OK	2172944695000	0	UTC
+rfc2822		Tue, 12 Oct 16 15:33:10 -0130		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2016-10-12T15:33:10.000-01:30
+rfc2822		17 Mar 0000 10:02:17 -0500		OK	-62160598663000	-300	UTC-5
+rfc2822		Tue, 18 Jul 00 17:24:11 A		ERR	unparsable	the input "Tue, 18 Jul 00 17:24:11 A" can't be parsed as RFC 2822
+rfc2822	tz	Thu,  5 Feb 1970 24:03:36 UTC ( 		ERR	unparsable	the input "Thu,  5 Feb 1970 24:03:36 UTC ( " can't be parsed as RFC 2822
+rfc2822		Mon,\n 09 May 1994 20:07:14 EDT		OK	768528434000	-240	UTC-4
+rfc2822		Thu,\t02 Mar 061 17:29:02 MST		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0061-03-02T17:29:02.000-07:00
+rfc2822		Tue,\t03 Aug 60 17:38:55 +06		ERR	unparsable	the input "Tue,\t03 Aug 60 17:38:55 +06" can't be parsed as RFC 2822
+rfc2822		Fri,  3 Sep 0060 05:30:04 -0045		OK	-60252486296000	-45	UTC-0:45
+rfc2822		Sun,\t22 May 99 07:21 -1400		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1999-05-22T07:21:00.000-14:00
+rfc2822		Mon, 04 Apr 2016 19:03:05 gmt		ERR	unparsable	the input "Mon, 04 Apr 2016 19:03:05 gmt" can't be parsed as RFC 2822
+rfc2822		25 Aug 61 17:00:04 -0045		OK	-263542496000	-45	UTC-0:45
+rfc2822		2\n Jul 2016 10:51:07 +0000\n		OK	1467456667000	0	UTC
+rfc2822		Fri,\t27 Dec 060 18:58 MDT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0060-12-27T18:58:00.000-06:00
+rfc2822		Sat,  31 Jan 2000 16:41 +0100		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2000-01-31T16:41:00.000+01:00
+rfc2822		Tue, 1 May 16 07:05:01 +0000		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2016-05-01T07:05:01.000Z
+rfc2822		Tue,  31 Nov 0061 17:47 A		ERR	unparsable	the input "Tue,  31 Nov 0061 17:47 A" can't be parsed as RFC 2822
+rfc2822		24 Nov a60 23:24:4\t +1400		ERR	unparsable	the input "24 Nov a60 23:24:4\t +1400" can't be parsed as RFC 2822
+rfc2822		Sat,  08 Jul 61 18:07:48 CST\n		OK	-267666732000	-360	UTC-6
+rfc2822		Sun, 13 Jun 2038 12:23 CDT		OK	2160062580000	-300	UTC-5
+rfc2822		12 Apr 016 014:22 MDT		ERR	unparsable	the input "12 Apr 016 014:22 MDT" can't be parsed as RFC 2822
+rfc2822		1 Sep 060 22:35:20 -0000		OK	-60252600280000	0	UTC
+rfc2822	tz	9 Jun 00 15:11:06 UTC		ERR	unparsable	the input "9 Jun 00 15:11:06 UTC" can't be parsed as RFC 2822
+rfc2822		Sat,\t16 Oct 60 19:18:10 gmt		ERR	unparsable	the input "Sat,\t16 Oct 60 19:18:10 gmt" can't be parsed as RFC 2822
+rfc2822		18 Jan 0061 15:30:21 EDT		OK	-60240601779000	-240	UTC-4
+rfc2822		Tue, 27 Nov 160 04:39:06 MDT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0160-11-27T04:39:06.000-06:00
+rfc2822		Sun, 14 Apr 999 13:56:05 +0000		OK	-30632810635000	0	UTC
+rfc2822		Mon,\t21 Jul 160 23:46:31 +0530(x)		OK	-57100571009000	330	UTC+5:30
+rfc2822		21 Jun 016 19:14 -1400		OK	-61647317160000	-840	UTC-14
+rfc2822		Fri, 26 Jul 999 08:60 		ERR	unparsable	the input "Fri, 26 Jul 999 08:60 " can't be parsed as RFC 2822
+rfc2822		Fri, 18 Jan 999 07:43:28 -0003		OK	-30640263212000	-3	UTC-0:3
+rfc2822		14 Jan 61 0:109 -0000		ERR	unparsable	the input "14 Jan 61 0:109 -0000" can't be parsed as RFC 2822
+rfc2822		31 Dec 60 06:32 z\n		OK	2871700320000	0	UTC
+rfc2822		Tue,\t09 Feb 2016 21:40:54 GMT (a (b) c)		ERR	unparsable	the input "Tue,\t09 Feb 2016 21:40:54 GMT (a (b) c)" can't be parsed as RFC 2822
+rfc2822		28 Mar 999 05:41:52 -1200		OK	-30634265888000	-720	UTC-12
+rfc2822		Thu,\t08 Feb 0060 18:40:20 PDT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0060-02-08T18:40:20.000-07:00
+rfc2822		23 Oct 2016 07:16:34 -1200		OK	1477250194000	-720	UTC-12
+rfc2822		25 Feb 60 12:56:57 +0000 (comment)		OK	2844939417000	0	UTC
+rfc2822		Thu, 17 Dec 1970 14:29 +0100		OK	30288540000	60	UTC+1
+rfc2822		Wed, 27 Feb 999 02:05:21 z		OK	-30636827679000	0	UTC
+rfc2822		Mon,\t03 Jul 00 07:52:10 +0500		OK	962592730000	300	UTC+5
+rfc2822		22 Mar 1994 16:10 +1430		OK	764300400000	870	UTC+14:30
+rfc2822		Wed, 23 Jun 0060 03:09:01 UT		OK	-60258718259000	0	UTC
+rfc2822		Mon, 23 May 1994 23:12 -1200 (a (b) c)		ERR	unparsable	the input "Mon, 23 May 1994 23:12 -1200 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		2 Oct 1994 00:05:21 CDT		OK	781074321000	-300	UTC-5
+rfc2822		Wed, 18 Apr 1970 03:484:7 MDT		ERR	unparsable	the input "Wed, 18 Apr 1970 03:484:7 MDT" can't be parsed as RFC 2822
+rfc2822		6 Feb 060 09:45:51 MST		OK	-60270592449000	-420	UTC-7
+rfc2822		25 Aug 1970 20:47:19 UT		OK	20465239000	0	UTC
+rfc2822		Tue, 27 Jul 2038 01:34 gmt(x)		ERR	unparsable	the input "Tue, 27 Jul 2038 01:34 gmt(x)" can't be parsed as RFC 2822
+rfc2822		Fri, 28 Oct 016 04:37 +0645		OK	-61636298880000	405	UTC+6:45
+rfc2822		04T Jan 1994 09:8:13 +0545		ERR	unparsable	the input "04T Jan 1994 09:8:13 +0545" can't be parsed as RFC 2822
+rfc2822		Tue, 25 AuU 197001:02 MDT		ERR	unparsable	the input "Tue, 25 AuU 197001:02 MDT" can't be parsed as RFC 2822
+rfc2822		25 Mar 1994 19:52:23 -0645		OK	764649443000	-405	UTC-6:45
+rfc2822		11 Jan 1970 24:07:23 PST ( 		ERR	unparsable	the input "11 Jan 1970 24:07:23 PST ( " can't be parsed as RFC 2822
+rfc2822		Tue,\t21 Dec 0060 20:12:48 EST		OK	-60243000432000	-300	UTC-5
+rfc2822		5 Feb 2016 19:58 CDT		OK	1454720280000	-300	UTC-5
+rfc2822		Tue, 23 May 061 12:09:22 Z		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0061-05-23T12:09:22.000Z
+rfc2822		21Feb 160 13:42:36 -0000(x)		ERR	unparsable	the input "21Feb 160 13:42:36 -0000(x)" can't be parsed as RFC 2822
+rfc2822		Thu,\t8 Aug 999 24:45:55 UT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		1 Apr 2038 05:13:55 +1a245		ERR	unparsable	the input "1 Apr 2038 05:13:55 +1a245" can't be parsed as RFC 2822
+rfc2822		03 Feb 060 17:53:11 MDT		OK	-60270826009000	-360	UTC-6
+rfc2822		13 May 0061 18:32:17 BST		ERR	unparsable	the input "13 May 0061 18:32:17 BST" can't be parsed as RFC 2822
+rfc2822		Thu, 22 Nov 9G99 085:10 UT		ERR	unparsable	the input "Thu, 22 Nov 9G99 085:10 UT" can't be parsed as RFC 2822
+rfc2822		Mon, 01 Aug 1994 07:14 -1245		OK	775771140000	-765	UTC-12:45
+rfc2822		Thu, 24 Oct 999 22:28 +06:00		ERR	unparsable	the input "Thu, 24 Oct 999 22:28 +06:00" can't be parsed as RFC 2822
+rfc2822		11 Jul 000 00:20 GMT		OK	-62150629200000	0	UTC
+rfc2822		Mon, 30 Apr 61 09:27:05G MT		ERR	unparsable	the input "Mon, 30 Apr 61 09:27:05G MT" can't be parsed as RFC 2822
+rfc2822		01 Apr 1994 08:21:40 -1400		OK	765238900000	-840	UTC-14
+rfc2822		Sun,\t20 Sep 1970 23:22:29 EST		OK	22738949000	-300	UTC-5
+rfc2822		Fri, 8 Jul 1994 20:14:10 Z\n		OK	773698450000	0	UTC
+rfc2822		13 Dec 2016 21:26:27 EST		OK	1481682387000	-300	UTC-5
+rfc2822		2 May 1970 168 MST		ERR	unparsable	the input "2 May 1970 168 MST" can't be parsed as RFC 2822
+rfc2822		19 1Ma 000 00:38:25 +0030		ERR	unparsable	the input "19 1Ma 000 00:38:25 +0030" can't be parsed as RFC 2822
+rfc2822		Mon, 17 Oct 2016 17:15:32 +06		ERR	unparsable	the input "Mon, 17 Oct 2016 17:15:32 +06" can't be parsed as RFC 2822
+rfc2822		30 Jan 999 23:43:20 MST		OK	-30639143800000	-420	UTC-7
+rfc2822		22 Oct 1994 07:09 GMT		OK	782809740000	0	UTC
+rfc2822		Thu, 1 Jun 61 02:27 PST		OK	-270912780000	-480	UTC-8
+rfc2822		Sun,\t24 Oct7099 17:59:01 +0030		ERR	unparsable	the input "Sun,\t24 Oct7099 17:59:01 +0030" can't be parsed as RFC 2822
+rfc2822		Wed, 10 Mar 60 20:11:07 A ( 		ERR	unparsable	the input "Wed, 10 Mar 60 20:11:07 A ( " can't be parsed as RFC 2822
+rfc2822		Tue,\t26\n Apr 1994 14:51:42 MST		OK	767397102000	-420	UTC-7
+rfc2822		Thu,  24 Jun 0099 07:14:60 		ERR	unparsable	the input "Thu,  24 Jun 0099 07:14:60 " can't be parsed as RFC 2822
+rfc2822		26Jan 2038 10:26:58 -0100		ERR	unparsable	the input "26Jan 2038 10:26:58 -0100" can't be parsed as RFC 2822
+rfc2822		Thu,\t18 Feb 2083 05:5a:49 EST		ERR	unparsable	the input "Thu,\t18 Feb 2083 05:5a:49 EST" can't be parsed as RFC 2822
+rfc2822		Fri, 412 Jun 1970 23:48:58 +1445(x)		ERR	unparsable	the input "Fri, 412 Jun 1970 23:48:58 +1445(x)" can't be parsed as RFC 2822
+rfc2822		03 Sep 2016 18:40 PST		OK	1472956800000	-480	UTC-8
+rfc2822		19 Jun 060 07:04 CST		OK	-60259028160000	-360	UTC-6
+rfc2822		25 Mar 61 13:27:18 +1245		OK	-276823062000	765	UTC+12:45
+rfc2822		17 Jun 999 21:08:40 A		ERR	unparsable	the input "17 Jun 999 21:08:40 A" can't be parsed as RFC 2822
+rfc2822		30 (c) Apr 999 19:34:03 PDT		OK	-30631382757000	-420	UTC-7
+rfc2822		11 Jun 1994 222:7:12 Z		ERR	unparsable	the input "11 Jun 1994 222:7:12 Z" can't be parsed as RFC 2822
+rfc2822		Mon,\t14 Nov 2038 14:48:10 MDT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 2038-11-14T14:48:10.000-06:00
+rfc2822		29 Jul 160 10:55:55 MST		OK	-57099881045000	-420	UTC-7
+rfc2822		Mon,  17 Mar 2000 12:46:04 +06:00		ERR	unparsable	the input "Mon,  17 Mar 2000 12:46:04 +06:00" can't be parsed as RFC 2822
+rfc2822		24\tMar 99 10:21:59 EST		OK	922288919000	-300	UTC-5
+rfc2822		Mon,\t18 Sep 00 18:31:04 PDT (a (b) 8)		ERR	unparsable	the input "Mon,\t18 Sep 00 18:31:04 PDT (a (b) 8)" can't be parsed as RFC 2822
+rfc2822		Sat,\t23 Sep 61 12:45:43 CST		OK	-261033257000	-360	UTC-6
+rfc2822		212 Mar 9U9 13:49:25 +06		ERR	unparsable	the input "212 Mar 9U9 13:49:25 +06" can't be parsed as RFC 2822
+rfc2822		Sun, 15 Feb 2016 19:47:48 +0000		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2016-02-15T19:47:48.000Z
+rfc2822	tz	Tue, (3 Au 0016 10:10 UTC		ERR	unparsable	the input "Tue, (3 Au 0016 10:10 UTC" can't be parsed as RFC 2822
+rfc2822		Wed, 2 Apr 61 01:25:06 -0030		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 1961-04-02T01:25:06.000-00:30
+rfc2822		20 Jan 1994 17:00:45 CST		OK	759106845000	-360	UTC-6
+rfc2822		7 Jul 2016 12:27:14  ( 		ERR	unparsable	the input "7 Jul 2016 12:27:14  ( " can't be parsed as RFC 2822
+rfc2822		Sat, 6 Mar 060 02:58 -0000		OK	-60268136520000	0	UTC
+rfc2822		7 Jan 099 12:38 CDT		OK	-59042413320000	-300	UTC-5
+rfc2822		23 Sep 160 22:02:35 PST		OK	-57094999045000	-480	UTC-8
+rfc2822		Mon,\t31 Jun 0016 18:09 PDT		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+rfc2822		Thu,  07 Oct 60 16:28:32 z		OK	2864392112000	0	UTC
+rfc2822	tz	28 Dec 16 13:33 UTC		ERR	unparsable	the input "28 Dec 16 13:33 UTC" can't be parsed as RFC 2822
+rfc2822		Mon, 11 Jan 2016 16:49 MDT		OK	1452552540000	-360	UTC-6
+rfc2822		Mon,  8 Dec 160 10:43 A		ERR	unparsable	the input "Mon,  8 Dec 160 10:43 A" can't be parsed as RFC 2822
+rfc2822		Sat,\t09 Feb 160 05:37 GMT		OK	-57114699780000	0	UTC
+rfc2822		Mon, 20 Jun 2016 13:36:16 		ERR	unparsable	the input "Mon, 20 Jun 2016 13:36:16 " can't be parsed as RFC 2822
+rfc2822		Tue, 21 Nov 2000 17:35:46 MDT		OK	974849746000	-360	UTC-6
+rfc2822		02 Nov 999 04:06:51 CST		OK	-30615371589000	-360	UTC-6
+rfc2822		3 Oct 1994 05:04:11 -1430		OK	781212851000	-870	UTC-14:30
+rfc2822		Wed,\n 08 Nov 61 05:38:00 CST		OK	-257084520000	-360	UTC-6
+rfc2822		10 Sep 2038 18:40:20 EDT		OK	2167771220000	-240	UTC-4
+rfc2822		Wed, 19 Jan 000 24:09:22 +0100		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Thu,  09 M\ty 999 08:14:19 gmt (commen)		ERR	unparsable	the input "Thu,  09 M\ty 999 08:14:19 gmt (commen)" can't be parsed as RFC 2822
+rfc2822	tz	Fri, 19 Mar 99 19:14 UTC		ERR	unparsable	the input "Fri, 19 Mar 99 19:14 UTC" can't be parsed as RFC 2822
+rfc2822		Wed, 16 Apr 160 12:06:33 EDT		OK	-57108873207000	-240	UTC-4
+rfc2822		18 Aug 060 01:16 gmt		ERR	unparsable	the input "18 Aug 060 01:16 gmt" can't be parsed as RFC 2822
+rfc2822		Thu,  12 Nov 16 16:00:11 -0000		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2016-11-12T16:00:11.000Z
+rfc2822		28 Mar 060 02:06:39 EDT\n		OK	-60266224401000	-240	UTC-4
+rfc2822		9: Jan 2038 14:51:43 GMT		ERR	unparsable	the input "9: Jan 2038 14:51:43 GMT" can't be parsed as RFC 2822
+rfc2822		Fri, 17 Jan 099 14:32:54 -1445 (comment)		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0099-01-17T14:32:54.000-14:45
+rfc2822		27 Oct 2000 01:12 -0000		OK	972609120000	0	UTC
+rfc2822		Wed, 12 Apr 2000 14:44:27 +1445		OK	955497567000	885	UTC+14:45
+rfc2822		Sun, 13 Mar 16 151:9 +1430		ERR	unparsable	the input "Sun, 13 Mar 16 151:9 +1430" can't be parsed as RFC 2822
+rfc2822		25 Jan 0016 08:46 MDT (comment)		OK	-61660170840000	-360	UTC-6
+rfc2822		16 Nov 160 10:36:05 MDT		OK	-57090381835000	-360	UTC-6
+rfc2822		Mon,  19 Dec 2016 20:44 PDT		OK	1482205440000	-420	UTC-7
+rfc2822		Wed, 9 Feb 2000 16:21:59 CST		OK	950134919000	-360	UTC-6
+rfc2822		Sat,  13 Mar 2038 05:37:01 -1445\n		OK	2152124521000	-885	UTC-14:45
+rfc2822		Tue,  05 Feb 160 10:53:5 -0545		ERR	unparsable	the input "Tue,  05 Feb 160 10:53:5 -0545" can't be parsed as RFC 2822
+rfc2822		2 Feb 61 03:37 A		ERR	unparsable	the input "2 Feb 61 03:37 A" can't be parsed as RFC 2822
+rfc2822		Tue,  05 Dec 0000 21:56:49 MST		OK	-62137825391000	-420	UTC-7
+rfc2822		24 Aug 060 22:38:57 gmt ( 		ERR	unparsable	the input "24 Aug 060 22:38:57 gmt ( " can't be parsed as RFC 2822
+rfc2822		30 Feb n999 20:41:38 Z		ERR	unparsable	the input "30 Feb n999 20:41:38 Z" can't be parsed as RFC 2822
+rfc2822	tz	25 Jul 160 10:53:33 UTC		ERR	unparsable	the input "25 Jul 160 10:53:33 UTC" can't be parsed as RFC 2822
+rfc2822		Fri,\t15 Apr 061 17:32:45 +1400		OK	-60233142435000	840	UTC+14
+rfc2822		Fri,\t28 Oct 1994 15:22 +1200		OK	783314520000	720	UTC+12
+rfc2822		5 Apr 2016 06:37:48 +0545		OK	1459817568000	345	UTC+5:45
+rfc2822		18 Sep 99 03:31:50 z\n		OK	937625510000	0	UTC
+rfc2822		14 Mar 1970 16:54:38 +0000		OK	6281678000	0	UTC
+rfc2822		Fri, 22 Jul 2016 07:12:29 -1200		OK	1469214749000	-720	UTC-12
+rfc2822		02 Sep 60 19:09:02 GMT		OK	2861377742000	0	UTC
+rfc2822		Wed,\t9 Jan 2038 20:45:51 +0045 (comment)		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 2038-01-09T20:45:51.000+00:45
+rfc2822		18 Mar 1994 06:09:04  (comment)		ERR	unparsable	the input "18 Mar 1994 06:09:04  (comment)" can't be parsed as RFC 2822
+rfc2822	tz	08 Nov 2016 17:00:0 9UTC		ERR	unparsable	the input "08 Nov 2016 17:00:0 9UTC" can't be parsed as RFC 2822
+rfc2822		Fri,\t26 Aug 16 08:08 -0130		OK	1472204280000	-90	UTC-1:30
+rfc2822		04 Jan 16:0 16:44 ,0130		ERR	unparsable	the input "04 Jan 16:0 16:44 ,0130" can't be parsed as RFC 2822
+rfc2822		Sat, 22 Jan 2038 00:14:60 Z		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+rfc2822		11 Nov 60 06:45:11 PST (comment)		OK	2867409911000	-480	UTC-8
+rfc2822		21 Sep 2000 12:12:46 A (a (b) c)		ERR	unparsable	the input "21 Sep 2000 12:12:46 A (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Sat, 6 Aug 1994 11:25 +0045		OK	776169600000	45	UTC+0:45
+rfc2822		Tue,  18 May 099 02:54:25 -1245		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0099-05-18T02:54:25.000-12:45
+rfc2822		Sun, 07 Feb 16 10:47:45 		ERR	unparsable	the input "Sun, 07 Feb 16 10:47:45 " can't be parsed as RFC 2822
+rfc2822		Fri,  07 pr 26000 03:24:55 Z		ERR	unparsable	the input "Fri,  07 pr 26000 03:24:55 Z" can't be parsed as RFC 2822
+rfc2822		12  J:n 60 07:39:52 +1445 (comment)		ERR	unparsable	the input "12  J:n 60 07:39:52 +1445 (comment)" can't be parsed as RFC 2822
+rfc2822		Wed, 15 Mar 2000 20:04:30 +06:00		ERR	unparsable	the input "Wed, 15 Mar 2000 20:04:30 +06:00" can't be parsed as RFC 2822
+rfc2822		06 Aug 2000 10:28:09 +0100		OK	965554089000	60	UTC+1
+rfc2822		Mon,  27 Mar 999 08:22:35 EDT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0999-03-27T08:22:35.000-04:00
+rfc2822		29 Apr 2016 09:28 -1245\n		OK	1461967980000	-765	UTC-12:45
+rfc2822		Sun,\t26 Nov 61 05:11:34 +0600		OK	-255574106000	360	UTC+6
+rfc2822		31 May 0060 12:58:31 +0130\n		OK	-60260675489000	90	UTC+1:30
+rfc2822		19 Nov 2038 05:52 S		ERR	unparsable	the input "19 Nov 2038 05:52 S" can't be parsed as RFC 2822
+rfc2822		Tue, 8 Jun 2038 03:41:16 		ERR	unparsable	the input "Tue, 8 Jun 2038 03:41:16 " can't be parsed as RFC 2822
+rfc2822		Wed, 22 Jan 0006 00:2 1UT		ERR	unparsable	the input "Wed, 22 Jan 0006 00:2 1UT" can't be parsed as RFC 2822
+rfc2822		Thu,  17 Feb 2000 19:33 MDT		OK	950837580000	-360	UTC-6
+rfc2822		23 Sep 2000 1:552 PST		ERR	unparsable	the input "23 Sep 2000 1:552 PST" can't be parsed as RFC 2822
+rfc2822	tz	10Aug :016 19:04 UTC		ERR	unparsable	the input "10Aug :016 19:04 UTC" can't be parsed as RFC 2822
+rfc2822		Tue, 22 Oct 999 01:32 BST		ERR	unparsable	the input "Tue, 22 Oct 999 01:32 BST" can't be parsed as RFC 2822
+rfc2822		Sun, 20 Sep 1970 02:45:55 -0000		OK	22646755000	0	UTC
+rfc2822		14 Ju 2016 0:237 UT (comment)		ERR	unparsable	the input "14 Ju 2016 0:237 UT (comment)" can't be parsed as RFC 2822
+rfc2822		17 Sep 000 11:60:44 MST		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+rfc2822		21 Dec 1970 24:53:38 		ERR	unparsable	the input "21 Dec 1970 24:53:38 " can't be parsed as RFC 2822
+rfc2822		Mon, 25 Aug 160 24:56:04 +0100		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Thu, 16 Dec 0099 00:16:21 PDT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0099-12-16T00:16:21.000-07:00
+rfc2822		Thu,  18 Aug 2038 18:35:04 -0645		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 2038-08-18T18:35:04.000-06:45
+rfc2822	tz	5 Nov 16 14:01:28 UTC		ERR	unparsable	the input "5 Nov 16 14:01:28 UTC" can't be parsed as RFC 2822
+rfc2822		Sun, 15 Apr 2016 02:32 +1445		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 2016-04-15T02:32:00.000+14:45
+rfc2822		22\n Feb 2038 10:53 +1400		OK	2150398380000	840	UTC+14
+rfc2822		Mon,  25 Sep 61 14:08 Z		OK	-260877120000	0	UTC
+rfc2822		29  Apr 0060 19:05:52 -0130		OK	-60263407448000	-90	UTC-1:30
+rfc2822		18 Feb 00 18:46:36 GMT		OK	950899596000	0	UTC
+rfc2822		Mon,\t26 Apr 60 13:08 EDT		OK	2850224880000	-240	UTC-4
+rfc2822		Fri,\t29\n Jan 1994 11:29 +0630 ( 		ERR	unparsable	the input "Fri,\t29\n Jan 1994 11:29 +0630 ( " can't be parsed as RFC 2822
+rfc2822		Tue, 19 Sep 0000 04:32 CDT		OK	-62144548080000	-300	UTC-5
+rfc2822		Wed, 22 Mar 061 06:16 CST		ERR	mismatched weekday	you can't specify both a weekday of 3 and a date of 0061-03-22T06:16:00.000-06:00
+rfc2822		Sun, 24 Dec 2000 13:28:30 MST ( 		ERR	unparsable	the input "Sun, 24 Dec 2000 13:28:30 MST ( " can't be parsed as RFC 2822
+rfc2822		19 Jun 60:18:13 GMT		ERR	unparsable	the input "19 Jun 60:18:13 GMT" can't be parsed as RFC 2822
+rfc2822		Tue, 17 Feb 1970 15:22:41 -1400		OK	4166561000	-840	UTC-14
+rfc2822		09 May 160 13:47:10 -0000		OK	-57106894370000	0	UTC
+rfc2822		Tue, 23 Dec 10 11:2:32 EDT		ERR	unparsable	the input "Tue, 23 Dec 10 11:2:32 EDT" can't be parsed as RFC 2822
+rfc2822		Wed, 30 Sep 1970 06:34:49 MST		OK	23549689000	-420	UTC-7
+rfc2822		Sun,  15 Nov 160 09:19:03 A		ERR	unparsable	the input "Sun,  15 Nov 160 09:19:03 A" can't be parsed as RFC 2822
+rfc2822		Tue,\t15 Oct 999 03:45 +0145		OK	-30616956000000	105	UTC+1:45
+rfc2822		16 Oct 999 17:50:56 -1430		OK	-30616760344000	-870	UTC-14:30
+rfc2822		30 Jan 1970 03:11:15 MUT		ERR	unparsable	the input "30 Jan 1970 03:11:15 MUT" can't be parsed as RFC 2822
+rfc2822		Mon,  18 May 1994 11:41:14 		ERR	unparsable	the input "Mon,  18 May 1994 11:41:14 " can't be parsed as RFC 2822
+rfc2822		Tue, 01 Feb 2000 24:16 -0000		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		eWd,  19 May 60 23:30 BST (a (b) c)		ERR	unparsable	the input "eWd,  19 May 60 23:30 BST (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Tue,  31 Dec 2038 18:34 PST		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2038-12-31T18:34:00.000-08:00
+rfc2822		Sun,\t16 Apr 2000 06:56:56 +0045		OK	955865516000	45	UTC+0:45
+rfc2822		Thu, 21 Apr 1994 11:46:43 UT		OK	766928803000	0	UTC
+rfc2822		Mon, 09 May 2016 17:50:32 -0545		OK	1462836932000	-345	UTC-5:45
+rfc2822		Thu, 22 Apr 2038 23:43 +1400\n		OK	2155542180000	840	UTC+14
+rfc2822		14 (c) May 0099 18:57 +0030		OK	-59031437580000	30	UTC+0:30
+rfc2822		Tue, 12 Apr 2016 05:06:46 		ERR	unparsable	the input "Tue, 12 Apr 2016 05:06:46 " can't be parsed as RFC 2822
+rfc2822		Tue,  12 Jan 0016 07:35:25 UT		OK	-61661319875000	0	UTC
+rfc2822		Tue,  17 Oct 2000 01:38:29 -0000		OK	971746709000	0	UTC
+rfc2822		25 Oct 16 17:46 MDT		OK	1477439160000	-360	UTC-6
+rfc2822		Sun, 06 Aug 061 18:36:46 CST		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0061-08-06T18:36:46.000-06:00
+rfc2822		Fri, 26 May 00 24:16:52 CDT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Sat, 27M ar 0060 07:59 PST		ERR	unparsable	the input "Sat, 27M ar 0060 07:59 PST" can't be parsed as RFC 2822
+rfc2822		Thua, 23 Dec 99 15:04:52 PTS		ERR	unparsable	the input "Thua, 23 Dec 99 15:04:52 PTS" can't be parsed as RFC 2822
+rfc2822		Sun, 19 Mar 2000 07:03:52 -0130		OK	953454832000	-90	UTC-1:30
+rfc2822		Thu,  10 Sep 1970 24:55 -1230		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		21 Aug 1970 24:22:07 Z (a (b) c)		ERR	unparsable	the input "21 Aug 1970 24:22:07 Z (a (b) c)" can't be parsed as RFC 2822
+rfc2822		17 Nov 2000 10:13:33 MDT		OK	974477613000	-360	UTC-6
+rfc2822		Tue,  21 Jul 99 24:31:37 +1445		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		25 Jun 1994 15:14:51 +0030 (a (b) c)		ERR	unparsable	the input "25 Jun 1994 15:14:51 +0030 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Tue, 4 Apr 2000 16:00:17 -0000		OK	954864017000	0	UTC
+rfc2822		+ Mar 0060 12:02 -0130		ERR	unparsable	the input "+ Mar 0060 12:02 -0130" can't be parsed as RFC 2822
+rfc2822		2 Jul 0099 18:56 MST		OK	-59027177040000	-420	UTC-7
+rfc2822		06 Oct 2016 11:47:20 BST		ERR	unparsable	the input "06 Oct 2016 11:47:20 BST" can't be parsed as RFC 2822
+rfc2822		14 Dec 2000 10:19:52 z		OK	976789192000	0	UTC
+rfc2822		18 Aug 1970 04:22:07 -0000(x)		OK	19801327000	0	UTC
+rfc2822		Tue, 26 Jan 99 15:42 MST		OK	917390520000	-420	UTC-7
+rfc2822		14 Feb 99 24:29:43 MST		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		30M ay 2016 03:29:36 EST		ERR	unparsable	the input "30M ay 2016 03:29:36 EST" can't be parsed as RFC 2822
+rfc2822		Thu, 19 Feb 60 21:57 +0130		OK	2844448020000	90	UTC+1:30
+rfc2822		Thu, 31 Jun 999 19:21 		ERR	unparsable	the input "Thu, 31 Jun 999 19:21 " can't be parsed as RFC 2822
+rfc2822		Sun,  30 Sep 99 19:13:24 z		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 1999-09-30T19:13:24.000Z
+rfc2822		Tue,\t2 Jul 1994 07:60:35 -1200		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+rfc2822		Thu, 22 Aug 999 21:22:29 -0100 (comment)		OK	-30621548251000	-60	UTC-1
+rfc2822		16 Jun 2000 05:49:19 -000		ERR	unparsable	the input "16 Jun 2000 05:49:19 -000" can't be parsed as RFC 2822
+rfc2822		Sun,  12 Sep 99 01:45:1 4PDT		ERR	unparsable	the input "Sun,  12 Sep 99 01:45:1 4PDT" can't be parsed as RFC 2822
+rfc2822		Sun, 24 Jan 2038 21:26 A		ERR	unparsable	the input "Sun, 24 Jan 2038 21:26 A" can't be parsed as RFC 2822
+rfc2822	tz	Fri,\t20 Oct 00 08:19:18 UTC		ERR	unparsable	the input "Fri,\t20 Oct 00 08:19:18 UTC" can't be parsed as RFC 2822
+rfc2822		27 Dec 61 00:08:28 A		ERR	unparsable	the input "27 Dec 61 00:08:28 A" can't be parsed as RFC 2822
+rfc2822		19 Jun 2000 22:20 +0030		OK	961451400000	30	UTC+0:30
+rfc2822		Wed,  18 May 16 24:31:44 A (comment)		ERR	unparsable	the input "Wed,  18 May 16 24:31:44 A (comment)" can't be parsed as RFC 2822
+rfc2822		Thu,  25 May 00 21:02:25 +06		ERR	unparsable	the input "Thu,  25 May 00 21:02:25 +06" can't be parsed as RFC 2822
+rfc2822		30 Dec 160 13:32:20 +6		ERR	unparsable	the input "30 Dec 160 13:32:20 +6" can't be parsed as RFC 2822
+rfc2822		7 Sep 160 14:09T:02 +0030		ERR	unparsable	the input "7 Sep 160 14:09T:02 +0030" can't be parsed as RFC 2822
+rfc2822		Tue, 09 Feb 99 19:34:02 +0000 (a (b) c)		ERR	unparsable	the input "Tue, 09 Feb 99 19:34:02 +0000 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		19 Oct 099 16:08:58 +0000		OK	-59017794662000	0	UTC
+rfc2822		Mon,Z11 Sep 00 1:317:57 +0145		ERR	unparsable	the input "Mon,Z11 Sep 00 1:317:57 +0145" can't be parsed as RFC 2822
+rfc2822		Sun, 15 Nov 1970 24:08:23 +06:00		ERR	unparsable	the input "Sun, 15 Nov 1970 24:08:23 +06:00" can't be parsed as RFC 2822
+rfc2822		03 May 0060 01:55 MDT		OK	-60263107500000	-360	UTC-6
+rfc2822		27 Jan 1994 24:48 Z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Sun,\t09 Oct 2016 13:09 EDT		OK	1476032940000	-240	UTC-4
+rfc2822		Sat,\t2 May 2038 03:49:26 -0000		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 2038-05-02T03:49:26.000Z
+rfc2822		12 Dec 160 20:50:29 -0630		OK	-57088096771000	-390	UTC-6:30
+rfc2822		Fri, 18 Aug 61 07:44 z		OK	-264183360000	0	UTC
+rfc2822		23 Aug 160 17:05:39 +0000		OK	-57097724061000	0	UTC
+rfc2822		11 Jul 999 14:55:21 MST		OK	-30625178679000	-420	UTC-7
+rfc2822		24\n Sep 160 11:48 -1400		OK	-57094927920000	-840	UTC-14
+rfc2822		Sun, (c) 5 Jun 016 18:30:06 UT (comment)		OK	-61648752594000	0	UTC
+rfc2822		Sun,  27 Feb 2000 09:28:20 +06:00		ERR	unparsable	the input "Sun,  27 Feb 2000 09:28:20 +06:00" can't be parsed as RFC 2822
+rfc2822		26 Jan 0000 07:40:18 +06:00		ERR	unparsable	the input "26 Jan 0000 07:40:18 +06:00" can't be parsed as RFC 2822
+rfc2822		Thu,  24 Nov 16 01:43:49 -0030 (comment)		OK	1479953629000	-30	UTC-0:30
+rfc2822		Sun,  8 May 0016 19:27:29 -0030 (a (b) c)		ERR	unparsable	the input "Sun,  8 May 0016 19:27:29 -0030 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Wed,\t08\n Dec 2038 14:43:12 -0045 (a (b) c)		ERR	unparsable	the input "Wed,\t08\n Dec 2038 14:43:12 -0045 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Sat,\t26 Apr 160 14:16 A		ERR	unparsable	the input "Sat,\t26 Apr 160 14:16 A" can't be parsed as RFC 2822
+rfc2822		21 May 2016 23:13 Z		OK	1463872380000	0	UTC
+rfc2822		29  Apr 0000 12:17\t:32 z		ERR	unparsable	the input "29  Apr 0000 12:17\t:32 z" can't be parsed as RFC 2822
+rfc2822		Fri,\t27 Oct 0061 19:17:00 -0045		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0061-10-27T19:17:00.000-00:45
+rfc2822		Sat,\t12 Feb 2000 22:37:23 +06:00		ERR	unparsable	the input "Sat,\t12 Feb 2000 22:37:23 +06:00" can't be parsed as RFC 2822
+rfc2822		Mon,\t28  Jun 999 02:51:60 -0600		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+rfc2822		Fri, 13 Aug 00 24:31 PDT (a (b) c)		ERR	unparsable	the input "Fri, 13 Aug 00 24:31 PDT (a (b) c)" can't be parsed as RFC 2822
+rfc2822		25\n Jan 99 08:22 PDT		OK	917277720000	-420	UTC-7
+rfc2822		Thu,  3 Jun 060 02:39:38 0+6:00		ERR	unparsable	the input "Thu,  3 Jun 060 02:39:38 0+6:00" can't be parsed as RFC 2822
+rfc2822		03 Dec 016 24:46 +0630		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		19 Nov 16 23:42:06 		ERR	unparsable	the input "19 Nov 16 23:42:06 " can't be parsed as RFC 2822
+rfc2822		08 Jun 061 13:31:43 +0045		OK	-60228443597000	45	UTC+0:45
+rfc2822		15 Aug 999 16:26:40 CDT		OK	-30622156400000	-300	UTC-5
+rfc2822	tz	Sat,  20 Sep 160 05:15:46 UTC		ERR	unparsable	the input "Sat,  20 Sep 160 05:15:46 UTC" can't be parsed as RFC 2822
+rfc2822		5 Sep 1994 19:11:34 -0530		OK	778812094000	-330	UTC-5:30
+rfc2822		Sat,\t08 Jun 999 21:00 -0045		OK	-30628030500000	-45	UTC-0:45
+rfc2822		07 Nov 1970 08:31:40 -0030		OK	26816500000	-30	UTC-0:30
+rfc2822		Fri, 31 Jun 61 15:36:15 +0145		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+rfc2822		Tue, 20 Jan 1970 19:08:24 -0000 (c0mment)		OK	1710504000	0	UTC
+rfc2822		Mon,a 04 Sep 2000 T19:53:15 z\n		ERR	unparsable	the input "Mon,a 04 Sep 2000 T19:53:15 z\n" can't be parsed as RFC 2822
+rfc2822		Mon,\t25 Dec 61 11:09:09 +06		ERR	unparsable	the input "Mon,\t25 Dec 61 11:09:09 +06" can't be parsed as RFC 2822
+rfc2822		Wed, 7 Jun 2000 22:46:22 z		OK	960417982000	0	UTC
+rfc2822		Thu,  24F eb 2038 04:39 MS\t		ERR	unparsable	the input "Thu,  24F eb 2038 04:39 MS\t" can't be parsed as RFC 2822
+rfc2822		Sun, 19 Dec 2038 13:14:29 +0600 ( 		ERR	unparsable	the input "Sun, 19 Dec 2038 13:14:29 +0600 ( " can't be parsed as RFC 2822
+rfc2822		19 Jun 60 15o:48 PST\n		ERR	unparsable	the input "19 Jun 60 15o:48 PST\n" can't be parsed as RFC 2822
+rfc2822		Thu,  15 Sep 2016 18:18 MST		OK	1473988680000	-420	UTC-7
+rfc2822		26 Jun 0000 13:57:07 CDT (a (b) c)		ERR	unparsable	the input "26 Jun 0000 13:57:07 CDT (a (b) c)" can't be parsed as RFC 2822
+rfc2822		23 Jul 2000 06:21:45 		ERR	unparsable	the input "23 Jul 2000 06:21:45 " can't be parsed as RFC 2822
+rfc2822		29 Jul 2038 24:18 +06:00		ERR	unparsable	the input "29 Jul 2038 24:18 +06:00" can't be parsed as RFC 2822
+rfc2822	tz	24 Mar 2016 12:11:38 UTC		ERR	unparsable	the input "24 Mar 2016 12:11:38 UTC" can't be parsed as RFC 2822
+rfc2822		Th,\n 8 Jun 61 06:43:57 +0530		ERR	unparsable	the input "Th,\n 8 Jun 61 06:43:57 +0530" can't be parsed as RFC 2822
+rfc2822		4 Oct 0000 07:01:48 +06:00		ERR	unparsable	the input "4 Oct 0000 07:01:48 +06:00" can't be parsed as RFC 2822
+rfc2822		Wed,\t10 May 2000 01:20 EST		OK	957939600000	-300	UTC-5
+rfc2822		Fri, 10 Dec 099 03:58 -0100		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0099-12-10T03:58:00.000-01:00
+rfc2822		Sat, 03 Dec 2016 02:57:35 -1445		OK	1480786955000	-885	UTC-14:45
+rfc2822		29 D3c 999 15:29:1 -1400		ERR	unparsable	the input "29 D3c 999 15:29:1 -1400" can't be parsed as RFC 2822
+rfc2822		Sat,\t16 Jan 99 24:06:37 EST\n		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		02 Jun 999 08:07:02 +0530 (a (b) c)		ERR	unparsable	the input "02 Jun 999 08:07:02 +0530 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Mon, 16 Nov 1970 03:11:32 +0030		OK	27571292000	30	UTC+0:30
+rfc2822		Tue,\t31 May 61 08:03:01 -0000		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 1961-05-31T08:03:01.000Z
+rfc2822		1 7Jun 60 22:48Z 		ERR	unparsable	the input "1 7Jun 60 22:48Z " can't be parsed as RFC 2822
+rfc2822		10 Nov 1994 00:58:28 z		OK	784429108000	0	UTC
+rfc2822		Thu, 11M Nov 0099 18:40:02 BS6		ERR	unparsable	the input "Thu, 11M Nov 0099 18:40:02 BS6" can't be parsed as RFC 2822
+rfc2822		Mon,\t15 (c) Aug 0016 00:13:19 Z		OK	-61642684001000	0	UTC
+rfc2822		Mon,\n 23 Feb 1970 08:22 EST		OK	4627320000	-300	UTC-5
+rfc2822		Fri,\t19 Aug 2016 05:33 +0000		OK	1471584780000	0	UTC
+rfc2822		3 Oct 2038 15:37:00 EST		OK	2169751020000	-300	UTC-5
+rfc2822		Fri, 3 Jun 16 22:09 Z0100		ERR	unparsable	the input "Fri, 3 Jun 16 22:09 Z0100" can't be parsed as RFC 2822
+rfc2822		Wed, 30 Feb 16 19:33 +0500		ERR	unit out of range	you specified 30 (of type number) as a day, which is invalid
+rfc2822		Tue, 05 Feb 160 13:26:33 -0545		OK	-57114996507000	-345	UTC-5:45
+rfc2822		Sat,\t22 Apr 0061 19:22:28 A\n		ERR	unparsable	the input "Sat,\t22 Apr 0061 19:22:28 A\n" can't be parsed as RFC 2822
+rfc2822		Thu, 9 Sep 099 19:17:15 EST		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0099-09-09T19:17:15.000-05:00
+rfc2822		21 Feb 1970 18:12:38 +0500		OK	4453958000	300	UTC+5
+rfc2822		22 Jun 60 09:20:51 		ERR	unparsable	the input "22 Jun 60 09:20:51 " can't be parsed as RFC 2822
+rfc2822		16 Feb 1994 07:13:04 -0600		OK	761404384000	-360	UTC-6
+rfc2822		5 Apr 200 17:18:37 -6200		OK	-55847378483000	-3720	UTC-62
+rfc2822		Wed, 05 Aug 1970 02:35:01 gmt		ERR	unparsable	the input "Wed, 05 Aug 1970 02:35:01 gmt" can't be parsed as RFC 2822
+rfc2822		Sat, 1 Oct 016 03:16:55 A		ERR	unparsable	the input "Sat, 1 Oct 016 03:16:55 A" can't be parsed as RFC 2822
+rfc2822		12 May 0061 12:22 +06		ERR	unparsable	the input "12 May 0061 12:22 +06" can't be parsed as RFC 2822
+rfc2822		Wed, 12 Oct 0016 21:9:04 +06		ERR	unparsable	the input "Wed, 12 Oct 0016 21:9:04 +06" can't be parsed as RFC 2822
+rfc2822		18 Apr 0016 00:56:255CST		ERR	unparsable	the input "18 Apr 0016 00:56:255CST" can't be parsed as RFC 2822
+rfc2822		24 May 999 03:33:59 +0600		OK	-30629413561000	360	UTC+6
+rfc2822		Fri,  9 Oct 1970 09:31:20 z		OK	24312680000	0	UTC
+rfc2822		25 aMy 999 20:47:35 mgt		ERR	unparsable	the input "25 aMy 999 20:47:35 mgt" can't be parsed as RFC 2822
+rfc2822		Tue, 11 May 00 01:01 +06		ERR	unparsable	the input "Tue, 11 May 00 01:01 +06" can't be parsed as RFC 2822
+rfc2822		14 Nov 2000 18:35:26 A		ERR	unparsable	the input "14 Nov 2000 18:35:26 A" can't be parsed as RFC 2822
+rfc2822		24 Sep 60 24:46:49 MST		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Tue, 24 Aug 60 19:29:21 A		ERR	unparsable	the input "Tue, 24 Aug 60 19:29:21 A" can't be parsed as RFC 2822
+rfc2822		Wed, 13 Apr 2016 19:38 A		ERR	unparsable	the input "Wed, 13 Apr 2016 19:38 A" can't be parsed as RFC 2822
+rfc2822		16 Aug 0061 13:13:50 -0600		OK	-60222458770000	-360	UTC-6
+rfc2822		Fri,  30 Aug 99 19:23 EST		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1999-08-30T19:23:00.000-05:00
+rfc2822		Tue,  30 Oct 999 14:19:55 +0100\n		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0999-10-30T14:19:55.000+01:00
+rfc2822		29 Jul 2000 00:45:46 -0145		OK	964837846000	-105	UTC-1:45
+rfc2822		Wed, 16 Aug 61 18:47 Z		OK	-264316380000	0	UTC
+rfc2822		24 Jul 2038 13:27:33 UT		OK	2163590853000	0	UTC
+rfc2822		Wed, 07 Sep 16 01:17 -1200\n		OK	1473254220000	-720	UTC-12
+rfc2822		Fri, 30 Dec 000 05:08:44 GMT		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 0000-12-30T05:08:44.000Z
+rfc2822		17 Oct 999 19:40:55 -0145(x)		OK	-30616713245000	-105	UTC-1:45
+rfc2822		Wed,  11 Mar 1970 05:05:51 +1230		OK	5934951000	750	UTC+12:30
+rfc2822		Sun,\t27 Sep 0060 12:00 GMT (a (b) c)		ERR	unparsable	the input "Sun,\t27 Sep 0060 12:00 GMT (a (b) c)" can't be parsed as RFC 2822
+rfc2822		21 (c) Feb 1994 10:59:23 EDT (comment)		OK	761842763000	-240	UTC-4
+rfc2822		Thu, 17 Oct 999 07:01 +1200		OK	-30616808340000	720	UTC+12
+rfc2822	tz	Tue, (c) 15 Apr 160 17:06 UTC		ERR	unparsable	the input "Tue, (c) 15 Apr 160 17:06 UTC" can't be parsed as RFC 2822
+rfc2822		Thu,\t07 Jul 199 409:06 06:00		ERR	unparsable	the input "Thu,\t07 Jul 199 409:06 06:00" can't be parsed as RFC 2822
+rfc2822		Fr,i\t30 Aug 060 00:51 +06:0(0x)		ERR	unparsable	the input "Fr,i\t30 Aug 060 00:51 +06:0(0x)" can't be parsed as RFC 2822
+rfc2822		Sat, 25 2Oct 160 20:199 +1400		ERR	unparsable	the input "Sat, 25 2Oct 160 20:199 +1400" can't be parsed as RFC 2822
+rfc2822		30 Aug 999 09:33:08 +0045		OK	-30620905912000	45	UTC+0:45
+rfc2822		26 May 0016 11:32 +06:00		ERR	unparsable	the input "26 May 0016 11:32 +06:00" can't be parsed as RFC 2822
+rfc2822		11 Dec 1994 07:51 MST\n		OK	787157460000	-420	UTC-7
+rfc2822		5\tOct 2016 07:14 +06:00		ERR	unparsable	the input "5\tOct 2016 07:14 +06:00" can't be parsed as RFC 2822
+rfc2822		04 Aug 1970 11:01:45 -0000		OK	18615705000	0	UTC
+rfc2822		Thu,  8 Sep 16 21:45:36 CS		ERR	unparsable	the input "Thu,  8 Sep 16 21:45:36 CS" can't be parsed as RFC 2822
+rfc2822		Thu,  23 May 999 02:55:44 EST		OK	-30629462656000	-300	UTC-5
+rfc2822		Fri, 07 Oct 0016 01:55:51 +06		ERR	unparsable	the input "Fri, 07 Oct 0016 01:55:51 +06" can't be parsed as RFC 2822
+rfc2822		23 Jul 1994 13:09 +0630		OK	774945540000	390	UTC+6:30
+rfc2822		6 Oct 16 09:52:49 EDT		OK	1475761969000	-240	UTC-4
+rfc2822		Thu, 01 Jun 2000 17:32:18 BST		ERR	unparsable	the input "Thu, 01 Jun 2000 17:32:18 BST" can't be parsed as RFC 2822
+rfc2822		14 Dec 999 22:48 UT		OK	-30611697120000	0	UTC
+rfc2822		Sat, 27 Aug 2016 23:48:11 MST (comment)		OK	1472366891000	-420	UTC-7
+rfc2822		Thu,\t17 Feb 2000 22:04 EST		OK	950843040000	-300	UTC-5
+rfc2822		Mon,  21 Jun 2038 21:56 Z		OK	2160770160000	0	UTC
+rfc2822		Fri, 18 Nov 1994 21:415:38 MST		ERR	unparsable	the input "Fri, 18 Nov 1994 21:415:38 MST" can't be parsed as RFC 2822
+rfc2822		05 Nov 0060 18:02 +1430		OK	-60247052880000	870	UTC+14:30
+rfc2822		Thu, 12 Oct 000 00:47:32 +0000		OK	-62142592348000	0	UTC
+rfc2822		Wed,\t30 Oct 201606:15:44 PST		ERR	unparsable	the input "Wed,\t30 Oct 201606:15:44 PST" can't be parsed as RFC 2822
+rfc2822		29 Mar 16 11:20:38 BST		ERR	unparsable	the input "29 Mar 16 11:20:38 BST" can't be parsed as RFC 2822
+rfc2822		18\tSep 2000 05:11:29 z		OK	969253889000	0	UTC
+rfc2822		Sat, 6 Jan 61 17:04:21 EDT		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 1961-01-06T17:04:21.000-04:00
+rfc2822		19 Aug 0099 14:43:44 +0045		OK	-59023072876000	45	UTC+0:45
+rfc2822		Thu, 25 Jun 1970 04:11:09 -0000		OK	15135069000	0	UTC
+rfc2822		Wed,\n 30 Mar 16 22:51 -1430 (a (b) c)		ERR	unparsable	the input "Wed,\n 30 Mar 16 22:51 -1430 (a (b) c)" can't be parsed as RFC 2822
+rfc2822	tz	4 Apr\t0000 10:50 UTC(x)		ERR	unparsable	the input "4 Apr\t0000 10:50 UTC(x)" can't be parsed as RFC 2822
+rfc2822		12 Apr 1994 18:09 +0145		OK	766167840000	105	UTC+1:45
+rfc2822		28 Jn 016 24:46 ST		ERR	unparsable	the input "28 Jn 016 24:46 ST" can't be parsed as RFC 2822
+rfc2822		Thu, 14 Aug 160 15:22:51 A\n		ERR	unparsable	the input "Thu, 14 Aug 160 15:22:51 A\n" can't be parsed as RFC 2822
+rfc2822		5 Mar 61 04:11:32 GMT		OK	-278538508000	0	UTC
+rfc2822		Thu,  15 Nov 1970 08:30 PDT		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 1970-11-15T08:30:00.000-07:00
+rfc2822		25 Oct 160 10:41:05 UT		OK	-57092303935000	0	UTC
+rfc2822		Thu,  26A ug 2016 11:13:14 -1230		ERR	unparsable	the input "Thu,  26A ug 2016 11:13:14 -1230" can't be parsed as RFC 2822
+rfc2822		15 Dec 0061 18:46:10 gmt		ERR	unparsable	the input "15 Dec 0061 18:46:10 gmt" can't be parsed as RFC 2822
+rfc2822		10 Jun 0099 08:51:18 BST ( 		ERR	unparsable	the input "10 Jun 0099 08:51:18 BST ( " can't be parsed as RFC 2822
+rfc2822		Mon,\t17 Ap6r 000 01:1:54 -0000		ERR	unparsable	the input "Mon,\t17 Ap6r 000 01:1:54 -0000" can't be parsed as RFC 2822
+rfc2822		Wed, 19 Apr 0000 01:02:19 gmt		ERR	unparsable	the input "Wed, 19 Apr 0000 01:02:19 gmt" can't be parsed as RFC 2822
+rfc2822		5 Apr 0060 08:03 +0130		OK	-60265531620000	90	UTC+1:30
+rfc2822		Sun, 24 Feb 160 06:23:33 Z (a (b) c)		ERR	unparsable	the input "Sun, 24 Feb 160 06:23:33 Z (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Mon,\t25 Jan 2038 24:31:12 +0030		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		10\n Aug 16 04:45 -1245		OK	1470850200000	-765	UTC-12:45
+rfc2822		Sat, 262 Aug 0016 16:0:6:24 A		ERR	unparsable	the input "Sat, 262 Aug 0016 16:0:6:24 A" can't be parsed as RFC 2822
+rfc2822		Mon, 20 Mar 00 20:38:23 +0500		OK	953566703000	300	UTC+5
+rfc2822		16 May 160 05:60 PST		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+rfc2822		14 Jan 61 12:43:56 PST		OK	-282798964000	-480	UTC-8
+rfc2822		Wed,\t13 Jan 2038 10:37:26 +0145		OK	2146985546000	105	UTC+1:45
+rfc2822		12 Oct 999 02:55 +1200		OK	-30617255100000	720	UTC+12
+rfc2822		16 Mar 2016 01:57:47 GMT		OK	1458093467000	0	UTC
+rfc2822		Tue, 18 May 0060 06:15 BST (a (b) c)		ERR	unparsable	the input "Tue, 18 May 0060 06:15 BST (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Thu,\t21 (c) Apr 2016 16:15 -0645		OK	1461279600000	-405	UTC-6:45
+rfc2822		14 Nov 60 19:08:08 PST		OK	2867713688000	-480	UTC-8
+rfc2822		3 Nov 2000 12:09:04 CST		OK	973274944000	-360	UTC-6
+rfc2822		Mon,  02 Sep 60 17:20 MDT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 2060-09-02T17:20:00.000-06:00
+rfc2822		Fri, 25 Nov 1970 22:23 EST		ERR	mismatched weekday	you can't specify both a weekday of 5 and a date of 1970-11-25T22:23:00.000-05:00
+rfc2822		Sat,\t31 Oct 061 01:49:57 MST		ERR	mismatched weekday	you can't specify both a weekday of 6 and a date of 0061-10-31T01:49:57.000-07:00
+rfc2822		7 Aug 2038 16:49:24 -1400		OK	2164862964000	-840	UTC-14
+rfc2822		28\tMay 099 12:47:29 +0645 (commen)t		ERR	unparsable	the input "28\tMay 099 12:47:29 +0645 (commen)t" can't be parsed as RFC 2822
+rfc2822		Mon,n 22 May 200 06:55:14 +0030		ERR	unparsable	the input "Mon,n 22 May 200 06:55:14 +0030" can't be parsed as RFC 2822
+rfc2822		30  May 16 16:50 -0130		OK	1464632400000	-90	UTC-1:30
+rfc2822		Mon, 5 May 160 18:16 +0130		OK	-57107229240000	90	UTC+1:30
+rfc2822		21 Dec 999 23:01:16 Z		OK	-30611091524000	0	UTC
+rfc2822		Tue, 22 Jan 160 14:03 +0000		OK	-57116224620000	0	UTC
+rfc2822		at,  11 Jul 1970 084:36 +0145		ERR	unparsable	the input "at,  11 Jul 1970 084:36 +0145" can't be parsed as RFC 2822
+rfc2822		Thu, 14 Nov 999 14:06:35 CDT		OK	-30614302405000	-300	UTC-5
+rfc2822		Mon, 08 Nov 2038 21:45:55 		ERR	unparsable	the input "Mon, 08 Nov 2038 21:45:55 " can't be parsed as RFC 2822
+rfc2822		Mon, 11 Feb 999 09:56:49 GMT		OK	-30638181791000	0	UTC
+rfc2822		Thu,  21 Jan 2016 06:33:31 +0000		OK	1453358011000	0	UTC
+rfc2822		13 Nov 1994 13:14:42 -1445		OK	784785582000	-885	UTC-14:45
+rfc2822		Mon, 05 Jul 60 04:24:19 z		OK	2856227059000	0	UTC
+rfc2822		Tue, (c) 12 Nov 2000 19:54:51 +0500		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2000-11-12T19:54:51.000+05:00
+rfc2822		2 Oct 0000 03:55:33 -0000 (a (b) c)		ERR	unparsable	the input "2 Oct 0000 03:55:33 -0000 (a (b) c)" can't be parsed as RFC 2822
+rfc2822		Thu, 1 3Apr 2000 13:29 +0130		ERR	unparsable	the input "Thu, 1 3Apr 2000 13:29 +0130" can't be parsed as RFC 2822
+rfc2822		17 May 0099 10:22:05 +0130		OK	-59031212875000	90	UTC+1:30
+rfc2822		Fri,\t21 Jul 000 19:04:41 A		ERR	unparsable	the input "Fri,\t21 Jul 000 19:04:41 A" can't be parsed as RFC 2822
+rfc2822		Tue, 27 Sep 1994 17:19 MDT (a (b) c)		ERR	unparsable	the input "Tue, 27 Sep 1994 17:19 MDT (a (b) c)" can't be parsed as RFC 2822
+rfc2822	tz	Tue,  30 Mar 2016 01:23:60 UTC		ERR	unparsable	the input "Tue,  30 Mar 2016 01:23:60 UTC" can't be parsed as RFC 2822
+rfc2822		Mon, 19 Apr 0601 15:40:07 -1100		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0601-04-19T15:40:07.000-11:00
+rfc2822		04 Apr 1994 13:00:40 -0030		OK	765466240000	-30	UTC-0:30
+rfc2822		Mon, 6 Nov 0000 04:54:55 +06:00		ERR	unparsable	the input "Mon, 6 Nov 0000 04:54:55 +06:00" can't be parsed as RFC 2822
+rfc2822		Mon,  22 Feb 2038 05:28:58 -0600		OK	2150450938000	-360	UTC-6
+rfc2822		Thu, 16 Oct 2016 07:48 gmt		ERR	unparsable	the input "Thu, 16 Oct 2016 07:48 gmt" can't be parsed as RFC 2822
+rfc2822		31 Mar 2016 13:09:03 +0100		OK	1459426143000	60	UTC+1
+rfc2822		4 Apr 0016 16:53 MDT		OK	-61654093620000	-360	UTC-6
+rfc2822		15 Aug 160 24:19:04 +1200		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		18 Dec 2016 09:40:43 MDT		OK	1482075643000	-360	UTC-6
+rfc2822		22 May 2016 24:05:21 -0000		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Thu, 2 Feb 061 03:27:25 -0100		ERR	mismatched weekday	you can't specify both a weekday of 4 and a date of 0061-02-02T03:27:25.000-01:00
+rfc2822		20 May 16 07:41:46 -0000		OK	1463730106000	0	UTC
+rfc2822		21 Jul 61 09:31 		ERR	unparsable	the input "21 Jul 61 09:31 " can't be parsed as RFC 2822
+rfc2822		22 Mar 1994 18:55 A		ERR	unparsable	the input "22 Mar 1994 18:55 A" can't be parsed as RFC 2822
+rfc2822		Fri, 31 Nov 1970 08:16 Z		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+rfc2822		12 Dec 99 10:57 -0100		OK	944999820000	-60	UTC-1
+rfc2822		Sun,\t16 Jul 99( 20:53:22 -0600		ERR	unparsable	the input "Sun,\t16 Jul 99( 20:53:22 -0600" can't be parsed as RFC 2822
+rfc2822		Mon, 30 Apr 999 00:03 PDT		ERR	mismatched weekday	you can't specify both a weekday of 1 and a date of 0999-04-30T00:03:00.000-07:00
+rfc2822		25 Mar 2038 14:13 BST		ERR	unparsable	the input "25 Mar 2038 14:13 BST" can't be parsed as RFC 2822
+rfc2822		Sat,\t26 Mar 1994 22:02:43 		ERR	unparsable	the input "Sat,\t26 Mar 1994 22:02:43 " can't be parsed as RFC 2822
+rfc2822		09 Feb 2000 02:05:36 +0600		OK	950040336000	360	UTC+6
+rfc2822		27 May 2000 04:27 PDT ( 		ERR	unparsable	the input "27 May 2000 04:27 PDT ( " can't be parsed as RFC 2822
+rfc2822		Tue,\t27\n Jul 99 19:18:20 -0030		OK	933104900000	-30	UTC-0:30
+rfc2822		4 MUay 60 02:22 z		ERR	unparsable	the input "4 MUay 60 02:22 z" can't be parsed as RFC 2822
+rfc2822		5 May 1970 20:04:35 CDT		OK	10803875000	-300	UTC-5
+rfc2822	tz	Wed, 07 Apr 99 04:10:03 UTC		ERR	unparsable	the input "Wed, 07 Apr 99 04:10:03 UTC" can't be parsed as RFC 2822
+rfc2822		Wed, 21 Jul 2038 24:46:23 		ERR	unparsable	the input "Wed, 21 Jul 2038 24:46:23 " can't be parsed as RFC 2822
+rfc2822		Thu, 04 Mar 99 22:37:02 MST		OK	920612222000	-420	UTC-7
+rfc2822		Sun, 13 Fb 2000 23:19:24 -0645(x)		ERR	unparsable	the input "Sun, 13 Fb 2000 23:19:24 -0645(x)" can't be parsed as RFC 2822
+rfc2822		Tue,\t29 Jun 2038 21:22:25 EST		OK	2161477345000	-300	UTC-5
+rfc2822		11 Aug 999 07:52 PST		OK	-30622522080000	-480	UTC-8
+rfc2822		Tue,\t28 Jun 2000 16:13:03 PDT		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 2000-06-28T16:13:03.000-07:00
+rfc2822		Tue,   10 Apr 160 21:Z3:14 -0000		ERR	unparsable	the input "Tue,   10 Apr 160 21:Z3:14 -0000" can't be parsed as RFC 2822
+rfc2822		Mon, 15 Mar 2016 24:41 GMT		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+rfc2822		Wed,\t14 Jul 099 18:43:55 +06:00		ERR	unparsable	the input "Wed,\t14 Jul 099 18:43:55 +06:00" can't be parsed as RFC 2822
+rfc2822		5 Apr 999 17:60:19 -0045		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+rfc2822		31 Feb 00 17:22:33 -0530		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+rfc2822		Sat,  61 Dec 28000 03:13:47 +06:00		ERR	unparsable	the input "Sat,  61 Dec 28000 03:13:47 +06:00" can't be parsed as RFC 2822
+rfc2822		Wed, 9 Aug 000 23:30:04 +06:00		ERR	unparsable	the input "Wed, 9 Aug 000 23:30:04 +06:00" can't be parsed as RFC 2822
+rfc2822		4 Jul 000 18:13 -1230		OK	-62151124620000	-750	UTC-12:30
+rfc2822		Mon,  4 Dec 0000 24:20 +06		ERR	unparsable	the input "Mon,  4 Dec 0000 24:20 +06" can't be parsed as RFC 2822
+rfc2822		Sat,\t1 Feb 2038 02:51:53 gmt		ERR	unparsable	the input "Sat,\t1 Feb 2038 02:51:53 gmt" can't be parsed as RFC 2822
+rfc2822		Fri, 20 S4ep 999 21:36 A		ERR	unparsable	the input "Fri, 20 S4ep 999 21:36 A" can't be parsed as RFC 2822
+rfc2822		Wed,\t20 Jan 2038 15:53:27 +0600		OK	2147594007000	360	UTC+6
+rfc2822		Mon, 24 Jun 999 05:22 +0045		OK	-30626709780000	45	UTC+0:45
+rfc2822		21\tMar 99 05:54 CST ( 		ERR	unparsable	the input "21\tMar 99 05:54 CST ( " can't be parsed as RFC 2822
+rfc2822		10 Jul 2000 06:36:31 UT		OK	963210991000	0	UTC
+rfc2822		Tue,  16 Dec 999 18:36 z		ERR	mismatched weekday	you can't specify both a weekday of 2 and a date of 0999-12-16T18:36:00.000Z
+rfc2822		Sun,  10 Oct 0099 15:09:40 Z		ERR	mismatched weekday	you can't specify both a weekday of 7 and a date of 0099-10-10T15:09:40.000Z

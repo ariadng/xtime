@@ -1,0 +1,1176 @@
+sql		2017-05-15		OK	1494806400000	0	UTC
+sql		2017-05-15 09:12:34		OK	1494839554000	0	UTC
+sql		2017-05-15 09:12:34.342		OK	1494839554342	0	UTC
+sql		2017-05-15 09:12:34.342+06:00		OK	1494817954342	360	UTC+6
+sql		2017-05-15 09:12:34.342 +06:00		OK	1494817954342	360	UTC+6
+sql	tz	2017-05-15 09:12:34.342 America/Los_Angeles		OK	1494864754342	-420	America/Los_Angeles
+sql		2017-05-15 09:12:34.342Z		OK	1494839554342	0	UTC
+sql		09:12:34.342		OK	1594804354342	0	UTC
+sql		09:12		OK	1594804320000	0	UTC
+sql	tz	2017-05-15 09:12:34 UTC		OK	1494839554000	0	UTC
+sql		2017-05-15T09:12:34		ERR	unparsable	the input "2017-05-15T09:12:34" can't be parsed as SQL
+sql				ERR	unparsable	the input "" can't be parsed as SQL
+sql	tz	2017-05-15 09:12:34 Fantasia/Castle		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+sql		2017-05-15 24:00:00		OK	1494892800000	0	UTC
+sql		2017-02-30 00:00:00		ERR	unit out of range	you specified 30 (of type number) as a day, which is invalid
+sql		2017-05-15 09:12:34 		OK	1494839554000	0	UTC
+sql		2017-05-15 09:12:34 Z		OK	1494839554000	0	UTC
+sql		2017-05-15 09:12:34 z		OK	1494839554000	0	UTC
+sql	tz	2017-05-15 09:12:34 Zulu		OK	1494839554000	0	Zulu
+sql		2017-05-15 0912		OK	1494839520000	0	UTC
+sql		2017-05-15 09:12:34 -05		OK	1494857554000	-300	UTC-5
+sql	tz	+8:04:24 UTC 		ERR	unparsable	the input "+8:04:24 UTC " can't be parsed as SQL
+sql		00:32 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql		2020-07-31		OK	1596153600000	0	UTC
+sql		0732:24.81 -30:45		OK	1594822644810	-1845	UTC-30:45
+sql		2000-02-32 21:09:18.635946535202067817227363416473 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		2017-02-10T202260.33 +05:30		ERR	unparsable	the input "2017-02-10T202260.33 +05:30" can't be parsed as SQL
+sql		1975-08-02T16:08:09.650988609904 -1400		ERR	unparsable	the input "1975-08-02T16:08:09.650988609904 -1400" can't be parsed as SQL
+sql		2017-11-11		OK	1510358400000	0	UTC
+sql		19949-051-7		ERR	unparsable	the input "19949-051-7" can't be parsed as SQL
+sql		2000-03-19 21:0554.99		OK	953499954990	0	UTC
+sql	tz	01:0807.345310258 Australia/Lord_Howe		OK	1594737487345	630	Australia/Lord_Howe
+sql		2000-13-06 103800.513385540816124708724567106439		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	1975-03-15T024042  UTC		ERR	unparsable	the input "1975-03-15T024042  UTC" can't be parsed as SQL
+sql		2000-09-09  09:44Z		ERR	unparsable	the input "2000-09-09  09:44Z" can't be parsed as SQL
+sql		2000-08-25 20:06:40+3059		OK	967122460000	1859	UTC+30:59
+sql	tz	1975Z05-29T04:14:37.T6 Etc/GMT+5		ERR	unparsable	the input "1975Z05-29T04:14:37.T6 Etc/GMT+5" can't be parsed as SQL
+sql	tz	2017-01-08 24:12:29 Australia/Lord_Howe		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql	tz	1975-11-13  21:15:28 UTC		ERR	unparsable	the input "1975-11-13  21:15:28 UTC" can't be parsed as SQL
+sql		2000-09-10T13:47:44,204611430026313358704094073237		ERR	unparsable	the input "2000-09-10T13:47:44,204611430026313358704094073237" can't be parsed as SQL
+sql	tz	2000-02-24T01:25 Zulu		ERR	unparsable	the input "2000-02-24T01:25 Zulu" can't be parsed as SQL
+sql		a8		ERR	unparsable	the input "a8" can't be parsed as SQL
+sql	tz	2017-07-18  07:29 Zulu		ERR	unparsable	the input "2017-07-18  07:29 Zulu" can't be parsed as SQL
+sql		1999-07-20 11		OK	932468400000	0	UTC
+sql		2017-05-01T04:43:55 a/b/c		ERR	unparsable	the input "2017-05-01T04:43:55 a/b/c" can't be parsed as SQL
+sql		1975-05-24 06 Z		OK	170143200000	0	UTC
+sql		2017-04-10 19:54		OK	1491854040000	0	UTC
+sql	tz	14:6040.5229559847978045482138698465096 Australia/Lord_Howe		ERR	unparsable	the input "14:6040.5229559847978045482138698465096 Australia/Lord_Howe" can't be parsed as SQL
+sql	tz	01:57:21 Euroep/Paris		ERR	unsupported zone	the zone "Euroep/Paris" is not supported
+sql		0515		OK	1594790100000	0	UTC
+sql		2024-07-29		OK	1722211200000	0	UTC
+sql		2024-06-08  11:50:03		ERR	unparsable	the input "2024-06-08  11:50:03" can't be parsed as SQL
+sql	tz	1999-11-22  23:45 Asia/Tokyo		ERR	unparsable	the input "1999-11-22  23:45 Asia/Tokyo" can't be parsed as SQL
+sql	tz	2024-07-01 112130,123 UTC		OK	1719832890123	0	UTC
+sql		2000-02-32 194642.303574Z		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql	tz	1999-10-09 03 Asia/Kolkata		OK	939418200000	330	Asia/Kolkata
+sql		1999-04-20 23:09		OK	924649740000	0	UTC
+sql		2000-06-32T09:29 		ERR	unparsable	the input "2000-06-32T09:29 " can't be parsed as SQL
+sql		2020-11-14		OK	1605312000000	0	UTC
+sql		2017-09-14T191916		ERR	unparsable	the input "2017-09-14T191916" can't be parsed as SQL
+sql		2017-08-09  15:42:39.7925955996240891709466237763125		ERR	unparsable	the input "2017-08-09  15:42:39.7925955996240891709466237763125" can't be parsed as SQL
+sql		1999-09-23T085130 		ERR	unparsable	the input "1999-09-23T085130 " can't be parsed as SQL
+sql		150457 z		OK	1594825497000	0	UTC
+sql		2017-02-32 20:42:50.1696 +30:30		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql	tz	2024-03-10 18:36:03 Americéa/Argentina/Buenos_Aires		ERR	unparsable	the input "2024-03-10 18:36:03 Americéa/Argentina/Buenos_Aires" can't be parsed as SQL
+sql		2000-11-20 154228,888232570929		OK	974734948888	0	UTC
+sql		1975-08-11T09:3802,234		ERR	unparsable	the input "1975-08-11T09:3802,234" can't be parsed as SQL
+sql		2147		OK	1594849620000	0	UTC
+sql		2020-07-19 021729.328962817		OK	1595125049328	0	UTC
+sql		1999-13-31		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2017-08-07t06:19:82		ERR	unparsable	the input "2017-08-07t06:19:82" can't be parsed as SQL
+sql		1999-12-19 15 z		OK	945615600000	0	UTC
+sql		2020-03-04 20:31		OK	1583353860000	0	UTC
+sql		2000-03-15		OK	953078400000	0	UTC
+sql		2017-0320 12:916		ERR	unparsable	the input "2017-0320 12:916" can't be parsed as SQL
+sql		2017-12-30 24:24+00		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql		2017-10-32 12:43		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql		2020-02-05 05+37:01,260		ERR	unparsable	the input "2020-02-05 05+37:01,260" can't be parsed as SQL
+sql		2000-05-26T0540		ERR	unparsable	the input "2000-05-26T0540" can't be parsed as SQL
+sql		2024-00-07 14:36:09+14:00		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	2017-09-27 18:59:27  UTC		ERR	unparsable	the input "2017-09-27 18:59:27  UTC" can't be parsed as SQL
+sql	tz	2020-06-13T204217.2336 UTC		ERR	unparsable	the input "2020-06-13T204217.2336 UTC" can't be parsed as SQL
+sql		1975-04-03		OK	165715200000	0	UTC
+sql	tz	2020-03-06 07:30  UTC		ERR	unparsable	the input "2020-03-06 07:30  UTC" can't be parsed as SQL
+sql		02:13:14,599462876442 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql	tz	2017-08-32 105752.444 UTC		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql	tz	2000-09-08 16 America/Los_Angeles		OK	968454000000	-420	America/Los_Angeles
+sql		21Z		OK	1594846800000	0	UTC
+sql		23:26:60		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+sql		1975-08-25 21:14:18 00:00		ERR	unparsable	the input "1975-08-25 21:14:18 00:00" can't be parsed as SQL
+sql		2024-a06-28		ERR	unparsable	the input "2024-a06-28" can't be parsed as SQL
+sql		013504,6856970704606259683106599246160		ERR	unparsable	the input "013504,6856970704606259683106599246160" can't be parsed as SQL
+sql		2000-00-03 065732 		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	1999-01-19T08:41:46 America/New_York		ERR	unparsable	the input "1999-01-19T08:41:46 America/New_York" can't be parsed as SQL
+sql		1975-13-27  00 Z		ERR	unparsable	the input "1975-13-27  00 Z" can't be parsed as SQL
+sql		2024-08-20  08:54+23:30		ERR	unparsable	the input "2024-08-20  08:54+23:30" can't be parsed as SQL
+sql	tz	2024-01-22T18 UTC 		ERR	unparsable	the input "2024-01-22T18 UTC " can't be parsed as SQL
+sql		2017-00-02		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2024-07-23 00:07 +23		OK	1721610420000	1380	UTC+23
+sql	tz	2020-07-1T6 1445 UTC 		ERR	unparsable	the input "2020-07-1T6 1445 UTC " can't be parsed as SQL
+sql		1999-07-29		OK	933206400000	0	UTC
+sql		2024-10-06 21:57z		OK	1728251820000	0	UTC
+sql	tz	2020-01-24 071528,4 Australia/Lord_Howe		OK	1579810528400	660	Australia/Lord_Howe
+sql		2000-13-02 19:515T1 +09		ERR	unparsable	the input "2000-13-02 19:515T1 +09" can't be parsed as SQL
+sql	tz	2020-2-20 02:02:40 Australia/Lord_Howe		ERR	unparsable	the input "2020-2-20 02:02:40 Australia/Lord_Howe" can't be parsed as SQL
+sql		2017-08-02		OK	1501632000000	0	UTC
+sql		24:00:27		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql		1975-03-07 12:30:59 		OK	163427459000	0	UTC
+sql		2017-09-11 15:53:02.3647 -0030		OK	1505146982364	-30	UTC-0:30
+sql	tz	2020-10-10 09:01 America/Los_Angeles		OK	1602345660000	-420	America/Los_Angeles
+sql		2000-11-07 0347:28		OK	973568848000	0	UTC
+sql		2000-03-29		OK	954288000000	0	UTC
+sql	tz	04:00:60.859 Asia/Tokyo		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+sql		2020-02-12 04:46:53.56		OK	1581482813560	0	UTC
+sql		2020-05-25  133928,9		ERR	unparsable	the input "2020-05-25  133928,9" can't be parsed as SQL
+sql	tz	2024-02-03  2313 America/Los_Angeles		ERR	unparsable	the input "2024-02-03  2313 America/Los_Angeles" can't be parsed as SQL
+sql		2,4:54		ERR	unparsable	the input "2,4:54" can't be parsed as SQL
+sql		0.		ERR	unparsable	the input "0." can't be parsed as SQL
+sql	tz	00 Ameri7ca/Los_Angeles		ERR	unparsable	the input "00 Ameri7ca/Los_Angeles" can't be parsed as SQL
+sql		1999-01-20 0858+01:60		OK	916815480000	120	UTC+2
+sql		2024-04-13T193545.18		ERR	unparsable	the input "2024-04-13T193545.18" can't be parsed as SQL
+sql		1:24:03		ERR	unparsable	the input "1:24:03" can't be parsed as SQL
+sql		03 -30:3:		ERR	unparsable	the input "03 -30:3:" can't be parsed as SQL
+sql		2017-09-14  0929		ERR	unparsable	the input "2017-09-14  0929" can't be parsed as SQL
+sql		054448014:30		ERR	unparsable	the input "054448014:30" can't be parsed as SQL
+sql		1999-04-11  234027		ERR	unparsable	the input "1999-04-11  234027" can't be parsed as SQL
+sql		2000-11-05 20:22 		OK	973455720000	0	UTC
+sql		2024-05-12 2056 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql		2024-02-20 21:38:19.278846057363		OK	1708465099278	0	UTC
+sql		2000-12-11T07:15 		ERR	unparsable	the input "2000-12-11T07:15 " can't be parsed as SQL
+sql		20+3000		OK	1594821600000	1800	UTC+30
+sql	tz	2000-11-24 20:04:09 Etc/GMT+5		OK	975114249000	-300	Etc/GMT+5
+sql		2020-06-16T180917,245 		ERR	unparsable	the input "2020-06-16T180917,245 " can't be parsed as SQL
+sql	tz	1999-12-20 20:30:10[2		ERR	unparsable	the input "1999-12-20 20:30:10[2" can't be parsed as SQL
+sql	tz	14:51 Asia/Tokyo		OK	1594792260000	540	Asia/Tokyo
+sql	tz	2020-05-19 06 America/Argentina/Buenos_Aires		OK	1589878800000	-180	America/Argentina/Buenos_Aires
+sql		05:21:16		OK	1594790476000	0	UTC
+sql		2017-07-04		OK	1499126400000	0	UTC
+sql		23:58:14.1429350810050054818077242350447 		ERR	unparsable	the input "23:58:14.1429350810050054818077242350447 " can't be parsed as SQL
+sql		1975-13-18 225750.826560777771		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	13:49:50.770562821395126396557390678586 Asia/Tokyo		OK	1594788590770	540	Asia/Tokyo
+sql		2020-04-08 22:17 +12:.0		ERR	unparsable	the input "2020-04-08 22:17 +12:.0" can't be parsed as SQL
+sql		2020-01-23		OK	1579737600000	0	UTC
+sql		2020-07-11T01:48		ERR	unparsable	the input "2020-07-11T01:48" can't be parsed as SQL
+sql	tz	20:30:47.129267571824 Australia/Lord_Howe		OK	1594807247129	630	Australia/Lord_Howe
+sql		1975-04-13 20:08		OK	166651680000	0	UTC
+sql		1975-11-17		OK	185414400000	0	UTC
+sql		09		OK	1594803600000	0	UTC
+sql		2024-11-18		OK	1731888000000	0	UTC
+sql		2020-04-09 11:37		OK	1586432220000	0	UTC
+sql	tz	2024-02-15 0:15:18.07 UTC 		ERR	unparsable	the input "2024-02-15 0:15:18.07 UTC " can't be parsed as SQL
+sql	tz	1999-10-10 08:07:31,171734574771076373904752901131 America/Los_Angeles		OK	939568051171	-420	America/Los_Angeles
+sql		2020-01-19 12:40 z		OK	1579437600000	0	UTC
+sql		2024-13-08		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	2020-01-30  21:38:12 Asia/Kolkata		ERR	unparsable	the input "2020-01-30  21:38:12 Asia/Kolkata" can't be parsed as SQL
+sql		24		OK	1594857600000	0	UTC
+sql		1975-05-06		OK	168566400000	0	UTC
+sql	tz	2024-03-03  03:25 Asia/Tokyo		ERR	unparsable	the input "2024-03-03  03:25 Asia/Tokyo" can't be parsed as SQL
+sql		2020-08-25		OK	1598313600000	0	UTC
+sql		04:5358.59 +2330		OK	1594790638590	1410	UTC+23:30
+sql		2017-09-15		OK	1505433600000	0	UTC
+sql		2020-04-92		ERR	unit out of range	you specified 92 (of type number) as a day, which is invalid
+sql		1999-01-06		OK	915580800000	0	UTC
+sql		W000-11-00T1735:44		ERR	unparsable	the input "W000-11-00T1735:44" can't be parsed as SQL
+sql	tz	064240.951294847327 Zulu		OK	1594795360951	0	Zulu
+sql		1999-07-19T05:48-00:30		ERR	unparsable	the input "1999-07-19T05:48-00:30" can't be parsed as SQL
+sql	tz	1975-07-09 00:59:20 Etc/GMT+5		OK	174117560000	-300	Etc/GMT+5
+sql		2000-08-05 21:09:56.14		OK	965509796140	0	UTC
+sql		1999-05-18 02		OK	926992800000	0	UTC
+sql		2024-05-19		OK	1716076800000	0	UTC
+sql		201700-23  10:1938.27 +0000		ERR	unparsable	the input "201700-23  10:1938.27 +0000" can't be parsed as SQL
+sql		2024-02-12  2-		ERR	unparsable	the input "2024-02-12  2-" can't be parsed as SQL
+sql		2000-02-24		OK	951350400000	0	UTC
+sql	tz	1975-10-22 21:0827.676 Ame0rica/Los_Angeles4		ERR	unparsable	the input "1975-10-22 21:0827.676 Ame0rica/Los_Angeles4" can't be parsed as SQL
+sql		2+000-15-12		ERR	unparsable	the input "2+000-15-12" can't be parsed as SQL
+sql	tz	2000-11-20  21:23 America/Argentina/Buenos_Aires		ERR	unparsable	the input "2000-11-20  21:23 America/Argentina/Buenos_Aires" can't be parsed as SQL
+sql	tz	1518 Zulu		OK	1594826280000	0	Zulu
+sql		2017-09-01		OK	1504224000000	0	UTC
+sql		2017-13-16 070609.614579473678338584816184976038-23		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1999-06-18 114350,133		OK	929706230133	0	UTC
+sql		1975-06-25		OK	172886400000	0	UTC
+sql		2000-04-07		OK	955065600000	0	UTC
+sql		2000-11-06T2437		ERR	unparsable	the input "2000-11-06T2437" can't be parsed as SQL
+sql	tz	1975-00-24  11:38 America/New_York		ERR	unparsable	the input "1975-00-24  11:38 America/New_York" can't be parsed as SQL
+sql		2017-12-03 90925:35		ERR	unparsable	the input "2017-12-03 90925:35" can't be parsed as SQL
+sql	tz	1975-00-01T09 Asia/Kolkata		ERR	unparsable	the input "1975-00-01T09 Asia/Kolkata" can't be parsed as SQL
+sql	tz	1975-08-27T23:42 Etc/GMT+5		ERR	unparsable	the input "1975-08-27T23:42 Etc/GMT+5" can't be parsed as SQL
+sql	tz	1999-10-09 0510 UTC 		ERR	unparsable	the input "1999-10-09 0510 UTC " can't be parsed as SQL
+sql		2017-10-14		OK	1507939200000	0	UTC
+sql	tz	1999-10-19 08:32:06 Etc/GMT+5		OK	940339926000	-300	Etc/GMT+5
+sql		1975-03-16 09:43:19		OK	164194999000	0	UTC
+sql		2020-05-03		OK	1588464000000	0	UTC
+sql	tz	1999-06-27 013333,3433037013554949122903269827624 UTC		ERR	unparsable	the input "1999-06-27 013333,3433037013554949122903269827624 UTC" can't be parsed as SQL
+sql		2017-50504		ERR	unparsable	the input "2017-50504" can't be parsed as SQL
+sql		1999-01-32 170 z		ERR	unparsable	the input "1999-01-32 170 z" can't be parsed as SQL
+sql		2000-08-07  14:55:56,8160 +23		ERR	unparsable	the input "2000-08-07  14:55:56,8160 +23" can't be parsed as SQL
+sql		2017-08-17  08:49:22,0434475464618654915614224238284		ERR	unparsable	the input "2017-08-17  08:49:22,0434475464618654915614224238284" can't be parsed as SQL
+sql	tz	1999-02-20  12 America/Los_Angeles		ERR	unparsable	the input "1999-02-20  12 America/Los_Angeles" can't be parsed as SQL
+sql		1406		OK	1594821960000	0	UTC
+sql	tz	2024-00-22 140216 Zulu		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1975-05-15		OK	169344000000	0	UTC
+sql		24:25:07		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql	tz	2000-11-21 053906,0 Europe/Pariss		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+sql		2017-03-02  2307+00:60		ERR	unparsable	the input "2017-03-02  2307+00:60" can't be parsed as SQL
+sql		1127 z		OK	1594812420000	0	UTC
+sql	tz	1999-12-28 20:06:22 America/Argentina/Buenos_Aires		OK	946422382000	-180	America/Argentina/Buenos_Aires
+sql		2017-07-30T05 +00		ERR	unparsable	the input "2017-07-30T05 +00" can't be parsed as SQL
+sql		2000-10-26		OK	972518400000	0	UTC
+sql		13:34:16,7075		OK	1594820056707	0	UTC
+sql	tz	2020-06-11 08:35:10,332 Etc/GMT+5		OK	1591882510332	-300	Etc/GMT+5
+sql	tz	1999-04-06T12 Europe/Paris		ERR	unparsable	the input "1999-04-06T12 Europe/Paris" can't be parsed as SQL
+sql		1999-03-23		OK	922147200000	0	UTC
+sql		1975-2-07		ERR	unparsable	the input "1975-2-07" can't be parsed as SQL
+sql		1999-00-16		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1999-08-23		OK	935366400000	0	UTC
+sql		17:45:52 		OK	1594835152000	0	UTC
+sql		2017-03-05  14:57:01.485247482851		ERR	unparsable	the input "2017-03-05  14:57:01.485247482851" can't be parsed as SQL
+sql	tz	2017-05-27  15 Asia/Tokyo		ERR	unparsable	the input "2017-05-27  15 Asia/Tokyo" can't be parsed as SQL
+sql	tz	10:43 Zulu		OK	1594809780000	0	Zulu
+sql	tz	1975-01-21T1428:36.35 Asia/Kolkata		ERR	unparsable	the input "1975-01-21T1428:36.35 Asia/Kolkata" can't be parsed as SQL
+sql	tz	2024-06-13T16:52:10.257 Europe/Paris		ERR	unparsable	the input "2024-06-13T16:52:10.257 Europe/Paris" can't be parsed as SQL
+sql		2017-03-00		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql	tz	14 Europe/Pariss		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+sql		1999-03-29 03:05:59.99110355834 +abc5		ERR	unparsable	the input "1999-03-29 03:05:59.99110355834 +abc5" can't be parsed as SQL
+sql		2024-10-15 0513		OK	1728969180000	0	UTC
+sql	tz	2[20-02-03		ERR	unparsable	the input "2[20-02-03" can't be parsed as SQL
+sql		211709-13		OK	1594808229000	-780	UTC-13
+sql		2017- 1-32 0:525		ERR	unparsable	the input "2017- 1-32 0:525" can't be parsed as SQL
+sql	tz	19+5-11-04  021849.585249807 Europe/PaZis		ERR	unparsable	the input "19+5-11-04  021849.585249807 Europe/PaZis" can't be parsed as SQL
+sql		2084-02-01 1155 3TC 		ERR	unparsable	the input "2084-02-01 1155 3TC " can't be parsed as SQL
+sql	tz	2024-10-08 18:58:56 Europe/Paris		OK	1728406736000	120	Europe/Paris
+sql		120619+0500		OK	1594796779000	300	UTC+5
+sql	tz	13:49:29.15 America/New_York		OK	1594835369150	-240	America/New_York
+sql		999:-06-12		ERR	unparsable	the input "999:-06-12" can't be parsed as SQL
+sql		2020-08-14 05:0708,723		OK	1597381628723	0	UTC
+sql		1999-03-06 16:509:54 		ERR	unparsable	the input "1999-03-06 16:509:54 " can't be parsed as SQL
+sql	tz	1975-12-02 10:51:05,11 Asia/Tokyo		OK	186717065110	540	Asia/Tokyo
+sql	tz	2017-08-01T06:04:10 Europe/Paris		ERR	unparsable	the input "2017-08-01T06:04:10 Europe/Paris" can't be parsed as SQL
+sql	tz	04:25 Fantasia/Castle		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+sql		25020-01-23T200657 +ébc		ERR	unparsable	the input "25020-01-23T200657 +ébc" can't be parsed as SQL
+sql		1999-02-14 05:22:04.84 +00:59		OK	918966184840	59	UTC+0:59
+sql	tz	2017-02-12  17:08 Asia/Tokyo		ERR	unparsable	the input "2017-02-12  17:08 Asia/Tokyo" can't be parsed as SQL
+sql	tz	2024-07- 01 18:4351 Asia/Kolkata		ERR	unparsable	the input "2024-07- 01 18:4351 Asia/Kolkata" can't be parsed as SQL
+sql		2017-01-03  06:4450,882		ERR	unparsable	the input "2017-01-03  06:4450,882" can't be parsed as SQL
+sql		2000-07-127 224708		ERR	unparsable	the input "2000-07-127 224708" can't be parsed as SQL
+sql		2024-09-04		OK	1725408000000	0	UTC
+sql		2231		OK	1594852260000	0	UTC
+sql	tz	1999-12-08  1159 Australia/Lord_Howe		ERR	unparsable	the input "1999-12-08  1159 Australia/Lord_Howe" can't be parsed as SQL
+sql		12 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql		2020-01-24 214549+01:00		OK	1579898749000	60	UTC+1
+sql		2020-11-11		OK	1605052800000	0	UTC
+sql		2020-03-02 130406.533 z		OK	1583154246533	0	UTC
+sql	tz	2020-11-07  091353,81 America/Los_Angeles		ERR	unparsable	the input "2020-11-07  091353,81 America/Los_Angeles" can't be parsed as SQL
+sql	tz	17 Fantasia/Castle		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+sql		060747.336		OK	1594793267336	0	UTC
+sql		2020-00-11		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1975-02-20 12:31:23		OK	162131483000	0	UTC
+sql		2000-8-11		ERR	unparsable	the input "2000-8-11" can't be parsed as SQL
+sql		2017-10-30T09:59:21-12:00		ERR	unparsable	the input "2017-10-30T09:59:21-12:00" can't be parsed as SQL
+sql	tz	1999-11-29 30 Australia/Lord_Howe		ERR	unit out of range	you specified 30 (of type number) as a hour, which is invalid
+sql		1975-03-07 212337.6149220439708241967691950371562 		ERR	unparsable	the input "1975-03-07 212337.6149220439708241967691950371562 " can't be parsed as SQL
+sql	tz	2017-06-18 23:5011,105700883906 Asia/Tokyo		OK	1497797411105	540	Asia/Tokyo
+sql		00:3700 z		OK	1594773420000	0	UTC
+sql		17:28:42,681069976		OK	1594834122681	0	UTC
+sql		16:38:44.0		OK	1594831124000	0	UTC
+sql		00:27:16		OK	1594772836000	0	UTC
+sql	tz	2020-04-23 17:13:57 America/Argentina/Buenos_Aires		OK	1587672837000	-180	America/Argentina/Buenos_Aires
+sql	tz	01:14:39,268108553 America/New_York		OK	1594790079268	-240	America/New_York
+sql		012716.7		OK	1594776436700	0	UTC
+sql	tz	2000-12-22  113460.012305 UTC		ERR	unparsable	the input "2000-12-22  113460.012305 UTC" can't be parsed as SQL
+sql		031631 +30		OK	1594761391000	1800	UTC+30
+sql		214548.231 -14:00		OK	1594813548231	-840	UTC-14
+sql		2000-05-04T19:21:43,513924147 z		ERR	unparsable	the input "2000-05-04T19:21:43,513924147 z" can't be parsed as SQL
+sql		1999-04-21  21:07:53		ERR	unparsable	the input "1999-04-21  21:07:53" can't be parsed as SQL
+sql		2024-05-27 00:11:22		OK	1716768682000	0	UTC
+sql	tz	2000-02-05 07:59:24 America/New_York		OK	949755564000	-300	America/New_York
+sql		2017-04-27		OK	1493251200000	0	UTC
+sql		0542:54+0959		OK	1594755834000	599	UTC+9:59
+sql	tz	2000-02-03 0855:11 Australia/Lord_Howe		OK	949528511000	660	Australia/Lord_Howe
+sql		16:13:25 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql		1975-00-05T20:43:52 +3000		ERR	unparsable	the input "1975-00-05T20:43:52 +3000" can't be parsed as SQL
+sql		1999-00-29T0210		ERR	unparsable	the input "1999-00-29T0210" can't be parsed as SQL
+sql		2017-12-24  082936.5496 Z		ERR	unparsable	the input "2017-12-24  082936.5496 Z" can't be parsed as SQL
+sql		44:59:56		ERR	unit out of range	you specified 44 (of type number) as a hour, which is invalid
+sql		2020-08-09		OK	1596931200000	0	UTC
+sql	tz	1999-11-08 18:26:01.0291  UTC		ERR	unparsable	the input "1999-11-08 18:26:01.0291  UTC" can't be parsed as SQL
+sql		19:52:02 z		OK	1594842722000	0	UTC
+sql		1975-07-29		OK	175824000000	0	UTC
+sql		1999-05-13 20:08:05 z		OK	926626085000	0	UTC
+sql	tz	2000-04-32 021338.747106 UTC		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql		2017-09-16T193101.234707261659475182260130382151 		ERR	unparsable	the input "2017-09-16T193101.234707261659475182260130382151 " can't be parsed as SQL
+sql	tz	1975-03-25  23:18:16.5650 Asia/Tokyo		ERR	unparsable	the input "1975-03-25  23:18:16.5650 Asia/Tokyo" can't be parsed as SQL
+sql		2017-04-01 2154 +01:45		OK	1491077340000	105	UTC+1:45
+sql	tz	1999-12-10  03 America/New_York		ERR	unparsable	the input "1999-12-10  03 America/New_York" can't be parsed as SQL
+sql	tz	2024-07-29 095603 Australia/Lord_Howe		OK	1722209163000	630	Australia/Lord_Howe
+sql		2017-07-00  124911,1		ERR	unparsable	the input "2017-07-00  124911,1" can't be parsed as SQL
+sql		0:232		ERR	unparsable	the input "0:232" can't be parsed as SQL
+sql	tz	2020-13-00T1014:11.036482708755644456678552335861 Australia/Lord_Howe		ERR	unparsable	the input "2020-13-00T1014:11.036482708755644456678552335861 Australia/Lord_Howe" can't be parsed as SQL
+sql	tz	1999-03-16 10:54 A6stralia/Lord_Howe		ERR	unparsable	the input "1999-03-16 10:54 A6stralia/Lord_Howe" can't be parsed as SQL
+sql		1975-04-31 04		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+sql		2020-00-12 234641 +12:60		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	1999-12-17 021310 America/Argentina/Bue[nos_Aires		ERR	unparsable	the input "1999-12-17 021310 America/Argentina/Bue[nos_Aires" can't be parsed as SQL
+sql	tz	2017-01-14 15:52 Europe/Paris		OK	1484405520000	60	Europe/Paris
+sql		1975-05-30		OK	170640000000	0	UTC
+sql	tz	2017-07-01  18:23:49.443316992 UTC 		ERR	unparsable	the input "2017-07-01  18:23:49.443316992 UTC " can't be parsed as SQL
+sql		2020-06-14		OK	1592092800000	0	UTC
+sql	tz	2017-05-25  081251.5686655605491044376117913331983 Asia/Tokyo		ERR	unparsable	the input "2017-05-25  081251.5686655605491044376117913331983 Asia/Tokyo" can't be parsed as SQL
+sql		2017-05-02		OK	1493683200000	0	UTC
+sql		2020-09-23		OK	1600819200000	0	UTC
+sql		2024-13-06 13:59:57		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2020-08-31 07 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql	tz	2024-12-22  17:29 America/Argentina/Buenos_Aires		ERR	unparsable	the input "2024-12-22  17:29 America/Argentina/Buenos_Aires" can't be parsed as SQL
+sql	tz	1975-06-01 09:05 Asia/Kolkata		OK	170825700000	330	Asia/Kolkata
+sql		15:39:08.982 -1200		OK	1594870748982	-720	UTC-12
+sql		16:45		OK	1594831500000	0	UTC
+sql		1975-11-26 08 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql	tz	2020-02-32 10:10:14 Australia/Lord_Howe		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql		2000-05-02		OK	957225600000	0	UTC
+sql		2017-04-17 23		OK	1492470000000	0	UTC
+sql		2020-11-27		OK	1606435200000	0	UTC
+sql	tz	2000-01-10 182324.6 Etc/GMT+5		OK	947546604600	-300	Etc/GMT+5
+sql		1975-05-29T110301-14:60		ERR	unparsable	the input "1975-05-29T110301-14:60" can't be parsed as SQL
+sql	tz	07:32:49 Europe/Pariss		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+sql		2000-06-21		OK	961545600000	0	UTC
+sql		2020-06-30 19:59 		OK	1593547140000	0	UTC
+sql		2000-10-16		OK	971654400000	0	UTC
+sql		199913-07 16:00:3,3961007875866		ERR	unparsable	the input "199913-07 16:00:3,3961007875866" can't be parsed as SQL
+sql	tz	1975-10-29 06:21 Europe/Paris		OK	183792060000	60	Europe/Paris
+sql		21:24:47.65-1z		ERR	unparsable	the input "21:24:47.65-1z" can't be parsed as SQL
+sql		2024-04-29		OK	1714348800000	0	UTC
+sql		2024-05-04 24:31 Nowhere		ERR	unsupported zone	the zone "Nowhere" is not supported
+sql	tz	2024-12-29 0940 Zulu		OK	1735465200000	0	Zulu
+sql		1999-04-08 0936z		OK	923564160000	0	UTC
+sql	tz	1975-11-30 221723 Zulu		OK	186617843000	0	Zulu
+sql		2024-10-329  07+21		ERR	unparsable	the input "2024-10-329  07+21" can't be parsed as SQL
+sql		2000-06-10 12:36 Z		OK	960640560000	0	UTC
+sql		2017-02-11  06		ERR	unparsable	the input "2017-02-11  06" can't be parsed as SQL
+sql	tz	2024-00-00 2431 Europe/Paris		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1975-01-18		OK	159235200000	0	UTC
+sql		2020-01-26		OK	1579996800000	0	UTC
+sql		1975-01-00 16 -2360		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql		2000-05-05 005800.61		OK	957488280610	0	UTC
+sql		2024-02-15		OK	1707955200000	0	UTC
+sql		2024-11-14 002640.34507941622210124920282888616/Z		ERR	unparsable	the input "2024-11-14 002640.34507941622210124920282888616/Z" can't be parsed as SQL
+sql		01:16:23		OK	1594775783000	0	UTC
+sql		199-910-02		ERR	unparsable	the input "199-910-02" can't be parsed as SQL
+sql		1899-00-30 4360 Z		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1999-05-30 10:26 -12:00		OK	928103160000	-720	UTC-12
+sql		2020-03-13 16:13:14		OK	1584115994000	0	UTC
+sql		2000-04-20T20:18:05 -30		ERR	unparsable	the input "2000-04-20T20:18:05 -30" can't be parsed as SQL
+sql	tz	2020-07-28 17:08:39 UTC		OK	1595956119000	0	UTC
+sql		05:54		OK	1594792440000	0	UTC
+sql		1975-08-32 01:04 Nowhere		ERR	unsupported zone	the zone "Nowhere" is not supported
+sql	tz	02 Asia/Tokyo		OK	1594746000000	540	Asia/Tokyo
+sql		2017-08-09 04:42:01 -0000		OK	1502253721000	0	UTC
+sql	tz	2000-08-02T214628.555 Asia/Kolkata		ERR	unparsable	the input "2000-08-02T214628.555 Asia/Kolkata" can't be parsed as SQL
+sql		1999-12-31 120806		OK	946642086000	0	UTC
+sql		2024-10-13  024960 		ERR	unparsable	the input "2024-10-13  024960 " can't be parsed as SQL
+sql		1975-02é-17  1136		ERR	unparsable	the input "1975-02é-17  1136" can't be parsed as SQL
+sql		1999-04-24		OK	924912000000	0	UTC
+sql	tz	1999-01-05 172318.212865 UTC		OK	915556998212	0	UTC
+sql		2020-10-0 7 20:50:24		ERR	unparsable	the input "2020-10-0 7 20:50:24" can't be parsed as SQL
+sql	tz	2000-09-19 10 Australia/Lord_Howe		OK	969318000000	660	Australia/Lord_Howe
+sql	tz	1975-00-01 235223,23 Europe/Paris		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1999-09-4070631		ERR	unparsable	the input "1999-09-4070631" can't be parsed as SQL
+sql	tz	2000-03-00 18:41:33 UTC		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql	tz	2000-02-05T19:38:57.849928439967367677454843436661 America/Los_Angeles		ERR	unparsable	the input "2000-02-05T19:38:57.849928439967367677454843436661 America/Los_Angeles" can't be parsed as SQL
+sql		2006-21-29		ERR	unit out of range	you specified 21 (of type number) as a month, which is invalid
+sql		2000-06-2 1092141a Z		ERR	unparsable	the input "2000-06-2 1092141a Z" can't be parsed as SQL
+sql	tz	04:00:23 Asia/Tokyo		OK	1594753223000	540	Asia/Tokyo
+sql		2000-06-11		OK	960681600000	0	UTC
+sql		2000-11-06 03:41:04.410367315796+0960		OK	973446064410	600	UTC+10
+sql	tz	2024-12-06  15:27 America/New_York		ERR	unparsable	the input "2024-12-06  15:27 America/New_York" can't be parsed as SQL
+sql		2020-07-09 24:12-0900		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql	tz	21:48 UTC		OK	1594849680000	0	UTC
+sql		2020-06-24		OK	1592956800000	0	UTC
+sql	tz	1999-06-08 20:09:35 Europe/Pari5s		ERR	unsupported zone	the zone "Europe/Pari5s" is not supported
+sql		1999-08-09  04 +abc		ERR	unparsable	the input "1999-08-09  04 +abc" can't be parsed as SQL
+sql		2020-03-25 114338		OK	1585136618000	0	UTC
+sql		2024-12-25 230746		OK	1735168066000	0	UTC
+sql	tz	02:26 Asia/Tokyo		OK	1594747560000	540	Asia/Tokyo
+sql		2017-4-027		ERR	unparsable	the input "2017-4-027" can't be parsed as SQL
+sql	tz	2017-05-26 06 Asia/Tokyo		OK	1495746000000	540	Asia/Tokyo
+sql		2017-08-06  19:38 -1400		ERR	unparsable	the input "2017-08-06  19:38 -1400" can't be parsed as SQL
+sql	tz	20:16:11 Australia/Lord_Howe		OK	1594806371000	630	Australia/Lord_Howe
+sql		1975-02-14		OK	161568000000	0	UTC
+sql		2020-09-29 042114		OK	1601353274000	0	UTC
+sql	tz	2024-02-03  16:59:01,770405580017 A::ia/Kolkata		ERR	unparsable	the input "2024-02-03  16:59:01,770405580017 A::ia/Kolkata" can't be parsed as SQL
+sql		1975-11-02T24:11:22		ERR	unparsable	the input "1975-11-02T24:11:22" can't be parsed as SQL
+sql	tz	2160  UTC		ERR	unparsable	the input "2160  UTC" can't be parsed as SQL
+sql		1999-02-11		OK	918691200000	0	UTC
+sql		09:45:53 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql	tz	1975-08-29 22 UTC		OK	178581600000	0	UTC
+sql		2020-01-02		OK	1577923200000	0	UTC
+sql		13:32		OK	1594819920000	0	UTC
+sql		1975-09-28  2039+30:00		ERR	unparsable	the input "1975-09-28  2039+30:00" can't be parsed as SQL
+sql	tz	2000-06-17T19:53:43 America/New_York		ERR	unparsable	the input "2000-06-17T19:53:43 America/New_York" can't be parsed as SQL
+sql		2017-04-05T174616		ERR	unparsable	the input "2017-04-05T174616" can't be parsed as SQL
+sql		1975-09-24		OK	180748800000	0	UTC
+sql		1999-01-13 170827		OK	916247307000	0	UTC
+sql		2020-11-31  11:58:34,181+2359		ERR	unparsable	the input "2020-11-31  11:58:34,181+2359" can't be parsed as SQL
+sql		2000-11-07		OK	973555200000	0	UTC
+sql		1975-00-23T0121		ERR	unparsable	the input "1975-00-23T0121" can't be parsed as SQL
+sql		2020-06-09 152660		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+sql		22:05:22,267586048244 		OK	1594850722267	0	UTC
+sql		1975-13-03 0344 Z		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2017-13-32		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	110158,391  UTC		ERR	unparsable	the input "110158,391  UTC" can't be parsed as SQL
+sql		2017-06-08 01:13 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		1999-11-04 17:38-12		OK	941780280000	-720	UTC-12
+sql		2017-13-32 210545.000		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	1999-09-31 17:04:54 UTC		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+sql		1999-04-18T17:34		ERR	unparsable	the input "1999-04-18T17:34" can't be parsed as SQL
+sql		2020-08-10T001432		ERR	unparsable	the input "2020-08-10T001432" can't be parsed as SQL
+sql	tz	2017-13-17 19:43:56.298268573 Fantasia/Castle		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+sql		2017-08-25T005706.341323360418		ERR	unparsable	the input "2017-08-25T005706.341323360418" can't be parsed as SQL
+sql	tz	2000-05-21 18:29 Eurpoe/Paris		ERR	unsupported zone	the zone "Eurpoe/Paris" is not supported
+sql		2017-08-21 14 		OK	1503324000000	0	UTC
+sql		2017-07-00		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql		01:51		OK	1594777860000	0	UTC
+sql	tz	2020-10-17  24:50:24,372391483566 Asia/Kolkata		ERR	unparsable	the input "2020-10-17  24:50:24,372391483566 Asia/Kolkata" can't be parsed as SQL
+sql		1999-03-23 14:50:19.247174626165 z		OK	922200619247	0	UTC
+sql		03:0942.573230160		OK	1594782582573	0	UTC
+sql	tz	2017-05-00T032035.607 Europe/Paris		ERR	unparsable	the input "2017-05-00T032035.607 Europe/Paris" can't be parsed as SQL
+sql		1999-08-15 0024711		ERR	unparsable	the input "1999-08-15 0024711" can't be parsed as SQL
+sql	tz	2024-02-11  070941,3187471779087455625921160439699 Zulu		ERR	unparsable	the input "2024-02-11  070941,3187471779087455625921160439699 Zulu" can't be parsed as SQL
+sql		1975-05-08 00:46 +0900		OK	168709560000	540	UTC+9
+sql		2000-13-05 12:44+0060		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2017-02-17 04:33:03.4561969123240684881129288683260 +abc		ERR	unparsable	the input "2017-02-17 04:33:03.4561969123240684881129288683260 +abc" can't be parsed as SQL
+sql		1999-13-15T14:56 -01:60		ERR	unparsable	the input "1999-13-15T14:56 -01:60" can't be parsed as SQL
+sql		2020-08-0T714465,780 -00:60		ERR	unparsable	the input "2020-08-0T714465,780 -00:60" can't be parsed as SQL
+sql		2020-08-11		OK	1597104000000	0	UTC
+sql		0:342		ERR	unparsable	the input "0:342" can't be parsed as SQL
+sql	tz	2020-08-22 011260 Asia/Kolkata		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+sql		20172-03-08		ERR	unparsable	the input "20172-03-08" can't be parsed as SQL
+sql	tz	2000-10-06 0/ Asia/To5kyo		ERR	unparsable	the input "2000-10-06 0/ Asia/To5kyo" can't be parsed as SQL
+sql		2024-05-30  14:58:18		ERR	unparsable	the input "2024-05-30  14:58:18" can't be parsed as SQL
+sql		2017-09-32T24:00:56		ERR	unparsable	the input "2017-09-32T24:00:56" can't be parsed as SQL
+sql	tz	1999-06-16 07:23 Asia/Kolkata		OK	929497980000	330	Asia/Kolkata
+sql		2024-10-30 15		OK	1730300400000	0	UTC
+sql		2020-12-00T14:60:56.6249576771295083006992537580503Z		ERR	unparsable	the input "2020-12-00T14:60:56.6249576771295083006992537580503Z" can't be parsed as SQL
+sql		202:t0-04-18		ERR	unparsable	the input "202:t0-04-18" can't be parsed as SQL
+sql	tz	2020-07-29 1308:07.164 Australia/Lord_Howe		OK	1595990287164	630	Australia/Lord_Howe
+sql		1975-13-25  17:19:09,40 +0030		ERR	unparsable	the input "1975-13-25  17:19:09,40 +0030" can't be parsed as SQL
+sql	tz	03:05:17.33 Zulu		OK	1594782317330	0	Zulu
+sql		2020-06-21T00:41:43,2050253917428879894254942815875 +1230		ERR	unparsable	the input "2020-06-21T00:41:43,2050253917428879894254942815875 +1230" can't be parsed as SQL
+sql		2017-08-15 0053 -05:30		OK	1502778180000	-330	UTC-5:30
+sql	tz	2020-08-18T08:23:21 UTC 		ERR	unparsable	the input "2020-08-18T08:23:21 UTC " can't be parsed as SQL
+sql		22-30:95		OK	1594877700000	-1895	UTC-31:35
+sql		2017-09-21		OK	1505952000000	0	UTC
+sql		2017-13-14		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1975-12-11		OK	187488000000	0	UTC
+sql		2024-04-19 2134		OK	1713562440000	0	UTC
+sql		2000-13-31T116:15:43,857		ERR	unparsable	the input "2000-13-31T116:15:43,857" can't be parsed as SQL
+sql		1795-10-29		OK	-5496422400000	0	UTC
+sql		2017-09-00T131+ -14:60		ERR	unparsable	the input "2017-09-00T131+ -14:60" can't be parsed as SQL
+sql		2020-08-15 03:15:05.0		OK	1597461305000	0	UTC
+sql		2000-00-16		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2017-03-19		OK	1489881600000	0	UTC
+sql		19705-00-28  0-		ERR	unparsable	the input "19705-00-28  0-" can't be parsed as SQL
+sql		2017-12-30		OK	1514592000000	0	UTC
+sql	tz	2017-06-088 10 Australia/Lord_Howe		ERR	unparsable	the input "2017-06-088 10 Australia/Lord_Howe" can't be parsed as SQL
+sql	tz	10 Europe/Pariss		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+sql		23:18+00:59		OK	1594851540000	59	UTC+0:59
+sql		2000-04-18T21 -1400		ERR	unparsable	the input "2000-04-18T21 -1400" can't be parsed as SQL
+sql		2020-06-11 0004 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		1975-12-31T06:57:45		ERR	unparsable	the input "1975-12-31T06:57:45" can't be parsed as SQL
+sql		2024-08-01T183915.0089 -0500		ERR	unparsable	the input "2024-08-01T183915.0089 -0500" can't be parsed as SQL
+sql	tz	14:14:27.606 America/Los_Angeles		OK	1594847667606	-420	America/Los_Angeles
+sql		2000-04-08 190626Z		OK	955220786000	0	UTC
+sql		02 +0045		OK	1594775700000	45	UTC+0:45
+sql	tz	1975-10-06  00:17:06.3811 America/Los_Angeles		ERR	unparsable	the input "1975-10-06  00:17:06.3811 America/Los_Angeles" can't be parsed as SQL
+sql		2020-02-06		OK	1580947200000	0	UTC
+sql		2017-02-03 040740		OK	1486094860000	0	UTC
+sql		1999-13-00T16:03 		ERR	unparsable	the input "1999-13-00T16:03 " can't be parsed as SQL
+sql		2000-10-10T15:45:37.3		ERR	unparsable	the input "2000-10-10T15:45:37.3" can't be parsed as SQL
+sql		2020-03-02		OK	1583107200000	0	UTC
+sql		2024-00-32		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2020-10-14 204036		OK	1602708036000	0	UTC
+sql		975-08-3 06:5842		ERR	unparsable	the input "975-08-3 06:5842" can't be parsed as SQL
+sql		1110+1245		OK	1594851900000	765	UTC+12:45
+sql	tz	01:50:36 Asia/Tokyo		OK	1594745436000	540	Asia/Tokyo
+sql		1975-06-23 1143 +12:30		OK	172710780000	750	UTC+12:30
+sql		2000-08-05		OK	965433600000	0	UTC
+sql		1975-/2-04 00:58		ERR	unparsable	the input "1975-/2-04 00:58" can't be parsed as SQL
+sql	tz	2000-10-30  112658,6 UTC		ERR	unparsable	the input "2000-10-30  112658,6 UTC" can't be parsed as SQL
+sql		62017-005-28		ERR	unparsable	the input "62017-005-28" can't be parsed as SQL
+sql		15:4w340 5396		ERR	unparsable	the input "15:4w340 5396" can't be parsed as SQL
+sql		2017-03-17		OK	1489708800000	0	UTC
+sql		2020-05-16		OK	1589587200000	0	UTC
+sql		2017-00-22T03:03		ERR	unparsable	the input "2017-00-22T03:03" can't be parsed as SQL
+sql		0422 2.297125-,14:00		ERR	unparsable	the input "0422 2.297125-,14:00" can't be parsed as SQL
+sql		2017-08-18 14:21:53+1260		OK	1503019313000	780	UTC+13
+sql		2020-01-20 02:59:49,32616137309309223930555143993		OK	1579489189326	0	UTC
+sql		1975-08-00  07 -12		ERR	unparsable	the input "1975-08-00  07 -12" can't be parsed as SQL
+sql		2024-0024T036		ERR	unparsable	the input "2024-0024T036" can't be parsed as SQL
+sql		2000-06-25 14:34		OK	961943640000	0	UTC
+sql		202 0-13-3		ERR	unparsable	the input "202 0-13-3" can't be parsed as SQL
+sql	tz	1999-08-14 00 Etc/GMT+5		OK	934606800000	-300	Etc/GMT+5
+sql	tz	1999-02-32 14 Australia/Lord_Hoew		ERR	unsupported zone	the zone "Australia/Lord_Hoew" is not supported
+sql	tz	1999-04-32T05:56:57,610641848690 Asia/Kolkata		ERR	unparsable	the input "1999-04-32T05:56:57,610641848690 Asia/Kolkata" can't be parsed as SQL
+sql		2000-02-07		OK	949881600000	0	UTC
+sql		2020-05-17		OK	1589673600000	0	UTC
+sql		1975-04-02 23:06:16		OK	165711976000	0	UTC
+sql		95-05-03 09		ERR	unparsable	the input "95-05-03 09" can't be parsed as SQL
+sql		1999-12-27 08:34 +12:45		OK	946237740000	765	UTC+12:45
+sql	tz	041329,1638580575466479590940063344708  UTC		ERR	unparsable	the input "041329,1638580575466479590940063344708  UTC" can't be parsed as SQL
+sql	tz	1975-04-01 201710.153703465811330775975505229182 Etc/GMT+5		OK	165633430153	-300	Etc/GMT+5
+sql		1975-10-16  134543.0		ERR	unparsable	the input "1975-10-16  134543.0" can't be parsed as SQL
+sql		08:45 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql	tz	02:38:06 UTC 		ERR	unparsable	the input "02:38:06 UTC " can't be parsed as SQL
+sql	tz	2017-09-19 1537 UTC		OK	1505835420000	0	UTC
+sql		1999-00-22  23:43		ERR	unparsable	the input "1999-00-22  23:43" can't be parsed as SQL
+sql		175-12-27 21:60		ERR	unparsable	the input "175-12-27 21:60" can't be parsed as SQL
+sql		2017-13-28		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	03 UTC		OK	1594782000000	0	UTC
+sql		2017-11-16 162114 -00		OK	1510849274000	0	UTC
+sql		16:1556		OK	1594829756000	0	UTC
+sql	tz	2017-05-28 2246 America/Los_Angeles		OK	1496036760000	-420	America/Los_Angeles
+sql		1999-05-12		OK	926467200000	0	UTC
+sql		2924-02-24  01:18:17.0340755364985		ERR	unparsable	the input "2924-02-24  01:18:17.0340755364985" can't be parsed as SQL
+sql	tz	1999-08-27 0751 Australia/Lord_Howe		OK	935702460000	630	Australia/Lord_Howe
+sql	tz	2024-00-22 20:26  UTC		ERR	unparsable	the input "2024-00-22 20:26  UTC" can't be parsed as SQL
+sql	tz	2024-11-30 0542 America/Argentina/Buenos_Aires		OK	1732956120000	-180	America/Argentina/Buenos_Aires
+sql	tz	2000-07-16 20 UTC		OK	963777600000	0	UTC
+sql	tz	11 Etc/GMT+5		OK	1594828800000	-300	Etc/GMT+5
+sql		2000-07-22 02 Z		OK	964231200000	0	UTC
+sql		2024-06-15 0915 		OK	1718442900000	0	UTC
+sql		2017-01-27T044812.617		ERR	unparsable	the input "2017-01-27T044812.617" can't be parsed as SQL
+sql		2000-04-07 11:34:33		OK	955107273000	0	UTC
+sql	tz	2000-12-26  14 Asia/Kolkata		ERR	unparsable	the input "2000-12-26  14 Asia/Kolkata" can't be parsed as SQL
+sql		1999-06-03		OK	928368000000	0	UTC
+sql		2020-02-23 15:20:22 +1445		OK	1582418122000	885	UTC+14:45
+sql	tz	2020-10-17 0201 Etc/GMT+5		OK	1602918060000	-300	Etc/GMT+5
+sql		2000-06-00		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql	tz	1999-05-30  024016.9495 Asia/Tokyo		ERR	unparsable	the input "1999-05-30  024016.9495 Asia/Tokyo" can't be parsed as SQL
+sql		202-003-16		ERR	unparsable	the input "202-003-16" can't be parsed as SQL
+sql		2000-08-13T13:27:00.8		ERR	unparsable	the input "2000-08-13T13:27:00.8" can't be parsed as SQL
+sql		2017-10-23T115948,6457549455858246124486642580138 -0900		ERR	unparsable	the input "2017-10-23T115948,6457549455858246124486642580138 -0900" can't be parsed as SQL
+sql		1975-03-12 1819:58.68		OK	163880398680	0	UTC
+sql		01:46:15.742 		OK	1594777575742	0	UTC
+sql	tz	2020-05-23 004412.758 Asia/Kolkata		OK	1590174852758	330	Asia/Kolkata
+sql		2017-00-13		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2000-03-25 18-09		OK	954039600000	-540	UTC-9
+sql		003555.495755910967177016250006157247		OK	1594773355495	0	UTC
+sql		2000-08-24T07:24:60.4288842176604160462813069-099W5		ERR	unparsable	the input "2000-08-24T07:24:60.4288842176604160462813069-099W5" can't be parsed as SQL
+sql		11 +0530		OK	1594791000000	330	UTC+5:30
+sql	tz	1999-13-31 131912 America/Los_Angeles		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2024-04-01T01:11 Nowhere		ERR	unparsable	the input "2024-04-01T01:11 Nowhere" can't be parsed as SQL
+sql		2017-09-22 04:11:12.292		OK	1506053472292	0	UTC
+sql		2017-09-28 21:58:06,1275870699591232346949210144308 +0159		ERR	unparsable	the input "2017-09-28 21:58:06,1275870699591232346949210144308 +0159" can't be parsed as SQL
+sql		2024-11-29  0401		ERR	unparsable	the input "2024-11-29  0401" can't be parsed as SQL
+sql		2017-04-17 084725.437233560814122607458660618376-12		OK	1492462045437	-720	UTC-12
+sql	tz	1975-02-16 0723 Europe/Pariss		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+sql		2024-04-04		OK	1712188800000	0	UTC
+sql		2200-08-12		OK	7277385600000	0	UTC
+sql		2024-03-14 00+0030		OK	1710372600000	30	UTC+0:30
+sql		2020-10-07 18:38:51		OK	1602095931000	0	UTC
+sql		1975-11-17 21:21:24 		OK	185491284000	0	UTC
+sql		199921-32		ERR	unit out of range	you specified 99 (of type number) as a minute, which is invalid
+sql		2020-11-10 15:08:03.9 		OK	1605020883900	0	UTC
+sql		12:17-14:45		OK	1594782120000	-885	UTC-14:45
+sql	tz	2024-09-29T09 Australia/Lord_H:w3		ERR	unparsable	the input "2024-09-29T09 Australia/Lord_H:w3" can't be parsed as SQL
+sql		02:34:42.1		OK	1594780482100	0	UTC
+sql		1975-13-25  14:25		ERR	unparsable	the input "1975-13-25  14:25" can't be parsed as SQL
+sql	tz	204-03-00 16:05:37 Europe/Paris		ERR	unparsable	the input "204-03-00 16:05:37 Europe/Paris" can't be parsed as SQL
+sql	tz	20 Europe/Pariss		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+sql		2020-09-06		OK	1599350400000	0	UTC
+sql	tz	13:51 UTC 		ERR	unparsable	the input "13:51 UTC " can't be parsed as SQL
+sql		2024-06-28 15:53:21.074 +05:30		OK	1719570201074	330	UTC+5:30
+sql		05:58:42.618+00:00		OK	1594792722618	0	UTC
+sql	tz	23:31:51 Zulu		OK	1594855911000	0	Zulu
+sql	tz	2020-05-12 22 America/New_York		OK	1589335200000	-240	America/New_York
+sql	tz	2020-03-27T08:1734 UTC 		ERR	unparsable	the input "2020-03-27T08:1734 UTC " can't be parsed as SQL
+sql		1975-13-00 07:17:10.602765594524Z		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2020-08-07 21:20 +30:30		OK	1596725400000	1830	UTC+30:30
+sql		2000-13-23 068483.707067 		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1975-11-01  03:1631,400428889 +05:45		ERR	unparsable	the input "1975-11-01  03:1631,400428889 +05:45" can't be parsed as SQL
+sql		2024-13-12 020320-0145		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1999-02-29T06:15		ERR	unparsable	the input "1999-02-29T06:15" can't be parsed as SQL
+sql	tz	2020-00-06 03 Europe/Paris		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2000-05-04  02:31:46,560436		ERR	unparsable	the input "2000-05-04  02:31:46,560436" can't be parsed as SQL
+sql	tz	20000-01-22 404 UTC		ERR	unparsable	the input "20000-01-22 404 UTC" can't be parsed as SQL
+sql		90		ERR	unit out of range	you specified 90 (of type number) as a hour, which is invalid
+sql	tz	2017-00-08 11:36:15.970704023766 Europe/Paris		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2000-08-31 07 		OK	967705200000	0	UTC
+sql		1975-08-20135823+0130		ERR	unparsable	the input "1975-08-20135823+0130" can't be parsed as SQL
+sql		202405-z17		ERR	unparsable	the input "202405-z17" can't be parsed as SQL
+sql		22:04:14 z		OK	1594850654000	0	UTC
+sql		1975-10-02 14475.6450-01:07		ERR	unparsable	the input "1975-10-02 14475.6450-01:07" can't be parsed as SQL
+sql		01:08:22		OK	1594775302000	0	UTC
+sql		2020-04-27T02:40:49.8		ERR	unparsable	the input "2020-04-27T02:40:49.8" can't be parsed as SQL
+sql		2024-13-18		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	22:41 UTC		OK	1594852860000	0	UTC
+sql		1975-03-18		OK	164332800000	0	UTC
+sql		2017/-10-3  14:20:60 +12:00		ERR	unparsable	the input "2017/-10-3  14:20:60 +12:00" can't be parsed as SQL
+sql		08		OK	1594800000000	0	UTC
+sql		13:36:58		OK	1594820218000	0	UTC
+sql		2000-07-16		OK	963705600000	0	UTC
+sql		2017-10-12 17:37:49,236272938 z		OK	1507829869236	0	UTC
+sql		200-13-15		ERR	unparsable	the input "200-13-15" can't be parsed as SQL
+sql		2024-11-15 145000		OK	1731682200000	0	UTC
+sql		2024-00-20  01:08		ERR	unparsable	the input "2024-00-20  01:08" can't be parsed as SQL
+sql		2024-0t-3+1		ERR	unparsable	the input "2024-0t-3+1" can't be parsed as SQL
+sql		2024-06-06		OK	1717632000000	0	UTC
+sql		1975-06-09T00:39:58		ERR	unparsable	the input "1975-06-09T00:39:58" can't be parsed as SQL
+sql		2017-06-16 17:47 		OK	1497635220000	0	UTC
+sql		09 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		2020-08-32 13:38:29.790259 z		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql		2000-03-24 21:50:27.429489		OK	953934627429	0	UTC
+sql		1975-12-17 235232,310255783Z		OK	188092352310	0	UTC
+sql		1975-01-06 021303.790 +05		OK	158188383790	300	UTC+5
+sql		2020-08-23 11:60:28.954190936754961795509820706817 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql	tz	2024-08-20 03:52:25.7244449172039103071022728683913 UTC 		ERR	unparsable	the input "2024-08-20 03:52:25.7244449172039103071022728683913 UTC " can't be parsed as SQL
+sql	tz	2017-11-32 11 Asia/Tokyo		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql	tz	1975-04-28T05:22:14.292 UTC 		ERR	unparsable	the input "1975-04-28T05:22:14.292 UTC " can't be parsed as SQL
+sql	tz	2020-09-12T06:02 Etc/GMT+5		ERR	unparsable	the input "2020-09-12T06:02 Etc/GMT+5" can't be parsed as SQL
+sql		07:59		OK	1594799940000	0	UTC
+sql		24:45:20.48433788117879434004879/1002544		ERR	unparsable	the input "24:45:20.48433788117879434004879/1002544" can't be parsed as SQL
+sql		2017-06-27 13		OK	1498568400000	0	UTC
+sql		1999-05-29 24:16 +00:59		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql		2020-08-16 033942.3658240192930901096364861101686-14:30		ERR	unparsable	the input "2020-08-16 033942.3658240192930901096364861101686-14:30" can't be parsed as SQL
+sql		2020-W10-2T15:47:05+14:30		ERR	unparsable	the input "2020-W10-2T15:47:05+14:30" can't be parsed as SQL
+sql	tz	2024-11-00T060749,024360032994 Etc/GMT+5		ERR	unparsable	the input "2024-11-00T060749,024360032994 Etc/GMT+5" can't be parsed as SQL
+sql		1999-11-21		OK	943142400000	0	UTC
+sql		2000-05-é02T		ERR	unparsable	the input "2000-05-é02T" can't be parsed as SQL
+sql	tz	1999-09-08 13:34:35,915920192274338601130898944355 America/Los_Angeles		OK	936822875915	-420	America/Los_Angeles
+sql	tz	2024-09-02 030944 Australia/Lord_Howe		OK	1725208784000	630	Australia/Lord_Howe
+sql		220-09-25 73:1221 -12		ERR	unparsable	the input "220-09-25 73:1221 -12" can't be parsed as SQL
+sql		1975-10Z08		ERR	unparsable	the input "1975-10Z08" can't be parsed as SQL
+sql		2017-05-24  17+23		ERR	unparsable	the input "2017-05-24  17+23" can't be parsed as SQL
+sql	tz	2000-04-16  03:5857.5792973333233302901325267052948 UTC		ERR	unparsable	the input "2000-04-16  03:5857.5792973333233302901325267052948 UTC" can't be parsed as SQL
+sql		22:0911		OK	1594850951000	0	UTC
+sql		W024-05-06 132957,7949550144902850732607583023791		ERR	unparsable	the input "W024-05-06 132957,7949550144902850732607583023791" can't be parsed as SQL
+sql		2024-13-08 02/07 a/b/c		ERR	unparsable	the input "2024-13-08 02/07 a/b/c" can't be parsed as SQL
+sql		2024-12-21		OK	1734739200000	0	UTC
+sql		17:25:43.463591321		OK	1594833943463	0	UTC
+sql		1975-04-12 09:52:15 Nowhere		ERR	unsupported zone	the zone "Nowhere" is not supported
+sql		1975-00-32  09 +05		ERR	unparsable	the input "1975-00-32  09 +05" can't be parsed as SQL
+sql		2024-07-12 22:04		OK	1720821840000	0	UTC
+sql		2020-09-19		OK	1600473600000	0	UTC
+sql		2020-02-20		OK	1582156800000	0	UTC
+sql	tz	2017-06-07 22:52:01.355 America/New_York		OK	1496890321355	-240	America/New_York
+sql	tz	2000-12-08T01 Asia/Kolkata		ERR	unparsable	the input "2000-12-08T01 Asia/Kolkata" can't be parsed as SQL
+sql		2024-10-30 046022		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+sql		2000-08-20 19:22-12:00		OK	966842520000	-720	UTC-12
+sql	tz	2024-4-01-11 07:35 Australia/Lord_Howe		ERR	unparsable	the input "2024-4-01-11 07:35 Australia/Lord_Howe" can't be parsed as SQL
+sql		2024-07-05		OK	1720137600000	0	UTC
+sql	tz	12:14 Etc/GMT+5		OK	1594833240000	-300	Etc/GMT+5
+sql		2017-04-11 1917+050:0		ERR	unparsable	the input "2017-04-11 1917+050:0" can't be parsed as SQL
+sql		196007		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+sql		1999-00-22		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2020-04-32T2207		ERR	unparsable	the input "2020-04-32T2207" can't be parsed as SQL
+sql		1999-05-13 18:54		OK	926621640000	0	UTC
+sql	tz	2000-05-16 24:59 America/Argentina/Buenos_Aires		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql	tz	05:05:32.0031233807683162848276327403462E urope/Paris		ERR	unparsable	the input "05:05:32.0031233807683162848276327403462E urope/Paris" can't be parsed as SQL
+sql		2017-03-08		OK	1488931200000	0	UTC
+sql	tz	1w9-04-26 10:26 Etc/GMT+5		ERR	unparsable	the input "1w9-04-26 10:26 Etc/GMT+5" can't be parsed as SQL
+sql		01+1400		OK	1594810800000	840	UTC+14
+sql	tz	2017-03-23T08:19 Zulu		ERR	unparsable	the input "2017-03-23T08:19 Zulu" can't be parsed as SQL
+sql	tz	06 Etc/GMT+5		OK	1594810800000	-300	Etc/GMT+5
+sql	tz	2000-07-,22T13:23:06 Asia/Kolkata		ERR	unparsable	the input "2000-07-,22T13:23:06 Asia/Kolkata" can't be parsed as SQL
+sql		1975-11-31		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+sql		2000-12-13 14:34:27Z		OK	976718067000	0	UTC
+sql		2017-04-24 05:33:40 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		2000-07-20 24:56Z		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql		2020-00-27		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1975-07-22T21:29:34.477395290666941270798701292997 		ERR	unparsable	the input "1975-07-22T21:29:34.477395290666941270798701292997 " can't be parsed as SQL
+sql		14:41:12.065645499501446617841230492686 -1400		OK	1594788072065	-840	UTC-14
+sql		2024-07-12 0053:19+1430		OK	1720693399000	870	UTC+14:30
+sql		2024-07-16		OK	1721088000000	0	UTC
+sql		2020-00-25 170232.221		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2000-08-22T120826 z		ERR	unparsable	the input "2000-08-22T120826 z" can't be parsed as SQL
+sql		2024-12-16 21:51:15 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql		2024-12-51		ERR	unit out of range	you specified 51 (of type number) as a day, which is invalid
+sql		2067-+09-16		ERR	unparsable	the input "2067-+09-16" can't be parsed as SQL
+sql		2017-06-29 001175		ERR	unit out of range	you specified 75 (of type number) as a second, which is invalid
+sql		133908		OK	1594820348000	0	UTC
+sql		2000-11-30		OK	975542400000	0	UTC
+sql		22:55:45.904552590		OK	1594853745904	0	UTC
+sql		201703-62		OK	1594808223000	-3720	UTC-62
+sql		2024-12-14  082218,830178 Nowhere		ERR	unparsable	the input "2024-12-14  082218,830178 Nowhere" can't be parsed as SQL
+sql		1975-02-02 110244 -05:45		OK	160591664000	-345	UTC-5:45
+sql		1999-04-14 07:36:23.3049z		OK	924075383304	0	UTC
+sql		2017-09-12 é22		ERR	unparsable	the input "2017-09-12 é22" can't be parsed as SQL
+sql		2024-05-26		OK	1716681600000	0	UTC
+sql		09:46:57+12		OK	1594849617000	720	UTC+12
+sql		2000-02-03		OK	949536000000	0	UTC
+sql		11:25:26.00		OK	1594812326000	0	UTC
+sql	tz	1975-02-20 05 UTC		OK	162104400000	0	UTC
+sql		2000-04-02		OK	954633600000	0	UTC
+sql		1975-10-17 04:50 z		OK	182753400000	0	UTC
+sql		1975-03-26 19:02		OK	165092520000	0	UTC
+sql	tz	2020-09-27 19 Asia/Kolkata		OK	1601213400000	330	Asia/Kolkata
+sql	tz	2000-06-12  19:21:37 Etc/GMT+5		ERR	unparsable	the input "2000-06-12  19:21:37 Etc/GMT+5" can't be parsed as SQL
+sql		2000-12-16		OK	976924800000	0	UTC
+sql		00		OK	1594771200000	0	UTC
+sql		2000-04-25		OK	956620800000	0	UTC
+sql		2020-08-20 05:07 z		OK	1597900020000	0	UTC
+sql		2024-05-26T01 Nowhere		ERR	unparsable	the input "2024-05-26T01 Nowhere" can't be parsed as SQL
+sql		20000-7-30 050716,75 Nowhere		ERR	unparsable	the input "20000-7-30 050716,75 Nowhere" can't be parsed as SQL
+sql		2000-06-00 19:35:27Z		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql	tz	2024-13-19 24:19:07 E-rope/Paris		ERR	unsupported zone	the zone "E-rope/Paris" is not supported
+sql		1975-02-27		OK	162691200000	0	UTC
+sql		2020-07-18T19:31		ERR	unparsable	the input "2020-07-18T19:31" can't be parsed as SQL
+sql		2017-02-31 09:24		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+sql	tz	1999-12-13 021606.216 Europe/Paris		OK	945047766216	60	Europe/Paris
+sql	tz	1975-01-05 23:37:49.855140 Etc/GMT+5		OK	158215069855	-300	Etc/GMT+5
+sql		207-08-28 13:38		ERR	unparsable	the input "207-08-28 13:38" can't be parsed as SQL
+sql		1975-13-00		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	1975-01-07 24:31:25  UTC		ERR	unparsable	the input "1975-01-07 24:31:25  UTC" can't be parsed as SQL
+sql	tz	2024-09-02 1913 Etc/GMT+5		OK	1725322380000	-300	Etc/GMT+5
+sql		2000-12-26		OK	977788800000	0	UTC
+sql	tz	09:28  UTC		ERR	unparsable	the input "09:28  UTC" can't be parsed as SQL
+sql	tz	18:08:17.9994951360539432026998530073863 Zulu		ERR	unparsable	the input "18:08:17.9994951360539432026998530073863 Zulu" can't be parsed as SQL
+sql		200170-8-00		ERR	unparsable	the input "200170-8-00" can't be parsed as SQL
+sql		1999-11-24 01 -3060		OK	943516800000	-1860	UTC-31
+sql		1999-07-12 19:57:46.45Z		OK	931809466450	0	UTC
+sql		1999-10-01 1159-23:00		OK	938861940000	-1380	UTC-23
+sql	tz	2017-04-19 14 Etc/GMT+5		OK	1492628400000	-300	Etc/GMT+5
+sql		2020-13-30 205569862		ERR	unparsable	the input "2020-13-30 205569862" can't be parsed as SQL
+sql		16+09:00		OK	1594796400000	540	UTC+9
+sql		2024-12-23 06:18:22		OK	1734934702000	0	UTC
+sql	tz	1975-7-19 00:20  UTC		ERR	unparsable	the input "1975-7-19 00:20  UTC" can't be parsed as SQL
+sql		070628W.316		ERR	unparsable	the input "070628W.316" can't be parsed as SQL
+sql	tz	2024-02-01 092917 Asia/Kolkata		OK	1706759957000	330	Asia/Kolkata
+sql		2000-01-25 14:43:47.19Z		OK	948811427190	0	UTC
+sql	tz	2000-03-13 14:55:30 America/Argentina/Buenos_Aires		OK	952970130000	-180	America/Argentina/Buenos_Aires
+sql	tz	2000-07-27 00:37:39,645211936087494484240822266613 UTC 		ERR	unparsable	the input "2000-07-27 00:37:39,645211936087494484240822266613 UTC " can't be parsed as SQL
+sql	tz	18:4:709 Fantasia/Castle		ERR	unparsable	the input "18:4:709 Fantasia/Castle" can't be parsed as SQL
+sql	tz	2020-00-21 17:17:08 America/Los_Angeles		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	1975-07-05T07:23 UTC		ERR	unparsable	the input "1975-07-05T07:23 UTC" can't be parsed as SQL
+sql	tz	1999-06-15 22:01:32 UTC		OK	929484092000	0	UTC
+sql		2000-10-20T14:49:34,7		ERR	unparsable	the input "2000-10-20T14:49:34,7" can't be parsed as SQL
+sql	tz	2000-00-19  1404 Fan9asia/Csatle		ERR	unparsable	the input "2000-00-19  1404 Fan9asia/Csatle" can't be parsed as SQL
+sql		1975-06-18 115456,4 Nowere		ERR	unsupported zone	the zone "Nowere" is not supported
+sql		2020-1:-6 19:47:60.0968		ERR	unparsable	the input "2020-1:-6 19:47:60.0968" can't be parsed as SQL
+sql		2020-09-06T22:18:2		ERR	unparsable	the input "2020-09-06T22:18:2" can't be parsed as SQL
+sql		1975-07-2T06:10:14.89]		ERR	unparsable	the input "1975-07-2T06:10:14.89]" can't be parsed as SQL
+sql		1975-02-15		OK	161654400000	0	UTC
+sql		214260.412377510		ERR	unit out of range	you specified 60 (of type number) as a second, which is invalid
+sql	tz	2020-09-10T01:44 America/New_York		ERR	unparsable	the input "2020-09-10T01:44 America/New_York" can't be parsed as SQL
+sql		20.17-00-31 021:049 		ERR	unparsable	the input "20.17-00-31 021:049 " can't be parsed as SQL
+sql		15:12:49		OK	1594825969000	0	UTC
+sql	tz	2000-13-31 190729.49 Zulu		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2017-00-10		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1795-05-32 10.43		ERR	unparsable	the input "1795-05-32 10.43" can't be parsed as SQL
+sql	tz	2000-09-28  02:23:23.240 Asia/Tokyo		ERR	unparsable	the input "2000-09-28  02:23:23.240 Asia/Tokyo" can't be parsed as SQL
+sql		00:18		OK	1594772280000	0	UTC
+sql		2017-03-12 24 -01		OK	1489366800000	-60	UTC-1
+sql	tz	2017-01-31  104402 America/Argentina/Buenos_Aires		ERR	unparsable	the input "2017-01-31  104402 America/Argentina/Buenos_Aires" can't be parsed as SQL
+sql	tz	1975-07-01  24:0046 Europe/Pariss		ERR	unparsable	the input "1975-07-01  24:0046 Europe/Pariss" can't be parsed as SQL
+sql	tz	2024-03-18 21:19  UTC		ERR	unparsable	the input "2024-03-18 21:19  UTC" can't be parsed as SQL
+sql		2020-10-20 19:06:29,469331239639-1259		OK	1603267529469	-779	UTC-12:59
+sql		1975-00-19 23 -01:59		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	1999-13-25T031442 Asia/Tokyo		ERR	unparsable	the input "1999-13-25T031442 Asia/Tokyo" can't be parsed as SQL
+sql	tz	2017-0T0-24 18  UTC		ERR	unparsable	the input "2017-0T0-24 18  UTC" can't be parsed as SQL
+sql		22:44		OK	1594853040000	0	UTC
+sql		1999-11-03 08:00:04,340801+23		OK	941533204340	1380	UTC+23
+sql	tz	24:47:48 Fantasia/Castle		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+sql		2020-08-24		OK	1598227200000	0	UTC
+sql		1975-08-20 0253		OK	177735180000	0	UTC
+sql	tz	2024-04-02 18 Europe/Paris		OK	1712073600000	120	Europe/Paris
+sql		06:4é8:14,970		ERR	unparsable	the input "06:4é8:14,970" can't be parsed as SQL
+sql		2020-07-23		OK	1595462400000	0	UTC
+sql		Z1999-13-01		ERR	unparsable	the input "Z1999-13-01" can't be parsed as SQL
+sql		1999-03-28 060222		OK	922600942000	0	UTC
+sql		1999-09-08		OK	936748800000	0	UTC
+sql		22:25:23.540845736		OK	1594851923540	0	UTC
+sql	tz	2024-06-06T08:26:29 UTC 		ERR	unparsable	the input "2024-06-06T08:26:29 UTC " can't be parsed as SQL
+sql	tz	2020-07-16 02:48:02 Europe/Paris		OK	1594860482000	120	Europe/Paris
+sql		2017-04-05 12-01:00		OK	1491397200000	-60	UTC-1
+sql		2000-05-09		OK	957830400000	0	UTC
+sql		05:41:58.636279605305		OK	1594791718636	0	UTC
+sql		2020-10-01 13:35 Z-14		ERR	unparsable	the input "2020-10-01 13:35 Z-14" can't be parsed as SQL
+sql	tz	2000-08-18 12:38:20.8369086117996895842171847759204 Europe/Paris		ERR	unparsable	the input "2000-08-18 12:38:20.8369086117996895842171847759204 Europe/Paris" can't be parsed as SQL
+sql		10:44:47		OK	1594809887000	0	UTC
+sql	tz	07:26 Asia/Klkata		ERR	unsupported zone	the zone "Asia/Klkata" is not supported
+sql		11		OK	1594810800000	0	UTC
+sql		2024-00-02		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	1975-02-25 02 America/New_York		OK	162540000000	-240	America/New_York
+sql		2024-06-10T02:07:01		ERR	unparsable	the input "2024-06-10T02:07:01" can't be parsed as SQL
+sql		1999-11-24  06		ERR	unparsable	the input "1999-11-24  06" can't be parsed as SQL
+sql		1975-02-05		OK	160790400000	0	UTC
+sql		01.+01:00		ERR	unparsable	the input "01.+01:00" can't be parsed as SQL
+sql		2000-070Z5 15:59:31.912		ERR	unparsable	the input "2000-070Z5 15:59:31.912" can't be parsed as SQL
+sql		2000-04-01  122131.401436638		ERR	unparsable	the input "2000-04-01  122131.401436638" can't be parsed as SQL
+sql		2024-13-10T23 z		ERR	unparsable	the input "2024-13-10T23 z" can't be parsed as SQL
+sql		2020-00-31 135024		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		42017-070-5T07:24		ERR	unparsable	the input "42017-070-5T07:24" can't be parsed as SQL
+sql		2024-03-19		OK	1710806400000	0	UTC
+sql		11:46:45		OK	1594813605000	0	UTC
+sql		1999-04-07  23 -00		ERR	unparsable	the input "1999-04-07  23 -00" can't be parsed as SQL
+sql		2000-10-01 03:25		OK	970370700000	0	UTC
+sql		230846.6473123695343626103988913755388		ERR	unparsable	the input "230846.6473123695343626103988913755388" can't be parsed as SQL
+sql		142024.463609 -0030		OK	1594824624463	-30	UTC-0:30
+sql		2017-00-24		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2000-02-06  00:60+23:30		ERR	unparsable	the input "2000-02-06  00:60+23:30" can't be parsed as SQL
+sql		172517.589436054		OK	1594833917589	0	UTC
+sql		1999-09-27		OK	938390400000	0	UTC
+sql		2024-06-09T20:4753,325488		ERR	unparsable	the input "2024-06-09T20:4753,325488" can't be parsed as SQL
+sql	tz	07:.48z Asia/Kolkata		ERR	unparsable	the input "07:.48z Asia/Kolkata" can't be parsed as SQL
+sql		2024-03-16		OK	1710547200000	0	UTC
+sql	tz	2020-13-19 04:36 Asia/Tokyo		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1975-05-18		OK	169603200000	0	UTC
+sql	tz	2000-05-13 0007 Asia/Tokyo		OK	958144020000	540	Asia/Tokyo
+sql		00-00-17		ERR	unparsable	the input "00-00-17" can't be parsed as SQL
+sql	tz	2024-02-28 1801 America/New_York		OK	1709161260000	-300	America/New_York
+sql	tz	15:18:16 Etc/GMT+5		OK	1594844296000	-300	Etc/GMT+5
+sql	tz	2017-01-18T21:04:32,252782567 Zulu		ERR	unparsable	the input "2017-01-18T21:04:32,252782567 Zulu" can't be parsed as SQL
+sql	tz	2020-03-16T20:56 America/Argentina/Buenos_Aires		ERR	unparsable	the input "2020-03-16T20:56 America/Argentina/Buenos_Aires" can't be parsed as SQL
+sql		2020-13-02 03:17:10.27		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1975-10-15 13:4037.158350869626 Z		OK	182612437158	0	UTC
+sql		2000-02-17		OK	950745600000	0	UTC
+sql		2017-06-02		OK	1496361600000	0	UTC
+sql		20004-19 06:33		ERR	unparsable	the input "20004-19 06:33" can't be parsed as SQL
+sql		2024-11-01		OK	1730419200000	0	UTC
+sql		2000-3-30 12		ERR	unparsable	the input "2000-3-30 12" can't be parsed as SQL
+sql		1975-13-08		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		W5		ERR	unparsable	the input "W5" can't be parsed as SQL
+sql		1519234 +0130		ERR	unparsable	the input "1519234 +0130" can't be parsed as SQL
+sql		1975-11-23  24:38:24,831		ERR	unparsable	the input "1975-11-23  24:38:24,831" can't be parsed as SQL
+sql		114351 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		29020-12-08 1é:06:48.907315		ERR	unparsable	the input "29020-12-08 1é:06:48.907315" can't be parsed as SQL
+sql		1975-05-24		OK	170121600000	0	UTC
+sql		2000-05-24		OK	959126400000	0	UTC
+sql		306219		ERR	unit out of range	you specified 30 (of type number) as a hour, which is invalid
+sql		2021-06-20		OK	1624147200000	0	UTC
+sql	tz	2024-03-30T22:13:20.685519 America/Los_Angeles		ERR	unparsable	the input "2024-03-30T22:13:20.685519 America/Los_Angeles" can't be parsed as SQL
+sql		13737+T3		ERR	unparsable	the input "13737+T3" can't be parsed as SQL
+sql	tz	2017-11-17T0017:28 UTC 		ERR	unparsable	the input "2017-11-17T0017:28 UTC " can't be parsed as SQL
+sql		05:44:14		OK	1594791854000	0	UTC
+sql	tz	2020-00-22 05:38 Asia/Tokyo		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2-00-10-22		ERR	unparsable	the input "2-00-10-22" can't be parsed as SQL
+sql		2000-03-21 20:30:44.3121536564536892231970245131287		ERR	unparsable	the input "2000-03-21 20:30:44.3121536564536892231970245131287" can't be parsed as SQL
+sql		2020-00-14T24:4622		ERR	unparsable	the input "2020-00-14T24:4622" can't be parsed as SQL
+sql	tz	1999-02-19 07:21:49 Australia/Lord_Howe		OK	919369309000	660	Australia/Lord_Howe
+sql	tz	1999-03-20 0629:56 Asia/Tokyo		OK	921878996000	540	Asia/Tokyo
+sql		2024-03-09		OK	1709942400000	0	UTC
+sql		2024-13-05 010255.931035950		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2024-10-09 02:40:26,0419779437253254167479271362051		ERR	unparsable	the input "2024-10-09 02:40:26,0419779437253254167479271362051" can't be parsed as SQL
+sql		2000-07-00 2247		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql		2020-07-23 19  7TC		ERR	unparsable	the input "2020-07-23 19  7TC" can't be parsed as SQL
+sql		22:14:56		OK	1594851296000	0	UTC
+sql		2024-07-06T021112		ERR	unparsable	the input "2024-07-06T021112" can't be parsed as SQL
+sql		2000-02-06 060740,0		OK	949817260000	0	UTC
+sql		2024-03-29		OK	1711670400000	0	UTC
+sql	tz	01:34 Australia/Lord_Howe		OK	1594739040000	630	Australia/Lord_Howe
+sql		2024-06-24 100709 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		1975-00-17 204607		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2024-05-11T20:30		ERR	unparsable	the input "2024-05-11T20:30" can't be parsed as SQL
+sql		2024-13-09		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2024-13-15  12:48		ERR	unparsable	the input "2024-13-15  12:48" can't be parsed as SQL
+sql		1123		OK	1594812180000	0	UTC
+sql		2017-01-21 075657Z 		ERR	unparsable	the input "2017-01-21 075657Z " can't be parsed as SQL
+sql		2017-08-15		OK	1502755200000	0	UTC
+sql		0003		OK	1594771380000	0	UTC
+sql	tz	2017-09-29 11 Europe/Paris		OK	1506675600000	120	Europe/Paris
+sql		2024-1 -09 1826		ERR	unparsable	the input "2024-1 -09 1826" can't be parsed as SQL
+sql		2000-13-00 1749 -05		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	2017-00-03 08:19:29 Etc/GMT+5		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	1975-07-16 10 Australia/Lord_Howe		OK	174700800000	600	Australia/Lord_Howe
+sql		2020-04-00		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql		1999-07-23 221234		OK	932767954000	0	UTC
+sql		2017-05-28 124812.788149676356338858597151257154		OK	1495975692788	0	UTC
+sql	tz	2000-05-11 16:17:18,725448397513 Australia/Lord_Howe		OK	958024038725	630	Australia/Lord_Howe
+sql		1999-12-19		OK	945561600000	0	UTC
+sql		2024-09-14		OK	1726272000000	0	UTC
+sql	tz	2020-07-02 18:55 Asia/Kolkata		OK	1593696300000	330	Asia/Kolkata
+sql	tz	2000-13-09 09:08:42,69 Asia/Kolkata		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		22:4607 z		OK	1594853167000	0	UTC
+sql		05:04:46,642 a/b/c		ERR	unsupported zone	the zone "a/b/c" is not supported
+sql		1975-03-11 05		OK	163746000000	0	UTC
+sql		1999-12-00  1337 Z		ERR	unparsable	the input "1999-12-00  1337 Z" can't be parsed as SQL
+sql		2000-00-é5		ERR	unparsable	the input "2000-00-é5" can't be parsed as SQL
+sql	tz	24:60:59 Asa/Tokyo		ERR	unsupported zone	the zone "Asa/Tokyo" is not supported
+sql		1975-10-1 27 0802+1200		ERR	unparsable	the input "1975-10-1 27 0802+1200" can't be parsed as SQL
+sql		035627.232		OK	1594785387232	0	UTC
+sql	tz	2000-05-29 032949.417 America/Los_Angeles		OK	959596189417	-420	America/Los_Angeles
+sql	tz	06:01:22 Australia/Lord_Howe		OK	1594755082000	630	Australia/Lord_Howe
+sql	tz	23:01:07 Asia/Tokyo		OK	1594821667000	540	Asia/Tokyo
+sql		2020-13-14		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		01:60:29.735397223388733292168782150104 -14		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+sql	tz	2020-12-25 08:01 UTC		OK	1608883260000	0	UTC
+sql	tz	2017-10-31 13:39:35,6571702838956112698070193172288 Zulu		ERR	unparsable	the input "2017-10-31 13:39:35,6571702838956112698070193172288 Zulu" can't be parsed as SQL
+sql		16:42:55.9 		OK	1594831375900	0	UTC
+sql		2020-02-09 16:51:33,397 z		OK	1581267093397	0	UTC
+sql		2000-10-08		OK	970963200000	0	UTC
+sql		12:60:20		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+sql	tz	1999-09-17  14:44:15 Asia/Tokyo		ERR	unparsable	the input "1999-09-17  14:44:15 Asia/Tokyo" can't be parsed as SQL
+sql		1975-12-09 22:24-2360		OK	187482240000	-1440	UTC-24
+sql		2000-02-31 22:14 +00		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+sql		234212		OK	1594856532000	0	UTC
+sql		1975-05-26 245754,7499615650905037518565571704996 -0000		ERR	unparsable	the input "1975-05-26 245754,7499615650905037518565571704996 -0000" can't be parsed as SQL
+sql		1975-02-22 17:4638		OK	162323198000	0	UTC
+sql		20:17:52		OK	1594844272000	0	UTC
+sql	tz	1975-12-19 022616.597226031 Europe/Paris		OK	188184376597	60	Europe/Paris
+sql	tz	1975-00-04  06:28 America/Los_Angeles		ERR	unparsable	the input "1975-00-04  06:28 America/Los_Angeles" can't be parsed as SQL
+sql		2000-04-29 00:57		OK	956969820000	0	UTC
+sql		1975-01-20 14:43:15 Z		OK	159460995000	0	UTC
+sql		1975-12-17T071751.610278845		ERR	unparsable	the input "1975-12-17T071751.610278845" can't be parsed as SQL
+sql	tz	1999-06-22 10:19:07.5 America/Arentina/Buenos_Aires		ERR	unsupported zone	the zone "America/Arentina/Buenos_Aires" is not supported
+sql		1975-11-31 1,6		ERR	unparsable	the input "1975-11-31 1,6" can't be parsed as SQL
+sql		2017-13-19  0513		ERR	unparsable	the input "2017-13-19  0513" can't be parsed as SQL
+sql	tz	2024-00-31 0027:01 America/New_oYrT		ERR	unsupported zone	the zone "America/New_oYrT" is not supported
+sql		1975-03-13T205444 -1445		ERR	unparsable	the input "1975-03-13T205444 -1445" can't be parsed as SQL
+sql		0000-04-31		ERR	unit out of range	you specified 31 (of type number) as a day, which is invalid
+sql		1999-00-11T08		ERR	unparsable	the input "1999-00-11T08" can't be parsed as SQL
+sql	tz	2020-04-26 091760 Etc/GMT]+5		ERR	unparsable	the input "2020-04-26 091760 Etc/GMT]+5" can't be parsed as SQL
+sql		11:56:19.78 -2359		OK	1594814119780	-1439	UTC-23:59
+sql		2024-12-31 112813		OK	1735644493000	0	UTC
+sql		2017-02-25 015109		OK	1487987469000	0	UTC
+sql		2017-13-24		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	1999-03-24 05:47:18,548100419639 Asia/Kolkata		OK	922234638548	330	Asia/Kolkata
+sql		19:15		OK	1594840500000	0	UTC
+sql		2000-00-14 08:03:04. 01435178 Z		ERR	unparsable	the input "2000-00-14 08:03:04. 01435178 Z" can't be parsed as SQL
+sql		1999-13-28 12:17 +00:30		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1999-02-04 113044,467190599266091496709654864020+0:59		ERR	unparsable	the input "1999-02-04 113044,467190599266091496709654864020+0:59" can't be parsed as SQL
+sql		08:11:15.203		OK	1594800675203	0	UTC
+sql		2000-11-27 012608+05:30		OK	975268568000	330	UTC+5:30
+sql		1999-07-17T2349z		ERR	unparsable	the input "1999-07-17T2349z" can't be parsed as SQL
+sql		1975-04-23 113250 z		OK	167484770000	0	UTC
+sql		2017-08-32		ERR	unit out of range	you specified 32 (of type number) as a day, which is invalid
+sql	tz	2017-12-27 02:48 Etc/GMT+5		OK	1514360880000	-300	Etc/GMT+5
+sql		2024-06-13		OK	1718236800000	0	UTC
+sql		200-08-17 08:58 Nowhere		ERR	unparsable	the input "200-08-17 08:58 Nowhere" can't be parsed as SQL
+sql		2000-04-00 221242 Z		ERR	unit out of range	you specified 0 (of type number) as a day, which is invalid
+sql		2020-04-08		OK	1586304000000	0	UTC
+sql		2000-05-05 24 z		OK	957571200000	0	UTC
+sql		2024-02-21 064113,457-14		OK	1708548073457	-840	UTC-14
+sql	tz	2024-00-18  17:30:41 Europe/Paris		ERR	unparsable	the input "2024-00-18  17:30:41 Europe/Paris" can't be parsed as SQL
+sql		2024-10-22 21 		OK	1729630800000	0	UTC
+sql		1975-10-08 05:40 UTT		ERR	unsupported zone	the zone "UTT" is not supported
+sql		2020-05-21  03:11		ERR	unparsable	the input "2020-05-21  03:11" can't be parsed as SQL
+sql		2020-03-12 04:26		OK	1583987160000	0	UTC
+sql		1975-12-06		OK	187056000000	0	UTC
+sql		1975-08-17 241639,427500938		ERR	unit out of range	you specified 24 (of type number) as a hour, which is invalid
+sql		042946-14		OK	1594751386000	-840	UTC-14
+sql		2024-06-15 21:57:27,491972		OK	1718488647491	0	UTC
+sql		1975-07-02  02:48:47		ERR	unparsable	the input "1975-07-02  02:48:47" can't be parsed as SQL
+sql	tz	00:45:11,4 Europe/Pariss		ERR	unsupported zone	the zone "Europe/Pariss" is not supported
+sql		1999-02-30806:10:45-14:6Z0		ERR	unparsable	the input "1999-02-30806:10:45-14:6Z0" can't be parsed as SQL
+sql		2024-11-31  12:11:49.751		ERR	unparsable	the input "2024-11-31  12:11:49.751" can't be parsed as SQL
+sql	tz	23:02:52.583724065 Asia/Kolkata		OK	1594834372583	330	Asia/Kolkata
+sql		2024-13-25		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2024-10-13  1110:24.88		ERR	unparsable	the input "2024-10-13  1110:24.88" can't be parsed as SQL
+sql	tz	1999-12-00T21:58:18,819614476589 UTC		ERR	unparsable	the input "1999-12-00T21:58:18,819614476589 UTC" can't be parsed as SQL
+sql		2000-11-14 1017+1430		OK	974144820000	870	UTC+14:30
+sql		09:19:10.3834 		OK	1594804750383	0	UTC
+sql		2017-00-06  04		ERR	unparsable	the input "2017-00-06  04" can't be parsed as SQL
+sql	tz	2017-06-09  15:5733 America/Argentina/Buenos_Aires		ERR	unparsable	the input "2017-06-09  15:5733 America/Argentina/Buenos_Aires" can't be parsed as SQL
+sql		2020-06-05T19		ERR	unparsable	the input "2020-06-05T19" can't be parsed as SQL
+sql		2000-02-20 183040		OK	951071440000	0	UTC
+sql		2020-13-30 24		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	01 UTC 		ERR	unparsable	the input "01 UTC " can't be parsed as SQL
+sql	tz	2020-01-26T193224.326977478 Australia/Lord_Howe		ERR	unparsable	the input "2020-01-26T193224.326977478 Australia/Lord_Howe" can't be parsed as SQL
+sql	tz	2024-13-00  18:21 America/Argentina/Buenos_Aires		ERR	unparsable	the input "2024-13-00  18:21 America/Argentina/Buenos_Aires" can't be parsed as SQL
+sql		1975-07-26  064940,758490		ERR	unparsable	the input "1975-07-26  064940,758490" can't be parsed as SQL
+sql		1975-00-23  22:58:53 +3030		ERR	unparsable	the input "1975-00-23  22:58:53 +3030" can't be parsed as SQL
+sql		1975-02-26		OK	162604800000	0	UTC
+sql		1975-03-10  07:18:39.250 -2359		ERR	unparsable	the input "1975-03-10  07:18:39.250 -2359" can't be parsed as SQL
+sql		1844		OK	1594838640000	0	UTC
+sql		24 -3030		OK	1594881000000	-1830	UTC-30:30
+sql	tz	12:16:31 America/Los_Angeles		OK	1594840591000	-420	America/Los_Angeles
+sql	tz	01 UTC		OK	1594774800000	0	UTC
+sql		2000-10-27 01:03		OK	972608580000	0	UTC
+sql		1975-11-14 09:49:10		OK	185190550000	0	UTC
+sql	tz	1975-01-07 08:28:09 America/Los_Angeles		OK	158344089000	-480	America/Los_Angeles
+sql		197-,11-18T11		ERR	unparsable	the input "197-,11-18T11" can't be parsed as SQL
+sql		2000-1005 09:35:50,8 Z		ERR	unparsable	the input "2000-1005 09:35:50,8 Z" can't be parsed as SQL
+sql		1999-07-08		OK	931392000000	0	UTC
+sql		2024-02-20		OK	1708387200000	0	UTC
+sql	tz	08:0540 Australia/Lord_Howe		OK	1594762540000	630	Australia/Lord_Howe
+sql		2000-07-27		OK	964656000000	0	UTC
+sql		1975-08-09 18 -0900		OK	176871600000	-540	UTC-9
+sql	tz	2020-07-11T21:0:129,396998494338W UTC		ERR	unparsable	the input "2020-07-11T21:0:129,396998494338W UTC" can't be parsed as SQL
+sql		1999-04-19 0258-0500		OK	924508680000	-300	UTC-5
+sql		2017-6-20		ERR	unparsable	the input "2017-6-20" can't be parsed as SQL
+sql		2000-13-07		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		15:533:3 NowheWre		ERR	unparsable	the input "15:533:3 NowheWre" can't be parsed as SQL
+sql		2024-07-17		OK	1721174400000	0	UTC
+sql		2000-07-31		OK	965001600000	0	UTC
+sql	tz	2000-10-03T18 UTC		ERR	unparsable	the input "2000-10-03T18 UTC" can't be parsed as SQL
+sql	tz	1975-00-31  16 America/Los_Angeles		ERR	unparsable	the input "1975-00-31  16 America/Los_Angeles" can't be parsed as SQL
+sql		04		OK	1594785600000	0	UTC
+sql		01:12:11 +09:59		OK	1594739591000	599	UTC+9:59
+sql	tz	2000-09-21 151257,413 America/Argentina/Buenos_Aires		OK	969559977413	-180	America/Argentina/Buenos_Aires
+sql		2000-01-10T15:00		ERR	unparsable	the input "2000-01-10T15:00" can't be parsed as SQL
+sql	tz	2017-04-22T19:01:35,260180863709369680759449811494 UTC 		ERR	unparsable	the input "2017-04-22T19:01:35,260180863709369680759449811494 UTC " can't be parsed as SQL
+sql		1999-02-19  081918 +30:59		ERR	unparsable	the input "1999-02-19  081918 +30:59" can't be parsed as SQL
+sql	tz	20:50:18.442  UTC		ERR	unparsable	the input "20:50:18.442  UTC" can't be parsed as SQL
+sql		07:49:53.843 z		OK	1594799393843	0	UTC
+sql		1975-11-13		OK	185068800000	0	UTC
+sql		2017-13-31  130830,185 +abc		ERR	unparsable	the input "2017-13-31  130830,185 +abc" can't be parsed as SQL
+sql		2024-07-15  17:45:18,4-09:45		ERR	unparsable	the input "2024-07-15  17:45:18,4-09:45" can't be parsed as SQL
+sql		2020-01-17 04:15:34,1		OK	1579234534100	0	UTC
+sql	tz	06:15:12.365303533 America/Argentina/Buenos_Aires		OK	1594804512365	-180	America/Argentina/Buenos_Aires
+sql		2020-08-07		OK	1596758400000	0	UTC
+sql		1975-13-25 071048.0 z		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		20170-2-,13		ERR	unparsable	the input "20170-2-,13" can't be parsed as SQL
+sql		2000-01-05 04:3840.674042		OK	947047120674	0	UTC
+sql		13		OK	1594818000000	0	UTC
+sql		2024-00-28 07:07:13		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	2017-12-02 15:08:40.07466 UTC		OK	1512227320074	0	UTC
+sql	tz	052121,043551959  UTC		ERR	unparsable	the input "052121,043551959  UTC" can't be parsed as SQL
+sql		1975-08-03 05+23:60		OK	176187600000	1440	UTC+24
+sql	tz	1999-00-26 17:22 Europe/Paris		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1975-07-08 005818		OK	174013098000	0	UTC
+sql		2020-10-09T192322.5		ERR	unparsable	the input "2020-10-09T192322.5" can't be parsed as SQL
+sql		2020-08-09  03:5035,207		ERR	unparsable	the input "2020-08-09  03:5035,207" can't be parsed as SQL
+sql		2002-00-15		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	2024-12-30  02:57:54 America/Los_Angeles		ERR	unparsable	the input "2024-12-30  02:57:54 America/Los_Angeles" can't be parsed as SQL
+sql		2017-04-02  07+23		ERR	unparsable	the input "2017-04-02  07+23" can't be parsed as SQL
+sql	tz	2000-03-26  01:34 Asia/Tokyo		ERR	unparsable	the input "2000-03-26  01:34 Asia/Tokyo" can't be parsed as SQL
+sql		2020-03-16  23:42 +09:30		ERR	unparsable	the input "2020-03-16  23:42 +09:30" can't be parsed as SQL
+sql		1999-12-29		OK	946425600000	0	UTC
+sql	tz	2020-13-21T23:42 UTC		ERR	unparsable	the input "2020-13-21T23:42 UTC" can't be parsed as SQL
+sql		13:40		OK	1594820400000	0	UTC
+sql		-21Z ulu		ERR	unparsable	the input "-21Z ulu" can't be parsed as SQL
+sql	tz	07:53:02 America/Los_Angeles		OK	1594824782000	-420	America/Los_Angeles
+sql		2020-10-11 04 -0045		OK	1602391500000	-45	UTC-0:45
+sql	tz	2000-12-23 1005 Australia/Lord_Howe		OK	977526300000	660	Australia/Lord_Howe
+sql		2020-00-01		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		1999-09-30 17:06:12,140		OK	938711172140	0	UTC
+sql		2017-13-22 21:14:27.7		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2020-00-12 1846 Nwhere		ERR	unsupported zone	the zone "Nwhere" is not supported
+sql		1975-08-19 20:46:13 		OK	177713173000	0	UTC
+sql		2000-03-10		OK	952646400000	0	UTC
+sql		2017-07-05  2106:33		ERR	unparsable	the input "2017-07-05  2106:33" can't be parsed as SQL
+sql		2000-03-03		OK	952041600000	0	UTC
+sql		1205		OK	1594814700000	0	UTC
+sql		0023		OK	1594772580000	0	UTC
+sql		1999-06-07T21:49:12 Z		ERR	unparsable	the input "1999-06-07T21:49:12 Z" can't be parsed as SQL
+sql	tz	2020-12-12T131211.95 Asia/Tokyo		ERR	unparsable	the input "2020-12-12T131211.95 Asia/Tokyo" can't be parsed as SQL
+sql		2017-11-03T17:33		ERR	unparsable	the input "2017-11-03T17:33" can't be parsed as SQL
+sql		10975-03-07  22:11:25.96816247385628454395380124290		ERR	unparsable	the input "10975-03-07  22:11:25.96816247385628454395380124290" can't be parsed as SQL
+sql		2020-07-09		OK	1594252800000	0	UTC
+sql		1975-00-24 19:56:04+01:45		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		114600,2 		OK	1594813560200	0	UTC
+sql		2024-11-18  10:41:12		ERR	unparsable	the input "2024-11-18  10:41:12" can't be parsed as SQL
+sql		195229.195091		OK	1594842749195	0	UTC
+sql		1999-00-28 20:0742.626899760134 z		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2017-07-10		OK	1499644800000	0	UTC
+sql	tz	2017-05-25 001849.09 Asia/Tokyo		OK	1495639129090	540	Asia/Tokyo
+sql		2000-12-30		OK	978134400000	0	UTC
+sql	tz	10:15 UTC 		ERR	unparsable	the input "10:15 UTC " can't be parsed as SQL
+sql		08:19:41.1563185067046886820547353564704		ERR	unparsable	the input "08:19:41.1563185067046886820547353564704" can't be parsed as SQL
+sql		06:58		OK	1594796280000	0	UTC
+sql		2017-01-05T11:21:31,408514797901		ERR	unparsable	the input "2017-01-05T11:21:31,408514797901" can't be parsed as SQL
+sql		1993-04-10 05:41:24 +abc		ERR	unsupported zone	the zone "+abc" is not supported
+sql		2017-12-11 020126		OK	1512957686000	0	UTC
+sql	tz	2020-08-22 19:52 America/Argentina/Buenos_Aires		OK	1598136720000	-180	America/Argentina/Buenos_Aires
+sql		2017-10-21		OK	1508544000000	0	UTC
+sql	tz	20:44:30 Fantasia/Castle		ERR	unsupported zone	the zone "Fantasia/Castle" is not supported
+sql	tz	15:53 Australia/Lord_Howe		OK	1594790580000	630	Australia/Lord_Howe
+sql		2000-00-27 16:5422		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql	tz	08:51:19  UTC		ERR	unparsable	the input "08:51:19  UTC" can't be parsed as SQL
+sql	tz	0345W02.7225 UTC		ERR	unparsable	the input "0345W02.7225 UTC" can't be parsed as SQL
+sql	tz	1999-04-27  095410 America/Los_Ang]el/s		ERR	unparsable	the input "1999-04-27  095410 America/Los_Ang]el/s" can't be parsed as SQL
+sql		03:5 5Z		ERR	unparsable	the input "03:5 5Z" can't be parsed as SQL
+sql		1975-08-22		OK	177897600000	0	UTC
+sql		121951,652245794 z		OK	1594815591652	0	UTC
+sql		2020-04-07 19 Z		OK	1586286000000	0	UTC
+sql		2+:12		ERR	unparsable	the input "2+:12" can't be parsed as SQL
+sql	tz	1975-06-27 15:06:14 Asia/Kolkata		OK	173093774000	330	Asia/Kolkata
+sql	tz	2020-10-02T21 America/Arentina/Buenos_Airs		ERR	unparsable	the input "2020-10-02T21 America/Arentina/Buenos_Airs" can't be parsed as SQL
+sql		2017-12-2.9 00 -00:00		ERR	unparsable	the input "2017-12-2.9 00 -00:00" can't be parsed as SQL
+sql	tz	2017-08-05 03 America/Los_Angeles		OK	1501927200000	-420	America/Los_Angeles
+sql		2017-05-00 22+004-		ERR	unparsable	the input "2017-05-00 22+004-" can't be parsed as SQL
+sql		1975-00-18		ERR	unit out of range	you specified 0 (of type number) as a month, which is invalid
+sql		2017-02-30119134t		ERR	unparsable	the input "2017-02-30119134t" can't be parsed as SQL
+sql		2020-10-17 10:38		OK	1602931080000	0	UTC
+sql		090343,6922673317180539162072030851911z		ERR	unparsable	the input "090343,6922673317180539162072030851911z" can't be parsed as SQL
+sql	tz	2024-12-26  11:5451.695 Fantasia/Castle		ERR	unparsable	the input "2024-12-26  11:5451.695 Fantasia/Castle" can't be parsed as SQL
+sql		2017-06-22 094447		OK	1498124687000	0	UTC
+sql		1975-08 -30  0w09 Nowhere		ERR	unparsable	the input "1975-08 -30  0w09 Nowhere" can't be parsed as SQL
+sql		1999-13-26 242249,137715 		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1028:50		OK	1594808930000	0	UTC
+sql		2020-12-29T16:52:11		ERR	unparsable	the input "2020-12-29T16:52:11" can't be parsed as SQL
+sql		1975-06-01		OK	170812800000	0	UTC
+sql		2017-04-24 05:18:46+30:60		OK	1492899526000	1860	UTC+31
+sql		2000-09-18		OK	969235200000	0	UTC
+sql		2000-06-30 0619:01 No:where		ERR	unparsable	the input "2000-06-30 0619:01 No:where" can't be parsed as SQL
+sql		1975-10-21		OK	183081600000	0	UTC
+sql		2000-08-28 171356		OK	967482836000	0	UTC
+sql		1999-02-14 11 -00		OK	918990000000	0	UTC
+sql		200-011-03 12:12:22.308 a/-b/c		ERR	unparsable	the input "200-011-03 12:12:22.308 a/-b/c" can't be parsed as SQL
+sql	tz	2020-08-24T12:37 Etc/GMT+5		ERR	unparsable	the input "2020-08-24T12:37 Etc/GMT+5" can't be parsed as SQL
+sql		05:44:13.42Z		OK	1594791853420	0	UTC
+sql		1999-04-10  17:29:13.9		ERR	unparsable	the input "1999-04-10  17:29:13.9" can't be parsed as SQL
+sql		07:57:10.44415296234		OK	1594799830444	0	UTC
+sql		2024-07-02		OK	1719878400000	0	UTC
+sql		7197]-02-06		ERR	unparsable	the input "7197]-02-06" can't be parsed as SQL
+sql		02:41:09,347		OK	1594780869347	0	UTC
+sql		2017-08-15 230820-3000		OK	1502946500000	-1800	UTC-30
+sql		2017-11-29		OK	1511913600000	0	UTC
+sql		2017-02-05T1338:21.6312711935194909332093647924905 z		ERR	unparsable	the input "2017-02-05T1338:21.6312711935194909332093647924905 z" can't be parsed as SQL
+sql		1975-13-09 05:14		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql	tz	1999-06-15T02:33:06,5425 Asia/Kolkata		ERR	unparsable	the input "1999-06-15T02:33:06,5425 Asia/Kolkata" can't be parsed as SQL
+sql		2017-13-19T18:26:36		ERR	unparsable	the input "2017-13-19T18:26:36" can't be parsed as SQL
+sql		162325.429461312		OK	1594830205429	0	UTC
+sql		2017-10-11T22:03:54,732454027576377350582777865862 a/b/c		ERR	unparsable	the input "2017-10-11T22:03:54,732454027576377350582777865862 a/b/c" can't be parsed as SQL
+sql		2017-12-17 21:11:01+0000		OK	1513545061000	0	UTC
+sql		2000-06-28 0524		OK	962169840000	0	UTC
+sql		052612,3		OK	1594790772300	0	UTC
+sql	tz	2020-05-28 18:39 UTC		OK	1590691140000	0	UTC
+sql		14122767109		ERR	unparsable	the input "14122767109" can't be parsed as SQL
+sql		é975-08-3		ERR	unparsable	the input "é975-08-3" can't be parsed as SQL
+sql	tz	1975-08-02T0508 America/Argentina/Buenos_Aires		ERR	unparsable	the input "1975-08-02T0508 America/Argentina/Buenos_Aires" can't be parsed as SQL
+sql		2024-03-28  21:13:12 UT C		ERR	unparsable	the input "2024-03-28  21:13:12 UT C" can't be parsed as SQL
+sql		101358.609998906799503792320007666234		OK	1594808038609	0	UTC
+sql	tz	2000-10-32  21:56 UTC 		ERR	unparsable	the input "2000-10-32  21:56 UTC " can't be parsed as SQL
+sql		03:24:2:,82111701715447125514802145201 +abc		ERR	unparsable	the input "03:24:2:,82111701715447125514802145201 +abc" can't be parsed as SQL
+sql		2020-12-12  00:15:28.5979470915856151624339201438591		ERR	unparsable	the input "2020-12-12  00:15:28.5979470915856151624339201438591" can't be parsed as SQL
+sql	tz	2000-11-01  13:43 Australia/Lord_Howe		ERR	unparsable	the input "2000-11-01  13:43 Australia/Lord_Howe" can't be parsed as SQL
+sql		2020-12-29 02:58:56 		OK	1609210736000	0	UTC
+sql	tz	2020-12-20T1241 Etc/GMT+5		ERR	unparsable	the input "2020-12-20T1241 Etc/GMT+5" can't be parsed as SQL
+sql		1999-04-06 12		OK	923400000000	0	UTC
+sql		16:37-05		OK	1594849020000	-300	UTC-5
+sql		07:58		OK	1594799880000	0	UTC
+sql		2024-13-07T17041		ERR	unparsable	the input "2024-13-07T17041" can't be parsed as SQL
+sql		2017-12-12  16:59:28.5z		ERR	unparsable	the input "2017-12-12  16:59:28.5z" can't be parsed as SQL
+sql		1975-07-02  120048.7217 		ERR	unparsable	the input "1975-07-02  120048.7217 " can't be parsed as SQL
+sql		2020-12-07		OK	1607299200000	0	UTC
+sql		0320420771394]8149 		ERR	unparsable	the input "0320420771394]8149 " can't be parsed as SQL
+sql		2020-11-21		OK	1605916800000	0	UTC
+sql	tz	2000-1-02 04:02 America/oLs_Angeles		ERR	unparsable	the input "2000-1-02 04:02 America/oLs_Angeles" can't be parsed as SQL
+sql		2017-09-23		OK	1506124800000	0	UTC
+sql		1975-09-06 2237 Z		OK	179275020000	0	UTC
+sql	tz	2024-08-13 24 Australia/Lord_Hoew		ERR	unsupported zone	the zone "Australia/Lord_Hoew" is not supported
+sql	tz	2000-03-19 10 6Australia/Lord_Howe		ERR	unparsable	the input "2000-03-19 10 6Australia/Lord_Howe" can't be parsed as SQL
+sql		1975-07-02 043626-30		OK	173615786000	-1800	UTC-30
+sql		1975-08-31 2242		OK	178756920000	0	UTC
+sql		045356		OK	1594788836000	0	UTC
+sql		2000-03-25		OK	953942400000	0	UTC
+sql		2017-06-12		OK	1497225600000	0	UTC
+sql		22:30		OK	1594852200000	0	UTC
+sql		2020-13-09 171632.605		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		12922202		ERR	unparsable	the input "12922202" can't be parsed as SQL
+sql		20217-0a-14 150230		ERR	unparsable	the input "20217-0a-14 150230" can't be parsed as SQL
+sql		10:01:27		OK	1594807287000	0	UTC
+sql		2000-04-09 15:55:30,1 		OK	955295730100	0	UTC
+sql		2020-06-02T05:57:57		ERR	unparsable	the input "2020-06-02T05:57:57" can't be parsed as SQL
+sql	tz	2017-08-07 00:58:10.8797427033677377564085907490494 Etc/GMT+5		ERR	unparsable	the input "2017-08-07 00:58:10.8797427033677377564085907490494 Etc/GMT+5" can't be parsed as SQL
+sql		2020-09-10 04:60		ERR	unit out of range	you specified 60 (of type number) as a minute, which is invalid
+sql	tz	230433  UTC		ERR	unparsable	the input "230433  UTC" can't be parsed as SQL
+sql		17:13:18.6		OK	1594833198600	0	UTC
+sql		1999-13-13T14 a/b/c		ERR	unparsable	the input "1999-13-13T14 a/b/c" can't be parsed as SQL
+sql		2017-12-06  00+00		ERR	unparsable	the input "2017-12-06  00+00" can't be parsed as SQL
+sql		1975-0-04		ERR	unparsable	the input "1975-0-04" can't be parsed as SQL
+sql	tz	23:04  UTC		ERR	unparsable	the input "23:04  UTC" can't be parsed as SQL
+sql		2000-11-04 00:02Z		OK	973296120000	0	UTC
+sql	tz	2000-10-11 09 America/Los_Angeles		OK	971280000000	-420	America/Los_Angeles
+sql		1975-10-30 11:38:30		OK	183901110000	0	UTC
+sql		10:5623.671387313229		OK	1594810583671	0	UTC
+sql		2020-06-095 02514:9+0100		ERR	unparsable	the input "2020-06-095 02514:9+0100" can't be parsed as SQL
+sql		1999-05-00  11:39:48		ERR	unparsable	the input "1999-05-00  11:39:48" can't be parsed as SQL
+sql		1975-09-03 13 		OK	178981200000	0	UTC
+sql		2017-13-19 17:03:01,544680520-23:00		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		1975-03-08		OK	163468800000	0	UTC
+sql	tz	2000-11-28T11:27 America/Los_Angeles		ERR	unparsable	the input "2000-11-28T11:27 America/Los_Angeles" can't be parsed as SQL
+sql		12:28:42 -0060		OK	1594819722000	-60	UTC-1
+sql		2000-05-27T17:12		ERR	unparsable	the input "2000-05-27T17:12" can't be parsed as SQL
+sql	tz	2017-06-14 3 America/Los_Angeles		ERR	unparsable	the input "2017-06-14 3 America/Los_Angeles" can't be parsed as SQL
+sql	tz	1975-07-16T17:34:51 Etc/GMT+5		ERR	unparsable	the input "1975-07-16T17:34:51 Etc/GMT+5" can't be parsed as SQL
+sql		19996-01-14		ERR	unparsable	the input "19996-01-14" can't be parsed as SQL
+sql		2017-05-26 18:42:09		OK	1495824129000	0	UTC
+sql	tz	2000-09-09 17:45:02 Zulu		OK	968521502000	0	Zulu
+sql		1999-10-05 08:44:23,3		OK	939113063300	0	UTC
+sql		202t4-000-5 21		ERR	unparsable	the input "202t4-000-5 21" can't be parsed as SQL
+sql		1999-01-01 04:44		OK	915165840000	0	UTC
+sql		1975-06-24 19:27:15		OK	172870035000	0	UTC
+sql		1999-05-31		OK	928108800000	0	UTC
+sql		2024-10-07T174611 Nowhere		ERR	unparsable	the input "2024-10-07T174611 Nowhere" can't be parsed as SQL
+sql		5020-13-29 16:2944.8		ERR	unit out of range	you specified 13 (of type number) as a month, which is invalid
+sql		2017-13-05  0533		ERR	unparsable	the input "2017-13-05  0533" can't be parsed as SQL
