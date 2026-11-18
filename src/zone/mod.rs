@@ -190,7 +190,10 @@ pub enum TzSource {
     Auto,
     /// The system zoneinfo directory only.
     System,
-    /// The embedded database only: no file access, no environment access.
+    /// The embedded database only: no file access. The one environment
+    /// variable still read is `TZ`, and only to find the system zone (a
+    /// zone name or a POSIX TZ string; a path is ignored). Set a default
+    /// zone as well to read no environment at all.
     Embedded,
     /// The given directory only.
     Dir(std::path::PathBuf),

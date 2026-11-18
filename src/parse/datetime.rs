@@ -3,7 +3,7 @@
 #![deny(clippy::arithmetic_side_effects)]
 
 use super::tokens::{Explain, MERIDIEM_CONFLICT, Outcome, TokenParser, parse_locale};
-use super::{build, check_len, http, iso, rfc2822, sql};
+use super::{build, build_with_offset_hint, check_len, http, iso, rfc2822, sql};
 use crate::datetime::DateTime;
 use crate::datetime::create::{CreateParams, ParsedFields};
 use crate::error::{Error, Result, echo};
@@ -112,6 +112,12 @@ impl DateTime {
     /// ([`crate::LeapSecondPolicy`]), and `strict_offset(true)` to reject
     /// an offset that disagrees with a bracketed zone.
     ///
+    /// When the text has both an offset and a bracketed zone, the zone
+    /// decides (as in Luxon). The offset is used only to choose between
+    /// the two instants of a repeated wall time (clocks moved back), so
+    /// that `to_iso_with` with `extended_zone(true)` always reads back to
+    /// the same instant.
+    ///
     /// ```
     /// use xtime::{DateTime, DateTimeOptions, LeapSecondPolicy};
     /// let keep = DateTimeOptions::new().set_zone(true);
@@ -136,14 +142,11 @@ impl DateTime {
             input: text,
         };
         match iso::parse_iso(text, &ctx)? {
-            Some(found) => {
-                let must_have_offset = if opts.strict_offset {
-                    found.offset_beside_zone
-                } else {
-                    None
-                };
-                build(Some(found.parsed), &cp, must_have_offset)
-            }
+            Some(found) => match found.offset_beside_zone {
+                Some(offset) if opts.strict_offset => build(Some(found.parsed), &cp, Some(offset)),
+                Some(offset) => build_with_offset_hint(found.parsed, &cp, offset),
+                None => build(Some(found.parsed), &cp, None),
+            },
             None => build(None, &cp, None),
         }
     }

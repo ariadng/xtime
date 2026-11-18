@@ -1,0 +1,326 @@
+# xtime
+
+Dates, times, durations and intervals for Rust, with time zones and locales.
+
+xtime follows [Luxon](https://moment.github.io/luxon/) 3.7.2: the same names (in `snake_case`), the same rules, the same output. It is built on the Rust standard library only.
+
+- **Zero dependencies.** No crates, no build script, no `unsafe`.
+- **No panics.** Every function that can fail returns `Result<_, xtime::Error>`.
+- **Time zones included.** A hardened reader for the system time zone database, plus an embedded copy of the IANA database (tzdata 2026e).
+- **Locales included.** `en-US`, `en-GB`, `de`, `fr`, `es`, `it`, `pt-BR`, `nl`, `ru`, `ja`; you can register more.
+- **Deterministic.** The clock, the default zone and the default locale can be pinned per thread, so tests give the same answer everywhere.
+
+## Install
+
+```toml
+[dependencies]
+xtime = "2026.11"
+```
+
+Minimum Rust version: 1.85 (edition 2024).
+
+### Versions
+
+xtime uses calendar versions: `YEAR.MONTH.PATCH`. The first release is `2026.11.0`.
+
+- Within one calendar year, releases only add things. `xtime = "2026.11"` is safe to update through all of 2026.
+- A breaking change can only come with the first release of a new year.
+- A new tzdata or locale-data snapshot is a patch release.
+
+## Quick start
+
+Every example in this file is also a test in `tests/api_surface.rs`.
+
+```rust
+use xtime::{DateTime, Duration, Unit};
+
+let dt = DateTime::from_iso("2017-05-15T09:10:23+02:00")?
+    .set_zone("Europe/Paris")?
+    .plus(Duration::from_months(1))?
+    .start_of(Unit::Day)?;
+assert_eq!(dt.to_format("yyyy LLL dd"), "2017 Jun 15");
+assert_eq!(dt.to_iso(), "2017-06-15T00:00:00.000+02:00");
+
+let new_year = DateTime::utc_ymd(2016, 1, 1)?;
+let diff = dt.diff(&new_year, Unit::Year | Unit::Month | Unit::Day)?;
+assert_eq!((diff.years(), diff.months()), (1.0, 5.0));
+```
+
+### Creating values
+
+```rust
+use xtime::{DateObject, DateTime, DateTimeOptions, ErrorKind};
+
+let utc = DateTimeOptions::new().zone("utc");
+let a = DateTime::utc(2024, 2, 29, 12, 30, 0, 0)?;
+let b = DateTime::from_millis_with(1_709_209_800_000, &utc)?;
+let c = DateTime::from_object_with(DateObject::ymd(2024, 2, 29).hms(12, 30, 0), &utc)?;
+let d = DateTime::from_format_with("29/02/2024 12:30", "dd/MM/yyyy HH:mm", &utc)?;
+let e = DateTime::from_sql_with("2024-02-29 12:30:00", &utc)?;
+assert!(a == b && b == c && c == d && d == e);
+
+// A date that does not exist is an error, with Luxon's wording.
+let err = DateTime::utc_ymd(2023, 2, 29).unwrap_err();
+assert_eq!(err.kind(), ErrorKind::UnitOutOfRange);
+assert_eq!(err.reason(), "unit out of range");
+assert_eq!(
+    err.explanation().as_deref(),
+    Some("you specified 29 (of type number) as a day, which is invalid")
+);
+```
+
+### Formatting
+
+```rust
+use xtime::{DateTime, FormatOptions};
+
+let dt = DateTime::utc(2014, 8, 6, 13, 7, 4, 54)?;
+assert_eq!(dt.to_iso(), "2014-08-06T13:07:04.054Z");
+assert_eq!(dt.to_format("EEEE, d MMMM yyyy 'at' h:mm a"), "Wednesday, 6 August 2014 at 1:07 PM");
+assert_eq!(dt.to_locale_string(FormatOptions::DATE_FULL), "August 6, 2014");
+assert_eq!(dt.to_rfc2822(), "Wed, 06 Aug 2014 13:07:04 +0000");
+assert_eq!(dt.to_http(), "Wed, 06 Aug 2014 13:07:04 GMT");
+assert_eq!(dt.to_sql(), "2014-08-06 13:07:04.054 Z");
+assert_eq!(dt.set_locale("fr").to_locale_string(FormatOptions::DATE_FULL), "6 août 2014");
+```
+
+### Math and time zones
+
+```rust
+use xtime::{DateTime, DateTimeOptions, Disambiguation, Duration, ErrorKind};
+
+let new_york = DateTimeOptions::new().zone("America/New_York");
+
+// The night the clocks go forward in New York.
+let before = DateTime::from_iso_with("2024-03-09T12:00:00", &new_york)?;
+let next_day = before.plus(Duration::from_days(1))?;    // same wall time
+let day_later = before.plus(Duration::from_hours(24))?; // 24 real hours
+assert_eq!(next_day.to_iso(), "2024-03-10T12:00:00.000-04:00");
+assert_eq!(day_later.to_iso(), "2024-03-10T13:00:00.000-04:00");
+
+// Month ends are clamped.
+let jan31 = DateTime::utc_ymd(2024, 1, 31)?;
+assert_eq!(jan31.plus(Duration::from_months(1))?.to_iso_date(), "2024-02-29");
+
+// A wall time that happens twice: the earlier instant by default.
+let twice = "2024-11-03T01:30:00";
+assert_eq!(DateTime::from_iso_with(twice, &new_york)?.offset(), -240);
+let later = new_york.clone().disambiguation(Disambiguation::Later);
+assert_eq!(DateTime::from_iso_with(twice, &later)?.offset(), -300);
+let reject = new_york.clone().disambiguation(Disambiguation::Reject);
+assert_eq!(
+    DateTime::from_iso_with(twice, &reject).unwrap_err().kind(),
+    ErrorKind::AmbiguousTime
+);
+
+// A wall time that does not exist moves forward; `was_hole` tells.
+let skipped = DateTime::from_iso_with("2024-03-10T02:30:00", &new_york)?;
+assert_eq!(skipped.to_iso(), "2024-03-10T03:30:00.000-04:00");
+assert!(skipped.was_hole());
+```
+
+### Durations
+
+```rust
+use xtime::{Duration, DurationObject, Unit};
+
+let d = Duration::from_object(DurationObject::new().hours(2).minutes(90))?;
+assert_eq!(d.to_iso(), "PT2H90M");
+assert_eq!(d.normalize().to_iso(), "PT3H30M");
+assert_eq!(d.as_unit(Unit::Minute), 210.0);
+assert_eq!(d.shift_to(Unit::Hour | Unit::Minute).to_format("h:mm"), "3:30");
+assert_eq!(Duration::from_iso("P1Y2M3DT4H")?.months(), 2.0);
+assert_eq!(d.to_human(), "2 hours, 90 minutes");
+```
+
+### Deterministic tests
+
+`Settings::scoped` overrides settings for the current thread until the guard is dropped. Tests stay parallel.
+
+```rust
+use xtime::{DateTime, FormatOptions, Settings, SettingsOverride, TzSource};
+
+let _guard = Settings::scoped(
+    SettingsOverride::builtin()
+        .now(1_594_816_496_789) // 2020-07-15T12:34:56.789Z
+        .tz_source(TzSource::Embedded)
+        .zone("utc")?
+        .locale("en-GB"),
+);
+assert_eq!(DateTime::now().to_iso(), "2020-07-15T12:34:56.789Z");
+assert_eq!(DateTime::now().to_locale_string(FormatOptions::DATE_SHORT), "15/07/2020");
+let earlier = DateTime::utc_ymd(2020, 7, 12)?;
+assert_eq!(earlier.to_relative()?, "3 days ago");
+```
+
+## From Luxon to xtime
+
+Names are Luxon's in `snake_case`. A method that takes an options object in Luxon exists twice: `m(args)` and `m_with(args, &options)`.
+
+### DateTime: creating
+
+| Luxon | xtime |
+|---|---|
+| `DateTime.now()` | `DateTime::now()` |
+| `DateTime.local(y, m, d, …)` | `DateTime::local(y, m, d, h, mi, s, ms)`, `DateTime::local_ymd(y, m, d)` |
+| `DateTime.utc(y, m, d, …)` | `DateTime::utc(…)`, `DateTime::utc_ymd(y, m, d)`, `DateTime::utc_now()` |
+| `DateTime.fromMillis(ms, opts)` | `DateTime::from_millis(ms)`, `from_millis_with(ms, &opts)` |
+| `DateTime.fromSeconds(s)` | `DateTime::from_seconds(s)` |
+| `DateTime.fromJSDate(date)` | `DateTime::from_system_time(t)` |
+| `DateTime.fromObject(obj, opts)` | `DateTime::from_object(DateObject)`, `from_object_with` |
+| `DateTime.fromISO(s, opts)` | `DateTime::from_iso(s)`, `from_iso_with`, `s.parse::<DateTime>()` |
+| `DateTime.fromRFC2822`, `fromHTTP`, `fromSQL` | `from_rfc2822`, `from_http`, `from_sql` |
+| `DateTime.fromFormat(s, fmt, opts)` | `DateTime::from_format(s, fmt)`, `from_format_with` |
+| `DateTime.fromFormatExplain` | `DateTime::from_format_explain` |
+| `DateTime.buildFormatParser`, `fromFormatParser` | `TokenParser::new`, `DateTime::from_format_parser` |
+| `DateTime.invalid(reason)` | `Err(Error::custom(reason, explanation))` |
+| `{ zone, setZone, locale, numberingSystem, outputCalendar }` | `DateTimeOptions::new().zone(…).set_zone(true).locale(…)…` |
+
+### DateTime: reading
+
+| Luxon | xtime |
+|---|---|
+| `dt.year`, `month`, `day`, `hour`, `minute`, `second`, `millisecond` | `dt.year()`, `dt.month()`, … |
+| `dt.weekYear`, `weekNumber`, `weekday`, `ordinal`, `quarter` | `dt.week_year()`, `dt.week_number()`, … |
+| `dt.localWeekday`, `localWeekNumber`, `localWeekYear` | `dt.local_weekday()`, … |
+| `dt.get(unit)` | `dt.get(DateField::…)` |
+| `dt.zone`, `zoneName`, `offset` | `dt.zone()`, `dt.zone_name()`, `dt.offset()` (minutes), `dt.offset_seconds()` |
+| `dt.offsetNameShort`, `offsetNameLong` | `dt.offset_name_short()`, `dt.offset_name_long()` |
+| `dt.isInDST`, `isOffsetFixed`, `isInLeapYear`, `isWeekend` | `dt.is_in_dst()`, `dt.is_offset_fixed()`, … |
+| `dt.daysInMonth`, `daysInYear`, `weeksInWeekYear` | `dt.days_in_month()`, … |
+| `dt.getPossibleOffsets()` | `dt.get_possible_offsets()` |
+| `dt.isValid`, `invalidReason`, `invalidExplanation` | not needed: a `DateTime` is always valid. See `Error::reason()`, `Error::explanation()` |
+| `dt.toMillis()`, `toSeconds()`, `toUnixInteger()`, `valueOf()` | `dt.to_millis()`, `dt.to_seconds()`, `dt.to_unix_integer()` |
+| `dt.toObject()`, `toJSDate()` | `dt.to_object()`, `dt.to_system_time()` |
+
+### DateTime: changing and comparing
+
+| Luxon | xtime |
+|---|---|
+| `dt.set(values)` | `dt.set(DateObject)` (rolls over, like Luxon), `dt.set_checked(…)` (validates) |
+| `dt.plus(dur)`, `dt.minus(dur)` | `dt.plus(d)`, `dt.minus(d)`, also `(dt + d)?` |
+| `dt.startOf(unit, opts)`, `endOf` | `dt.start_of(unit)`, `dt.end_of(unit)`, `…_with(unit, StartOfOptions)` |
+| `dt.toUTC(offset, opts)` | `dt.to_utc()`, `dt.to_utc_offset(min)`, `dt.to_utc_keep_local(min)` |
+| `dt.toLocal()`, `dt.setZone(z, { keepLocalTime })` | `dt.to_local()`, `dt.set_zone(z)`, `dt.set_zone_keep_local(z)`, `dt.to_zone(&zone)` |
+| `dt.reconfigure(opts)`, `dt.setLocale(tag)` | `dt.reconfigure(&LocaleOptions)`, `dt.set_locale(tag)` |
+| `dt.diff(other, units, opts)`, `diffNow` | `dt.diff(&other, units)`, `diff_with`, `diff_now`, `diff_millis` |
+| `dt.until(other)` | `dt.until(&other)` |
+| `dt.hasSame(other, unit)`, `dt.equals(other)` | `dt.has_same(&other, unit)`, `dt.equals(&other)` |
+| `dt1 < dt2`, `+dt1 === +dt2` | `dt1 < dt2`, `dt1 == dt2` (compare the instant) |
+| `DateTime.min(…)`, `DateTime.max(…)` | `DateTime::min(&[…])`, `DateTime::max(&[…])` |
+
+### DateTime: text out
+
+| Luxon | xtime |
+|---|---|
+| `dt.toISO(opts)`, `toISODate`, `toISOWeekDate`, `toISOTime` | `dt.to_iso()`, `to_iso_with(&IsoOptions)`, `to_iso_date()`, … |
+| `dt.toRFC2822()`, `toHTTP()`, `toSQL()`, `toSQLDate()`, `toSQLTime()` | `dt.to_rfc2822()`, `to_http()`, `to_sql()`, … |
+| `dt.toFormat(fmt, opts)` | `dt.to_format(fmt)`, `to_format_with(fmt, &FormatOverrides)` |
+| `dt.toLocaleString(DateTime.DATE_FULL)` | `dt.to_locale_string(FormatOptions::DATE_FULL)` |
+| `dt.toLocaleParts(opts)` | `dt.to_locale_parts(opts)` |
+| `dt.toRelative(opts)`, `toRelativeCalendar` | `dt.to_relative()`, `to_relative_with(&RelativeOptions)`, `to_relative_calendar()` |
+| `dt.toString()`, `toJSON()` | `dt.to_string()` (`Display`), `dt.to_json()` |
+| `DateTime.expandFormat`, `parseFormatForOpts` | `DateTime::expand_format`, `DateTime::parse_format_for_opts` |
+
+### Duration
+
+| Luxon | xtime |
+|---|---|
+| `Duration.fromObject(obj, opts)` | `Duration::from_object(DurationObject)`, `from_object_with` |
+| `Duration.fromMillis(n)` | `Duration::from_millis(n)`; also `from_days(n)`, `from_hours(n)`, … |
+| `Duration.fromISO`, `fromISOTime` | `Duration::from_iso`, `from_iso_time`, `s.parse::<Duration>()` |
+| `d.years` … `d.milliseconds`, `d.get(unit)` | `d.years()` … `d.milliseconds()`, `d.get(Unit::…)` |
+| `d.plus`, `minus`, `negate`, `mapUnits`, `set` | `d.plus`, `d.minus`, `d.negate()`, `d.map_units`, `d.set` |
+| `d.as(unit)`, `shiftTo(…units)`, `shiftToAll`, `normalize`, `rescale`, `removeZeros` | `d.as_unit(unit)`, `d.shift_to(units)`, `d.shift_to_all()`, … |
+| `d.toMillis()`, `toObject()`, `toISO()`, `toISOTime()`, `toJSON()` | `d.to_millis()`, `d.to_object()`, `d.to_iso()`, … |
+| `d.toFormat(fmt, opts)`, `toHuman(opts)` | `d.to_format(fmt)`, `to_format_with`, `d.to_human()`, `to_human_with` |
+| `d.reconfigure(opts)`, `d.equals(other)` | `d.reconfigure(&DurationOptions)`, `d.equals(&other)` |
+| `conversionAccuracy: "longterm"`, custom `matrix` | `ConversionAccuracy::Longterm`, `ConversionMatrix::custom` |
+
+### Interval
+
+| Luxon | xtime |
+|---|---|
+| `Interval.fromDateTimes`, `after`, `before`, `fromISO` | `Interval::from_date_times`, `after`, `before`, `from_iso` |
+| `i.start`, `i.end`, `i.length(unit)`, `i.count(unit)`, `i.toDuration(units)` | `i.start()`, `i.end()`, `i.length(unit)`, `i.count(unit)`, `i.to_duration(units)` |
+| `i.contains`, `isBefore`, `isAfter`, `isEmpty`, `hasSame` | `i.contains`, `i.is_before`, `i.is_after`, `i.is_empty()`, `i.has_same` |
+| `i.overlaps`, `abutsStart`, `abutsEnd`, `engulfs`, `equals` | `i.overlaps`, `i.abuts_start`, `i.abuts_end`, `i.engulfs`, `i.equals` |
+| `i.splitAt`, `splitBy`, `divideEqually` | `i.split_at(&[…])`, `i.split_by(d)` and `i.divide_equally(n)` (lazy iterators) |
+| `i.union`, `intersection`, `difference`, `Interval.merge`, `Interval.xor` | same names |
+| `i.set`, `mapEndpoints` | `i.set(start, end)`, `i.map_endpoints(f)` |
+| `i.toISO`, `toISODate`, `toISOTime`, `toFormat`, `toLocaleString` | `i.to_iso()`, `i.to_iso_date()`, … |
+
+### Zones, settings, info
+
+| Luxon | xtime |
+|---|---|
+| `IANAZone.create(name)`, `isValidZone` | `IanaZone::create(name)`, `IanaZone::is_valid_zone` |
+| `FixedOffsetZone.instance(min)`, `utcInstance`, `parseSpecifier` | `FixedOffsetZone::instance(min)`, `FixedOffsetZone::UTC`, `parse_specifier` |
+| `SystemZone.instance` | `SystemZone::instance()`, `TimeZone::system()` |
+| a zone given as string, number or `Zone` | anything that implements `ToZone`: `"Europe/Paris"`, `"utc+2"`, `120`, `TimeZone`, … |
+| `class MyZone extends Zone` | `impl Zone for MyZone`, then `TimeZone::custom(Arc::new(MyZone))` |
+| `Settings.now = fn` | `Settings::set_now(fn)`; per thread: `SettingsOverride::new().clock(fn)` or `.now(ms)` |
+| `Settings.defaultZone`, `defaultLocale`, `defaultNumberingSystem`, `defaultOutputCalendar`, `defaultWeekSettings`, `twoDigitCutoffYear` | `Settings::default_zone()` / `set_default_zone(…)`, and so on |
+| `Settings.throwOnInvalid` | always `true` in spirit: errors are `Err` values |
+| `Settings.resetCaches()` | `Settings::reset_caches()` |
+| `Info.months`, `weekdays`, `meridiems`, `eras`, `hasDST`, `features`, … | `Info::months`, `Info::weekdays`, `Info::meridiems`, `Info::eras`, `Info::has_dst`, `Info::features`, … |
+
+## Time zone data
+
+xtime reads compiled time zone files (TZif) and POSIX TZ rules. `Settings::set_tz_source` chooses where the files come from:
+
+| `TzSource` | Meaning |
+|---|---|
+| `Auto` (default) | the system zoneinfo directory first, then the embedded copy |
+| `System` | the system zoneinfo directory only (`TZDIR`, or `/usr/share/zoneinfo` and similar) |
+| `Embedded` | the embedded copy only; no files are read |
+| `Dir(path)` | a directory you name |
+
+- The embedded copy is tzdata **2026e** (`xtime::TZDB_VERSION`). It adds about 0.3 MB.
+- UTC and fixed offsets (`"utc+5:30"`) always work, with or without data.
+- The system zone comes from `TZ`, then `/etc/localtime`, then `/etc/timezone`, then UTC. On Windows it is `TZ` or UTC. `SystemZone::detection()` says which one was used.
+- You can also build a zone from bytes (`IanaZone::from_tzif_bytes`) or from a POSIX rule (`IanaZone::from_posix_tz`).
+- Zone names are checked strictly before any file is touched. See `docs/security.md`.
+
+## Locales
+
+- `en-US` and `en-GB` are always built in. With the `locales` feature: `de`, `fr`, `es`, `it`, `pt-BR`, `nl`, `ru`, `ja`.
+- The default locale is `en-US`. xtime never reads the host locale unless you call `Settings::set_default_locale_from_env()`.
+- An unknown locale falls back to `en-US` data. `Locale::is_available(tag)` tells you in advance.
+- `Locale::register(data)` adds your own locale. Start from a copy of an existing one: `Locale::resolve("en-US").data().clone()`.
+- 21 numbering systems (`arab`, `deva`, `thai`, `hanidec`, …) work with every locale. Output calendars: `gregory`, `iso8601`, `buddhist`, `roc`.
+
+## Features
+
+| Feature | Default | What it adds |
+|---|---|---|
+| `embedded-tzdb` | on | the embedded IANA time zone database |
+| `locales` | on | the eight locales besides English |
+
+Both only add data. `default-features = false` gives a smaller build with UTC, fixed offsets, system zone files and English.
+
+## Deliberate differences from Luxon
+
+- **Errors, not invalid objects.** Where Luxon returns an invalid `DateTime`, xtime returns `Err(Error)`. `Error::reason()` and `Error::explanation()` give Luxon's exact strings.
+- **Repeated wall times are deterministic.** When clocks go back, a wall time happens twice. Creating and parsing pick the earlier instant, every time. Choose another rule with `Disambiguation::{Later, Reject, LuxonCompat}`. (`set`, `plus` and `start_of` keep the current offset when it is still valid, like Luxon.)
+- **The default locale is `en-US`**, not the locale of the machine.
+- **Offset names are simpler.** `ZZZZ` and `ZZZZZ` use the abbreviations of the time zone database (`EST`, `CEST`) and an English table of long names, not the full CLDR names for every locale.
+- **`dt.offset()` is whole minutes** (`i32`). `dt.offset_seconds()` is exact, for the old zones whose offset has seconds.
+- **`end_of` is right next to a skipped day.** A few zones skipped a whole calendar day; xtime returns the end of the period the value is in.
+- **An ISO offset next to a `[Zone]` picks between two repeated instants.** Luxon ignores the offset. `strict_offset(true)` rejects text whose offset and zone disagree.
+- **Some Luxon quirks are fixed.** For example `DateObject::from_pairs` refuses `quarter`, and durations never print exponents in ISO text.
+- **Not included:** the deprecated aliases, calendars other than the Gregorian family, and free-form `Intl` option bags beyond the fields of `FormatOptions`.
+
+## Security
+
+xtime is written for input you do not trust: length limits on every text input, checked arithmetic, bounded parsing time, strict zone-name checks, a hardened TZif reader. The threat model, the limits and the known gaps are in [`docs/security.md`](docs/security.md).
+
+## Checks
+
+```sh
+bash tools/check.sh   # build, tests (with and without default features), docs, clippy, fmt, rule greps
+```
+
+## Licence
+
+GPL-3.0-only. See [`LICENSE`](LICENSE). Notices for the bundled time zone and locale data are in [`NOTICE`](NOTICE).
