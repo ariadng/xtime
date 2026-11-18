@@ -1,19 +1,238 @@
 // OWNER: WP1
 //! Zone database access: sources, the zone-name check, path safety and the
 //! zone cache.
-#![allow(dead_code, unused_variables)] // SKELETON: remove once implemented
+//!
+//! Rules this file keeps:
+//!
+//! - A name reaches the file system or the embedded index only after
+//!   [`validate_zone_name`] accepted it.
+//! - A file is read only when its canonical path lies under the canonical
+//!   root, it is a regular file, and it is no larger than `MAX_TZIF_FILE`.
+//! - The cache lock is never held while a file is read or data is parsed.
+//! - Only successful loads are cached, and the cache stops growing at
+//!   `MAX_ZONE_CACHE` entries.
 
 use super::iana::TzInfo;
-use super::{TzDataSource, TzSource};
+use super::{TzDataSource, TzSource, embedded, tzif};
 use crate::error::TzDataError;
-use std::sync::Arc;
+use crate::limits::{MAX_TZIF_FILE, MAX_ZONE_CACHE, MAX_ZONE_COMPONENTS, MAX_ZONE_NAME};
+use crate::util::{env_var, read_lock, write_lock};
+use std::collections::{BTreeSet, HashMap};
+use std::fs;
+use std::io::{self, Read};
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, LazyLock, RwLock};
+
+/// Bytes in one `/`-separated component of a zone name.
+const MAX_COMPONENT: usize = 64;
+/// Directory entries examined in one directory.
+const MAX_DIR_ENTRIES: usize = 4096;
+/// Directory entries examined in one listing of a whole tree.
+const MAX_LIST_ENTRIES: usize = 16_384;
+
+/// Where the system keeps compiled zone files, in order of preference.
+const SYSTEM_ROOTS: [&str; 4] = [
+    "/usr/share/zoneinfo",
+    "/usr/lib/zoneinfo",
+    "/usr/share/lib/zoneinfo",
+    "/etc/zoneinfo",
+];
+
+/// What a successful load yields: canonical name, data, origin.
+type Loaded = (Arc<str>, Arc<TzInfo>, TzDataSource);
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+enum SourceKind {
+    Auto,
+    System,
+    Embedded,
+    Dir,
+}
+
+/// Cache key: the source (with the directory it reads), then the name in
+/// lower case.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+struct CacheKey {
+    kind: SourceKind,
+    /// The directory of `TzSource::Dir`, or the value of `TZDIR` for the
+    /// sources that honour it.
+    dir: Option<PathBuf>,
+    name: String,
+}
+
+static CACHE: LazyLock<RwLock<HashMap<CacheKey, Loaded>>> =
+    LazyLock::new(|| RwLock::new(HashMap::new()));
 
 /// The single choke point for zone names: strict character set, no `..`, no
 /// absolute paths, no NUL, length and component caps, reserved names
 /// refused. Must pass before any file or index access.
 pub(crate) fn validate_zone_name(name: &str) -> Result<(), TzDataError> {
-    // STUB
-    Err(TzDataError::InvalidName)
+    if name.is_empty() || name.len() > MAX_ZONE_NAME {
+        return Err(TzDataError::InvalidName);
+    }
+    let mut components = 0usize;
+    for component in name.split('/') {
+        components = components.saturating_add(1);
+        if components > MAX_ZONE_COMPONENTS
+            || component.is_empty()
+            || component.len() > MAX_COMPONENT
+            || component.starts_with(['.', '-'])
+            || !component
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'+' | b'-'))
+        {
+            return Err(TzDataError::InvalidName);
+        }
+    }
+    // Files of a zoneinfo directory that are not zones, and the trees that
+    // repeat every zone (`posix/`) or count leap seconds (`right/`).
+    let lower = name.to_ascii_lowercase();
+    let reserved = matches!(
+        lower.as_str(),
+        "localtime" | "posixrules" | "leapseconds" | "posix" | "right"
+    ) || lower.starts_with("posix/")
+        || lower.starts_with("right/")
+        || lower.ends_with(".tab")
+        || lower.ends_with(".zi")
+        || lower.ends_with(".list");
+    if reserved {
+        return Err(TzDataError::InvalidName);
+    }
+    Ok(())
+}
+
+/// `TZDIR` when it is an absolute path. The value is hostile until proven
+/// otherwise: it is only ever used as a directory to look zone names up in.
+fn tzdir_env() -> Option<PathBuf> {
+    env_var("TZDIR")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+}
+
+/// The system zoneinfo directory: `TZDIR` when it is an existing directory,
+/// else the first standard location that exists.
+fn system_root(tzdir: Option<&Path>) -> Option<PathBuf> {
+    if let Some(dir) = tzdir.filter(|p| p.is_dir()) {
+        return Some(dir.to_path_buf());
+    }
+    SYSTEM_ROOTS
+        .iter()
+        .map(Path::new)
+        .find(|p| p.is_dir())
+        .map(Path::to_path_buf)
+}
+
+/// The directory a source reads zone files from, if it reads any.
+pub(crate) fn fs_root(source: &TzSource) -> Option<PathBuf> {
+    match source {
+        TzSource::Auto | TzSource::System => system_root(tzdir_env().as_deref()),
+        TzSource::Dir(dir) => Some(dir.clone()),
+        TzSource::Embedded => None,
+    }
+}
+
+fn io_error(e: &io::Error) -> TzDataError {
+    match e.kind() {
+        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory => TzDataError::NotFound,
+        kind => TzDataError::Io(kind),
+    }
+}
+
+/// Reads a regular file of at most `max` bytes. Anything else (directory,
+/// FIFO, device, larger file) is refused before or while reading.
+pub(crate) fn read_bounded(path: &Path, max: usize) -> Result<Vec<u8>, TzDataError> {
+    let limit = u64::try_from(max).unwrap_or(u64::MAX);
+    let check = |meta: &fs::Metadata| {
+        if !meta.is_file() {
+            Err(TzDataError::NotFound)
+        } else if meta.len() > limit {
+            Err(TzDataError::TooLarge)
+        } else {
+            Ok(())
+        }
+    };
+    // Checked before opening, so that a FIFO is never opened, and again on
+    // the open handle.
+    check(&fs::metadata(path).map_err(|e| io_error(&e))?)?;
+    let file = fs::File::open(path).map_err(|e| io_error(&e))?;
+    check(&file.metadata().map_err(|e| io_error(&e))?)?;
+    let mut bytes = Vec::new();
+    file.take(limit.saturating_add(1))
+        .read_to_end(&mut bytes)
+        .map_err(|e| io_error(&e))?;
+    if bytes.len() > max {
+        return Err(TzDataError::TooLarge);
+    }
+    Ok(bytes)
+}
+
+/// Finds the entry of `dir` whose name equals `wanted` ignoring ASCII case.
+/// An exact match wins; among several inexact ones the smallest name wins,
+/// so the answer does not depend on the order of the directory.
+fn find_entry(dir: &Path, wanted: &str) -> Result<String, TzDataError> {
+    let entries = fs::read_dir(dir).map_err(|e| io_error(&e))?;
+    let mut best: Option<String> = None;
+    for entry in entries.take(MAX_DIR_ENTRIES) {
+        let Ok(entry) = entry else {
+            continue;
+        };
+        let file_name = entry.file_name();
+        let Some(found) = file_name.to_str() else {
+            continue;
+        };
+        if found == wanted {
+            return Ok(found.to_string());
+        }
+        if found.eq_ignore_ascii_case(wanted) && best.as_deref().is_none_or(|b| found < b) {
+            best = Some(found.to_string());
+        }
+    }
+    best.ok_or(TzDataError::NotFound)
+}
+
+/// Loads a zone from a directory. `name` has passed `validate_zone_name`.
+fn load_from_dir(root: &Path, name: &str) -> Result<Loaded, TzDataError> {
+    let root = match fs::canonicalize(root) {
+        Ok(path) if path.is_dir() => path,
+        _ => return Err(TzDataError::NoDatabase),
+    };
+    // Canonical casing: follow the components as the directory spells them
+    // (at most MAX_ZONE_COMPONENTS directory reads).
+    let mut path = root.clone();
+    let mut canonical = String::with_capacity(name.len());
+    for component in name.split('/').take(MAX_ZONE_COMPONENTS) {
+        // A linked directory must not lead out of the root either.
+        let here = fs::canonicalize(&path).map_err(|e| io_error(&e))?;
+        if !here.starts_with(&root) {
+            return Err(TzDataError::Io(io::ErrorKind::PermissionDenied));
+        }
+        let found = find_entry(&here, component)?;
+        if !canonical.is_empty() {
+            canonical.push('/');
+        }
+        canonical.push_str(&found);
+        path.push(found);
+    }
+    // The directory may spell a component in a way the grammar refuses.
+    validate_zone_name(&canonical)?;
+    // Symbolic links may lead anywhere: the real path must stay inside.
+    let real = fs::canonicalize(&path).map_err(|e| io_error(&e))?;
+    if !real.starts_with(&root) {
+        return Err(TzDataError::Io(io::ErrorKind::PermissionDenied));
+    }
+    let bytes = read_bounded(&real, MAX_TZIF_FILE)?;
+    let info = tzif::parse_tzif(&bytes)?;
+    Ok((canonical.into(), Arc::new(info), TzDataSource::System))
+}
+
+/// Loads a zone from the embedded database.
+fn load_embedded(name: &str) -> Result<Loaded, TzDataError> {
+    if !embedded::is_available() {
+        return Err(TzDataError::NoDatabase);
+    }
+    let (canonical, bytes) = embedded::find(name).ok_or(TzDataError::NotFound)?;
+    let info = tzif::parse_tzif(bytes)?;
+    Ok((canonical.into(), Arc::new(info), TzDataSource::Embedded))
 }
 
 /// Loads (or fetches from the cache) a zone by name from a source. Returns
@@ -22,17 +241,439 @@ pub(crate) fn load_zone(
     name: &str,
     source: &TzSource,
 ) -> Result<(Arc<str>, Arc<TzInfo>, TzDataSource), TzDataError> {
-    // STUB
-    Err(TzDataError::NoDatabase)
+    validate_zone_name(name)?;
+    let (kind, dir) = match source {
+        TzSource::Auto => (SourceKind::Auto, tzdir_env()),
+        TzSource::System => (SourceKind::System, tzdir_env()),
+        TzSource::Embedded => (SourceKind::Embedded, None),
+        TzSource::Dir(dir) => (SourceKind::Dir, Some(dir.clone())),
+    };
+    let key = CacheKey {
+        kind,
+        dir,
+        name: name.to_ascii_lowercase(),
+    };
+    let cached = read_lock(&CACHE).get(&key).cloned();
+    if let Some(hit) = cached {
+        return Ok(hit);
+    }
+
+    // No lock is held from here until the result is stored.
+    let loaded = match source {
+        TzSource::Embedded => load_embedded(name)?,
+        TzSource::Dir(dir) => load_from_dir(dir, name)?,
+        TzSource::System => {
+            let root = system_root(key.dir.as_deref()).ok_or(TzDataError::NoDatabase)?;
+            load_from_dir(&root, name)?
+        }
+        TzSource::Auto => {
+            let from_system = match system_root(key.dir.as_deref()) {
+                Some(root) => load_from_dir(&root, name),
+                None => Err(TzDataError::NoDatabase),
+            };
+            match from_system {
+                Ok(loaded) => loaded,
+                Err(system_error) if !embedded::is_available() => return Err(system_error),
+                Err(_) => load_embedded(name)?,
+            }
+        }
+    };
+
+    insert_capped(&mut write_lock(&CACHE), key, &loaded, MAX_ZONE_CACHE);
+    Ok(loaded)
+}
+
+/// Stores a loaded zone unless the cache is full; a full cache simply
+/// stops growing.
+fn insert_capped(cache: &mut HashMap<CacheKey, Loaded>, key: CacheKey, value: &Loaded, cap: usize) {
+    if cache.len() < cap || cache.contains_key(&key) {
+        cache.insert(key, value.clone());
+    }
+}
+
+/// `true` when the file starts with the TZif magic.
+fn has_tzif_magic(path: &Path) -> bool {
+    let Ok(meta) = fs::metadata(path) else {
+        return false;
+    };
+    if !meta.is_file() {
+        return false;
+    }
+    let Ok(file) = fs::File::open(path) else {
+        return false;
+    };
+    let mut magic = Vec::with_capacity(4);
+    file.take(4).read_to_end(&mut magic).is_ok() && magic == b"TZif"
+}
+
+/// Collects the zone names under a directory: an iterative walk, at most
+/// `MAX_ZONE_COMPONENTS` levels deep and `MAX_LIST_ENTRIES` entries wide.
+fn list_dir(root: &Path, max: usize, out: &mut BTreeSet<String>) {
+    let Ok(root) = fs::canonicalize(root) else {
+        return;
+    };
+    let mut pending: Vec<(PathBuf, String, usize)> = vec![(root.clone(), String::new(), 1)];
+    let mut budget = MAX_LIST_ENTRIES;
+    while let Some((dir, prefix, depth)) = pending.pop() {
+        let Ok(entries) = fs::read_dir(&dir) else {
+            continue;
+        };
+        for entry in entries.take(MAX_DIR_ENTRIES) {
+            if budget == 0 || out.len() >= max {
+                return;
+            }
+            budget = budget.saturating_sub(1);
+            let Ok(entry) = entry else {
+                continue;
+            };
+            let file_name = entry.file_name();
+            let Some(part) = file_name.to_str() else {
+                continue;
+            };
+            let name = if prefix.is_empty() {
+                part.to_string()
+            } else {
+                format!("{prefix}/{part}")
+            };
+            if validate_zone_name(&name).is_err() {
+                continue;
+            }
+            let path = entry.path();
+            // Links are followed, but never out of the root.
+            let Ok(real) = fs::canonicalize(&path) else {
+                continue;
+            };
+            if !real.starts_with(&root) {
+                continue;
+            }
+            if real.is_dir() {
+                if depth < MAX_ZONE_COMPONENTS && entry.file_type().is_ok_and(|t| t.is_dir()) {
+                    pending.push((path, name, depth.saturating_add(1)));
+                }
+            } else if has_tzif_magic(&real) {
+                out.insert(name);
+            }
+        }
+    }
 }
 
 /// Names of the zones a source offers, at most `max`.
+#[allow(dead_code)] // Part of the WP1 interface; no caller in the crate yet.
 pub(crate) fn list_zones(source: &TzSource, max: usize) -> Vec<String> {
-    // STUB
-    Vec::new()
+    let mut found = BTreeSet::new();
+    if let Some(root) = fs_root(source) {
+        list_dir(&root, max, &mut found);
+    }
+    if matches!(source, TzSource::Auto | TzSource::Embedded) {
+        found.extend(embedded::names(max).into_iter().map(str::to_string));
+    }
+    found.into_iter().take(max).collect()
 }
 
-/// Empties the zone cache.
+/// Empties the zone cache and forgets the detected system zone.
 pub(crate) fn reset_cache() {
-    // STUB: there is no cache yet.
+    write_lock(&CACHE).clear();
+    super::system::reset_detection();
+}
+
+#[cfg(test)]
+pub(crate) mod testdir {
+    //! Temporary zoneinfo directories for the unit tests.
+
+    use std::path::{Path, PathBuf};
+    use std::sync::atomic::{AtomicU32, Ordering};
+
+    static NEXT: AtomicU32 = AtomicU32::new(0);
+
+    /// A directory under the system temp directory, removed on drop.
+    pub(crate) struct TempDir(pub PathBuf);
+
+    impl TempDir {
+        pub(crate) fn new(tag: &str) -> TempDir {
+            let path = std::env::temp_dir().join(format!(
+                "xtime-unit-{tag}-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            ));
+            let _ = std::fs::remove_dir_all(&path);
+            std::fs::create_dir_all(&path).unwrap();
+            TempDir(path)
+        }
+
+        pub(crate) fn path(&self) -> &Path {
+            &self.0
+        }
+
+        /// Writes a file, creating its parent directories.
+        pub(crate) fn write(&self, rel: &str, bytes: &[u8]) -> PathBuf {
+            let path = self.0.join(rel);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(&path, bytes).unwrap();
+            path
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::tzif::testdata::v1;
+    use super::testdir::TempDir;
+    use super::*;
+
+    #[test]
+    fn accepts_real_names() {
+        for name in [
+            "UTC",
+            "America/New_York",
+            "America/Argentina/Buenos_Aires",
+            "America/Port-au-Prince",
+            "Etc/GMT+12",
+            "Etc/GMT-14",
+            "EST5EDT",
+            "GB-Eire",
+            "a/b/c/d",
+            "W-SU",
+        ] {
+            assert_eq!(validate_zone_name(name), Ok(()), "{name}");
+        }
+    }
+
+    #[test]
+    fn rejects_hostile_names() {
+        let long = "a".repeat(256);
+        let long_component = format!("A/{}", "b".repeat(65));
+        for name in [
+            "",
+            "/",
+            "/etc/passwd",
+            "../../etc/passwd",
+            "..",
+            ".",
+            "America/../../etc/passwd",
+            "America/./New_York",
+            "America//New_York",
+            "America/New_York/",
+            "/America/New_York",
+            "America\\New_York",
+            "C:\\Windows\\System32",
+            "C:/Windows",
+            "America/New York",
+            "America/New_York\0",
+            "America\0/New_York",
+            "America/New_York\n",
+            " UTC",
+            "UTC ",
+            "a/b/c/d/e",
+            ".hidden",
+            "America/.hidden",
+            "-rf",
+            "Etc/-1",
+            "~root",
+            "$HOME",
+            "a*",
+            "a?b",
+            "Zürich",
+            "Europe/Zu\u{308}rich",
+            "localtime",
+            "LocalTime",
+            "posixrules",
+            "leapseconds",
+            "posix",
+            "right",
+            "posix/America/New_York",
+            "POSIX/UTC",
+            "right/UTC",
+            "zone.tab",
+            "zone1970.tab",
+            "tzdata.zi",
+            "leap-seconds.list",
+            "Europe/x.TAB",
+            long.as_str(),
+            long_component.as_str(),
+        ] {
+            assert_eq!(
+                validate_zone_name(name),
+                Err(TzDataError::InvalidName),
+                "{name:?}"
+            );
+        }
+        assert_eq!(validate_zone_name(&"a".repeat(64)), Ok(()));
+    }
+
+    #[test]
+    fn hostile_names_never_reach_a_source() {
+        for source in [
+            TzSource::Auto,
+            TzSource::System,
+            TzSource::Embedded,
+            TzSource::Dir("/".into()),
+        ] {
+            for name in [
+                "../../etc/passwd",
+                "/etc/passwd",
+                "etc/../passwd",
+                "localtime",
+            ] {
+                assert_eq!(
+                    load_zone(name, &source).map(|_| ()),
+                    Err(TzDataError::InvalidName),
+                    "{name} in {source:?}"
+                );
+            }
+        }
+    }
+
+    fn sample() -> Vec<u8> {
+        v1(&[], &[(3600, 0, "CET")])
+    }
+
+    #[test]
+    fn loads_from_a_directory_with_canonical_case() {
+        let dir = TempDir::new("case");
+        dir.write("Europe/Paris", &sample());
+        dir.write("UTC", &v1(&[], &[(0, 0, "UTC")]));
+        let source = TzSource::Dir(dir.path().to_path_buf());
+        let (name, info, origin) = load_zone("europe/PARIS", &source).unwrap();
+        assert_eq!(&*name, "Europe/Paris");
+        assert_eq!(info.offset_at(0).utoff, 3600);
+        assert_eq!(origin, TzDataSource::System);
+        // The second load is served from the cache: same allocation.
+        let (_, again, _) = load_zone("Europe/Paris", &source).unwrap();
+        assert!(Arc::ptr_eq(&info, &again));
+        assert_eq!(
+            load_zone("Europe/Berlin", &source).map(|_| ()),
+            Err(TzDataError::NotFound)
+        );
+        // A directory is not a zone; a file is not a directory.
+        assert_eq!(
+            load_zone("Europe", &source).map(|_| ()),
+            Err(TzDataError::NotFound)
+        );
+        assert_eq!(
+            load_zone("UTC/x", &source).map(|_| ()),
+            Err(TzDataError::NotFound)
+        );
+        assert_eq!(
+            list_zones(&source, 10),
+            vec!["Europe/Paris".to_string(), "UTC".to_string()]
+        );
+        assert_eq!(list_zones(&source, 1).len(), 1);
+    }
+
+    #[test]
+    fn failures_are_not_cached() {
+        let dir = TempDir::new("retry");
+        let source = TzSource::Dir(dir.path().to_path_buf());
+        assert!(load_zone("Late/Zone", &source).is_err());
+        dir.write("Late/Zone", &sample());
+        assert!(load_zone("Late/Zone", &source).is_ok());
+        // A malformed file is an error, and stays one only while it is bad.
+        dir.write("Bad", b"TZif but not really");
+        assert!(matches!(
+            load_zone("Bad", &source),
+            Err(TzDataError::Malformed(_))
+        ));
+        dir.write("Bad", &sample());
+        assert!(load_zone("Bad", &source).is_ok());
+    }
+
+    #[test]
+    fn oversized_and_missing_directories() {
+        let dir = TempDir::new("big");
+        dir.write("Big", &vec![0u8; MAX_TZIF_FILE + 1]);
+        let source = TzSource::Dir(dir.path().to_path_buf());
+        assert_eq!(
+            load_zone("Big", &source).map(|_| ()),
+            Err(TzDataError::TooLarge)
+        );
+        let nowhere = TzSource::Dir(dir.path().join("does-not-exist"));
+        assert_eq!(
+            load_zone("UTC", &nowhere).map(|_| ()),
+            Err(TzDataError::NoDatabase)
+        );
+        assert!(list_zones(&nowhere, 10).is_empty());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn symlinks_may_not_leave_the_root() {
+        use std::os::unix::fs::symlink;
+        let outside = TempDir::new("outside");
+        let secret = outside.write("secret", &sample());
+        outside.write("dir/Zone", &sample());
+        let dir = TempDir::new("root");
+        dir.write("Real", &sample());
+        symlink(&secret, dir.path().join("Escape")).unwrap();
+        symlink(outside.path().join("dir"), dir.path().join("EscapeDir")).unwrap();
+        symlink(dir.path().join("Real"), dir.path().join("Alias")).unwrap();
+        symlink("/dev/zero", dir.path().join("Zero")).unwrap();
+        symlink(dir.path().join("Loop"), dir.path().join("Loop")).unwrap();
+        let source = TzSource::Dir(dir.path().to_path_buf());
+        // A link that stays inside is fine and keeps its own name.
+        assert_eq!(&*load_zone("alias", &source).unwrap().0, "Alias");
+        for name in ["Escape", "EscapeDir/Zone", "Zero", "Loop"] {
+            assert!(load_zone(name, &source).is_err(), "{name}");
+        }
+        assert_eq!(
+            load_zone("Escape", &source).map(|_| ()),
+            Err(TzDataError::Io(io::ErrorKind::PermissionDenied))
+        );
+        assert_eq!(
+            list_zones(&source, 10),
+            vec!["Alias".to_string(), "Real".to_string()]
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn special_files_are_refused() {
+        assert_eq!(
+            read_bounded(Path::new("/dev/zero"), 16),
+            Err(TzDataError::NotFound)
+        );
+        assert_eq!(read_bounded(Path::new("/"), 16), Err(TzDataError::NotFound));
+    }
+
+    #[test]
+    fn embedded_source() {
+        let result = load_zone("europe/paris", &TzSource::Embedded);
+        if embedded::is_available() {
+            let (name, _, origin) = result.unwrap();
+            assert_eq!(&*name, "Europe/Paris");
+            assert_eq!(origin, TzDataSource::Embedded);
+            assert_eq!(
+                load_zone("Fantasia/Castle", &TzSource::Embedded).map(|_| ()),
+                Err(TzDataError::NotFound)
+            );
+            assert!(list_zones(&TzSource::Embedded, 5000).len() > 400);
+        } else {
+            assert_eq!(result.map(|_| ()), Err(TzDataError::NoDatabase));
+            assert!(list_zones(&TzSource::Embedded, 10).is_empty());
+        }
+    }
+
+    #[test]
+    fn cache_is_capped() {
+        let dir = TempDir::new("cap");
+        dir.write("Zone", &sample());
+        let loaded = load_zone("Zone", &TzSource::Dir(dir.path().to_path_buf())).unwrap();
+        let key = |i: usize| CacheKey {
+            kind: SourceKind::Dir,
+            dir: None,
+            name: format!("zone{i}"),
+        };
+        let mut cache = HashMap::new();
+        for i in 0..10 {
+            insert_capped(&mut cache, key(i), &loaded, 4);
+        }
+        assert_eq!(cache.len(), 4);
+        assert!(cache.contains_key(&key(3)));
+        assert!(!cache.contains_key(&key(4)));
+    }
 }
