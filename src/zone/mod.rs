@@ -363,14 +363,12 @@ impl TimeZone {
 
     /// The offset in seconds at `ts`, validated against ±100 hours. A
     /// custom zone that returns anything else gives `InvalidZoneOffset`.
-    #[allow(dead_code)] // SKELETON: remove once used
     pub(crate) fn offset_checked(&self, ts: i64) -> Result<i32> {
         self.check_offset(self.offset_seconds(ts))
     }
 
     /// [`Zone::resolve_local`] with every returned offset and instant
     /// validated. `local_ms` outside ±`MAX_LOCAL_MS` gives `InvalidInput`.
-    #[allow(dead_code)] // SKELETON: remove once used
     pub(crate) fn resolve_local_checked(&self, local_ms: i64) -> Result<LocalResolution> {
         if !(-MAX_LOCAL_MS..=MAX_LOCAL_MS).contains(&local_ms) {
             return Err(Error::InvalidInput);
