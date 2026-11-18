@@ -3,7 +3,6 @@
 //!
 //! Nothing in the crate allocates, loops or reads in proportion to an input
 //! without first comparing against one of these values.
-#![allow(dead_code)] // SKELETON: remove once every constant has a user
 
 /// Largest valid instant in epoch milliseconds (and the negated smallest).
 pub(crate) const MAX_TS: i64 = 8_640_000_000_000_000;
@@ -47,7 +46,5 @@ pub(crate) const MAX_LOCALES: usize = 1024;
 pub(crate) const MAX_ENV_VALUE: usize = 4096;
 /// Characters of user input repeated in an error.
 pub(crate) const MAX_ERROR_ECHO: usize = 120;
-/// A duration unit value above this magnitude cannot be added to a `DateTime`.
-pub(crate) const MAX_DURATION_UNIT_FOR_MATH: f64 = 9.0e15;
 /// Largest absolute year accepted by the day-number functions of `math`.
 pub(crate) const MAX_MATH_YEAR: i64 = 400_000;

@@ -358,7 +358,6 @@ fn list_dir(root: &Path, max: usize, out: &mut BTreeSet<String>) {
 }
 
 /// Names of the zones a source offers, at most `max`.
-#[allow(dead_code)] // Part of the WP1 interface; no caller in the crate yet.
 pub(crate) fn list_zones(source: &TzSource, max: usize) -> Vec<String> {
     let mut found = BTreeSet::new();
     if let Some(root) = fs_root(source) {

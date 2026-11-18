@@ -360,7 +360,7 @@ impl DateTime {
     /// ([`Interval::from_date_times`]). An `other` before this value is
     /// `EndBeforeStart`.
     ///
-    /// ```no_run
+    /// ```
     /// use xtime::DateTime;
     /// let a = DateTime::utc_ymd(2017, 2, 13).unwrap();
     /// let b = DateTime::utc_ymd(2017, 3, 13).unwrap();

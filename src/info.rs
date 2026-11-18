@@ -1,10 +1,17 @@
 // OWNER: WP6
 //! `Info`: static queries about zones and locales (R§6.2).
-#![allow(dead_code, unused_variables)] // SKELETON: remove once implemented
 
+use crate::datetime::DateTime;
 use crate::error::Result;
+use crate::locale::{LocaleConfig, Widths};
 use crate::options::{LocaleOptions, MonthWidth, TextWidth};
-use crate::zone::{TimeZone, ToZone};
+use crate::settings::ctx;
+use crate::unit::DateObject;
+use crate::util::num::pad_int;
+use crate::zone::{IanaZone, TimeZone, ToZone, TzSource, Zone as _};
+
+/// Most zone names [`Info::available_zones`] returns.
+const MAX_LISTED_ZONES: usize = 2048;
 
 /// Luxon's `Info`: static queries. A namespace; it cannot be constructed.
 pub struct Info {
@@ -29,102 +36,338 @@ pub struct Features {
     pub system_tzdb: bool,
 }
 
+/// The locale configuration of an option bag (Luxon `Locale.create`). An
+/// option bag that cannot be honoured (a locale tag asking for a calendar
+/// that is not built in) falls back to the defaults.
+fn config(loc: &LocaleOptions) -> LocaleConfig {
+    let ctx = ctx();
+    LocaleConfig::from_options(loc, &ctx).unwrap_or_else(|_| LocaleConfig::from_ctx(&ctx))
+}
+
+/// The primary language subtag of a tag.
+fn language(tag: &str) -> &str {
+    tag.split('-').next().unwrap_or(tag)
+}
+
+/// `true` when the locale's data is for the given language.
+fn is_language(loc: &LocaleConfig, lang: &str) -> bool {
+    language(&loc.data().tag).eq_ignore_ascii_case(lang)
+}
+
+/// `true` when Luxon answers from its built-in English tables instead of
+/// `Intl`: an `en` or `en-US` locale with Latin digits.
+fn uses_english_tables(loc: &LocaleConfig) -> bool {
+    let tag = loc.locale.tag();
+    let english = tag.eq_ignore_ascii_case("en")
+        || tag.eq_ignore_ascii_case("en-US")
+        || loc.data().tag.eq_ignore_ascii_case("en-US");
+    english && loc.digits() == ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+}
+
+/// The digits `Intl` prints for a numeric month inside a day-and-month
+/// date (`{month, day}`), which is where Luxon reads the "format" form
+/// from. ICU answers that request with the locale's day-month pattern,
+/// and the pattern, not the request, decides the padding: `dd/MM` in
+/// British English, French, Italian, Portuguese and Russian, `d/M` in
+/// Spanish.
+fn format_month_width(loc: &LocaleConfig, two_digit: bool) -> usize {
+    if uses_english_tables(loc) {
+        return if two_digit { 2 } else { 1 };
+    }
+    let padded_pattern = loc.data().tag.eq_ignore_ascii_case("en-GB")
+        || ["fr", "it", "pt", "ru"]
+            .iter()
+            .any(|lang| is_language(loc, lang));
+    if padded_pattern {
+        2
+    } else if is_language(loc, "es") {
+        1
+    } else if two_digit {
+        2
+    } else {
+        1
+    }
+}
+
+/// The twelve numeric months.
+fn numeric_months(loc: &LocaleConfig, width: usize) -> Vec<String> {
+    let digits = loc.digits();
+    // Japanese month "names" are the number with its counter (Luxon takes
+    // the whole formatted string for `ja`).
+    let suffix = if is_language(loc, "ja") { "月" } else { "" };
+    (1..=12i64)
+        .map(|m| {
+            let mut out = String::new();
+            pad_int(&mut out, m, width, &digits);
+            out.push_str(suffix);
+            out
+        })
+        .collect()
+}
+
+fn names<const N: usize>(names: &[crate::locale::S; N]) -> Vec<String> {
+    names.iter().map(|name| name.to_string()).collect()
+}
+
+fn months_of(length: MonthWidth, loc: &LocaleOptions, format: bool) -> Vec<String> {
+    let loc = config(loc);
+    let widths: &Widths<12> = if format {
+        &loc.data().months.format
+    } else {
+        &loc.data().months.standalone
+    };
+    match length {
+        MonthWidth::Numeric if format => numeric_months(&loc, format_month_width(&loc, false)),
+        MonthWidth::TwoDigit if format => numeric_months(&loc, format_month_width(&loc, true)),
+        MonthWidth::Numeric => numeric_months(&loc, 1),
+        MonthWidth::TwoDigit => numeric_months(&loc, 2),
+        // Japanese month names are numbers: they follow the numbering
+        // system (`一月` with `hanidec`).
+        _ if is_language(&loc, "ja") => numeric_months(&loc, 1),
+        MonthWidth::Short => names(&widths.short),
+        MonthWidth::Long => names(&widths.long),
+        MonthWidth::Narrow => names(&widths.narrow),
+    }
+}
+
+fn weekdays_of(length: TextWidth, loc: &LocaleOptions, format: bool) -> Vec<String> {
+    let loc = config(loc);
+    let widths: &Widths<7> = if format {
+        &loc.data().weekdays.format
+    } else {
+        &loc.data().weekdays.standalone
+    };
+    match length {
+        TextWidth::Short => names(&widths.short),
+        TextWidth::Long => names(&widths.long),
+        TextWidth::Narrow => names(&widths.narrow),
+    }
+}
+
 impl Info {
-    /// Luxon `Info.hasDST`: `true` when the zone observes daylight saving
-    /// time during the current year.
+    /// Luxon `Info.hasDST`: `true` when the zone's offset in June differs
+    /// from its offset in December of the current year. Always `false`
+    /// for UTC and fixed offsets.
+    ///
+    /// ```
+    /// use xtime::Info;
+    /// assert!(!Info::has_dst("utc").unwrap());
+    /// assert!(!Info::has_dst("UTC+5").unwrap());
+    /// assert!(Info::has_dst("Fantasia/Castle").is_err());
+    /// if Info::is_valid_iana_zone("America/New_York") {
+    ///     assert!(Info::has_dst("America/New_York").unwrap());
+    ///     assert!(!Info::has_dst("Asia/Tokyo").unwrap());
+    /// }
+    /// ```
     pub fn has_dst(zone: impl ToZone) -> Result<bool> {
-        crate::util::stub()
+        let zone = zone.to_zone()?;
+        if zone.is_universal() {
+            return Ok(false);
+        }
+        let ctx = ctx();
+        let now = DateTime::from_ts(ctx.now(), zone, LocaleConfig::from_ctx(&ctx))?;
+        let december = now.set(DateObject::new().month(12))?;
+        let june = december.set(DateObject::new().month(6))?;
+        Ok(december.offset_seconds() != june.offset_seconds())
     }
 
-    /// Luxon `Info.isValidIANAZone`.
+    /// Luxon `Info.isValidIANAZone`: `true` when the name is a zone of the
+    /// active time zone database. Case does not matter. `UTC` is a zone
+    /// of the database; offset specifiers such as `UTC+5` are not.
+    ///
+    /// ```
+    /// use xtime::Info;
+    /// assert!(!Info::is_valid_iana_zone("Fantasia/Castle"));
+    /// assert!(!Info::is_valid_iana_zone("UTC+5"));
+    /// assert!(!Info::is_valid_iana_zone(""));
+    /// ```
     pub fn is_valid_iana_zone(name: &str) -> bool {
-        // STUB
-        false
+        IanaZone::is_valid_zone(name)
     }
 
-    /// Luxon `Info.normalizeZone`: resolves anything that names a zone.
+    /// Luxon `Info.normalizeZone`: resolves anything that names a zone
+    /// (`"utc"`, `"UTC+5:30"`, `"system"`, an IANA name, a
+    /// [`TimeZone`]). Where Luxon returns an invalid zone, this returns
+    /// `UnsupportedZone`.
+    ///
+    /// ```
+    /// use xtime::{Info, Zone};
+    /// assert_eq!(Info::normalize_zone("utc").unwrap().name(), "UTC");
+    /// assert_eq!(Info::normalize_zone("UTC+5:30").unwrap().name(), "UTC+5:30");
+    /// assert!(Info::normalize_zone("Fantasia/Castle").is_err());
+    /// ```
     pub fn normalize_zone(input: impl ToZone) -> Result<TimeZone> {
-        crate::util::stub()
+        input.to_zone()
     }
 
     /// Luxon `Info.getStartOfWeek`: the locale's first day of the week,
     /// 1 = Monday … 7 = Sunday.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions};
+    /// assert_eq!(Info::get_start_of_week(&LocaleOptions::new().locale("en-US")), 7);
+    /// assert_eq!(Info::get_start_of_week(&LocaleOptions::new().locale("en-GB")), 1);
+    /// ```
     pub fn get_start_of_week(loc: &LocaleOptions) -> u8 {
-        // STUB
-        1
+        config(loc).week_settings().first_day()
     }
 
-    /// Luxon `Info.getMinimumDaysInFirstWeek`.
+    /// Luxon `Info.getMinimumDaysInFirstWeek`: how many days of a year its
+    /// first week must have.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions};
+    /// assert_eq!(Info::get_minimum_days_in_first_week(&LocaleOptions::new().locale("en-US")), 1);
+    /// assert_eq!(Info::get_minimum_days_in_first_week(&LocaleOptions::new().locale("en-GB")), 4);
+    /// ```
     pub fn get_minimum_days_in_first_week(loc: &LocaleOptions) -> u8 {
-        // STUB
-        4
+        config(loc).week_settings().minimal_days()
     }
 
-    /// Luxon `Info.getWeekendWeekdays`.
+    /// Luxon `Info.getWeekendWeekdays`: the weekend days, 1 = Monday …
+    /// 7 = Sunday.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions};
+    /// assert_eq!(Info::get_weekend_weekdays(&LocaleOptions::new().locale("en-US")), [6, 7]);
+    /// ```
     pub fn get_weekend_weekdays(loc: &LocaleOptions) -> Vec<u8> {
-        // STUB
-        Vec::new()
+        config(loc).week_settings().weekend()
     }
 
-    /// Luxon `Info.months`: the twelve standalone month names.
+    /// Luxon `Info.months`: the twelve month names in the form used on
+    /// their own (standalone). `Numeric` and `TwoDigit` give the month
+    /// numbers in the numbering system of the options.
+    ///
+    /// Month names are Gregorian for every output calendar xtime has.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions, MonthWidth, NumberingSystem};
+    /// let en = LocaleOptions::new().locale("en-US");
+    /// assert_eq!(Info::months(MonthWidth::Long, &en)[0], "January");
+    /// assert_eq!(Info::months(MonthWidth::Short, &en)[11], "Dec");
+    /// assert_eq!(Info::months(MonthWidth::Narrow, &en)[5], "J");
+    /// assert_eq!(Info::months(MonthWidth::Numeric, &en)[8], "9");
+    /// assert_eq!(Info::months(MonthWidth::TwoDigit, &en)[8], "09");
+    /// let arab = en.numbering_system(NumberingSystem::Arab);
+    /// assert_eq!(Info::months(MonthWidth::Numeric, &arab)[11], "١٢");
+    /// ```
     pub fn months(length: MonthWidth, loc: &LocaleOptions) -> Vec<String> {
-        // STUB
-        Vec::new()
+        months_of(length, loc, false)
     }
 
     /// Luxon `Info.monthsFormat`: the twelve month names in the form used
-    /// inside a date.
+    /// inside a date (Russian `января` where [`Info::months`] gives
+    /// `январь`).
+    ///
+    /// The numeric widths follow what `Intl` prints for a day-and-month
+    /// date in the locale, as Luxon does: `Numeric` is `01` in British
+    /// English, French, Italian, Portuguese and Russian.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions, MonthWidth};
+    /// let en = LocaleOptions::new().locale("en-US");
+    /// assert_eq!(Info::months_format(MonthWidth::Long, &en)[0], "January");
+    /// assert_eq!(Info::months_format(MonthWidth::Numeric, &en)[0], "1");
+    /// let gb = LocaleOptions::new().locale("en-GB");
+    /// assert_eq!(Info::months_format(MonthWidth::Numeric, &gb)[0], "01");
+    /// ```
     pub fn months_format(length: MonthWidth, loc: &LocaleOptions) -> Vec<String> {
-        // STUB
-        Vec::new()
+        months_of(length, loc, true)
     }
 
     /// Luxon `Info.weekdays`: the seven standalone weekday names, Monday
     /// first.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions, TextWidth};
+    /// let en = LocaleOptions::new().locale("en-US");
+    /// assert_eq!(Info::weekdays(TextWidth::Long, &en)[0], "Monday");
+    /// assert_eq!(Info::weekdays(TextWidth::Short, &en)[6], "Sun");
+    /// assert_eq!(Info::weekdays(TextWidth::Narrow, &en)[1], "T");
+    /// ```
     pub fn weekdays(length: TextWidth, loc: &LocaleOptions) -> Vec<String> {
-        // STUB
-        Vec::new()
+        weekdays_of(length, loc, false)
     }
 
     /// Luxon `Info.weekdaysFormat`: the seven weekday names in the form
-    /// used inside a date.
+    /// used inside a date, Monday first.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions, TextWidth};
+    /// let en = LocaleOptions::new().locale("en-US");
+    /// assert_eq!(Info::weekdays_format(TextWidth::Short, &en)[0], "Mon");
+    /// ```
     pub fn weekdays_format(length: TextWidth, loc: &LocaleOptions) -> Vec<String> {
-        // STUB
-        Vec::new()
+        weekdays_of(length, loc, true)
     }
 
     /// Luxon `Info.meridiems`: the AM and PM markers.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions};
+    /// assert_eq!(Info::meridiems(&LocaleOptions::new().locale("en-US")), ["AM", "PM"]);
+    /// ```
     pub fn meridiems(loc: &LocaleOptions) -> Vec<String> {
-        // STUB
-        Vec::new()
+        names(&config(loc).data().meridiems)
     }
 
-    /// Luxon `Info.eras`: the two era names (BC, AD).
+    /// Luxon `Info.eras`: the two Gregorian era names, before and after
+    /// year 1. The numbering system and output calendar of the options do
+    /// not change them.
+    ///
+    /// ```
+    /// use xtime::{Info, LocaleOptions, TextWidth};
+    /// let en = LocaleOptions::new().locale("en-US");
+    /// assert_eq!(Info::eras(TextWidth::Short, &en), ["BC", "AD"]);
+    /// assert_eq!(Info::eras(TextWidth::Long, &en), ["Before Christ", "Anno Domini"]);
+    /// assert_eq!(Info::eras(TextWidth::Narrow, &en), ["B", "A"]);
+    /// ```
     pub fn eras(length: TextWidth, loc: &LocaleOptions) -> Vec<String> {
-        // STUB
-        Vec::new()
+        let loc = config(loc);
+        // `[short, long, narrow] × [BC, AD]`.
+        let [short, long, narrow] = &loc.data().eras;
+        names(match length {
+            TextWidth::Short => short,
+            TextWidth::Long => long,
+            TextWidth::Narrow => narrow,
+        })
     }
 
     /// Luxon `Info.features`, plus the time zone data sources of this build.
+    ///
+    /// ```
+    /// let f = xtime::Info::features();
+    /// assert!(f.relative && f.locale_week);
+    /// assert_eq!(f.embedded_tzdb, cfg!(feature = "embedded-tzdb"));
+    /// ```
     pub fn features() -> Features {
-        // STUB
         Features {
             relative: true,
             locale_week: true,
-            embedded_tzdb: false,
-            system_tzdb: false,
+            embedded_tzdb: crate::zone::embedded::is_available(),
+            system_tzdb: crate::zone::db::fs_root(&TzSource::System).is_some(),
         }
     }
 
     /// Tags of the built-in and registered locales (extension).
+    ///
+    /// ```
+    /// assert!(xtime::Info::available_locales().iter().any(|tag| tag == "en-US"));
+    /// ```
     pub fn available_locales() -> Vec<String> {
         crate::locale::available_tags()
     }
 
-    /// Names of the zones the active source offers, at most 2 048
+    /// Names of the zones the active source offers, sorted, at most 2 048
     /// (extension).
+    ///
+    /// ```
+    /// let zones = xtime::Info::available_zones();
+    /// assert!(zones.len() <= 2048);
+    /// assert!(zones.windows(2).all(|pair| pair[0] < pair[1]));
+    /// ```
     pub fn available_zones() -> Vec<String> {
-        // STUB
-        Vec::new()
+        crate::zone::db::list_zones(&ctx().tz_source, MAX_LISTED_ZONES)
     }
 }

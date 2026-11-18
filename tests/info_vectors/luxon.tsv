@@ -1,0 +1,550 @@
+months	en-US	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	en-US	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+months	en-US	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	en-US	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	en-US	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	en-US	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	en-US	-	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+monthsFormat	en-US	-	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+months	en-US	-	long	January	February	March	April	May	June	July	August	September	October	November	December
+monthsFormat	en-US	-	long	January	February	March	April	May	June	July	August	September	October	November	December
+weekdays	en-US	-	narrow	M	T	W	T	F	S	S
+weekdaysFormat	en-US	-	narrow	M	T	W	T	F	S	S
+weekdays	en-US	-	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdaysFormat	en-US	-	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdays	en-US	-	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+weekdaysFormat	en-US	-	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+months	en-US	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	en-US	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+months	en-US	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	en-US	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	en-US	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	en-US	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	en-US	arab	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+monthsFormat	en-US	arab	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+months	en-US	arab	long	January	February	March	April	May	June	July	August	September	October	November	December
+monthsFormat	en-US	arab	long	January	February	March	April	May	June	July	August	September	October	November	December
+weekdays	en-US	arab	narrow	M	T	W	T	F	S	S
+weekdaysFormat	en-US	arab	narrow	M	T	W	T	F	S	S
+weekdays	en-US	arab	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdaysFormat	en-US	arab	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdays	en-US	arab	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+weekdaysFormat	en-US	arab	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+months	en-US	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	en-US	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+months	en-US	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	en-US	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	en-US	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	en-US	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	en-US	hanidec	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+monthsFormat	en-US	hanidec	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sep	Oct	Nov	Dec
+months	en-US	hanidec	long	January	February	March	April	May	June	July	August	September	October	November	December
+monthsFormat	en-US	hanidec	long	January	February	March	April	May	June	July	August	September	October	November	December
+weekdays	en-US	hanidec	narrow	M	T	W	T	F	S	S
+weekdaysFormat	en-US	hanidec	narrow	M	T	W	T	F	S	S
+weekdays	en-US	hanidec	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdaysFormat	en-US	hanidec	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdays	en-US	hanidec	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+weekdaysFormat	en-US	hanidec	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+eras	en-US	-	narrow	B	A
+eras	en-US	-	short	BC	AD
+eras	en-US	-	long	Before Christ	Anno Domini
+meridiems	en-US	-	-	AM	PM
+startOfWeek	en-US	-	-	7
+minimumDays	en-US	-	-	1
+weekend	en-US	-	-	6	7
+months	en-GB	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	en-GB	-	numeric	01	02	03	04	05	06	07	08	09	10	11	12
+months	en-GB	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	en-GB	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	en-GB	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	en-GB	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	en-GB	-	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+monthsFormat	en-GB	-	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+months	en-GB	-	long	January	February	March	April	May	June	July	August	September	October	November	December
+monthsFormat	en-GB	-	long	January	February	March	April	May	June	July	August	September	October	November	December
+weekdays	en-GB	-	narrow	M	T	W	T	F	S	S
+weekdaysFormat	en-GB	-	narrow	M	T	W	T	F	S	S
+weekdays	en-GB	-	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdaysFormat	en-GB	-	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdays	en-GB	-	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+weekdaysFormat	en-GB	-	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+months	en-GB	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	en-GB	arab	numeric	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	en-GB	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	en-GB	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	en-GB	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	en-GB	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	en-GB	arab	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+monthsFormat	en-GB	arab	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+months	en-GB	arab	long	January	February	March	April	May	June	July	August	September	October	November	December
+monthsFormat	en-GB	arab	long	January	February	March	April	May	June	July	August	September	October	November	December
+weekdays	en-GB	arab	narrow	M	T	W	T	F	S	S
+weekdaysFormat	en-GB	arab	narrow	M	T	W	T	F	S	S
+weekdays	en-GB	arab	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdaysFormat	en-GB	arab	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdays	en-GB	arab	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+weekdaysFormat	en-GB	arab	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+months	en-GB	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	en-GB	hanidec	numeric	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	en-GB	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	en-GB	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	en-GB	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	en-GB	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	en-GB	hanidec	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+monthsFormat	en-GB	hanidec	short	Jan	Feb	Mar	Apr	May	Jun	Jul	Aug	Sept	Oct	Nov	Dec
+months	en-GB	hanidec	long	January	February	March	April	May	June	July	August	September	October	November	December
+monthsFormat	en-GB	hanidec	long	January	February	March	April	May	June	July	August	September	October	November	December
+weekdays	en-GB	hanidec	narrow	M	T	W	T	F	S	S
+weekdaysFormat	en-GB	hanidec	narrow	M	T	W	T	F	S	S
+weekdays	en-GB	hanidec	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdaysFormat	en-GB	hanidec	short	Mon	Tue	Wed	Thu	Fri	Sat	Sun
+weekdays	en-GB	hanidec	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+weekdaysFormat	en-GB	hanidec	long	Monday	Tuesday	Wednesday	Thursday	Friday	Saturday	Sunday
+eras	en-GB	-	narrow	B	A
+eras	en-GB	-	short	BC	AD
+eras	en-GB	-	long	Before Christ	Anno Domini
+meridiems	en-GB	-	-	am	pm
+startOfWeek	en-GB	-	-	1
+minimumDays	en-GB	-	-	4
+weekend	en-GB	-	-	6	7
+months	de	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	de	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+months	de	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	de	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	de	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	de	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	de	-	short	Jan	Feb	Mär	Apr	Mai	Jun	Jul	Aug	Sep	Okt	Nov	Dez
+monthsFormat	de	-	short	Jan.	Feb.	März	Apr.	Mai	Juni	Juli	Aug.	Sept.	Okt.	Nov.	Dez.
+months	de	-	long	Januar	Februar	März	April	Mai	Juni	Juli	August	September	Oktober	November	Dezember
+monthsFormat	de	-	long	Januar	Februar	März	April	Mai	Juni	Juli	August	September	Oktober	November	Dezember
+weekdays	de	-	narrow	M	D	M	D	F	S	S
+weekdaysFormat	de	-	narrow	M	D	M	D	F	S	S
+weekdays	de	-	short	Mo	Di	Mi	Do	Fr	Sa	So
+weekdaysFormat	de	-	short	Mo.	Di.	Mi.	Do.	Fr.	Sa.	So.
+weekdays	de	-	long	Montag	Dienstag	Mittwoch	Donnerstag	Freitag	Samstag	Sonntag
+weekdaysFormat	de	-	long	Montag	Dienstag	Mittwoch	Donnerstag	Freitag	Samstag	Sonntag
+months	de	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	de	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+months	de	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	de	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	de	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	de	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	de	arab	short	Jan	Feb	Mär	Apr	Mai	Jun	Jul	Aug	Sep	Okt	Nov	Dez
+monthsFormat	de	arab	short	Jan.	Feb.	März	Apr.	Mai	Juni	Juli	Aug.	Sept.	Okt.	Nov.	Dez.
+months	de	arab	long	Januar	Februar	März	April	Mai	Juni	Juli	August	September	Oktober	November	Dezember
+monthsFormat	de	arab	long	Januar	Februar	März	April	Mai	Juni	Juli	August	September	Oktober	November	Dezember
+weekdays	de	arab	narrow	M	D	M	D	F	S	S
+weekdaysFormat	de	arab	narrow	M	D	M	D	F	S	S
+weekdays	de	arab	short	Mo	Di	Mi	Do	Fr	Sa	So
+weekdaysFormat	de	arab	short	Mo.	Di.	Mi.	Do.	Fr.	Sa.	So.
+weekdays	de	arab	long	Montag	Dienstag	Mittwoch	Donnerstag	Freitag	Samstag	Sonntag
+weekdaysFormat	de	arab	long	Montag	Dienstag	Mittwoch	Donnerstag	Freitag	Samstag	Sonntag
+months	de	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	de	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+months	de	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	de	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	de	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	de	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	de	hanidec	short	Jan	Feb	Mär	Apr	Mai	Jun	Jul	Aug	Sep	Okt	Nov	Dez
+monthsFormat	de	hanidec	short	Jan.	Feb.	März	Apr.	Mai	Juni	Juli	Aug.	Sept.	Okt.	Nov.	Dez.
+months	de	hanidec	long	Januar	Februar	März	April	Mai	Juni	Juli	August	September	Oktober	November	Dezember
+monthsFormat	de	hanidec	long	Januar	Februar	März	April	Mai	Juni	Juli	August	September	Oktober	November	Dezember
+weekdays	de	hanidec	narrow	M	D	M	D	F	S	S
+weekdaysFormat	de	hanidec	narrow	M	D	M	D	F	S	S
+weekdays	de	hanidec	short	Mo	Di	Mi	Do	Fr	Sa	So
+weekdaysFormat	de	hanidec	short	Mo.	Di.	Mi.	Do.	Fr.	Sa.	So.
+weekdays	de	hanidec	long	Montag	Dienstag	Mittwoch	Donnerstag	Freitag	Samstag	Sonntag
+weekdaysFormat	de	hanidec	long	Montag	Dienstag	Mittwoch	Donnerstag	Freitag	Samstag	Sonntag
+eras	de	-	narrow	v. Chr.	n. Chr.
+eras	de	-	short	v. Chr.	n. Chr.
+eras	de	-	long	v. Chr.	n. Chr.
+meridiems	de	-	-	AM	PM
+startOfWeek	de	-	-	1
+minimumDays	de	-	-	4
+weekend	de	-	-	6	7
+months	fr	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	fr	-	numeric	01	02	03	04	05	06	07	08	09	10	11	12
+months	fr	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	fr	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	fr	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	fr	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	fr	-	short	janv.	févr.	mars	avr.	mai	juin	juil.	août	sept.	oct.	nov.	déc.
+monthsFormat	fr	-	short	janv.	févr.	mars	avr.	mai	juin	juil.	août	sept.	oct.	nov.	déc.
+months	fr	-	long	janvier	février	mars	avril	mai	juin	juillet	août	septembre	octobre	novembre	décembre
+monthsFormat	fr	-	long	janvier	février	mars	avril	mai	juin	juillet	août	septembre	octobre	novembre	décembre
+weekdays	fr	-	narrow	L	M	M	J	V	S	D
+weekdaysFormat	fr	-	narrow	L	M	M	J	V	S	D
+weekdays	fr	-	short	lun.	mar.	mer.	jeu.	ven.	sam.	dim.
+weekdaysFormat	fr	-	short	lun.	mar.	mer.	jeu.	ven.	sam.	dim.
+weekdays	fr	-	long	lundi	mardi	mercredi	jeudi	vendredi	samedi	dimanche
+weekdaysFormat	fr	-	long	lundi	mardi	mercredi	jeudi	vendredi	samedi	dimanche
+months	fr	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	fr	arab	numeric	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	fr	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	fr	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	fr	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	fr	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	fr	arab	short	janv.	févr.	mars	avr.	mai	juin	juil.	août	sept.	oct.	nov.	déc.
+monthsFormat	fr	arab	short	janv.	févr.	mars	avr.	mai	juin	juil.	août	sept.	oct.	nov.	déc.
+months	fr	arab	long	janvier	février	mars	avril	mai	juin	juillet	août	septembre	octobre	novembre	décembre
+monthsFormat	fr	arab	long	janvier	février	mars	avril	mai	juin	juillet	août	septembre	octobre	novembre	décembre
+weekdays	fr	arab	narrow	L	M	M	J	V	S	D
+weekdaysFormat	fr	arab	narrow	L	M	M	J	V	S	D
+weekdays	fr	arab	short	lun.	mar.	mer.	jeu.	ven.	sam.	dim.
+weekdaysFormat	fr	arab	short	lun.	mar.	mer.	jeu.	ven.	sam.	dim.
+weekdays	fr	arab	long	lundi	mardi	mercredi	jeudi	vendredi	samedi	dimanche
+weekdaysFormat	fr	arab	long	lundi	mardi	mercredi	jeudi	vendredi	samedi	dimanche
+months	fr	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	fr	hanidec	numeric	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	fr	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	fr	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	fr	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	fr	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	fr	hanidec	short	janv.	févr.	mars	avr.	mai	juin	juil.	août	sept.	oct.	nov.	déc.
+monthsFormat	fr	hanidec	short	janv.	févr.	mars	avr.	mai	juin	juil.	août	sept.	oct.	nov.	déc.
+months	fr	hanidec	long	janvier	février	mars	avril	mai	juin	juillet	août	septembre	octobre	novembre	décembre
+monthsFormat	fr	hanidec	long	janvier	février	mars	avril	mai	juin	juillet	août	septembre	octobre	novembre	décembre
+weekdays	fr	hanidec	narrow	L	M	M	J	V	S	D
+weekdaysFormat	fr	hanidec	narrow	L	M	M	J	V	S	D
+weekdays	fr	hanidec	short	lun.	mar.	mer.	jeu.	ven.	sam.	dim.
+weekdaysFormat	fr	hanidec	short	lun.	mar.	mer.	jeu.	ven.	sam.	dim.
+weekdays	fr	hanidec	long	lundi	mardi	mercredi	jeudi	vendredi	samedi	dimanche
+weekdaysFormat	fr	hanidec	long	lundi	mardi	mercredi	jeudi	vendredi	samedi	dimanche
+eras	fr	-	narrow	av. J.-C.	ap. J.-C.
+eras	fr	-	short	av. J.-C.	ap. J.-C.
+eras	fr	-	long	avant Jésus-Christ	après Jésus-Christ
+meridiems	fr	-	-	AM	PM
+startOfWeek	fr	-	-	1
+minimumDays	fr	-	-	4
+weekend	fr	-	-	6	7
+months	es	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	es	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+months	es	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	es	-	2-digit	1	2	3	4	5	6	7	8	9	10	11	12
+months	es	-	narrow	E	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	es	-	narrow	E	F	M	A	M	J	J	A	S	O	N	D
+months	es	-	short	ene	feb	mar	abr	may	jun	jul	ago	sept	oct	nov	dic
+monthsFormat	es	-	short	ene	feb	mar	abr	may	jun	jul	ago	sept	oct	nov	dic
+months	es	-	long	enero	febrero	marzo	abril	mayo	junio	julio	agosto	septiembre	octubre	noviembre	diciembre
+monthsFormat	es	-	long	enero	febrero	marzo	abril	mayo	junio	julio	agosto	septiembre	octubre	noviembre	diciembre
+weekdays	es	-	narrow	L	M	X	J	V	S	D
+weekdaysFormat	es	-	narrow	L	M	X	J	V	S	D
+weekdays	es	-	short	lun	mar	mié	jue	vie	sáb	dom
+weekdaysFormat	es	-	short	lun	mar	mié	jue	vie	sáb	dom
+weekdays	es	-	long	lunes	martes	miércoles	jueves	viernes	sábado	domingo
+weekdaysFormat	es	-	long	lunes	martes	miércoles	jueves	viernes	sábado	domingo
+months	es	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	es	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+months	es	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	es	arab	2-digit	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+months	es	arab	narrow	E	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	es	arab	narrow	E	F	M	A	M	J	J	A	S	O	N	D
+months	es	arab	short	ene	feb	mar	abr	may	jun	jul	ago	sept	oct	nov	dic
+monthsFormat	es	arab	short	ene	feb	mar	abr	may	jun	jul	ago	sept	oct	nov	dic
+months	es	arab	long	enero	febrero	marzo	abril	mayo	junio	julio	agosto	septiembre	octubre	noviembre	diciembre
+monthsFormat	es	arab	long	enero	febrero	marzo	abril	mayo	junio	julio	agosto	septiembre	octubre	noviembre	diciembre
+weekdays	es	arab	narrow	L	M	X	J	V	S	D
+weekdaysFormat	es	arab	narrow	L	M	X	J	V	S	D
+weekdays	es	arab	short	lun	mar	mié	jue	vie	sáb	dom
+weekdaysFormat	es	arab	short	lun	mar	mié	jue	vie	sáb	dom
+weekdays	es	arab	long	lunes	martes	miércoles	jueves	viernes	sábado	domingo
+weekdaysFormat	es	arab	long	lunes	martes	miércoles	jueves	viernes	sábado	domingo
+months	es	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	es	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+months	es	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	es	hanidec	2-digit	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+months	es	hanidec	narrow	E	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	es	hanidec	narrow	E	F	M	A	M	J	J	A	S	O	N	D
+months	es	hanidec	short	ene	feb	mar	abr	may	jun	jul	ago	sept	oct	nov	dic
+monthsFormat	es	hanidec	short	ene	feb	mar	abr	may	jun	jul	ago	sept	oct	nov	dic
+months	es	hanidec	long	enero	febrero	marzo	abril	mayo	junio	julio	agosto	septiembre	octubre	noviembre	diciembre
+monthsFormat	es	hanidec	long	enero	febrero	marzo	abril	mayo	junio	julio	agosto	septiembre	octubre	noviembre	diciembre
+weekdays	es	hanidec	narrow	L	M	X	J	V	S	D
+weekdaysFormat	es	hanidec	narrow	L	M	X	J	V	S	D
+weekdays	es	hanidec	short	lun	mar	mié	jue	vie	sáb	dom
+weekdaysFormat	es	hanidec	short	lun	mar	mié	jue	vie	sáb	dom
+weekdays	es	hanidec	long	lunes	martes	miércoles	jueves	viernes	sábado	domingo
+weekdaysFormat	es	hanidec	long	lunes	martes	miércoles	jueves	viernes	sábado	domingo
+eras	es	-	narrow	a. C.	d. C.
+eras	es	-	short	a. C.	d. C.
+eras	es	-	long	antes de Cristo	después de Cristo
+meridiems	es	-	-	a. m.	p. m.
+startOfWeek	es	-	-	1
+minimumDays	es	-	-	4
+weekend	es	-	-	6	7
+months	it	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	it	-	numeric	01	02	03	04	05	06	07	08	09	10	11	12
+months	it	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	it	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	it	-	narrow	G	F	M	A	M	G	L	A	S	O	N	D
+monthsFormat	it	-	narrow	G	F	M	A	M	G	L	A	S	O	N	D
+months	it	-	short	gen	feb	mar	apr	mag	giu	lug	ago	set	ott	nov	dic
+monthsFormat	it	-	short	gen	feb	mar	apr	mag	giu	lug	ago	set	ott	nov	dic
+months	it	-	long	gennaio	febbraio	marzo	aprile	maggio	giugno	luglio	agosto	settembre	ottobre	novembre	dicembre
+monthsFormat	it	-	long	gennaio	febbraio	marzo	aprile	maggio	giugno	luglio	agosto	settembre	ottobre	novembre	dicembre
+weekdays	it	-	narrow	L	M	M	G	V	S	D
+weekdaysFormat	it	-	narrow	L	M	M	G	V	S	D
+weekdays	it	-	short	lun	mar	mer	gio	ven	sab	dom
+weekdaysFormat	it	-	short	lun	mar	mer	gio	ven	sab	dom
+weekdays	it	-	long	lunedì	martedì	mercoledì	giovedì	venerdì	sabato	domenica
+weekdaysFormat	it	-	long	lunedì	martedì	mercoledì	giovedì	venerdì	sabato	domenica
+months	it	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	it	arab	numeric	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	it	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	it	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	it	arab	narrow	G	F	M	A	M	G	L	A	S	O	N	D
+monthsFormat	it	arab	narrow	G	F	M	A	M	G	L	A	S	O	N	D
+months	it	arab	short	gen	feb	mar	apr	mag	giu	lug	ago	set	ott	nov	dic
+monthsFormat	it	arab	short	gen	feb	mar	apr	mag	giu	lug	ago	set	ott	nov	dic
+months	it	arab	long	gennaio	febbraio	marzo	aprile	maggio	giugno	luglio	agosto	settembre	ottobre	novembre	dicembre
+monthsFormat	it	arab	long	gennaio	febbraio	marzo	aprile	maggio	giugno	luglio	agosto	settembre	ottobre	novembre	dicembre
+weekdays	it	arab	narrow	L	M	M	G	V	S	D
+weekdaysFormat	it	arab	narrow	L	M	M	G	V	S	D
+weekdays	it	arab	short	lun	mar	mer	gio	ven	sab	dom
+weekdaysFormat	it	arab	short	lun	mar	mer	gio	ven	sab	dom
+weekdays	it	arab	long	lunedì	martedì	mercoledì	giovedì	venerdì	sabato	domenica
+weekdaysFormat	it	arab	long	lunedì	martedì	mercoledì	giovedì	venerdì	sabato	domenica
+months	it	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	it	hanidec	numeric	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	it	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	it	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	it	hanidec	narrow	G	F	M	A	M	G	L	A	S	O	N	D
+monthsFormat	it	hanidec	narrow	G	F	M	A	M	G	L	A	S	O	N	D
+months	it	hanidec	short	gen	feb	mar	apr	mag	giu	lug	ago	set	ott	nov	dic
+monthsFormat	it	hanidec	short	gen	feb	mar	apr	mag	giu	lug	ago	set	ott	nov	dic
+months	it	hanidec	long	gennaio	febbraio	marzo	aprile	maggio	giugno	luglio	agosto	settembre	ottobre	novembre	dicembre
+monthsFormat	it	hanidec	long	gennaio	febbraio	marzo	aprile	maggio	giugno	luglio	agosto	settembre	ottobre	novembre	dicembre
+weekdays	it	hanidec	narrow	L	M	M	G	V	S	D
+weekdaysFormat	it	hanidec	narrow	L	M	M	G	V	S	D
+weekdays	it	hanidec	short	lun	mar	mer	gio	ven	sab	dom
+weekdaysFormat	it	hanidec	short	lun	mar	mer	gio	ven	sab	dom
+weekdays	it	hanidec	long	lunedì	martedì	mercoledì	giovedì	venerdì	sabato	domenica
+weekdaysFormat	it	hanidec	long	lunedì	martedì	mercoledì	giovedì	venerdì	sabato	domenica
+eras	it	-	narrow	aC	dC
+eras	it	-	short	a.C.	d.C.
+eras	it	-	long	avanti Cristo	dopo Cristo
+meridiems	it	-	-	AM	PM
+startOfWeek	it	-	-	1
+minimumDays	it	-	-	4
+weekend	it	-	-	6	7
+months	pt-BR	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	pt-BR	-	numeric	01	02	03	04	05	06	07	08	09	10	11	12
+months	pt-BR	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	pt-BR	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	pt-BR	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	pt-BR	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	pt-BR	-	short	jan.	fev.	mar.	abr.	mai.	jun.	jul.	ago.	set.	out.	nov.	dez.
+monthsFormat	pt-BR	-	short	jan.	fev.	mar.	abr.	mai.	jun.	jul.	ago.	set.	out.	nov.	dez.
+months	pt-BR	-	long	janeiro	fevereiro	março	abril	maio	junho	julho	agosto	setembro	outubro	novembro	dezembro
+monthsFormat	pt-BR	-	long	janeiro	fevereiro	março	abril	maio	junho	julho	agosto	setembro	outubro	novembro	dezembro
+weekdays	pt-BR	-	narrow	S	T	Q	Q	S	S	D
+weekdaysFormat	pt-BR	-	narrow	S	T	Q	Q	S	S	D
+weekdays	pt-BR	-	short	seg.	ter.	qua.	qui.	sex.	sáb.	dom.
+weekdaysFormat	pt-BR	-	short	seg.	ter.	qua.	qui.	sex.	sáb.	dom.
+weekdays	pt-BR	-	long	segunda-feira	terça-feira	quarta-feira	quinta-feira	sexta-feira	sábado	domingo
+weekdaysFormat	pt-BR	-	long	segunda-feira	terça-feira	quarta-feira	quinta-feira	sexta-feira	sábado	domingo
+months	pt-BR	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	pt-BR	arab	numeric	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	pt-BR	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	pt-BR	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	pt-BR	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	pt-BR	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	pt-BR	arab	short	jan.	fev.	mar.	abr.	mai.	jun.	jul.	ago.	set.	out.	nov.	dez.
+monthsFormat	pt-BR	arab	short	jan.	fev.	mar.	abr.	mai.	jun.	jul.	ago.	set.	out.	nov.	dez.
+months	pt-BR	arab	long	janeiro	fevereiro	março	abril	maio	junho	julho	agosto	setembro	outubro	novembro	dezembro
+monthsFormat	pt-BR	arab	long	janeiro	fevereiro	março	abril	maio	junho	julho	agosto	setembro	outubro	novembro	dezembro
+weekdays	pt-BR	arab	narrow	S	T	Q	Q	S	S	D
+weekdaysFormat	pt-BR	arab	narrow	S	T	Q	Q	S	S	D
+weekdays	pt-BR	arab	short	seg.	ter.	qua.	qui.	sex.	sáb.	dom.
+weekdaysFormat	pt-BR	arab	short	seg.	ter.	qua.	qui.	sex.	sáb.	dom.
+weekdays	pt-BR	arab	long	segunda-feira	terça-feira	quarta-feira	quinta-feira	sexta-feira	sábado	domingo
+weekdaysFormat	pt-BR	arab	long	segunda-feira	terça-feira	quarta-feira	quinta-feira	sexta-feira	sábado	domingo
+months	pt-BR	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	pt-BR	hanidec	numeric	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	pt-BR	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	pt-BR	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	pt-BR	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	pt-BR	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	pt-BR	hanidec	short	jan.	fev.	mar.	abr.	mai.	jun.	jul.	ago.	set.	out.	nov.	dez.
+monthsFormat	pt-BR	hanidec	short	jan.	fev.	mar.	abr.	mai.	jun.	jul.	ago.	set.	out.	nov.	dez.
+months	pt-BR	hanidec	long	janeiro	fevereiro	março	abril	maio	junho	julho	agosto	setembro	outubro	novembro	dezembro
+monthsFormat	pt-BR	hanidec	long	janeiro	fevereiro	março	abril	maio	junho	julho	agosto	setembro	outubro	novembro	dezembro
+weekdays	pt-BR	hanidec	narrow	S	T	Q	Q	S	S	D
+weekdaysFormat	pt-BR	hanidec	narrow	S	T	Q	Q	S	S	D
+weekdays	pt-BR	hanidec	short	seg.	ter.	qua.	qui.	sex.	sáb.	dom.
+weekdaysFormat	pt-BR	hanidec	short	seg.	ter.	qua.	qui.	sex.	sáb.	dom.
+weekdays	pt-BR	hanidec	long	segunda-feira	terça-feira	quarta-feira	quinta-feira	sexta-feira	sábado	domingo
+weekdaysFormat	pt-BR	hanidec	long	segunda-feira	terça-feira	quarta-feira	quinta-feira	sexta-feira	sábado	domingo
+eras	pt-BR	-	narrow	a.C.	d.C.
+eras	pt-BR	-	short	a.C.	d.C.
+eras	pt-BR	-	long	antes de Cristo	depois de Cristo
+meridiems	pt-BR	-	-	AM	PM
+startOfWeek	pt-BR	-	-	7
+minimumDays	pt-BR	-	-	1
+weekend	pt-BR	-	-	6	7
+months	nl	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	nl	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+months	nl	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	nl	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	nl	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	nl	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	nl	-	short	jan	feb	mrt	apr	mei	jun	jul	aug	sep	okt	nov	dec
+monthsFormat	nl	-	short	jan	feb	mrt	apr	mei	jun	jul	aug	sep	okt	nov	dec
+months	nl	-	long	januari	februari	maart	april	mei	juni	juli	augustus	september	oktober	november	december
+monthsFormat	nl	-	long	januari	februari	maart	april	mei	juni	juli	augustus	september	oktober	november	december
+weekdays	nl	-	narrow	M	D	W	D	V	Z	Z
+weekdaysFormat	nl	-	narrow	M	D	W	D	V	Z	Z
+weekdays	nl	-	short	ma	di	wo	do	vr	za	zo
+weekdaysFormat	nl	-	short	ma	di	wo	do	vr	za	zo
+weekdays	nl	-	long	maandag	dinsdag	woensdag	donderdag	vrijdag	zaterdag	zondag
+weekdaysFormat	nl	-	long	maandag	dinsdag	woensdag	donderdag	vrijdag	zaterdag	zondag
+months	nl	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	nl	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+months	nl	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	nl	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	nl	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	nl	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	nl	arab	short	jan	feb	mrt	apr	mei	jun	jul	aug	sep	okt	nov	dec
+monthsFormat	nl	arab	short	jan	feb	mrt	apr	mei	jun	jul	aug	sep	okt	nov	dec
+months	nl	arab	long	januari	februari	maart	april	mei	juni	juli	augustus	september	oktober	november	december
+monthsFormat	nl	arab	long	januari	februari	maart	april	mei	juni	juli	augustus	september	oktober	november	december
+weekdays	nl	arab	narrow	M	D	W	D	V	Z	Z
+weekdaysFormat	nl	arab	narrow	M	D	W	D	V	Z	Z
+weekdays	nl	arab	short	ma	di	wo	do	vr	za	zo
+weekdaysFormat	nl	arab	short	ma	di	wo	do	vr	za	zo
+weekdays	nl	arab	long	maandag	dinsdag	woensdag	donderdag	vrijdag	zaterdag	zondag
+weekdaysFormat	nl	arab	long	maandag	dinsdag	woensdag	donderdag	vrijdag	zaterdag	zondag
+months	nl	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	nl	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+months	nl	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	nl	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	nl	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	nl	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	nl	hanidec	short	jan	feb	mrt	apr	mei	jun	jul	aug	sep	okt	nov	dec
+monthsFormat	nl	hanidec	short	jan	feb	mrt	apr	mei	jun	jul	aug	sep	okt	nov	dec
+months	nl	hanidec	long	januari	februari	maart	april	mei	juni	juli	augustus	september	oktober	november	december
+monthsFormat	nl	hanidec	long	januari	februari	maart	april	mei	juni	juli	augustus	september	oktober	november	december
+weekdays	nl	hanidec	narrow	M	D	W	D	V	Z	Z
+weekdaysFormat	nl	hanidec	narrow	M	D	W	D	V	Z	Z
+weekdays	nl	hanidec	short	ma	di	wo	do	vr	za	zo
+weekdaysFormat	nl	hanidec	short	ma	di	wo	do	vr	za	zo
+weekdays	nl	hanidec	long	maandag	dinsdag	woensdag	donderdag	vrijdag	zaterdag	zondag
+weekdaysFormat	nl	hanidec	long	maandag	dinsdag	woensdag	donderdag	vrijdag	zaterdag	zondag
+eras	nl	-	narrow	v.C.	n.C.
+eras	nl	-	short	v.Chr.	n.Chr.
+eras	nl	-	long	voor Christus	na Christus
+meridiems	nl	-	-	a.m.	p.m.
+startOfWeek	nl	-	-	1
+minimumDays	nl	-	-	4
+weekend	nl	-	-	6	7
+months	ru	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	ru	-	numeric	01	02	03	04	05	06	07	08	09	10	11	12
+months	ru	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	ru	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	ru	-	narrow	Я	Ф	М	А	М	И	И	А	С	О	Н	Д
+monthsFormat	ru	-	narrow	Я	Ф	М	А	М	И	И	А	С	О	Н	Д
+months	ru	-	short	янв.	февр.	март	апр.	май	июнь	июль	авг.	сент.	окт.	нояб.	дек.
+monthsFormat	ru	-	short	янв.	февр.	мар.	апр.	мая	июн.	июл.	авг.	сент.	окт.	нояб.	дек.
+months	ru	-	long	январь	февраль	март	апрель	май	июнь	июль	август	сентябрь	октябрь	ноябрь	декабрь
+monthsFormat	ru	-	long	января	февраля	марта	апреля	мая	июня	июля	августа	сентября	октября	ноября	декабря
+weekdays	ru	-	narrow	П	В	С	Ч	П	С	В
+weekdaysFormat	ru	-	narrow	П	В	С	Ч	П	С	В
+weekdays	ru	-	short	пн	вт	ср	чт	пт	сб	вс
+weekdaysFormat	ru	-	short	пн	вт	ср	чт	пт	сб	вс
+weekdays	ru	-	long	понедельник	вторник	среда	четверг	пятница	суббота	воскресенье
+weekdaysFormat	ru	-	long	понедельник	вторник	среда	четверг	пятница	суббота	воскресенье
+months	ru	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	ru	arab	numeric	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	ru	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	ru	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	ru	arab	narrow	Я	Ф	М	А	М	И	И	А	С	О	Н	Д
+monthsFormat	ru	arab	narrow	Я	Ф	М	А	М	И	И	А	С	О	Н	Д
+months	ru	arab	short	янв.	февр.	март	апр.	май	июнь	июль	авг.	сент.	окт.	нояб.	дек.
+monthsFormat	ru	arab	short	янв.	февр.	мар.	апр.	мая	июн.	июл.	авг.	сент.	окт.	нояб.	дек.
+months	ru	arab	long	январь	февраль	март	апрель	май	июнь	июль	август	сентябрь	октябрь	ноябрь	декабрь
+monthsFormat	ru	arab	long	января	февраля	марта	апреля	мая	июня	июля	августа	сентября	октября	ноября	декабря
+weekdays	ru	arab	narrow	П	В	С	Ч	П	С	В
+weekdaysFormat	ru	arab	narrow	П	В	С	Ч	П	С	В
+weekdays	ru	arab	short	пн	вт	ср	чт	пт	сб	вс
+weekdaysFormat	ru	arab	short	пн	вт	ср	чт	пт	сб	вс
+weekdays	ru	arab	long	понедельник	вторник	среда	четверг	пятница	суббота	воскресенье
+weekdaysFormat	ru	arab	long	понедельник	вторник	среда	четверг	пятница	суббота	воскресенье
+months	ru	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	ru	hanidec	numeric	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	ru	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	ru	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	ru	hanidec	narrow	Я	Ф	М	А	М	И	И	А	С	О	Н	Д
+monthsFormat	ru	hanidec	narrow	Я	Ф	М	А	М	И	И	А	С	О	Н	Д
+months	ru	hanidec	short	янв.	февр.	март	апр.	май	июнь	июль	авг.	сент.	окт.	нояб.	дек.
+monthsFormat	ru	hanidec	short	янв.	февр.	мар.	апр.	мая	июн.	июл.	авг.	сент.	окт.	нояб.	дек.
+months	ru	hanidec	long	январь	февраль	март	апрель	май	июнь	июль	август	сентябрь	октябрь	ноябрь	декабрь
+monthsFormat	ru	hanidec	long	января	февраля	марта	апреля	мая	июня	июля	августа	сентября	октября	ноября	декабря
+weekdays	ru	hanidec	narrow	П	В	С	Ч	П	С	В
+weekdaysFormat	ru	hanidec	narrow	П	В	С	Ч	П	С	В
+weekdays	ru	hanidec	short	пн	вт	ср	чт	пт	сб	вс
+weekdaysFormat	ru	hanidec	short	пн	вт	ср	чт	пт	сб	вс
+weekdays	ru	hanidec	long	понедельник	вторник	среда	четверг	пятница	суббота	воскресенье
+weekdaysFormat	ru	hanidec	long	понедельник	вторник	среда	четверг	пятница	суббота	воскресенье
+eras	ru	-	narrow	до н.э.	н.э.
+eras	ru	-	short	до н. э.	н. э.
+eras	ru	-	long	до Рождества Христова	от Рождества Христова
+meridiems	ru	-	-	AM	PM
+startOfWeek	ru	-	-	1
+minimumDays	ru	-	-	4
+weekend	ru	-	-	6	7
+months	ja	-	numeric	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+monthsFormat	ja	-	numeric	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+months	ja	-	2-digit	01月	02月	03月	04月	05月	06月	07月	08月	09月	10月	11月	12月
+monthsFormat	ja	-	2-digit	01月	02月	03月	04月	05月	06月	07月	08月	09月	10月	11月	12月
+months	ja	-	narrow	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+monthsFormat	ja	-	narrow	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+months	ja	-	short	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+monthsFormat	ja	-	short	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+months	ja	-	long	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+monthsFormat	ja	-	long	1月	2月	3月	4月	5月	6月	7月	8月	9月	10月	11月	12月
+weekdays	ja	-	narrow	月	火	水	木	金	土	日
+weekdaysFormat	ja	-	narrow	月	火	水	木	金	土	日
+weekdays	ja	-	short	月	火	水	木	金	土	日
+weekdaysFormat	ja	-	short	月	火	水	木	金	土	日
+weekdays	ja	-	long	月曜日	火曜日	水曜日	木曜日	金曜日	土曜日	日曜日
+weekdaysFormat	ja	-	long	月曜日	火曜日	水曜日	木曜日	金曜日	土曜日	日曜日
+months	ja	arab	numeric	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+monthsFormat	ja	arab	numeric	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+months	ja	arab	2-digit	٠١月	٠٢月	٠٣月	٠٤月	٠٥月	٠٦月	٠٧月	٠٨月	٠٩月	١٠月	١١月	١٢月
+monthsFormat	ja	arab	2-digit	٠١月	٠٢月	٠٣月	٠٤月	٠٥月	٠٦月	٠٧月	٠٨月	٠٩月	١٠月	١١月	١٢月
+months	ja	arab	narrow	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+monthsFormat	ja	arab	narrow	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+months	ja	arab	short	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+monthsFormat	ja	arab	short	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+months	ja	arab	long	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+monthsFormat	ja	arab	long	١月	٢月	٣月	٤月	٥月	٦月	٧月	٨月	٩月	١٠月	١١月	١٢月
+weekdays	ja	arab	narrow	月	火	水	木	金	土	日
+weekdaysFormat	ja	arab	narrow	月	火	水	木	金	土	日
+weekdays	ja	arab	short	月	火	水	木	金	土	日
+weekdaysFormat	ja	arab	short	月	火	水	木	金	土	日
+weekdays	ja	arab	long	月曜日	火曜日	水曜日	木曜日	金曜日	土曜日	日曜日
+weekdaysFormat	ja	arab	long	月曜日	火曜日	水曜日	木曜日	金曜日	土曜日	日曜日
+months	ja	hanidec	numeric	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+monthsFormat	ja	hanidec	numeric	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+months	ja	hanidec	2-digit	〇一月	〇二月	〇三月	〇四月	〇五月	〇六月	〇七月	〇八月	〇九月	一〇月	一一月	一二月
+monthsFormat	ja	hanidec	2-digit	〇一月	〇二月	〇三月	〇四月	〇五月	〇六月	〇七月	〇八月	〇九月	一〇月	一一月	一二月
+months	ja	hanidec	narrow	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+monthsFormat	ja	hanidec	narrow	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+months	ja	hanidec	short	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+monthsFormat	ja	hanidec	short	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+months	ja	hanidec	long	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+monthsFormat	ja	hanidec	long	一月	二月	三月	四月	五月	六月	七月	八月	九月	一〇月	一一月	一二月
+weekdays	ja	hanidec	narrow	月	火	水	木	金	土	日
+weekdaysFormat	ja	hanidec	narrow	月	火	水	木	金	土	日
+weekdays	ja	hanidec	short	月	火	水	木	金	土	日
+weekdaysFormat	ja	hanidec	short	月	火	水	木	金	土	日
+weekdays	ja	hanidec	long	月曜日	火曜日	水曜日	木曜日	金曜日	土曜日	日曜日
+weekdaysFormat	ja	hanidec	long	月曜日	火曜日	水曜日	木曜日	金曜日	土曜日	日曜日
+eras	ja	-	narrow	BC	AD
+eras	ja	-	short	紀元前	西暦
+eras	ja	-	long	紀元前	西暦
+meridiems	ja	-	-	午前	午後
+startOfWeek	ja	-	-	7
+minimumDays	ja	-	-	1
+weekend	ja	-	-	6	7

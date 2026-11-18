@@ -359,7 +359,6 @@ impl Error {
     }
 
     /// `UnsupportedZone` with the specifier truncated and escaped.
-    #[allow(dead_code)] // SKELETON: remove once used
     pub(crate) fn unsupported_zone(zone: &str, detail: Option<TzDataError>) -> Error {
         Error::UnsupportedZone {
             zone: echo(zone),

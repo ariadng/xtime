@@ -153,7 +153,6 @@ fn effective() -> SettingsData {
 }
 
 /// One consistent snapshot of the settings, taken once per public call.
-#[allow(dead_code)] // SKELETON: remove once every field is read
 #[derive(Clone, Debug)]
 pub(crate) struct Ctx {
     /// Source of "now".

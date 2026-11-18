@@ -478,13 +478,8 @@ fn until_builds_an_interval() {
     let _guard = common::fixed_ctx_utc();
     let a = utc(2017, 2, 13);
     let b = utc(2017, 3, 13);
-    match a.until(&b) {
-        Ok(interval) => {
-            assert_eq!(interval.start(), &a);
-            assert_eq!(interval.end(), &b);
-            assert_eq!(b.until(&a).unwrap_err().reason(), "end before start");
-        }
-        // Until the interval package lands its constructor is a stub.
-        Err(e) => assert_eq!(e.reason(), "not implemented"),
-    }
+    let interval = a.until(&b).unwrap();
+    assert_eq!(interval.start(), &a);
+    assert_eq!(interval.end(), &b);
+    assert_eq!(b.until(&a).unwrap_err().reason(), "end before start");
 }

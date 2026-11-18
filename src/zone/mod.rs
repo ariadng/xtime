@@ -337,7 +337,7 @@ impl TimeZone {
     }
 
     /// The variant inside.
-    #[allow(dead_code)] // SKELETON: remove once used
+    #[cfg_attr(not(test), allow(dead_code))] // exercised by the unit tests only
     pub(crate) fn repr(&self) -> &ZoneRepr {
         &self.0
     }
