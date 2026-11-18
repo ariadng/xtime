@@ -1,13 +1,13 @@
 // OWNER: WP3
 //! Conversion matrices between duration units (R§4.2).
 //!
-//! Phase 0 ships the casual and longterm tables and `ratio`, because the
-//! `Duration` shell needs the constants. WP3 owns the file, should verify
-//! the values against R§4.2, and implements `custom`.
-#![allow(dead_code, unused_variables)] // SKELETON: remove once implemented
+//! The casual and longterm tables are written with Luxon's operations in
+//! Luxon's order, so every entry is bit-identical to Luxon 3.7.2 (checked
+//! against the real library, including `months → weeks` =
+//! `4.3481250000000005` and `years → milliseconds` = `31556951999.999996`).
 
 use super::ConversionAccuracy;
-use crate::error::Result;
+use crate::error::{Error, Result};
 use crate::unit::Unit;
 
 /// How many of a smaller unit make one of a bigger unit.
@@ -171,13 +171,116 @@ impl ConversionMatrix {
     };
 
     /// A custom table: starts from a base table and overrides the given
-    /// `(bigger, smaller, ratio)` entries. Every ratio must be finite and
-    /// positive, and `bigger` must be the larger unit.
+    /// `(bigger, smaller, ratio)` entries (Luxon's `matrix` option).
+    ///
+    /// Every ratio must be finite and positive, and `bigger` must be the
+    /// larger unit; anything else is `InvalidArgument`. A later entry for
+    /// the same pair replaces an earlier one.
+    ///
+    /// Pairs that are not listed but span a changed pair are recomputed
+    /// through the intermediate unit, so a 10-hour day also gives 600-minute
+    /// days and 70-hour weeks. When several intermediate units qualify, the
+    /// smallest one is used (months to hours go through days, as in Luxon's
+    /// own tables). List a pair explicitly to pin it.
+    ///
+    /// ```
+    /// use xtime::{ConversionAccuracy, ConversionMatrix, Duration, DurationObject, DurationOptions, Unit};
+    /// let m = ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Day, Unit::Hour, 10.0)]).unwrap();
+    /// assert_eq!(m.ratio(Unit::Day, Unit::Minute), Some(600.0));
+    /// assert_eq!(m.ratio(Unit::Week, Unit::Hour), Some(70.0));
+    /// assert_eq!(m.ratio(Unit::Hour, Unit::Minute), Some(60.0));
+    /// let d = Duration::from_object_with(DurationObject::new().days(1), &DurationOptions::new().matrix(m)).unwrap();
+    /// assert_eq!(d.as_unit(Unit::Hour), 10.0);
+    /// assert!(ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Hour, Unit::Day, 24.0)]).is_err());
+    /// assert!(ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Day, Unit::Hour, 0.0)]).is_err());
+    /// ```
     pub fn custom(
         base: ConversionAccuracy,
         overrides: &[(Unit, Unit, f64)],
     ) -> Result<ConversionMatrix> {
-        crate::util::stub()
+        let mut matrix = match base {
+            ConversionAccuracy::Casual => ConversionMatrix::CASUAL,
+            ConversionAccuracy::Longterm => ConversionMatrix::LONGTERM,
+        };
+        let mut changed = [[false; 9]; 9];
+        for (bigger, smaller, ratio) in overrides {
+            if bigger.index() >= smaller.index() {
+                return Err(Error::InvalidArgument(format!(
+                    "Invalid conversion matrix: {bigger} is not a larger unit than {smaller}"
+                )));
+            }
+            if !ratio.is_finite() || *ratio <= 0.0 {
+                return Err(Error::InvalidArgument(format!(
+                    "Invalid conversion matrix: the ratio of {bigger} to {smaller} must be finite and positive"
+                )));
+            }
+            matrix.put(*bigger, *smaller, *ratio);
+            if let Some(flag) = changed
+                .get_mut(bigger.index())
+                .and_then(|row| row.get_mut(smaller.index()))
+            {
+                *flag = true;
+            }
+        }
+        let was_changed = |changed: &[[bool; 9]; 9], b: Unit, s: Unit| {
+            changed
+                .get(b.index())
+                .and_then(|row| row.get(s.index()))
+                .copied()
+                .unwrap_or(false)
+        };
+        // Shortest spans first, so that a derived pair is final before a
+        // wider pair is built on it. At most 9 * 9 * 9 steps.
+        for span in 2..Unit::ALL.len() {
+            for (bigger, smaller) in Unit::ALL.into_iter().zip(Unit::ALL.into_iter().skip(span)) {
+                if was_changed(&changed, bigger, smaller) {
+                    continue;
+                }
+                let between = Unit::ALL
+                    .into_iter()
+                    .rev()
+                    .filter(|m| m.index() > bigger.index() && m.index() < smaller.index());
+                for middle in between {
+                    if !was_changed(&changed, bigger, middle)
+                        && !was_changed(&changed, middle, smaller)
+                    {
+                        continue;
+                    }
+                    let product = matrix.conv(bigger, middle) * matrix.conv(middle, smaller);
+                    if !product.is_finite() || product <= 0.0 {
+                        return Err(Error::InvalidArgument(format!(
+                            "Invalid conversion matrix: the ratio of {bigger} to {smaller} is out of range"
+                        )));
+                    }
+                    matrix.put(bigger, smaller, product);
+                    if let Some(flag) = changed
+                        .get_mut(bigger.index())
+                        .and_then(|row| row.get_mut(smaller.index()))
+                    {
+                        *flag = true;
+                    }
+                    break;
+                }
+            }
+        }
+        Ok(matrix)
+    }
+
+    fn put(&mut self, bigger: Unit, smaller: Unit, ratio: f64) {
+        if let Some(slot) = self
+            .ratios
+            .get_mut(bigger.index())
+            .and_then(|row| row.get_mut(smaller.index()))
+        {
+            *slot = ratio;
+        }
+    }
+
+    /// [`ConversionMatrix::ratio`] for internal math: 1 for a pair that has
+    /// no ratio. Every table has the full upper triangle, so callers that
+    /// pass `bigger` above `smaller` always get the real ratio.
+    pub(crate) fn conv(&self, bigger: Unit, smaller: Unit) -> f64 {
+        self.ratio(bigger, smaller).unwrap_or(1.0)
     }
 
     /// How many `smaller` make one `bigger`; `None` when `bigger` is not the
@@ -264,6 +367,148 @@ mod tests {
         assert_eq!(m.ratio(Unit::Millisecond, Unit::Second), None);
         assert_eq!(m.ratio(Unit::Week, Unit::Month), None);
         assert_eq!(m.ratio(Unit::Year, Unit::Year), None);
+    }
+
+    #[test]
+    fn longterm_table_matches_luxon_bit_for_bit() {
+        // JSON.stringify(Duration.fromObject({}, {conversionAccuracy: "longterm"}).matrix)
+        // from Luxon 3.7.2.
+        let m = &ConversionMatrix::LONGTERM;
+        let rows: [(Unit, [f64; 8]); 3] = [
+            (
+                Unit::Year,
+                [
+                    4.0,
+                    12.0,
+                    52.1775,
+                    365.2425,
+                    8765.82,
+                    525949.2,
+                    31556951.999999996,
+                    31556951999.999996,
+                ],
+            ),
+            (
+                Unit::Quarter,
+                [
+                    0.0,
+                    3.0,
+                    13.044375,
+                    91.310625,
+                    2191.455,
+                    131487.3,
+                    7889237.999999999,
+                    7889237999.999999,
+                ],
+            ),
+            (
+                Unit::Month,
+                [
+                    0.0,
+                    0.0,
+                    4.3481250000000005,
+                    30.436875,
+                    730.485,
+                    43829.1,
+                    2629746.0,
+                    2629746000.0,
+                ],
+            ),
+        ];
+        for (bigger, expected) in rows {
+            for (smaller, want) in Unit::ALL.into_iter().skip(1).zip(expected) {
+                let want = if want == 0.0 { None } else { Some(want) };
+                assert_eq!(m.ratio(bigger, smaller), want, "{bigger:?} {smaller:?}");
+            }
+        }
+        for bigger in [
+            Unit::Week,
+            Unit::Day,
+            Unit::Hour,
+            Unit::Minute,
+            Unit::Second,
+        ] {
+            for smaller in Unit::ALL {
+                assert_eq!(
+                    m.ratio(bigger, smaller),
+                    ConversionMatrix::CASUAL.ratio(bigger, smaller)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn custom_tables() {
+        let m = ConversionMatrix::custom(ConversionAccuracy::Casual, &[]).unwrap();
+        assert_eq!(m, ConversionMatrix::CASUAL);
+        let m = ConversionMatrix::custom(ConversionAccuracy::Longterm, &[]).unwrap();
+        assert_eq!(m, ConversionMatrix::LONGTERM);
+
+        let m =
+            ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Day, Unit::Hour, 10.0)])
+                .unwrap();
+        assert_eq!(m.ratio(Unit::Day, Unit::Hour), Some(10.0));
+        assert_eq!(m.ratio(Unit::Day, Unit::Minute), Some(600.0));
+        assert_eq!(m.ratio(Unit::Day, Unit::Second), Some(36_000.0));
+        assert_eq!(m.ratio(Unit::Day, Unit::Millisecond), Some(36_000_000.0));
+        assert_eq!(m.ratio(Unit::Week, Unit::Day), Some(7.0));
+        assert_eq!(m.ratio(Unit::Week, Unit::Hour), Some(70.0));
+        assert_eq!(m.ratio(Unit::Week, Unit::Millisecond), Some(252_000_000.0));
+        assert_eq!(m.ratio(Unit::Month, Unit::Week), Some(4.0));
+        assert_eq!(m.ratio(Unit::Month, Unit::Day), Some(30.0));
+        assert_eq!(m.ratio(Unit::Month, Unit::Hour), Some(300.0));
+        assert_eq!(m.ratio(Unit::Quarter, Unit::Hour), Some(910.0));
+        assert_eq!(m.ratio(Unit::Year, Unit::Hour), Some(3650.0));
+        assert_eq!(m.ratio(Unit::Year, Unit::Minute), Some(219_000.0));
+        assert_eq!(m.ratio(Unit::Year, Unit::Month), Some(12.0));
+        assert_eq!(m.ratio(Unit::Hour, Unit::Minute), Some(60.0));
+        assert_eq!(m.ratio(Unit::Minute, Unit::Millisecond), Some(60_000.0));
+
+        // An explicit entry wins over a derived one, and the last entry
+        // for a pair wins.
+        let m = ConversionMatrix::custom(
+            ConversionAccuracy::Casual,
+            &[
+                (Unit::Day, Unit::Hour, 10.0),
+                (Unit::Day, Unit::Minute, 1.0),
+                (Unit::Day, Unit::Minute, 601.0),
+            ],
+        )
+        .unwrap();
+        assert_eq!(m.ratio(Unit::Day, Unit::Minute), Some(601.0));
+        assert_eq!(m.ratio(Unit::Day, Unit::Second), Some(36_060.0));
+
+        for bad in [
+            (Unit::Hour, Unit::Day, 24.0),
+            (Unit::Day, Unit::Day, 1.0),
+            (Unit::Day, Unit::Hour, 0.0),
+            (Unit::Day, Unit::Hour, -24.0),
+            (Unit::Day, Unit::Hour, f64::NAN),
+            (Unit::Day, Unit::Hour, f64::INFINITY),
+        ] {
+            let e = ConversionMatrix::custom(ConversionAccuracy::Casual, &[bad]).unwrap_err();
+            assert_eq!(e.kind(), crate::ErrorKind::InvalidArgument, "{bad:?}");
+        }
+        // A derived product that overflows is rejected.
+        let e = ConversionMatrix::custom(
+            ConversionAccuracy::Casual,
+            &[
+                (Unit::Year, Unit::Day, 1e200),
+                (Unit::Day, Unit::Hour, 1e200),
+            ],
+        )
+        .unwrap_err();
+        assert_eq!(e.kind(), crate::ErrorKind::InvalidArgument);
+        // Tiny and huge finite ratios are fine.
+        for ratio in [5e-324, 1e290] {
+            assert!(
+                ConversionMatrix::custom(
+                    ConversionAccuracy::Casual,
+                    &[(Unit::Day, Unit::Hour, ratio)]
+                )
+                .is_ok()
+            );
+        }
     }
 
     #[test]

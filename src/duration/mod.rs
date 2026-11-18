@@ -1,11 +1,10 @@
 // OWNER: WP3
 //! `Duration`: an unanchored bag of unit quantities.
 //!
-//! Phase 0 implements the plain value shell (the struct, the constructors
-//! from numbers and objects, the getters, `IntoDuration`, `PartialEq`,
-//! `Debug`) so that other packages can pass durations around. Everything
-//! marked `STUB` or returning `util::stub()` is WP3's.
-#![allow(dead_code, unused_variables)] // SKELETON: remove once implemented
+//! This file holds the value itself: the struct, the constructors from
+//! numbers and objects, the getters, unit-wise arithmetic, `IntoDuration`
+//! and the std traits. Unit conversion is in `shift`, the conversion tables
+//! in `matrix`, text in `iso`, `format` and `human`.
 
 pub(crate) mod format;
 pub(crate) mod human;
@@ -241,7 +240,9 @@ impl Duration {
         &self.loc
     }
 
-    /// The conversion table handle.
+    /// The conversion table handle (for the packages that build durations
+    /// from other durations, such as `DateTime::diff`).
+    #[allow(dead_code)] // no caller inside the duration module itself
     pub(crate) fn matrix_handle(&self) -> &Matrix {
         &self.matrix
     }
@@ -466,7 +467,8 @@ impl Duration {
         milliseconds => Unit::Millisecond,
     }
 
-    /// The value of one unit; 0 when the unit is not set.
+    /// The value of one unit; 0 when the unit is not set. A stored negative
+    /// zero reads as 0, like Luxon's getters.
     ///
     /// ```
     /// use xtime::{Duration, Unit};
@@ -474,11 +476,14 @@ impl Duration {
     /// assert_eq!(Duration::from_hours(2).get(Unit::Minute), 0.0);
     /// ```
     pub fn get(&self, unit: Unit) -> f64 {
-        self.values
-            .get(unit.index())
-            .copied()
-            .flatten()
-            .unwrap_or(0.0)
+        // Adding +0.0 turns -0.0 into +0.0 and changes nothing else
+        // (Luxon: `values[unit] || 0`).
+        self.raw(unit).unwrap_or(0.0) + 0.0
+    }
+
+    /// The stored value of one unit, `None` when the unit is not set.
+    pub(crate) fn raw(&self, unit: Unit) -> Option<f64> {
+        self.values.get(unit.index()).copied().flatten()
     }
 
     /// `true` when the unit is set, even to zero (extension; Luxon's "key
@@ -490,43 +495,174 @@ impl Duration {
     /// assert!(!Duration::from_hours(0).has(Unit::Minute));
     /// ```
     pub fn has(&self, unit: Unit) -> bool {
-        self.values.get(unit.index()).copied().flatten().is_some()
+        self.raw(unit).is_some()
+    }
+
+    /// A copy with other values and the same locale, accuracy and matrix
+    /// (Luxon `clone(dur, {values}, true)`). Callers pass finite values.
+    pub(crate) fn with_values(&self, values: [Option<f64>; 9]) -> Duration {
+        Duration {
+            values,
+            loc: self.loc.clone(),
+            accuracy: self.accuracy,
+            matrix: self.matrix.clone(),
+        }
+    }
+
+    /// [`Duration::with_values`] after checking that every value is finite.
+    fn with_checked_values(&self, values: [Option<f64>; 9]) -> Result<Duration> {
+        match values.iter().flatten().find(|v| !v.is_finite()) {
+            Some(bad) => Err(Error::invalid_unit_value(*bad)),
+            None => Ok(self.with_values(values)),
+        }
     }
 
     /// Luxon `Duration#set`: a copy with the given units replaced; other
-    /// units are kept.
+    /// units are kept. Fails with `InvalidArgument` when a new value is NaN
+    /// or infinite.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// let d = Duration::from_object(DurationObject::new().hours(1).minutes(30)).unwrap();
+    /// let e = d.set(DurationObject::new().minutes(5).seconds(2)).unwrap();
+    /// assert_eq!(e.to_object(), DurationObject::new().hours(1).minutes(5).seconds(2));
+    /// assert!(d.set(DurationObject::new().hours(f64::NAN)).is_err());
+    /// ```
     pub fn set(&self, values: DurationObject) -> Result<Duration> {
-        crate::util::stub()
+        let mut mixed = self.values;
+        for (slot, new) in mixed.iter_mut().zip(values.to_array()) {
+            if new.is_some() {
+                *slot = new;
+            }
+        }
+        self.with_checked_values(mixed)
     }
 
     /// Luxon `Duration#reconfigure`: a copy with another locale, numbering
-    /// system, conversion accuracy or matrix. Unlike Luxon, changing the
-    /// accuracy also switches the matrix (quirk 6).
+    /// system, conversion accuracy or matrix. Options that are not set keep
+    /// their current value.
+    ///
+    /// Unlike Luxon, changing the accuracy also switches the conversion
+    /// table (quirk 6); a custom matrix is kept only when the options name
+    /// neither an accuracy nor a matrix. A locale tag that asks for an
+    /// unsupported calendar leaves the locale unchanged.
+    ///
+    /// ```
+    /// use xtime::{ConversionAccuracy, Duration, DurationOptions, Unit};
+    /// let year = Duration::from_years(1);
+    /// assert_eq!(year.as_unit(Unit::Day), 365.0);
+    /// let o = DurationOptions::new().conversion_accuracy(ConversionAccuracy::Longterm).locale("en-GB");
+    /// let long = year.reconfigure(&o);
+    /// assert_eq!(long.as_unit(Unit::Day), 365.2425);
+    /// assert_eq!(long.locale(), "en-GB");
+    /// ```
     pub fn reconfigure(&self, o: &DurationOptions) -> Duration {
-        // STUB
-        self.clone()
+        let loc = self
+            .loc
+            .merged(&o.loc, &ctx())
+            .unwrap_or_else(|_| self.loc.clone());
+        let accuracy = o.conversion_accuracy.unwrap_or(self.accuracy);
+        let matrix = match (&o.matrix, o.conversion_accuracy) {
+            (Some(custom), _) => Matrix::Custom(custom.clone()),
+            (None, Some(ConversionAccuracy::Casual)) => Matrix::Casual,
+            (None, Some(ConversionAccuracy::Longterm)) => Matrix::Longterm,
+            (None, None) => self.matrix.clone(),
+        };
+        Duration {
+            values: self.values,
+            loc,
+            accuracy,
+            matrix,
+        }
     }
 
-    /// Luxon `Duration#plus`: unit-wise sum; no normalization.
+    /// Luxon `Duration#plus`: unit-wise sum; no normalization. The result
+    /// has every unit that either side has, and keeps the locale and the
+    /// conversion table of `self`. Fails when the argument is invalid or a
+    /// sum overflows to infinity.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// let d = Duration::from_hours(1).plus(1000).unwrap();
+    /// assert_eq!(d.to_object(), DurationObject::new().hours(1).milliseconds(1000));
+    /// let tenth = Duration::from_object(DurationObject::new().hours(0.1)).unwrap();
+    /// assert_eq!(tenth.plus(DurationObject::new().hours(0.2)).unwrap().hours(), 0.30000000000000004);
+    /// ```
     pub fn plus(&self, d: impl IntoDuration) -> Result<Duration> {
-        crate::util::stub()
+        let other = d.into_duration()?;
+        self.combine(&other, false)
     }
 
     /// Luxon `Duration#minus`: unit-wise difference; no normalization.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// let d = Duration::from_object(DurationObject::new().hours(1).minutes(5)).unwrap();
+    /// let e = d.minus(DurationObject::new().hours(2)).unwrap();
+    /// assert_eq!(e.to_object(), DurationObject::new().hours(-1).minutes(5));
+    /// ```
     pub fn minus(&self, d: impl IntoDuration) -> Result<Duration> {
-        crate::util::stub()
+        let other = d.into_duration()?;
+        self.combine(&other, true)
+    }
+
+    /// `self + other` (or `self - other`), unit by unit, over the union of
+    /// the units.
+    fn combine(&self, other: &Duration, subtract: bool) -> Result<Duration> {
+        let mut result = [None; 9];
+        for (unit, slot) in Unit::ALL.into_iter().zip(result.iter_mut()) {
+            if self.has(unit) || other.has(unit) {
+                // Luxon: `dur.get(k) + this.get(k)`, with `dur` negated
+                // first for `minus` (a zero stays +0).
+                let theirs = other.get(unit);
+                let theirs = if subtract && theirs != 0.0 {
+                    -theirs
+                } else {
+                    theirs
+                };
+                *slot = Some(theirs + self.get(unit));
+            }
+        }
+        self.with_checked_values(result)
     }
 
     /// Luxon `Duration#negate`: every value negated (never producing −0).
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject};
+    /// let d = Duration::from_object(DurationObject::new().hours(0).minutes(5)).unwrap();
+    /// let n = d.negate();
+    /// assert_eq!(n.to_object(), DurationObject::new().hours(0).minutes(-5));
+    /// assert!(n.to_object().hours.unwrap().is_sign_positive());
+    /// ```
     pub fn negate(&self) -> Duration {
-        // STUB
-        self.clone()
+        let mut values = self.values;
+        for v in values.iter_mut().flatten() {
+            *v = if *v == 0.0 { 0.0 } else { -*v };
+        }
+        self.with_values(values)
     }
 
-    /// Luxon `Duration#mapUnits`: applies `f` to every set unit. Fails when
-    /// `f` returns NaN or an infinity.
-    pub fn map_units(&self, f: impl FnMut(f64, Unit) -> f64) -> Result<Duration> {
-        crate::util::stub()
+    /// Luxon `Duration#mapUnits`: applies `f` to every set unit, largest
+    /// first. Fails when `f` returns NaN or an infinity.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject, Unit};
+    /// let d = Duration::from_object(DurationObject::new().hours(1).minutes(30)).unwrap();
+    /// let doubled = d.map_units(|v, _| v * 2.0).unwrap();
+    /// assert_eq!(doubled.to_object(), DurationObject::new().hours(2).minutes(60));
+    /// let hours_only = d.map_units(|v, u| if u == Unit::Hour { v * 2.0 } else { v }).unwrap();
+    /// assert_eq!(hours_only.to_object(), DurationObject::new().hours(2).minutes(30));
+    /// assert!(d.map_units(|v, _| v / 0.0).is_err());
+    /// ```
+    pub fn map_units(&self, mut f: impl FnMut(f64, Unit) -> f64) -> Result<Duration> {
+        let mut values = self.values;
+        for (unit, slot) in Unit::ALL.into_iter().zip(values.iter_mut()) {
+            if let Some(v) = slot {
+                *v = f(*v, unit);
+            }
+        }
+        self.with_checked_values(values)
     }
 
     /// Luxon `Duration#toObject`: the set units.
@@ -541,11 +677,19 @@ impl Duration {
     }
 
     /// Luxon `Duration#equals`: equal values unit by unit (a missing unit
-    /// equals zero) and equal locale configuration. Conversion accuracy is
-    /// not compared (quirk 22).
+    /// equals zero) and equal locale configuration (tag, numbering system,
+    /// output calendar). Conversion accuracy is not compared (quirk 22).
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject, DurationOptions};
+    /// let a = Duration::from_hours(1);
+    /// let b = Duration::from_object(DurationObject::new().hours(1).minutes(0)).unwrap();
+    /// assert!(a.equals(&b));
+    /// assert!(!a.equals(&Duration::from_minutes(60)));
+    /// assert!(!a.equals(&a.reconfigure(&DurationOptions::new().locale("en-GB"))));
+    /// ```
     pub fn equals(&self, other: &Duration) -> bool {
-        // STUB
-        false
+        self.loc.equals(&other.loc) && self == other
     }
 }
 
@@ -631,6 +775,13 @@ impl TryFrom<&Duration> for std::time::Duration {
 
     /// Through [`Duration::to_millis`]. Fails for a negative duration or
     /// one too long for `std::time::Duration`.
+    ///
+    /// ```
+    /// use xtime::Duration;
+    /// let std_d = std::time::Duration::try_from(&Duration::from_minutes(2)).unwrap();
+    /// assert_eq!(std_d, std::time::Duration::from_secs(120));
+    /// assert!(std::time::Duration::try_from(&Duration::from_minutes(-2)).is_err());
+    /// ```
     fn try_from(d: &Duration) -> Result<std::time::Duration> {
         std::time::Duration::try_from_secs_f64(d.to_millis() / 1000.0).map_err(|_| {
             Error::InvalidArgument(
