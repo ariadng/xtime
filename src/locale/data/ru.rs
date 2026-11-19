@@ -4767,6 +4767,46 @@ pub(crate) static RU: LocaleData = LocaleData {
             end: s("{0}, {1}"),
         },
     ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0} или {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} или {1}"),
+        },
+        ListPattern {
+            pair: s("{0} или {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} или {1}"),
+        },
+        ListPattern {
+            pair: s("{0} или {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} или {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+    ],
     plural: PluralRule::Slavic,
     date_skeletons: Cow::Borrowed(&RU_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&RU_TIME_TABLE),

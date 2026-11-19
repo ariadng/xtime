@@ -143,7 +143,7 @@ pub const TZDB_VERSION: Option<&str> = zone::embedded::TZDB_VERSION;
 pub use datetime::DateTime;
 pub use duration::{
     ConversionAccuracy, ConversionMatrix, Duration, DurationFormatOptions, DurationOptions,
-    HumanOptions, IntoDuration, ListStyle, SignMode, UnitDisplay,
+    HumanOptions, IntoDuration, ListStyle, ListType, SignDisplay, SignMode, UnitDisplay,
 };
 pub use error::{Error, ErrorKind, Result, TzDataError};
 pub use format::tokens::FormatToken;
@@ -161,7 +161,7 @@ pub use options::{
     OffsetNameFormat, OffsetStyle, PartKind, RelativeOptions, RelativeStyle, ResolvedLocaleOptions,
     Rounding, SqlOptions, StartOfOptions, TextWidth, ZoneNameWidth,
 };
-pub use parse::tokens::{Explain, MatchValue, TokenParser};
+pub use parse::tokens::{Explain, MatchValue, ParserUnit, TokenParser};
 pub use settings::{LuxonReference, Settings, SettingsGuard, SettingsOverride};
 pub use unit::{DateField, DateObject, DurationObject, Unit, UnitSet};
 pub use zone::{

@@ -13,7 +13,7 @@ pub(crate) mod matrix;
 pub(crate) mod shift;
 
 pub use format::{DurationFormatOptions, SignMode};
-pub use human::{HumanOptions, ListStyle, UnitDisplay};
+pub use human::{HumanOptions, ListStyle, ListType, SignDisplay, UnitDisplay};
 pub use matrix::ConversionMatrix;
 
 use crate::error::{Error, Result};

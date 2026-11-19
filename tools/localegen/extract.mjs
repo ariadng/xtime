@@ -6,7 +6,7 @@ export const LOCALES = [
   { tag: "en-GB", ident: "EN_GB", plural: "OneOther" },
   { tag: "de", ident: "DE", file: "de", keys: ["de"], plural: "OneOther" },
   { tag: "fr", ident: "FR", file: "fr", keys: ["fr"], plural: "ZeroOneIsOne" },
-  { tag: "es", ident: "ES", file: "es", keys: ["es"], plural: "OneOther" },
+  { tag: "es", ident: "ES", file: "es", keys: ["es"], plural: "OneIsOne" },
   { tag: "it", ident: "IT", file: "it", keys: ["it"], plural: "OneOther" },
   { tag: "pt-BR", ident: "PT_BR", file: "pt_br", keys: ["pt", "pt-br"], plural: "ZeroOneIsOne" },
   { tag: "nl", ident: "NL", file: "nl", keys: ["nl"], plural: "OneOther" },
@@ -574,6 +574,7 @@ export function verifyPatterns(data) {
 
 export const PLURAL_MODELS = {
   OneOther: (x) => (x === 1 ? "one" : "other"),
+  OneIsOne: (x) => (x === 1 ? "one" : "other"),
   ZeroOneIsOne: (x) => (x >= 0 && x < 2 ? "one" : "other"),
   Slavic: (x) => {
     if (!Number.isInteger(x)) return "other";
@@ -602,6 +603,11 @@ function checkPlural(loc) {
     const got = model(v);
     if (want !== got) throw new Error(`${loc.tag}: plural(${v}) is ${want}, the ${loc.plural} model says ${got}`);
   }
+  // A 1 written with fraction digits (`1.0`): singular only where the rule
+  // looks at the value and not at how it is written.
+  const written = new Intl.PluralRules(loc.tag, { minimumFractionDigits: 1 }).select(1);
+  const singular = loc.plural === "OneIsOne" || loc.plural === "ZeroOneIsOne";
+  if ((written === "one") !== singular) throw new Error(`${loc.tag}: plural("1.0") is ${written}, not what ${loc.plural} says`);
   // CLDR gives fr, es, it and pt a "many" category for whole millions. The
   // patterns of that category must equal "other" for the model to be right;
   // pluralForms() checks that.
@@ -742,14 +748,28 @@ function units(loc) {
   );
 }
 
-function lists(tag) {
+function lists(tag, type) {
   return WIDTHS.map((style) => {
-    const lf = new Intl.ListFormat(tag, { type: "conjunction", style });
+    const lf = new Intl.ListFormat(tag, { type, style });
     const shape = (items) => {
       const parts = lf.formatToParts(items);
-      const ok = parts.length === items.length * 2 - 1 && parts.every((p, i) => (i % 2 === 0) === (p.type === "element"));
-      if (!ok || parts.some((p) => /[{}]/.test(p.value))) throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
-      return parts.filter((p) => p.type === "literal").map((p) => `{0}${p.value}{1}`);
+      // The text between two elements; none at all in a Japanese narrow
+      // unit list (`AB`).
+      const between = [];
+      let seen = 0;
+      for (const p of parts) {
+        if (p.type === "element") {
+          if (p.value !== items[seen]) throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
+          seen += 1;
+          if (seen < items.length) between.push("");
+        } else if (seen === 0 || seen === items.length || /[{}]/.test(p.value)) {
+          throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
+        } else {
+          between[seen - 1] += p.value;
+        }
+      }
+      if (seen !== items.length) throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
+      return between.map((text) => `{0}${text}{1}`);
     };
     const [pair] = shape(["A", "B"]);
     const [start, middle, end] = shape(["A", "B", "C", "D"]);
@@ -796,7 +816,9 @@ export function extract(loc) {
     patterns: patterns(tag, nm),
     relative: tag === "en-US" ? luxonEnglishRelative() : relative(loc),
     units: units(loc),
-    lists: lists(tag),
+    lists: lists(tag, "conjunction"),
+    listsOr: lists(tag, "disjunction"),
+    listsUnit: lists(tag, "unit"),
   };
   if (manyIgnored) note(tag, 'the CLDR "many" category (whole millions) has the patterns of "other" and is not modelled');
   data.deviations = verifyPatterns(data);

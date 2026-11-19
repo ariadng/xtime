@@ -5272,6 +5272,46 @@ pub(crate) static ID: LocaleData = LocaleData {
             end: s("{0}, {1}"),
         },
     ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0} atau {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, atau {1}"),
+        },
+        ListPattern {
+            pair: s("{0} atau {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, atau {1}"),
+        },
+        ListPattern {
+            pair: s("{0} atau {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, atau {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+    ],
     plural: PluralRule::NoPlural,
     date_skeletons: Cow::Borrowed(&ID_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&ID_TIME_TABLE),

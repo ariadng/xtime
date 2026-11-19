@@ -44,7 +44,9 @@ fn check_forms(tag: &str, what: &str, forms: &PluralForms, rule: PluralRule) {
     }
     // No pattern for a category the rule never produces.
     let allowed: &[bool; 5] = match rule {
-        PluralRule::OneOther | PluralRule::ZeroOneIsOne => &[false, true, false, false, false],
+        PluralRule::OneOther | PluralRule::OneIsOne | PluralRule::ZeroOneIsOne => {
+            &[false, true, false, false, false]
+        }
         PluralRule::Slavic => &[false, true, false, true, true],
         PluralRule::NoPlural => &[false; 5],
         _ => &[true; 5],

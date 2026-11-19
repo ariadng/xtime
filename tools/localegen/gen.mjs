@@ -175,6 +175,9 @@ static ${d.ident}_${up}: CalendarData = CalendarData {
 `;
 }
 
+const listPatterns = (rows) =>
+  list(rows.map((l) => `ListPattern { pair: ${s(l.pair)}, start: ${s(l.start)}, middle: ${s(l.middle)}, end: ${s(l.end)} }`));
+
 function localeStatic(d, used) {
   const tables = { seen: new Map(), text: "" };
   const dateTable = table(tables, `${d.ident}_DATE_TABLE`, "(S, S)", pairRows(d.dateSkeletons));
@@ -219,7 +222,9 @@ ${deviations}pub(crate) static ${d.ident}: LocaleData = LocaleData {
         auto: ${auto},
     },
     units: UnitData { units: ${plural(d.units)} },
-    lists: ${list(d.lists.map((l) => `ListPattern { pair: ${s(l.pair)}, start: ${s(l.start)}, middle: ${s(l.middle)}, end: ${s(l.end)} }`))},
+    lists: ${listPatterns(d.lists)},
+    lists_or: ${listPatterns(d.listsOr)},
+    lists_unit: ${listPatterns(d.listsUnit)},
     plural: PluralRule::${d.plural},
     date_skeletons: Cow::Borrowed(&${dateTable}),
     time_skeletons: Cow::Borrowed(&${timeTable}),

@@ -6396,6 +6396,46 @@ pub(crate) static FR: LocaleData = LocaleData {
             end: s("{0}, {1}"),
         },
     ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0} ou {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} ou {1}"),
+        },
+        ListPattern {
+            pair: s("{0} ou {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} ou {1}"),
+        },
+        ListPattern {
+            pair: s("{0} ou {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} ou {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0} et {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} et {1}"),
+        },
+        ListPattern {
+            pair: s("{0} et {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} et {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+    ],
     plural: PluralRule::ZeroOneIsOne,
     date_skeletons: Cow::Borrowed(&FR_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&FR_TIME_TABLE),

@@ -80,8 +80,14 @@ pub struct LocaleData {
     pub relative: RelativeData,
     /// Unit patterns (`to_human`).
     pub units: UnitData,
-    /// List patterns: long, short, narrow.
+    /// List patterns: long, short, narrow (`Intl.ListFormat` type
+    /// `conjunction`: `A, B, and C`).
     pub lists: [ListPattern; 3],
+    /// List patterns of the type `disjunction` (`A, B, or C`): long, short,
+    /// narrow.
+    pub lists_or: [ListPattern; 3],
+    /// List patterns of the type `unit` (`A, B, C`): long, short, narrow.
+    pub lists_unit: [ListPattern; 3],
     /// Plural rule.
     pub plural: PluralRule,
     /// Patterns for date requests that are not one of the presets:
@@ -307,8 +313,12 @@ pub enum PluralCategory {
 /// ```
 #[derive(Debug, Clone, Copy)]
 pub enum PluralRule {
-    /// `one` for exactly 1, else `other` (English, German, …).
+    /// `one` for exactly 1, else `other` (English, German, …). A 1 that
+    /// is written with fraction digits is `other`: `1.0 hours`.
     OneOther,
+    /// `one` for the value 1 however it is written, else `other`:
+    /// `1,0 hora` (Spanish).
+    OneIsOne,
     /// `one` for 0 and 1 (French, Brazilian Portuguese).
     ZeroOneIsOne,
     /// `one`, `few`, `many`, `other` (Russian).

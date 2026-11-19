@@ -12,10 +12,16 @@ use super::{PluralCategory, PluralRule};
 ///
 /// | Rule | Locales | `one` | `few` | `many` |
 /// |---|---|---|---|---|
-/// | `OneOther` | en, de, nl, it, es | 1 | | |
+/// | `OneOther` | en, de, nl, it | 1 | | |
+/// | `OneIsOne` | es | 1 | | |
 /// | `ZeroOneIsOne` | fr, pt-BR | 0 up to, not including, 2 | | |
 /// | `Slavic` | ru | whole, ends in 1, not in 11 | whole, ends in 2–4, not in 12–14 | every other whole number |
 /// | `NoPlural` | ja | | | |
+///
+/// `OneOther` and `OneIsOne` differ only for a 1 that is written with
+/// fraction digits (`1.0`), which this function cannot see: the caller
+/// that prints such a number (`Duration::to_human_with` with a minimum of
+/// fraction digits) picks `other` for `OneOther` and for `Slavic` itself.
 ///
 /// CLDR also puts whole millions of fr, es, it and pt in `many`. The shipped
 /// patterns of that category equal those of `other` (the generator checks
@@ -29,7 +35,7 @@ pub(crate) fn plural_category(rule: PluralRule, n: f64) -> PluralCategory {
     }
     let n = n.abs();
     match rule {
-        PluralRule::OneOther if n == 1.0 => PluralCategory::One,
+        PluralRule::OneOther | PluralRule::OneIsOne if n == 1.0 => PluralCategory::One,
         PluralRule::ZeroOneIsOne if n < 2.0 => PluralCategory::One,
         PluralRule::Slavic => slavic(n),
         _ => PluralCategory::Other,

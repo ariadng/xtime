@@ -4567,6 +4567,46 @@ pub(crate) static NL: LocaleData = LocaleData {
             end: s("{0}, {1}"),
         },
     ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0} of {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} of {1}"),
+        },
+        ListPattern {
+            pair: s("{0} of {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} of {1}"),
+        },
+        ListPattern {
+            pair: s("{0} of {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} of {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0} en {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} en {1}"),
+        },
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+    ],
     plural: PluralRule::OneOther,
     date_skeletons: Cow::Borrowed(&NL_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&NL_TIME_TABLE),

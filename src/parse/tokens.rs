@@ -1097,6 +1097,35 @@ impl TokenParser {
         &self.tokens
     }
 
+    /// One entry per token of [`TokenParser::tokens`] (Luxon's
+    /// `TokenParser#units`): the token, the piece of the pattern that
+    /// matches it, and the key of the value it sets, which is the key of
+    /// [`Explain::matches`]. A literal sets nothing.
+    ///
+    /// ```
+    /// use xtime::{LocaleOptions, TokenParser};
+    /// let parser = TokenParser::new("d/M 'at' HH", &LocaleOptions::new()).unwrap();
+    /// let units = parser.units();
+    /// let keys: Vec<Option<char>> = units.iter().map(|u| u.key).collect();
+    /// assert_eq!(keys, [Some('d'), None, Some('M'), None, None, None, Some('H')]);
+    /// assert_eq!(units[0].token.val, "d");
+    /// assert_eq!(units[0].pattern, r"\d{1,2}");
+    /// // What the format can set:
+    /// let set: String = units.iter().filter_map(|u| u.key).collect();
+    /// assert_eq!(set, "dMH");
+    /// ```
+    pub fn units(&self) -> Vec<ParserUnit<'_>> {
+        self.tokens
+            .iter()
+            .zip(&self.units)
+            .map(|(token, unit)| ParserUnit {
+                token,
+                pattern: &unit.source,
+                key: unit.key,
+            })
+            .collect()
+    }
+
     /// A description of what the parser accepts, written as the regular
     /// expression Luxon would build (it is matched case-insensitively).
     /// xtime does not compile it; it is for people.
@@ -1153,6 +1182,28 @@ impl TokenParser {
         outcome.raw_matches = Some(raw_matches);
         outcome
     }
+}
+
+/// One unit of a [`TokenParser`]: a token and how it is read (see
+/// [`TokenParser::units`]).
+///
+/// ```
+/// use xtime::{LocaleOptions, ParserUnit, TokenParser};
+/// let parser = TokenParser::new("yyyy", &LocaleOptions::new()).unwrap();
+/// let units: Vec<ParserUnit<'_>> = parser.units();
+/// assert_eq!((units[0].token.val.as_str(), units[0].pattern, units[0].key), ("yyyy", r"\d{4}", Some('y')));
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct ParserUnit<'a> {
+    /// The token of the format, after macro expansion.
+    pub token: &'a FormatToken,
+    /// The piece of Luxon's regular expression that reads the token
+    /// (what [`TokenParser::pattern`] joins).
+    pub pattern: &'a str,
+    /// The key the matched value is stored under (the first letter of the
+    /// token); `None` for literal text, which sets nothing.
+    pub key: Option<char>,
 }
 
 /// A value one token matched (see [`Explain::matches`]).

@@ -1,0 +1,1862 @@
+en-US	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 hour and 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 days, 1 hour, and 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	conjunction	long	short	-	-	-	-	5 mths, 3 days, 1 hr, and 2 min	
+en-US	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 hour & 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 days, 1 hour, & 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	conjunction	short	short	-	-	-	-	5 mths, 3 days, 1 hr, & 2 min	
+en-US	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 hour, 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 days, 1 hour, 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	long	-	-	-	-	5 months, 3 days, 1 hour, 2 minutes	
+en-US	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 hour or 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 days, 1 hour, or 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	disjunction	long	narrow	-	-	-	-	5m, 3d, 1h, or 2m	
+en-US	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 hour or 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 days, 1 hour, or 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	disjunction	short	long	-	-	-	-	5 months, 3 days, 1 hour, or 2 minutes	
+en-US	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 hour or 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 days, 1 hour, or 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	short	-	-	-	-	5 mths, 3 days, 1 hr, or 2 min	
+en-US	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 hour, 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 days, 1 hour, 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	unit	long	narrow	-	-	-	-	5m, 3d, 1h, 2m	
+en-US	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 hour, 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 days, 1 hour, 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	unit	short	narrow	-	-	-	-	5m, 3d, 1h, 2m	
+en-US	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 hour 2 minutes	
+en-US	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 days 1 hour 2 minutes	
+en-US	-	months=5,days=3,hours=1,minutes=2	unit	narrow	narrow	-	-	-	-	5m 3d 1h 2m	
+en-US	-	hours=1234	-	-	-	t	-	-	-	1,234 hours	
+en-US	-	hours=1234	-	-	-	-	-	-	-	1234 hours	
+en-US	-	hours=1234567.5	-	-	-	t	-	-	-	1,234,567.5 hours	
+en-US	-	hours=1.5	-	-	-	-	2	-	-	1.50 hours	
+en-US	-	hours=1	-	-	-	-	1	-	-	1.0 hours	
+en-US	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 hours, 0 minutes, -3 seconds	
+en-US	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 hours, -0 seconds	
+en-US	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 hours, +0 minutes, -3 seconds	
+en-US	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 hours, -0 seconds	
+en-US	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 hours, 0 minutes, 3 seconds	
+en-US	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 hours, 0 seconds	
+en-US	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 hours, 0 minutes, -3 seconds	
+en-US	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 hours, 0 seconds	
+en-US	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 hours, 0 minutes, -3 seconds	
+en-US	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 hours, 0 seconds	
+en-GB	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 hour and 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 days, 1 hour and 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	conjunction	long	long	-	-	-	-	5 months, 3 days, 1 hour and 2 minutes	
+en-GB	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 hour and 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 days, 1 hour and 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	conjunction	short	narrow	-	-	-	-	5m, 3d, 1h and 2m	
+en-GB	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 hour, 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 days, 1 hour, 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	short	-	-	-	-	5 mths, 3 days, 1 hr, 2 mins	
+en-GB	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 hour or 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 days, 1 hour or 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	disjunction	long	short	-	-	-	-	5 mths, 3 days, 1 hr or 2 mins	
+en-GB	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 hour or 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 days, 1 hour or 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	disjunction	short	long	-	-	-	-	5 months, 3 days, 1 hour or 2 minutes	
+en-GB	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 hour or 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 days, 1 hour or 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	narrow	-	-	-	-	5m, 3d, 1h or 2m	
+en-GB	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 hour, 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 days, 1 hour, 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	unit	long	narrow	-	-	-	-	5m, 3d, 1h, 2m	
+en-GB	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 hour, 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 days, 1 hour, 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	unit	short	long	-	-	-	-	5 months, 3 days, 1 hour, 2 minutes	
+en-GB	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 hour 2 minutes	
+en-GB	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 days 1 hour 2 minutes	
+en-GB	-	months=5,days=3,hours=1,minutes=2	unit	narrow	narrow	-	-	-	-	5m 3d 1h 2m	
+en-GB	-	hours=1234	-	-	-	t	-	-	-	1,234 hours	
+en-GB	-	hours=1234	-	-	-	-	-	-	-	1234 hours	
+en-GB	-	hours=1234567.5	-	-	-	t	-	-	-	1,234,567.5 hours	
+en-GB	-	hours=1.5	-	-	-	-	2	-	-	1.50 hours	
+en-GB	-	hours=1	-	-	-	-	1	-	-	1.0 hours	
+en-GB	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 hours, 0 minutes, -3 seconds	
+en-GB	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 hours, -0 seconds	
+en-GB	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 hours, +0 minutes, -3 seconds	
+en-GB	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 hours, -0 seconds	
+en-GB	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 hours, 0 minutes, 3 seconds	
+en-GB	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 hours, 0 seconds	
+en-GB	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 hours, 0 minutes, -3 seconds	
+en-GB	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 hours, 0 seconds	
+en-GB	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 hours, 0 minutes, -3 seconds	
+en-GB	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 hours, 0 seconds	
+de	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 Stunde und 2 Minuten	
+de	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 Tage, 1 Stunde und 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	conjunction	long	long	-	-	-	-	5 Monate, 3 Tage, 1 Stunde und 2 Minuten	
+de	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 Stunde und 2 Minuten	
+de	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 Tage, 1 Stunde und 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	conjunction	short	long	-	-	-	-	5 Monate, 3 Tage, 1 Stunde und 2 Minuten	
+de	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 Stunde und 2 Minuten	
+de	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 Tage, 1 Stunde und 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	narrow	-	-	-	-	5 M, 3 T, 1h und 2 Min.	
+de	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 Stunde oder 2 Minuten	
+de	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 Tage, 1 Stunde oder 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	disjunction	long	short	-	-	-	-	5 Mon., 3 Tg., 1 Std. oder 2 Min.	
+de	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 Stunde oder 2 Minuten	
+de	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 Tage, 1 Stunde oder 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	disjunction	short	narrow	-	-	-	-	5 M, 3 T, 1h oder 2 Min.	
+de	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 Stunde oder 2 Minuten	
+de	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 Tage, 1 Stunde oder 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	long	-	-	-	-	5 Monate, 3 Tage, 1 Stunde oder 2 Minuten	
+de	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 Stunde, 2 Minuten	
+de	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 Tage, 1 Stunde und 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	unit	long	long	-	-	-	-	5 Monate, 3 Tage, 1 Stunde und 2 Minuten	
+de	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 Stunde, 2 Minuten	
+de	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 Tage, 1 Stunde und 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	unit	short	long	-	-	-	-	5 Monate, 3 Tage, 1 Stunde und 2 Minuten	
+de	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 Stunde, 2 Minuten	
+de	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 Tage, 1 Stunde und 2 Minuten	
+de	-	months=5,days=3,hours=1,minutes=2	unit	narrow	narrow	-	-	-	-	5 M, 3 T, 1h und 2 Min.	
+de	-	hours=1234	-	-	-	t	-	-	-	1.234 Stunden	
+de	-	hours=1234	-	-	-	-	-	-	-	1234 Stunden	
+de	-	hours=1234567.5	-	-	-	t	-	-	-	1.234.567,5 Stunden	
+de	-	hours=1.5	-	-	-	-	2	-	-	1,50 Stunden	
+de	-	hours=1	-	-	-	-	1	-	-	1,0 Stunden	
+de	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 Stunden, 0 Minuten und -3 Sekunden	
+de	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 Stunden und -0 Sekunden	
+de	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 Stunden, +0 Minuten und -3 Sekunden	
+de	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 Stunden und -0 Sekunden	
+de	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 Stunden, 0 Minuten und 3 Sekunden	
+de	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 Stunden und 0 Sekunden	
+de	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 Stunden, 0 Minuten und -3 Sekunden	
+de	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 Stunden und 0 Sekunden	
+de	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 Stunden, 0 Minuten und -3 Sekunden	
+de	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 Stunden und 0 Sekunden	
+fr	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 heure et 2 minutes	
+fr	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 jours, 1 heure et 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	conjunction	long	short	-	-	-	-	5 m., 3 j, 1 h et 2 min	
+fr	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 heure et 2 minutes	
+fr	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 jours, 1 heure et 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	conjunction	short	short	-	-	-	-	5 m., 3 j, 1 h et 2 min	
+fr	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 heure, 2 minutes	
+fr	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 jours, 1 heure, 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	long	-	-	-	-	5 mois, 3 jours, 1 heure, 2 minutes	
+fr	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 heure ou 2 minutes	
+fr	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 jours, 1 heure ou 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	disjunction	long	narrow	-	-	-	-	5m., 3j, 1h ou 2min	
+fr	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 heure ou 2 minutes	
+fr	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 jours, 1 heure ou 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	disjunction	short	long	-	-	-	-	5 mois, 3 jours, 1 heure ou 2 minutes	
+fr	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 heure ou 2 minutes	
+fr	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 jours, 1 heure ou 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	short	-	-	-	-	5 m., 3 j, 1 h ou 2 min	
+fr	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 heure et 2 minutes	
+fr	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 jours, 1 heure et 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	unit	long	long	-	-	-	-	5 mois, 3 jours, 1 heure et 2 minutes	
+fr	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 heure et 2 minutes	
+fr	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 jours, 1 heure et 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	unit	short	narrow	-	-	-	-	5m., 3j, 1h et 2min	
+fr	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 heure 2 minutes	
+fr	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 jours 1 heure 2 minutes	
+fr	-	months=5,days=3,hours=1,minutes=2	unit	narrow	long	-	-	-	-	5 mois 3 jours 1 heure 2 minutes	
+fr	-	hours=1234	-	-	-	t	-	-	-	1 234 heures	
+fr	-	hours=1234	-	-	-	-	-	-	-	1234 heures	
+fr	-	hours=1234567.5	-	-	-	t	-	-	-	1 234 567,5 heures	
+fr	-	hours=1.5	-	-	-	-	2	-	-	1,50 heure	
+fr	-	hours=1	-	-	-	-	1	-	-	1,0 heure	
+fr	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 heures, 0 minute, -3 secondes	
+fr	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 heure, -0 seconde	
+fr	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 heures, +0 minute, -3 secondes	
+fr	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 heure, -0 seconde	
+fr	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 heures, 0 minute, 3 secondes	
+fr	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 heure, 0 seconde	
+fr	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 heures, 0 minute, -3 secondes	
+fr	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 heure, 0 seconde	
+fr	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 heures, 0 minute, -3 secondes	
+fr	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 heure, 0 seconde	
+es	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 hora y 2 minutos	
+es	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 días, 1 hora y 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	conjunction	long	short	-	-	-	-	5 m., 3 d, 1 h y 2 min	
+es	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 hora y 2 minutos	
+es	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 días, 1 hora y 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	conjunction	short	short	-	-	-	-	5 m., 3 d, 1 h y 2 min	
+es	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 hora y 2 minutos	
+es	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 días, 1 hora y 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	narrow	-	-	-	-	5m, 3d, 1h y 2min	
+es	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 hora o 2 minutos	
+es	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 días, 1 hora o 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	disjunction	long	long	-	-	-	-	5 meses, 3 días, 1 hora o 2 minutos	
+es	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 hora o 2 minutos	
+es	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 días, 1 hora o 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	disjunction	short	short	-	-	-	-	5 m., 3 d, 1 h o 2 min	
+es	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 hora o 2 minutos	
+es	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 días, 1 hora o 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	narrow	-	-	-	-	5m, 3d, 1h o 2min	
+es	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 hora y 2 minutos	
+es	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 días, 1 hora y 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	unit	long	short	-	-	-	-	5 m., 3 d, 1 h y 2 min	
+es	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 hora y 2 minutos	
+es	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 días, 1 hora, 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	unit	short	narrow	-	-	-	-	5m, 3d, 1h, 2min	
+es	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 hora 2 minutos	
+es	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 días 1 hora 2 minutos	
+es	-	months=5,days=3,hours=1,minutes=2	unit	narrow	long	-	-	-	-	5 meses 3 días 1 hora 2 minutos	
+es	-	hours=1234	-	-	-	t	-	-	-	1.234 horas	
+es	-	hours=1234	-	-	-	-	-	-	-	1234 horas	
+es	-	hours=1234567.5	-	-	-	t	-	-	-	1.234.567,5 horas	
+es	-	hours=1.5	-	-	-	-	2	-	-	1,50 horas	
+es	-	hours=1	-	-	-	-	1	-	-	1,0 hora	
+es	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 horas, 0 minutos y -3 segundos	
+es	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 horas y -0 segundos	
+es	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 horas, +0 minutos y -3 segundos	
+es	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 horas y -0 segundos	
+es	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 horas, 0 minutos y 3 segundos	
+es	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 horas y 0 segundos	
+es	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 horas, 0 minutos y -3 segundos	
+es	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 horas y 0 segundos	
+es	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 horas, 0 minutos y -3 segundos	
+es	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 horas y 0 segundos	
+it	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 ora e 2 minuti	
+it	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 giorni, 1 ora e 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	conjunction	long	short	-	-	-	-	5 mesi, 3 giorni, 1 h e 2 min	
+it	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 ora e 2 minuti	
+it	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 giorni, 1 ora e 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	conjunction	short	short	-	-	-	-	5 mesi, 3 giorni, 1 h e 2 min	
+it	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 ora e 2 minuti	
+it	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 giorni, 1 ora e 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	long	-	-	-	-	5 mesi, 3 giorni, 1 ora e 2 minuti	
+it	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 ora o 2 minuti	
+it	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 giorni, 1 ora o 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	disjunction	long	narrow	-	-	-	-	5 mesi, 3gg, 1h o 2min	
+it	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 ora o 2 minuti	
+it	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 giorni, 1 ora o 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	disjunction	short	long	-	-	-	-	5 mesi, 3 giorni, 1 ora o 2 minuti	
+it	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 ora o 2 minuti	
+it	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 giorni, 1 ora o 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	narrow	-	-	-	-	5 mesi, 3gg, 1h o 2min	
+it	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 ora e 2 minuti	
+it	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 giorni, 1 ora e 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	unit	long	narrow	-	-	-	-	5 mesi, 3gg, 1h e 2min	
+it	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 ora e 2 minuti	
+it	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 giorni, 1 ora e 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	unit	short	narrow	-	-	-	-	5 mesi, 3gg, 1h e 2min	
+it	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 ora 2 minuti	
+it	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 giorni 1 ora 2 minuti	
+it	-	months=5,days=3,hours=1,minutes=2	unit	narrow	long	-	-	-	-	5 mesi 3 giorni 1 ora 2 minuti	
+it	-	hours=1234	-	-	-	t	-	-	-	1.234 ore	
+it	-	hours=1234	-	-	-	-	-	-	-	1234 ore	
+it	-	hours=1234567.5	-	-	-	t	-	-	-	1.234.567,5 ore	
+it	-	hours=1.5	-	-	-	-	2	-	-	1,50 ore	
+it	-	hours=1	-	-	-	-	1	-	-	1,0 ore	
+it	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 ore, 0 minuti e -3 secondi	
+it	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 ore e -0 secondi	
+it	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 ore, +0 minuti e -3 secondi	
+it	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 ore e -0 secondi	
+it	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 ore, 0 minuti e 3 secondi	
+it	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 ore e 0 secondi	
+it	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 ore, 0 minuti e -3 secondi	
+it	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 ore e 0 secondi	
+it	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 ore, 0 minuti e -3 secondi	
+it	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 ore e 0 secondi	
+pt-BR	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 hora e 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 dias, 1 hora e 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	conjunction	long	narrow	-	-	-	-	5 meses, 3 dias, 1 h e 2 min	
+pt-BR	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 hora e 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 dias, 1 hora e 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	conjunction	short	long	-	-	-	-	5 meses, 3 dias, 1 hora e 2 minutos	
+pt-BR	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 hora, 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 dias, 1 hora, 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	narrow	-	-	-	-	5 meses, 3 dias, 1 h, 2 min	
+pt-BR	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 hora ou 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 dias, 1 hora ou 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	disjunction	long	narrow	-	-	-	-	5 meses, 3 dias, 1 h ou 2 min	
+pt-BR	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 hora ou 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 dias, 1 hora ou 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	disjunction	short	long	-	-	-	-	5 meses, 3 dias, 1 hora ou 2 minutos	
+pt-BR	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 hora ou 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 dias, 1 hora ou 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	short	-	-	-	-	5 meses, 3 dias, 1 h ou 2 min	
+pt-BR	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 hora e 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 dias, 1 hora e 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	unit	long	short	-	-	-	-	5 meses, 3 dias, 1 h e 2 min	
+pt-BR	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 hora e 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 dias, 1 hora e 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	unit	short	narrow	-	-	-	-	5 meses, 3 dias, 1 h e 2 min	
+pt-BR	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 hora 2 minutos	
+pt-BR	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 dias 1 hora 2 minutos	
+pt-BR	-	months=5,days=3,hours=1,minutes=2	unit	narrow	long	-	-	-	-	5 meses 3 dias 1 hora 2 minutos	
+pt-BR	-	hours=1234	-	-	-	t	-	-	-	1.234 horas	
+pt-BR	-	hours=1234	-	-	-	-	-	-	-	1234 horas	
+pt-BR	-	hours=1234567.5	-	-	-	t	-	-	-	1.234.567,5 horas	
+pt-BR	-	hours=1.5	-	-	-	-	2	-	-	1,50 hora	
+pt-BR	-	hours=1	-	-	-	-	1	-	-	1,0 hora	
+pt-BR	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 horas, 0 minuto, -3 segundos	
+pt-BR	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 hora, -0 segundo	
+pt-BR	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 horas, +0 minuto, -3 segundos	
+pt-BR	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 hora, -0 segundo	
+pt-BR	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 horas, 0 minuto, 3 segundos	
+pt-BR	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 hora, 0 segundo	
+pt-BR	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 horas, 0 minuto, -3 segundos	
+pt-BR	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 hora, 0 segundo	
+pt-BR	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 horas, 0 minuto, -3 segundos	
+pt-BR	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 hora, 0 segundo	
+nl	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 uur en 2 minuten	
+nl	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 dagen, 1 uur en 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	conjunction	long	long	-	-	-	-	5 maanden, 3 dagen, 1 uur en 2 minuten	
+nl	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 uur & 2 minuten	
+nl	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 dagen, 1 uur & 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	conjunction	short	narrow	-	-	-	-	5 m, 3 d, 1 u & 2 m	
+nl	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 uur, 2 minuten	
+nl	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 dagen, 1 uur, 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	long	-	-	-	-	5 maanden, 3 dagen, 1 uur, 2 minuten	
+nl	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 uur of 2 minuten	
+nl	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 dagen, 1 uur of 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	disjunction	long	short	-	-	-	-	5 mnd, 3 dagen, 1 uur of 2 min	
+nl	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 uur of 2 minuten	
+nl	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 dagen, 1 uur of 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	disjunction	short	short	-	-	-	-	5 mnd, 3 dagen, 1 uur of 2 min	
+nl	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 uur of 2 minuten	
+nl	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 dagen, 1 uur of 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	narrow	-	-	-	-	5 m, 3 d, 1 u of 2 m	
+nl	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 uur en 2 minuten	
+nl	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 dagen, 1 uur en 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	unit	long	narrow	-	-	-	-	5 m, 3 d, 1 u en 2 m	
+nl	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 uur, 2 minuten	
+nl	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 dagen, 1 uur, 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	unit	short	long	-	-	-	-	5 maanden, 3 dagen, 1 uur, 2 minuten	
+nl	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 uur, 2 minuten	
+nl	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 dagen, 1 uur, 2 minuten	
+nl	-	months=5,days=3,hours=1,minutes=2	unit	narrow	narrow	-	-	-	-	5 m, 3 d, 1 u, 2 m	
+nl	-	hours=1234	-	-	-	t	-	-	-	1.234 uur	
+nl	-	hours=1234	-	-	-	-	-	-	-	1234 uur	
+nl	-	hours=1234567.5	-	-	-	t	-	-	-	1.234.567,5 uur	
+nl	-	hours=1.5	-	-	-	-	2	-	-	1,50 uur	
+nl	-	hours=1	-	-	-	-	1	-	-	1,0 uur	
+nl	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 uur, 0 minuten, -3 seconden	
+nl	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 uur, -0 seconden	
+nl	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 uur, +0 minuten, -3 seconden	
+nl	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 uur, -0 seconden	
+nl	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 uur, 0 minuten, 3 seconden	
+nl	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 uur, 0 seconden	
+nl	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 uur, 0 minuten, -3 seconden	
+nl	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 uur, 0 seconden	
+nl	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 uur, 0 minuten, -3 seconden	
+nl	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 uur, 0 seconden	
+ru	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 час и 2 минуты	
+ru	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 дня, 1 час и 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	conjunction	long	narrow	-	-	-	-	5 м., 3 д., 1 ч и 2 мин	
+ru	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 час и 2 минуты	
+ru	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 дня, 1 час и 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	conjunction	short	short	-	-	-	-	5 мес., 3 дн., 1 ч и 2 мин	
+ru	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 час, 2 минуты	
+ru	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 дня, 1 час, 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	long	-	-	-	-	5 месяцев, 3 дня, 1 час, 2 минуты	
+ru	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 час или 2 минуты	
+ru	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 дня, 1 час или 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	disjunction	long	long	-	-	-	-	5 месяцев, 3 дня, 1 час или 2 минуты	
+ru	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 час или 2 минуты	
+ru	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 дня, 1 час или 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	disjunction	short	short	-	-	-	-	5 мес., 3 дн., 1 ч или 2 мин	
+ru	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 час или 2 минуты	
+ru	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 дня, 1 час или 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	short	-	-	-	-	5 мес., 3 дн., 1 ч или 2 мин	
+ru	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 час 2 минуты	
+ru	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 дня 1 час 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	unit	long	long	-	-	-	-	5 месяцев 3 дня 1 час 2 минуты	
+ru	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 час 2 минуты	
+ru	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 дня 1 час 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	unit	short	narrow	-	-	-	-	5 м. 3 д. 1 ч 2 мин	
+ru	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 час 2 минуты	
+ru	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 дня 1 час 2 минуты	
+ru	-	months=5,days=3,hours=1,minutes=2	unit	narrow	narrow	-	-	-	-	5 м. 3 д. 1 ч 2 мин	
+ru	-	hours=1234	-	-	-	t	-	-	-	1 234 часа	
+ru	-	hours=1234	-	-	-	-	-	-	-	1234 часа	
+ru	-	hours=1234567.5	-	-	-	t	-	-	-	1 234 567,5 часа	
+ru	-	hours=1.5	-	-	-	-	2	-	-	1,50 часа	
+ru	-	hours=1	-	-	-	-	1	-	-	1,0 часа	
+ru	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 часа, 0 минут, -3 секунды	
+ru	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 часов, -0 секунд	
+ru	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 часа, +0 минут, -3 секунды	
+ru	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 часов, -0 секунд	
+ru	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 часа, 0 минут, 3 секунды	
+ru	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 часов, 0 секунд	
+ru	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 часа, 0 минут, -3 секунды	
+ru	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 часов, 0 секунд	
+ru	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 часа, 0 минут, -3 секунды	
+ru	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 часов, 0 секунд	
+ja	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 時間、2 分	
+ja	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 日、1 時間、2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	conjunction	long	narrow	-	-	-	-	5m、3d、1h、2m	
+ja	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 時間、2 分	
+ja	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 日、1 時間、2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	conjunction	short	short	-	-	-	-	5 か月、3 日、1 時間、2 分	
+ja	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 時間、2 分	
+ja	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 日、1 時間、2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	long	-	-	-	-	5 か月、3 日、1 時間、2 分	
+ja	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 時間または2 分	
+ja	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 日、1 時間、または2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	disjunction	long	long	-	-	-	-	5 か月、3 日、1 時間、または2 分	
+ja	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 時間または2 分	
+ja	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 日、1 時間、または2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	disjunction	short	long	-	-	-	-	5 か月、3 日、1 時間、または2 分	
+ja	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 時間または2 分	
+ja	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 日、1 時間、または2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	short	-	-	-	-	5 か月、3 日、1 時間、または2 分	
+ja	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 時間 2 分	
+ja	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 日 1 時間 2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	unit	long	short	-	-	-	-	5 か月 3 日 1 時間 2 分	
+ja	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 時間 2 分	
+ja	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 日 1 時間 2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	unit	short	short	-	-	-	-	5 か月 3 日 1 時間 2 分	
+ja	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 時間2 分	
+ja	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 日1 時間2 分	
+ja	-	months=5,days=3,hours=1,minutes=2	unit	narrow	short	-	-	-	-	5 か月3 日1 時間2 分	
+ja	-	hours=1234	-	-	-	t	-	-	-	1,234 時間	
+ja	-	hours=1234	-	-	-	-	-	-	-	1234 時間	
+ja	-	hours=1234567.5	-	-	-	t	-	-	-	1,234,567.5 時間	
+ja	-	hours=1.5	-	-	-	-	2	-	-	1.50 時間	
+ja	-	hours=1	-	-	-	-	1	-	-	1.0 時間	
+ja	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 時間、0 分、-3 秒	
+ja	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 時間、-0 秒	
+ja	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 時間、+0 分、-3 秒	
+ja	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 時間、-0 秒	
+ja	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 時間、0 分、3 秒	
+ja	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 時間、0 秒	
+ja	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 時間、0 分、-3 秒	
+ja	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 時間、0 秒	
+ja	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 時間、0 分、-3 秒	
+ja	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 時間、0 秒	
+id	-	hours=1,minutes=2	conjunction	long	-	-	-	-	-	1 jam dan 2 menit	
+id	-	days=3,hours=1,minutes=2	conjunction	long	-	-	-	-	-	3 hari, 1 jam, dan 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	conjunction	long	narrow	-	-	-	-	5 bln, 3 hr, 1 j, dan 2 mnt	
+id	-	hours=1,minutes=2	conjunction	short	-	-	-	-	-	1 jam dan 2 menit	
+id	-	days=3,hours=1,minutes=2	conjunction	short	-	-	-	-	-	3 hari, 1 jam, dan 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	conjunction	short	long	-	-	-	-	5 bulan, 3 hari, 1 jam, dan 2 menit	
+id	-	hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	1 jam, 2 menit	
+id	-	days=3,hours=1,minutes=2	conjunction	narrow	-	-	-	-	-	3 hari, 1 jam, 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	conjunction	narrow	long	-	-	-	-	5 bulan, 3 hari, 1 jam, 2 menit	
+id	-	hours=1,minutes=2	disjunction	long	-	-	-	-	-	1 jam atau 2 menit	
+id	-	days=3,hours=1,minutes=2	disjunction	long	-	-	-	-	-	3 hari, 1 jam, atau 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	disjunction	long	short	-	-	-	-	5 bln, 3 hr, 1 j, atau 2 mnt	
+id	-	hours=1,minutes=2	disjunction	short	-	-	-	-	-	1 jam atau 2 menit	
+id	-	days=3,hours=1,minutes=2	disjunction	short	-	-	-	-	-	3 hari, 1 jam, atau 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	disjunction	short	narrow	-	-	-	-	5 bln, 3 hr, 1 j, atau 2 mnt	
+id	-	hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	1 jam atau 2 menit	
+id	-	days=3,hours=1,minutes=2	disjunction	narrow	-	-	-	-	-	3 hari, 1 jam, atau 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	disjunction	narrow	narrow	-	-	-	-	5 bln, 3 hr, 1 j, atau 2 mnt	
+id	-	hours=1,minutes=2	unit	long	-	-	-	-	-	1 jam, 2 menit	
+id	-	days=3,hours=1,minutes=2	unit	long	-	-	-	-	-	3 hari, 1 jam, 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	unit	long	long	-	-	-	-	5 bulan, 3 hari, 1 jam, 2 menit	
+id	-	hours=1,minutes=2	unit	short	-	-	-	-	-	1 jam, 2 menit	
+id	-	days=3,hours=1,minutes=2	unit	short	-	-	-	-	-	3 hari, 1 jam, 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	unit	short	short	-	-	-	-	5 bln, 3 hr, 1 j, 2 mnt	
+id	-	hours=1,minutes=2	unit	narrow	-	-	-	-	-	1 jam, 2 menit	
+id	-	days=3,hours=1,minutes=2	unit	narrow	-	-	-	-	-	3 hari, 1 jam, 2 menit	
+id	-	months=5,days=3,hours=1,minutes=2	unit	narrow	long	-	-	-	-	5 bulan, 3 hari, 1 jam, 2 menit	
+id	-	hours=1234	-	-	-	t	-	-	-	1.234 jam	
+id	-	hours=1234	-	-	-	-	-	-	-	1234 jam	
+id	-	hours=1234567.5	-	-	-	t	-	-	-	1.234.567,5 jam	
+id	-	hours=1.5	-	-	-	-	2	-	-	1,50 jam	
+id	-	hours=1	-	-	-	-	1	-	-	1,0 jam	
+id	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	auto	3 jam, 0 menit, -3 detik	
+id	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	auto	-0 jam, -0 detik	
+id	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	always	+3 jam, +0 menit, -3 detik	
+id	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	always	-0 jam, -0 detik	
+id	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	never	3 jam, 0 menit, 3 detik	
+id	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	never	0 jam, 0 detik	
+id	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	exceptZero	+3 jam, 0 menit, -3 detik	
+id	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	exceptZero	0 jam, 0 detik	
+id	-	hours=3,minutes=0,seconds=-3	-	-	-	-	-	-	negative	3 jam, 0 menit, -3 detik	
+id	-	hours=-0,seconds=-0.0001	-	-	-	-	-	-	negative	0 jam, 0 detik	
+es	-	weeks=-3.2,minutes=-2.2	unit	narrow	narrow	t	0	-	-	-3,2sem -2,2min	
+nl	-	milliseconds=66773	conjunction	long	long	-	-	2	always	+66773 milliseconden	
+nl	hanidec	weeks=37969308	-	-	long	-	-	-	-	三七九六九三〇八 weken	
+fr	hanidec	months=43918531,hours=-1	-	-	-	-	-	-	-	四三九一八五三一 mois, -一 heure	
+it	beng	months=103,hours=63	disjunction	-	long	t	-	0	-	১০৩ mesi o ৬৩ ore	
+it	-	years=56,days=984068.2	unit	narrow	-	t	-	-	negative	56 anni 984.068,2 giorni	
+ru	-	years=21,months=0	-	long	-	-	2	-	auto	21,00 года и 0,00 месяца	
+fr	-	hours=56,seconds=-41890892,milliseconds=13.4732	unit	long	-	-	-	-	negative	56 heures, -41890892 secondes et 13,473 millisecondes	
+nl	-	years=117,days=70,minutes=36250.35	conjunction	narrow	long	t	-	0	-	117 jaar, 70 dagen, 36.250 minuten	
+ja	-	years=-4.477,weeks=47,minutes=81	-	short	narrow	-	-	4	-	-4.477y、47w、81m	
+id	-	years=1,weeks=-74996382,minutes=1	disjunction	-	short	t	-	1	-	1 thn, -74.996.382 mgg, atau 1 mnt	
+nl	-	years=36469100,months=75,hours=-24391227,seconds=-4.6	-	short	short	-	-	-	-	36469100 jr, 75 mnd, -24391227 uur & -4,6 sec	
+fr	-	months=48,minutes=109	disjunction	-	short	-	0	-	exceptZero	+48 m. ou +109 min	
+ja	-	years=0,weeks=94,milliseconds=1	disjunction	-	-	t	5	5	-	0.00000 年、94.00000 週間、または1.00000 ミリ秒	
+ja	beng	years=1	-	-	long	t	-	-	-	১ 年	
+pt-BR	-	seconds=166029.56	disjunction	narrow	long	t	-	2	-	166.029,56 segundos	
+en-GB	-	minutes=0,seconds=869889.79	unit	-	-	-	-	0	exceptZero	0 minutes +869890 seconds	
+id	-	minutes=67499464	-	-	-	f	-	-	-	67499464 menit	
+es	-	hours=71	unit	narrow	narrow	-	3	-	-	71,000h	
+de	-	weeks=72227792,milliseconds=-94213468	-	-	-	t	-	-	-	72.227.792 Wochen und -94.213.468 Millisekunden	
+it	-	weeks=1	conjunction	narrow	narrow	-	-	2	auto	1sett.	
+fr	-	minutes=1	-	-	short	t	2	-	-	1,00 min	
+es	-	days=119	conjunction	narrow	narrow	-	-	0	negative	119d	
+en-GB	hanidec	months=-3.98	unit	short	-	t	3	-	always	-三.九八〇 months	
+fr	-	months=-1.46,days=18096376	disjunction	short	short	-	-	0	-	-1 m. ou 18096376 j	
+en-US	-	months=3,hours=-1,minutes=69205598,milliseconds=9.02	disjunction	-	narrow	-	5	5	auto	3.00000m, -1.00000h, 69205598.00000m, or 9.02000ms	
+en-GB	arabext	weeks=56467.21,hours=2	-	short	-	t	1	-	auto	۵۶٬۴۶۷٫۲۱ weeks and ۲٫۰ hours	
+en-US	-	hours=111	disjunction	-	narrow	t	-	-	never	111h	
+ru	-	months=1,hours=1	-	-	short	t	-	-	exceptZero	+1 мес., +1 ч	
+id	-	minutes=1,milliseconds=102	disjunction	short	narrow	f	5	5	negative	1,00000 mnt atau 102,00000 md	
+fr	-	milliseconds=7.24	-	-	long	f	-	1	-	7,2 millisecondes	
+nl	-	seconds=17.4857	unit	-	narrow	-	-	-	exceptZero	+17,486 s	
+ja	-	weeks=16,seconds=30,milliseconds=62	unit	long	narrow	-	3	-	exceptZero	+16.000w +30.000s +62.000ms	
+it	-	hours=-2	conjunction	-	narrow	-	-	1	never	2h	
+nl	-	seconds=-1,milliseconds=47	unit	narrow	narrow	t	-	1	-	-1 s, 47 ms	
+es	-	weeks=42	-	-	short	t	-	-	-	42 sem.	
+id	-	weeks=80,minutes=28	disjunction	long	narrow	-	-	-	-	80 mgg atau 28 mnt	
+fr	-	months=0,days=-4.56,minutes=78	unit	long	short	f	-	6	never	0 m., 4,56 j et 78 min	
+de	-	months=2.64,hours=31,milliseconds=10602424	unit	narrow	long	-	-	-	exceptZero	+2,64 Monate, +31 Stunden und +10602424 Millisekunden	
+en-GB	-	weeks=0,hours=66,minutes=59962994	-	long	-	t	-	-	always	+0 weeks, +66 hours and +59,962,994 minutes	
+es	-	years=0,months=115,days=85,seconds=11412462	conjunction	-	-	t	2	-	exceptZero	0,00 años, +115,00 meses, +85,00 días y +11.412.462,00 segundos	
+ru	-	weeks=0,days=0,minutes=96	-	-	-	f	-	-	never	0 недель, 0 дней, 96 минут	
+it	-	months=48,weeks=1,seconds=20923813	-	-	-	-	-	0	-	48 mesi, 1 settimana e 20923813 secondi	
+de	-	years=63718866,months=1,weeks=118	unit	-	narrow	t	-	-	-	63.718.866 J, 1 M und 118 W	
+fr	-	weeks=-1	conjunction	-	narrow	-	-	-	exceptZero	-1sem.	
+de	-	weeks=26903299	conjunction	long	-	t	-	1	auto	26.903.299 Wochen	
+id	-	weeks=271227.85,minutes=75,milliseconds=0	-	long	-	-	-	4	never	271227,85 minggu, 75 menit, dan 0 milidetik	
+id	arab	milliseconds=256788.85	-	short	-	f	1	-	-	٢٥٦٧٨٨٫٨٥ milidetik	
+de	-	weeks=0	-	short	long	t	0	-	-	0 Wochen	
+nl	-	days=8,hours=33,seconds=85771.18	conjunction	-	short	-	5	5	-	8,00000 dagen, 33,00000 uur, 85771,18000 sec	
+nl	-	milliseconds=7.52	-	short	-	f	-	-	negative	7,52 milliseconden	
+en-GB	hanidec	years=-1,weeks=79,minutes=0.3769	conjunction	-	short	-	0	6	never	一 yr, 七九 wks, 〇.三七六九 mins	
+it	-	months=10.1,weeks=78	-	-	narrow	t	2	-	-	10,10 mesi e 78,00sett.	
+ru	-	hours=0,minutes=1	disjunction	-	-	t	-	-	never	0 часов или 1 минута	
+it	-	years=47,days=-1	unit	-	narrow	-	-	2	always	+47anni -1g	
+en-US	-	years=21.018,hours=1.1946	unit	short	-	-	3	-	never	21.018 years, 1.195 hours	
+ja	-	months=16.796	-	-	-	f	-	-	always	+16.796 か月	
+pt-BR	-	seconds=-4.4	-	narrow	short	-	-	-	-	-4,4 s	
+es	-	months=111,weeks=91,seconds=56381890	unit	-	narrow	-	-	-	negative	111m 91sem 56381890s	
+nl	-	years=37447350,hours=1,minutes=1	unit	long	-	t	-	-	-	37.447.350 jaar, 1 uur en 1 minuut	
+ru	-	years=88,weeks=39,minutes=21,seconds=79	unit	-	-	t	-	-	always	+88 лет +39 недель +21 минута +79 секунд	
+id	-	years=20,days=19.26,hours=29	disjunction	short	-	t	-	4	exceptZero	+20 tahun, +19,26 hari, atau +29 jam	
+pt-BR	-	minutes=36,seconds=7.2,milliseconds=69	-	-	long	-	2	4	negative	36,00 minutos, 7,20 segundos, 69,00 milissegundos	
+es	-	seconds=1.6297	unit	short	long	f	1	-	-	1,63 segundos	
+de	-	weeks=31,minutes=24.14,milliseconds=104	unit	-	long	-	2	-	-	31,00 Wochen, 24,14 Minuten und 104,00 Millisekunden	
+id	-	minutes=72,seconds=45	-	-	short	-	-	6	-	72 mnt, 45 dtk	
+en-US	-	months=24,weeks=44152068,days=0,milliseconds=4.2	disjunction	long	short	t	-	-	-	24 mths, 44,152,068 wks, 0 days, or 4.2 ms	
+ru	-	months=5646083,days=13	disjunction	short	-	f	-	-	negative	5646083 месяца или 13 дней	
+nl	-	hours=25,minutes=29	conjunction	-	long	t	-	0	-	25 uur, 29 minuten	
+es	-	hours=16,minutes=8.55	conjunction	short	short	t	-	-	never	16 h y 8,55 min	
+nl	-	seconds=19	disjunction	narrow	long	-	-	-	-	19 seconden	
+es	-	weeks=-1,days=36102616,seconds=25902441	disjunction	long	short	-	3	6	always	-1,000 sem., +36102616,000 d o +25902441,000 s	
+it	-	years=74,weeks=1,seconds=6	conjunction	-	short	-	-	-	never	74 anni, 1 sett. e 6 s	
+en-US	-	days=0,hours=948129.76,milliseconds=17	-	long	narrow	-	-	-	-	0d, 948129.76h, and 17ms	
+en-GB	-	weeks=-0.32,hours=68,seconds=4.4	unit	long	narrow	f	1	-	exceptZero	-0.32w, +68.0h, +4.4s	
+en-GB	-	weeks=14662501,hours=0,milliseconds=46680031	disjunction	narrow	-	-	2	-	auto	14662501.00 weeks, 0.00 hours or 46680031.00 milliseconds	
+es	-	days=98,milliseconds=86	unit	-	narrow	f	5	5	never	98,00000d 86,00000ms	
+ru	-	hours=-1,seconds=-82686808	unit	narrow	short	-	-	-	never	1 ч 82686808 с	
+it	-	hours=1,seconds=7.06	disjunction	short	short	f	-	1	never	1 h o 7,1 s	
+en-US	-	minutes=46,seconds=-1	-	-	-	-	-	-	-	46 minutes, -1 second	
+en-US	-	minutes=51532807	conjunction	short	short	t	-	0	negative	51,532,807 min	
+en-GB	-	months=1	conjunction	narrow	-	-	-	4	auto	1 month	
+it	-	years=113,days=17.3794,hours=928633.69	-	short	long	-	-	-	auto	113 anni, 17,379 giorni e 928633,69 ore	
+it	-	weeks=71246290,hours=99	conjunction	-	narrow	f	-	2	exceptZero	+71246290sett. e +99h	
+en-US	-	months=22.3,days=98305594,minutes=1	disjunction	short	narrow	t	-	-	always	+22.3m, +98,305,594d, or +1m	
+nl	-	hours=12.1657	unit	-	-	t	-	-	-	12,166 uur	
+es	-	weeks=22631023,days=88,hours=15	-	long	short	-	2	2	-	22631023,00 sem., 88,00 d y 15,00 h	
+en-GB	-	days=0,seconds=0,milliseconds=48774927	-	short	-	f	-	2	exceptZero	0 days, 0 seconds and +48774927 milliseconds	
+de	-	years=87,minutes=27,seconds=22.8408	conjunction	-	-	f	-	-	always	+87 Jahre, +27 Minuten und +22,841 Sekunden	
+es	-	years=0,months=5.5	conjunction	-	short	f	3	-	-	0,000 a y 5,500 m.	
+en-US	-	years=14.48,milliseconds=18594771	-	long	narrow	-	-	1	exceptZero	+14.5y and +18594771ms	
+id	-	months=1,weeks=119,milliseconds=0	-	long	narrow	t	-	0	auto	1 bln, 119 mgg, dan 0 md	
+es	-	years=116,days=-1,hours=1	unit	long	narrow	t	-	2	-	116a, -1d y 1h	
+ru	-	years=116,hours=-1	-	narrow	-	-	5	5	-	116,00000 года, -1,00000 часа	
+pt-BR	-	hours=1,seconds=59,milliseconds=66	disjunction	narrow	short	f	1	-	-	1,0 h, 59,0 s ou 66,0 ms	
+id	-	years=34915475,months=-1,weeks=117,milliseconds=-6012919	-	narrow	narrow	f	-	-	-	34915475 thn, -1 bln, 117 mgg, -6012919 md	
+it	-	years=-1,hours=115,minutes=23.432	unit	short	narrow	-	3	-	never	1,000anni, 115,000h e 23,432min	
+en-US	-	milliseconds=18296060	unit	-	narrow	f	-	6	-	18296060ms	
+it	-	minutes=20571345,seconds=20498877	-	long	short	t	-	6	exceptZero	+20.571.345 min e +20.498.877 s	
+pt-BR	-	months=63443266,milliseconds=5.14	unit	-	-	f	-	-	-	63443266 meses 5,14 milissegundos	
+it	-	days=28574617,hours=68	disjunction	narrow	short	t	-	1	-	28.574.617 giorni o 68 h	
+id	-	months=1,hours=65,seconds=16	unit	-	narrow	t	2	4	exceptZero	+1,00 bln, +65,00 j, +16,00 dtk	
+ru	beng	days=12.315,seconds=52741068	-	short	narrow	t	-	-	negative	১২,৩১৫ д. и ৫২ ৭৪১ ০৬৮ с	
+fr	-	months=39234007,weeks=49,seconds=92	unit	short	narrow	f	-	-	negative	39234007m., 49sem. et 92s	
+id	-	months=-1,weeks=99,days=0	-	-	-	f	-	-	always	-1 bulan, +99 minggu, +0 hari	
+ru	-	hours=75	disjunction	-	-	t	-	-	negative	75 часов	
+ru	-	months=53931661,seconds=374339.37,milliseconds=47222593	disjunction	short	narrow	t	-	-	always	+53 931 661 м., +374 339,37 с или +47 222 593 мс	
+es	-	years=1,days=118	unit	narrow	-	t	-	0	-	1 año 118 días	
+it	-	milliseconds=26	disjunction	-	short	-	3	-	exceptZero	+26,000 ms	
+pt-BR	-	hours=15.522,minutes=-1,seconds=69,milliseconds=1	-	short	-	-	3	-	exceptZero	+15,522 horas, -1,000 minuto, +69,000 segundos e +1,000 milissegundo	
+en-US	-	hours=96	conjunction	-	narrow	t	-	-	-	96h	
+en-GB	-	years=97235516,months=0	conjunction	narrow	short	t	-	1	negative	97,235,516 yrs, 0 mths	
+pt-BR	-	years=-75871388,weeks=57954655,days=72	conjunction	narrow	-	t	5	5	-	-75.871.388,00000 anos, 57.954.655,00000 semanas, 72,00000 dias	
+de	-	days=-22330113,seconds=1,milliseconds=20	-	-	-	-	-	-	exceptZero	-22330113 Tage, +1 Sekunde und +20 Millisekunden	
+pt-BR	-	years=-1,months=11.335,days=9,milliseconds=84	-	long	-	t	-	-	always	-1 ano, +11,335 meses, +9 dias e +84 milissegundos	
+id	-	hours=63607962,milliseconds=1	-	long	long	-	-	-	always	+63607962 jam dan +1 milidetik	
+it	-	minutes=18	conjunction	long	-	-	-	4	never	18 minuti	
+ja	-	seconds=0	conjunction	-	-	-	-	6	never	0 秒	
+en-GB	-	hours=-32900639,minutes=52	disjunction	narrow	-	t	-	-	exceptZero	-32,900,639 hours or +52 minutes	
+es	-	weeks=-31312157,days=0,hours=-27026335	-	long	-	t	2	6	exceptZero	-31.312.157,00 semanas, 0,00 días y -27.026.335,00 horas	
+en-GB	-	months=-45588633	disjunction	short	-	-	5	5	-	-45588633.00000 months	
+ja	-	years=0	disjunction	-	short	f	-	4	-	0 年	
+de	arab	months=107,days=12,minutes=93,milliseconds=41	-	-	short	-	-	-	never	١٠٧ Mon., ١٢ Tg., ٩٣ Min. und ٤١ ms	
+pt-BR	-	days=2,seconds=81814319,milliseconds=-1.5	-	narrow	long	-	1	-	auto	2,0 dias, 81814319,0 segundos, -1,5 milissegundo	
+ja	-	weeks=-1,hours=108,seconds=2.81	conjunction	short	-	-	-	-	-	-1 週間、108 時間、2.81 秒	
+es	-	hours=93	-	-	short	t	-	-	never	93 h	
+ru	arabext	days=21.4,hours=6.51,seconds=626285.88	-	-	-	f	1	-	-	۲۱٫۴ дня, ۶٫۵۱ часа, ۶۲۶۲۸۵٫۸۸ секунды	
+ja	-	months=83,days=82,minutes=71024625	unit	-	-	-	-	-	never	83 か月82 日71024625 分	
+en-GB	-	years=13	-	long	-	t	-	-	negative	13 years	
+es	-	years=0	-	long	-	-	-	-	auto	0 años	
+en-US	hanidec	weeks=0,days=117	-	-	long	t	-	0	always	+〇 weeks, +一一七 days	
+nl	-	weeks=67	-	short	-	t	-	-	-	67 weken	
+fr	-	weeks=21,minutes=69,seconds=31,milliseconds=80	-	-	narrow	t	0	-	negative	21sem., 69min, 31s, 80ms	
+en-US	-	years=-0.8506	disjunction	-	narrow	t	0	-	never	0.851y	
+en-US	-	minutes=82	conjunction	-	-	-	-	-	negative	82 minutes	
+en-GB	-	months=50682645,weeks=409772.26,minutes=1	disjunction	long	narrow	t	-	-	never	50,682,645m, 409,772.26w or 1m	
+nl	-	months=117,minutes=32	-	short	long	t	-	4	-	117 maanden & 32 minuten	
+en-GB	beng	days=-1,seconds=27179071	-	short	-	-	-	-	always	-১ day and +২৭১৭৯০৭১ seconds	
+id	-	years=0,months=757753.54	-	-	short	f	-	-	-	0 thn, 757753,54 bln	
+fr	-	hours=60	unit	-	short	-	-	-	negative	60 h	
+en-US	-	minutes=651792.36	unit	narrow	short	t	-	-	-	651,792.36 min	
+fr	-	minutes=16.83,seconds=55,milliseconds=25750231	conjunction	long	long	t	-	-	-	16,83 minutes, 55 secondes et 25 750 231 millisecondes	
+en-GB	-	days=73,seconds=-59592213	-	short	long	f	-	-	-	73 days and -59592213 seconds	
+pt-BR	hanidec	years=27678802	unit	short	short	t	-	-	-	二七.六七八.八〇二 anos	
+es	-	days=16,hours=113,seconds=24.23	disjunction	long	short	-	1	1	-	16,0 d, 113,0 h o 24,2 s	
+es	-	years=44,weeks=18815416,minutes=9.228,seconds=24	disjunction	-	narrow	-	-	4	always	+44a, +18815416sem, +9,228min o +24s	
+ru	hanidec	seconds=26710119	unit	-	short	-	-	-	-	二六七一〇一一九 с	
+pt-BR	-	months=59267196	unit	long	-	f	-	-	negative	59267196 meses	
+ja	-	years=104	-	short	narrow	f	-	-	never	104y	
+de	-	days=-96989794	unit	-	short	-	-	1	-	-96989794 Tg.	
+en-GB	-	weeks=36022683	disjunction	-	long	-	-	-	-	36022683 weeks	
+it	-	seconds=34	unit	short	long	t	-	-	negative	34 secondi	
+de	-	days=12461245,minutes=56104500,seconds=324338.58	-	-	-	-	3	-	auto	12461245,000 Tage, 56104500,000 Minuten und 324338,580 Sekunden	
+es	-	months=104,days=0,seconds=104	-	short	long	-	-	-	always	+104 meses, +0 días y +104 segundos	
+en-GB	-	milliseconds=12.61	-	-	-	-	-	-	-	12.61 milliseconds	
+de	-	weeks=106,days=78	-	narrow	narrow	-	1	4	-	106,0 W und 78,0 T	
+en-US	-	days=0,hours=1,minutes=116	disjunction	-	long	-	-	2	-	0 days, 1 hour, or 116 minutes	
+pt-BR	-	days=34625912,milliseconds=1	conjunction	narrow	-	t	-	-	-	34.625.912 dias, 1 milissegundo	
+nl	-	months=32619647,milliseconds=0	disjunction	-	-	-	-	4	auto	32619647 maanden of 0 milliseconden	
+nl	-	months=81,days=13.8069,minutes=1	-	-	-	-	-	-	never	81 maanden, 13,807 dagen, 1 minuut	
+it	-	weeks=27241964,days=-1,hours=18.8862,seconds=73	-	short	narrow	t	-	-	-	27.241.964sett., -1g, 18,886h e 73s	
+en-GB	-	weeks=-59725985,hours=116,seconds=20699140	conjunction	short	-	f	-	1	never	59725985 weeks, 116 hours and 20699140 seconds	
+pt-BR	-	years=0,hours=16,minutes=1	-	long	-	f	2	-	never	0,00 ano, 16,00 horas e 1,00 minuto	
+ja	arab	years=11.35,days=53	disjunction	narrow	narrow	f	2	-	-	١١٫٣٥yまたは٥٣٫٠٠d	
+pt-BR	-	hours=37878404,seconds=0,milliseconds=0	-	short	long	f	-	-	always	+37878404 horas, +0 segundo e +0 milissegundo	
+fr	-	years=108,days=25,milliseconds=12058071	conjunction	-	short	t	3	-	-	108,000 ans, 25,000 j, 12 058 071,000 ms	
+id	-	days=17.308,hours=-3,minutes=63856292	unit	-	short	-	1	4	never	17,308 hr, 3,0 j, 63856292,0 mnt	
+it	-	months=-1,hours=21.925,minutes=21.001,seconds=12.9	-	short	-	t	-	-	-	-1 mese, 21,925 ore, 21,001 minuti e 12,9 secondi	
+pt-BR	beng	days=-76793610	unit	long	short	t	5	5	auto	-৭৬.৭৯৩.৬১০,০০০০০ dias	
+it	-	years=395401.91,months=9.317,hours=0,milliseconds=87	unit	-	short	-	0	6	negative	395401,91 anni 9,317 mesi 0 h 87 ms	
+ja	-	minutes=308124.91	-	-	narrow	f	-	-	-	308124.91m	
+en-US	-	weeks=101,days=19.5,hours=119,minutes=113	conjunction	-	long	-	-	-	-	101 weeks, 19.5 days, 119 hours, 113 minutes	
+ja	-	years=111,minutes=44	conjunction	-	short	t	-	-	-	111 年、44 分	
+ja	-	hours=11	-	short	-	-	-	-	-	11 時間	
+ru	hanidec	years=0,months=0,days=79123627,minutes=92944917	-	narrow	narrow	t	3	4	-	〇,〇〇〇 г., 〇,〇〇〇 м., 七九 一二三 六二七,〇〇〇 д., 九二 九四四 九一七,〇〇〇 мин	
+de	-	hours=954111.71,milliseconds=1	-	narrow	narrow	t	0	-	auto	954.111,71h und 1ms	
+ja	-	months=9491296,weeks=-51125115,hours=1,seconds=41	disjunction	-	-	t	-	0	always	+9,491,296 か月、-51,125,115 週間、+1 時間、または+41 秒	
+en-US	-	years=16.196,seconds=1	conjunction	narrow	-	-	-	0	always	+16 years, +1 second	
+es	-	minutes=97171612	-	long	-	f	-	-	-	97171612 minutos	
+en-US	-	weeks=1	-	narrow	-	-	-	6	-	1 week	
+ja	-	days=5,milliseconds=80	disjunction	-	short	f	0	4	exceptZero	+5 日または+80 ms	
+es	-	seconds=18.7924	disjunction	narrow	-	t	-	-	never	18,792 segundos	
+en-US	-	weeks=80,seconds=1	disjunction	-	-	t	-	-	-	80 weeks or 1 second	
+nl	-	days=-87708457	conjunction	narrow	narrow	-	-	-	-	-87708457 d	
+es	-	weeks=-1,hours=1,minutes=0	-	long	narrow	t	-	-	-	-1sem, 1h y 0min	
+fr	-	months=98,weeks=17.1599,days=1	disjunction	narrow	-	f	0	-	-	98 mois, 17,16 semaines ou 1 jour	
+it	-	weeks=26185177,seconds=15	disjunction	short	narrow	-	1	6	always	+26185177,0sett. o +15,0s	
+pt-BR	-	months=25093321	unit	-	short	f	-	2	-	25093321 meses	
+pt-BR	-	years=105	-	-	narrow	-	-	-	-	105 anos	
+nl	-	milliseconds=3.3	unit	short	long	f	-	-	exceptZero	+3,3 milliseconden	
+es	-	hours=-1	-	-	-	-	0	1	negative	-1 hora	
+de	-	seconds=1	conjunction	-	narrow	-	-	-	always	+1 Sek.	
+es	-	weeks=94,seconds=-78785226	-	-	-	t	2	-	-	94,00 semanas y -78.785.226,00 segundos	
+nl	-	months=1	disjunction	-	-	t	-	4	never	1 maand	
+de	arab	minutes=16.4,seconds=-1.6	unit	long	short	f	-	-	exceptZero	؜+١٦٫٤ Min., ؜-١٫٦ Sek.	
+de	-	years=29807220,weeks=7,hours=-1	disjunction	long	-	-	1	-	-	29807220,0 Jahre, 7,0 Wochen oder -1,0 Stunden	
+ru	-	months=73,weeks=70,hours=33,seconds=83371286	conjunction	short	short	t	-	-	negative	73 мес., 70 нед., 33 ч и 83 371 286 с	
+de	arabext	months=14,weeks=91	unit	narrow	long	f	2	-	-	۱۴٫۰۰ Monate, ۹۱٫۰۰ Wochen	
+ja	-	weeks=-1,days=1	disjunction	-	narrow	-	-	-	always	-1wまたは+1d	
+pt-BR	-	years=31604911,hours=59009015	conjunction	short	long	t	-	-	exceptZero	+31.604.911 anos e +59.009.015 horas	
+nl	-	days=108,minutes=-1,milliseconds=1	unit	-	-	t	-	-	-	108 dagen, -1 minuut, 1 milliseconde	
+de	-	days=58924781,seconds=21	unit	-	long	t	5	5	always	+58.924.781,00000 Tage, +21,00000 Sekunden	
+nl	-	days=538018.66,hours=-60290614,milliseconds=1	conjunction	-	short	t	-	2	-	538.018,66 dagen, -60.290.614 uur, 1 ms	
+en-GB	-	years=-50211438,hours=108,seconds=23382.85,milliseconds=1	disjunction	long	narrow	-	0	-	negative	-50211438y, 108h, 23382.85s or 1ms	
+id	-	months=-58954340	-	-	-	f	-	-	auto	-58954340 bulan	
+pt-BR	-	days=48	-	long	-	t	-	-	-	48 dias	
+fr	-	weeks=248702.23,days=1,hours=-2.648	-	-	-	t	-	-	never	248 702,23 semaines, 1 jour, 2,648 heures	
+id	-	years=92,seconds=-1	disjunction	-	short	t	-	-	-	92 thn atau -1 dtk	
+pt-BR	-	years=832817.43,weeks=65981597,seconds=85	-	-	-	f	0	-	never	832817,43 anos, 65981597 semanas, 85 segundos	
+en-GB	-	years=92185008,days=-85381876	unit	-	long	t	1	-	-	92,185,008.0 years -85,381,876.0 days	
+en-US	-	minutes=5.9,seconds=-1,milliseconds=1	-	-	long	f	-	-	negative	5.9 minutes, -1 second, 1 millisecond	
+nl	-	months=61,hours=0,seconds=-1,milliseconds=101	conjunction	-	-	f	-	6	auto	61 maanden, 0 uur, -1 seconde, 101 milliseconden	
+en-GB	-	minutes=471187.28	conjunction	long	-	-	0	-	-	471187.28 minutes	
+fr	-	months=57,minutes=13,milliseconds=1	conjunction	long	narrow	-	-	-	exceptZero	+57m., +13min et +1ms	
+pt-BR	beng	years=1,seconds=74	unit	short	-	-	3	-	-	১,০০০ ano e ৭৪,০০০ segundos	
+nl	-	hours=23	-	long	-	t	2	-	auto	23,00 uur	
+ja	-	days=86	unit	short	narrow	f	0	-	always	+86d	
+it	-	minutes=103,milliseconds=38349505	conjunction	-	narrow	t	-	-	-	103min e 38.349.505ms	
+it	-	months=72657696,hours=37	-	-	short	-	-	6	auto	72657696 mesi e 37 h	
+ru	-	years=52,days=5.577,minutes=229296.18	unit	-	short	-	-	-	never	52 г. 5,577 дн. 229296,18 мин	
+en-US	-	minutes=82989026,seconds=65	conjunction	-	narrow	f	-	4	-	82989026m, 65s	
+ru	arabext	days=0	conjunction	-	short	t	-	-	always	‎+‎۰ дн.	
+en-GB	-	years=0,hours=1	-	narrow	narrow	t	-	0	-	0y, 1h	
+de	-	days=78	disjunction	long	-	-	-	-	-	78 Tage	
+nl	-	minutes=15.3535	disjunction	narrow	-	f	-	-	always	+15,354 minuten	
+en-US	-	years=-1,hours=1283905,minutes=0,milliseconds=1	disjunction	-	short	t	-	6	-	-1 yr, 1,283,905 hr, 0 min, or 1 ms	
+es	-	years=1,hours=76059263	-	narrow	long	-	-	1	-	1 año y 76059263 horas	
+pt-BR	-	years=-1,months=99,days=0	conjunction	short	-	-	5	5	auto	-1,00000 ano, 99,00000 meses e 0,00000 dia	
+fr	arab	hours=826232.86,seconds=71858778,milliseconds=1	-	-	short	t	-	0	-	٨٢٦٬٢٣٣ h, ٧١٬٨٥٨٬٧٧٨ s, ١ ms	
+nl	-	years=1,milliseconds=3.013	-	-	-	t	-	1	negative	1 jaar, 3 milliseconden	
+en-GB	-	minutes=-1,seconds=0	unit	-	-	f	1	-	-	-1.0 minutes 0.0 seconds	
+ja	-	hours=-1	conjunction	narrow	-	-	-	-	-	-1 時間	
+ru	-	minutes=-1	conjunction	short	narrow	t	0	-	-	-1 мин	
+it	-	years=88,minutes=0.257,seconds=108,milliseconds=70	-	long	long	-	0	1	exceptZero	+88 anni, +0,3 minuti, +108 secondi e +70 millisecondi	
+pt-BR	arab	years=59720094,seconds=-12986928	conjunction	narrow	-	t	3	-	exceptZero	؜+٥٩٬٧٢٠٬٠٩٤٫٠٠٠ anos, ؜-١٢٬٩٨٦٬٩٢٨٫٠٠٠ segundos	
+pt-BR	-	months=59893699,hours=291141.34	-	-	short	t	3	-	always	+59.893.699,000 meses, +291.141,340 h	
+pt-BR	-	months=-1,weeks=13.09,milliseconds=0	-	short	-	-	-	-	negative	-1 mês, 13,09 semanas e 0 milissegundo	
+id	beng	weeks=13.8,days=0	-	narrow	-	t	-	-	-	১৩,৮ minggu, ০ hari	
+ru	-	hours=33122928,seconds=1,milliseconds=0	conjunction	short	narrow	t	5	5	never	33 122 928,00000 ч, 1,00000 с и 0,00000 мс	
+nl	-	years=1,days=19066118	-	narrow	short	f	0	4	-	1 jr, 19066118 dagen	
+it	hanidec	months=19,days=32,minutes=13901960	-	-	long	t	-	-	always	+一九 mesi, +三二 giorni e +一三.九〇一.九六〇 minuti	
+it	-	years=-92824093	unit	-	-	-	3	-	-	-92824093,000 anni	
+it	-	months=0,seconds=1	disjunction	-	-	-	0	-	auto	0 mesi o 1 secondo	
+ja	beng	weeks=-1,hours=51	-	short	-	-	-	-	always	-১ 週間、+৫১ 時間	
+es	-	years=106,milliseconds=10	conjunction	-	short	t	3	-	always	+106,000 a y +10,000 ms	
+pt-BR	-	hours=897144.33,minutes=-1,milliseconds=1	-	-	long	t	-	-	never	897.144,33 horas, 1 minuto, 1 milissegundo	
+en-GB	-	years=-1	disjunction	long	-	-	-	0	auto	-1 year	
+ru	-	hours=66864426,minutes=58176362	unit	long	-	t	-	2	-	66 864 426 часов 58 176 362 минуты	
+fr	-	years=13,milliseconds=1	unit	-	short	-	-	-	-	13 ans 1 ms	
+id	beng	months=6.422,weeks=64	disjunction	-	-	-	-	-	negative	৬,৪২২ bulan atau ৬৪ minggu	
+en-GB	-	milliseconds=-1	-	long	short	t	-	-	-	-1 ms	
+ru	-	years=44,days=-36247345	-	short	-	-	-	-	-	44 года и -36247345 дней	
+en-US	-	years=1	disjunction	narrow	short	-	-	-	-	1 yr	
+en-GB	-	hours=22.7,minutes=1	conjunction	short	narrow	t	-	-	-	22.7h and 1m	
+pt-BR	-	milliseconds=7.5	disjunction	long	long	-	3	-	always	+7,500 milissegundos	
+en-US	-	hours=-1,seconds=117	-	short	-	-	1	-	-	-1.0 hours & 117.0 seconds	
+ru	-	years=67,days=59,minutes=0	conjunction	narrow	narrow	f	0	-	-	67 л., 59 д., 0 мин	
+es	-	minutes=81812726	unit	-	-	t	-	-	negative	81.812.726 minutos	
+id	-	months=1,weeks=23.6557,hours=6,seconds=-3.41	-	-	narrow	t	-	1	negative	1 bln, 23,7 mgg, 6 j, -3,4 dtk	
+ru	-	seconds=0,milliseconds=-43662970	-	short	-	-	-	-	-	0 секунд и -43662970 миллисекунд	
+ru	-	hours=99,seconds=0,milliseconds=101	-	-	-	-	-	2	-	99 часов, 0 секунд, 101 миллисекунда	
+it	-	months=-40361548,hours=98457962,milliseconds=37	-	-	long	-	2	2	-	-40361548,00 mesi, 98457962,00 ore e 37,00 millisecondi	
+en-GB	-	weeks=-1,hours=-2,minutes=-3.7	conjunction	long	-	t	-	0	-	-1 week, -2 hours and -4 minutes	
+ru	-	weeks=7	unit	long	narrow	t	3	-	-	7,000 н.	
+es	-	years=27,minutes=22001.54,seconds=10.715,milliseconds=0	-	short	-	t	0	-	auto	27 años, 22.001,54 minutos, 10,715 segundos y 0 milisegundos	
+de	-	minutes=30	-	short	short	-	1	-	-	30,0 Min.	
+es	arabext	milliseconds=12.55	-	-	narrow	t	-	-	auto	۱۲٫۵۵ms	
+de	-	weeks=24890486,days=-1,hours=1,minutes=92233012	disjunction	-	narrow	-	1	-	-	24890486,0 W, -1,0 T, 1,0h oder 92233012,0 Min.	
+it	-	weeks=13	-	short	-	f	-	-	auto	13 settimane	
+ja	-	seconds=41	conjunction	short	narrow	t	-	-	always	+41s	
+en-US	-	years=363175.72,months=-31713841,weeks=16.76	disjunction	-	-	t	-	-	-	363,175.72 years, -31,713,841 months, or 16.76 weeks	
+de	-	minutes=24302365	unit	-	-	f	-	-	-	24302365 Minuten	
+ru	-	weeks=95,seconds=1,milliseconds=18	unit	long	long	f	3	6	negative	95,000 недели 1,000 секунды 18,000 миллисекунды	
+nl	-	weeks=39,days=32	-	long	narrow	-	-	0	-	39 w en 32 d	
+nl	beng	weeks=63	disjunction	narrow	-	t	-	-	-	৬৩ weken	
+pt-BR	-	years=-1	disjunction	-	narrow	t	-	-	-	-1 ano	
+en-US	-	years=-4.8858,days=-1,hours=-0.0829	conjunction	-	narrow	f	-	-	-	-4.886y, -1d, -0.083h	
+es	-	months=83489495,weeks=45,days=5,seconds=103	-	long	long	t	-	2	auto	83.489.495 meses, 45 semanas, 5 días y 103 segundos	
+ja	hanidec	days=7883446,minutes=1	-	short	-	t	0	-	exceptZero	+七,八八三,四四六 日、+一 分	
+id	-	months=-3	-	long	short	t	3	-	always	-3,000 bln	
+de	-	years=4	conjunction	long	-	-	5	5	-	4,00000 Jahre	
+ru	-	days=256288,minutes=110	unit	long	long	f	-	0	-	256288 дней 110 минут	
+it	-	weeks=13	unit	long	long	-	-	4	never	13 settimane	
+id	-	months=23.64,minutes=0,seconds=41,milliseconds=0	-	long	-	-	2	-	always	+23,64 bulan, +0,00 menit, +41,00 detik, dan +0,00 milidetik	
+es	-	minutes=65058651	conjunction	long	short	-	-	-	always	+65058651 min	
+es	-	minutes=986207.8	unit	long	narrow	-	-	-	exceptZero	+986207,8min	
+id	-	months=-1,days=-91688707,hours=-50728643	conjunction	-	-	t	0	-	-	-1 bulan, -91.688.707 hari, -50.728.643 jam	
+fr	-	years=92,weeks=44449895,days=1,milliseconds=0	-	short	narrow	t	-	0	-	92a, 44 449 895sem., 1j et 0ms	
+id	-	minutes=19	conjunction	short	short	-	-	-	never	19 mnt	
+ja	-	years=-1,months=-266234,seconds=54543947	-	-	long	f	-	-	-	-1 年、-266234 か月、54543947 秒	
+it	-	hours=9.23,minutes=13.2,milliseconds=79347653	-	narrow	long	f	-	-	always	+9,23 ore, +13,2 minuti e +79347653 millisecondi	
+de	-	seconds=91351817	-	narrow	short	t	-	4	always	+91.351.817 Sek.	
+fr	beng	weeks=20919855,days=84507881,hours=113865.79	-	-	-	-	5	5	-	২০৯১৯৮৫৫,০০০০০ semaines, ৮৪৫০৭৮৮১,০০০০০ jours, ১১৩৮৬৫,৭৯০০০ heures	
+nl	-	weeks=-1,minutes=77655473	-	-	narrow	f	-	0	-	-1 w, 77655473 m	
+es	hanidec	months=37,weeks=100	-	short	narrow	t	1	-	-	三七,〇m y 一〇〇,〇sem	
+fr	-	days=66606836,minutes=84	-	-	long	-	3	-	negative	66606836,000 jours, 84,000 minutes	
+fr	-	minutes=0	conjunction	narrow	long	f	-	-	negative	0 minute	
+en-GB	-	years=67165370,hours=1,milliseconds=88	disjunction	-	narrow	-	-	0	-	67165370y, 1h or 88ms	
+it	-	days=13710372,seconds=33	disjunction	short	long	t	-	4	always	+13.710.372 giorni o +33 secondi	
+pt-BR	-	days=96,minutes=1,milliseconds=65568545	-	narrow	long	-	-	-	never	96 dias, 1 minuto, 65568545 milissegundos	
+en-US	arabext	weeks=1,minutes=-34824324	-	-	long	-	-	-	negative	۱ week, ‎-‎۳۴۸۲۴۳۲۴ minutes	
+en-US	-	months=22.701,seconds=-4	conjunction	long	-	-	2	-	-	22.701 months and -4.00 seconds	
+ja	-	years=0,weeks=1	unit	long	-	-	-	-	-	0 年 1 週間	
+de	-	days=0,seconds=27	-	short	short	t	5	5	negative	0,00000 Tg. und 27,00000 Sek.	
+ru	-	months=-1,hours=14.9442,seconds=1	-	narrow	long	f	5	5	-	-1,00000 месяца, 14,94420 часа, 1,00000 секунды	
+nl	-	years=68,days=-5,seconds=71	-	long	long	-	1	-	-	68,0 jaar, -5,0 dagen en 71,0 seconden	
+es	-	months=-2	-	long	-	t	-	-	auto	-2 meses	
+es	arab	years=-1,hours=105	-	-	narrow	-	5	5	negative	؜-١٫٠٠٠٠٠a y ١٠٥٫٠٠٠٠٠h	
+fr	-	years=106,days=64,seconds=58118754	unit	-	narrow	t	-	-	always	+106a +64j +58 118 754s	
+es	-	years=-1.1132,days=3	unit	short	narrow	-	-	2	-	-1,11a y 3d	
+de	-	years=38,months=62,seconds=38228173,milliseconds=-1	conjunction	-	-	t	5	5	exceptZero	+38,00000 Jahre, +62,00000 Monate, +38.228.173,00000 Sekunden und -1,00000 Millisekunden	
+ru	arabext	weeks=-3,milliseconds=1	conjunction	-	long	-	-	-	-	‎-‎۳ недели, ۱ миллисекунда	
+en-GB	-	minutes=118	conjunction	short	long	-	-	-	-	118 minutes	
+en-GB	-	months=7,weeks=10.08,minutes=43	unit	-	narrow	f	-	4	-	7m 10.08w 43m	
+fr	-	months=31,milliseconds=80	unit	-	-	t	-	2	-	31 mois 80 millisecondes	
+ja	-	years=88,days=74246690,seconds=58	-	long	-	t	5	5	exceptZero	+88.00000 年、+74,246,690.00000 日、+58.00000 秒	
+ru	-	minutes=59010332,seconds=1	conjunction	-	-	-	-	2	-	59010332 минуты, 1 секунда	
+es	-	minutes=46048204,seconds=1	conjunction	short	long	-	5	5	never	46048204,00000 minutos y 1,00000 segundo	
+en-GB	-	weeks=1,days=5.025,seconds=0	-	long	-	-	-	-	-	1 week, 5.025 days and 0 seconds	
+ja	-	months=103,weeks=53,hours=38	disjunction	-	long	f	-	1	-	103 か月、53 週間、または38 時間	
+fr	-	weeks=81,hours=-1	-	narrow	-	-	1	6	negative	81,0 semaines, -1,0 heure	
+fr	-	months=50289368,days=54,minutes=113	-	-	long	t	-	-	always	+50 289 368 mois, +54 jours, +113 minutes	
+en-US	-	years=-1,weeks=25,hours=820219.39,milliseconds=72843691	conjunction	-	long	f	-	-	always	-1 year, +25 weeks, +820219.39 hours, +72843691 milliseconds	
+fr	-	hours=-1,seconds=0	disjunction	-	short	-	-	-	auto	-1 h ou 0 s	
+en-GB	-	years=0	-	long	narrow	f	-	6	auto	0y	
+es	-	months=1,weeks=401492.99	unit	narrow	narrow	-	-	-	exceptZero	+1m +401492,99sem	
+fr	-	minutes=1	-	-	narrow	-	-	-	always	+1min	
+es	-	years=43,days=0	-	long	-	-	0	4	-	43 años y 0 días	
+pt-BR	-	days=7.37	-	long	-	f	2	-	-	7,37 dias	
+en-GB	-	weeks=78645095,minutes=1	-	long	-	t	3	-	always	+78,645,095.000 weeks and +1.000 minutes	
+pt-BR	arab	months=116,weeks=1,minutes=1	conjunction	-	long	f	1	-	-	١١٦٫٠ meses, ١٫٠ semana, ١٫٠ minuto	
+ru	-	minutes=237956.77	-	-	narrow	-	-	-	-	237956,77 мин	
+nl	-	weeks=59635277,days=1	-	narrow	-	-	-	1	auto	59635277 weken, 1 dag	
+de	-	minutes=0	-	long	short	-	3	-	negative	0,000 Min.	
+pt-BR	-	months=-89851858,days=64832320	unit	long	long	f	-	-	-	-89851858 meses e 64832320 dias	
+en-US	-	months=1,milliseconds=62	unit	short	-	-	-	-	-	1 month, 62 milliseconds	
+de	-	days=90,minutes=47	-	long	-	t	-	-	-	90 Tage und 47 Minuten	
+es	-	minutes=-4	-	long	short	t	-	-	-	-4 min	
+es	-	months=-3.3274	conjunction	narrow	narrow	f	-	6	-	-3,3274m	
+id	arab	milliseconds=0	-	long	-	t	-	-	-	٠ milidetik	
+ru	-	milliseconds=51	conjunction	-	-	t	-	6	-	51 миллисекунда	
+de	-	months=16.84	disjunction	long	long	t	-	1	always	+16,8 Monate	
+ja	-	months=-1,weeks=1,seconds=-2.0889	conjunction	-	long	t	-	-	auto	-1 か月、1 週間、-2.089 秒	
+de	-	years=55057038,days=51,hours=-28875915	disjunction	-	-	t	-	-	-	55.057.038 Jahre, 51 Tage oder -28.875.915 Stunden	
+es	-	years=23,days=85386439	conjunction	-	-	-	-	-	auto	23 años y 85386439 días	
+ja	-	minutes=0,milliseconds=1	conjunction	-	long	-	0	-	-	0 分、1 ミリ秒	
+id	-	weeks=0,minutes=24.2	-	narrow	long	f	5	5	-	0,00000 minggu, 24,20000 menit	
+ru	-	weeks=119,days=20.1059	unit	-	-	-	-	-	negative	119 недель 20,106 дня	
+it	-	years=34,hours=21,milliseconds=18923982	unit	narrow	narrow	t	1	-	auto	34,0anni 21,0h 18.923.982,0ms	
+ru	-	months=33001314,weeks=94,hours=1	-	-	long	f	2	-	-	33001314,00 месяца, 94,00 недели, 1,00 часа	
+fr	-	weeks=1,seconds=-3.361	conjunction	short	short	-	2	2	auto	1,00 sem. et -3,36 s	
+es	-	weeks=30576445,hours=-5408999,seconds=815074.1,milliseconds=83	unit	short	long	f	-	-	-	30576445 semanas, -5408999 horas, 815074,1 segundos, 83 milisegundos	
+id	-	hours=1	-	-	narrow	t	-	0	always	+1 j	
+it	-	weeks=30	-	short	narrow	f	-	-	auto	30sett.	
+it	-	weeks=80,days=92	-	narrow	short	f	-	0	exceptZero	+80 sett. e +92 giorni	
+fr	-	months=27,weeks=316613.84	-	narrow	long	t	5	5	-	27,00000 mois, 316 613,84000 semaines	
+it	-	hours=112,minutes=71	-	-	-	t	-	-	always	+112 ore e +71 minuti	
+es	-	minutes=26	disjunction	long	long	-	-	1	-	26 minutos	
+it	-	seconds=67	-	short	short	t	-	-	-	67 s	
+en-GB	-	years=86,minutes=719385.88,milliseconds=108	disjunction	-	-	-	-	4	negative	86 years, 719385.88 minutes or 108 milliseconds	
+pt-BR	-	weeks=16.4,seconds=44	conjunction	long	-	-	-	1	negative	16,4 semanas e 44 segundos	
+en-GB	-	weeks=0	disjunction	narrow	-	-	0	2	exceptZero	0 weeks	
+nl	-	years=-92174024,milliseconds=65	unit	long	long	-	-	-	exceptZero	-92174024 jaar en +65 milliseconden	
+en-GB	-	years=4679105,months=53930065,days=59392684,milliseconds=84	-	-	-	t	5	5	auto	4,679,105.00000 years, 53,930,065.00000 months, 59,392,684.00000 days, 84.00000 milliseconds	
+de	-	years=22.07,months=-0.2,days=92,seconds=83	-	-	-	f	1	-	negative	22,07 Jahre, -0,2 Monate, 92,0 Tage und 83,0 Sekunden	
+fr	-	years=0	disjunction	narrow	-	-	5	5	-	0,00000 an	
+en-US	-	seconds=-55732766	conjunction	narrow	narrow	f	-	-	-	-55732766s	
+nl	-	years=-74434594,months=-3,weeks=18.8,minutes=1	disjunction	long	-	-	2	4	-	-74434594,00 jaar, -3,00 maanden, 18,80 weken of 1,00 minuten	
+es	-	weeks=10.4,hours=88,milliseconds=1	-	-	-	f	-	-	-	10,4 semanas, 88 horas y 1 milisegundo	
+fr	-	years=-1,months=91,weeks=550599.61	conjunction	narrow	-	t	5	5	never	1,00000 an, 91,00000 mois, 550 599,61000 semaines	
+pt-BR	-	years=17.12,days=-1,minutes=1,milliseconds=31	disjunction	-	short	t	-	-	always	+17,12 anos, -1 dia, +1 min ou +31 ms	
+pt-BR	-	months=5.062,weeks=1	unit	long	-	-	-	-	-	5,062 meses e 1 semana	
+es	-	months=5.4455	disjunction	long	-	-	-	0	exceptZero	+5 meses	
+id	-	months=1,hours=1	-	short	long	-	-	0	auto	1 bulan dan 1 jam	
+es	-	hours=0	conjunction	narrow	long	-	-	-	-	0 horas	
+fr	-	years=81,weeks=38,seconds=63240665	unit	long	-	f	-	-	-	81 ans, 38 semaines et 63240665 secondes	
+es	-	hours=12.744,seconds=105,milliseconds=17.6	-	-	short	-	-	4	-	12,744 h, 105 s y 17,6 ms	
+es	-	days=16.91	-	-	-	t	-	-	exceptZero	+16,91 días	
+id	-	hours=0	disjunction	long	long	-	-	-	-	0 jam	
+nl	-	years=33,days=107,hours=47,minutes=47	conjunction	long	narrow	f	0	-	-	33 jr, 107 d, 47 u en 47 m	
+es	-	hours=-1.3	unit	short	short	-	2	-	auto	-1,30 h	
+ru	-	months=24.5	conjunction	long	-	-	-	1	exceptZero	+24,5 месяца	
+en-US	beng	weeks=53950979,seconds=-1	-	long	narrow	-	-	-	negative	৫৩৯৫০৯৭৯w and -১s	
+en-US	-	weeks=36,hours=51,minutes=83,seconds=92417177	-	short	-	-	-	-	-	36 weeks, 51 hours, 83 minutes, & 92417177 seconds	
+ja	-	weeks=20,hours=110,seconds=49962192	conjunction	short	short	t	-	0	-	20 週間、110 時間、49,962,192 秒	
+en-GB	-	months=236149.24,weeks=54013466,minutes=4.96,seconds=83149411	-	-	-	-	0	-	-	236149.24 months, 54013466 weeks, 4.96 minutes, 83149411 seconds	
+de	-	days=885267,minutes=7,seconds=76647343	-	narrow	-	t	1	-	always	+885.267,0 Tage, +7,0 Minuten und +76.647.343,0 Sekunden	
+nl	-	years=17,days=-31026663	conjunction	-	-	t	3	-	-	17,000 jaar, -31.026.663,000 dagen	
+ru	-	hours=-1,milliseconds=-12395084	-	long	-	f	-	-	never	1 час и 12395084 миллисекунды	
+ja	-	years=-1,weeks=-10264842,minutes=58	-	-	short	-	-	1	auto	-1 年、-10264842 週間、58 分	
+pt-BR	-	minutes=964479.6,seconds=86	-	narrow	-	f	-	-	-	964479,6 minutos, 86 segundos	
+de	-	days=62,minutes=97,seconds=0	unit	-	long	-	-	-	negative	62 Tage, 97 Minuten und 0 Sekunden	
+fr	arabext	days=51,milliseconds=-25850448	unit	long	-	t	-	-	-	۵۱ jours et ‎-‎۲۵٬۸۵۰٬۴۴۸ millisecondes	
+fr	-	weeks=7.41	conjunction	long	short	-	-	-	auto	7,41 sem.	
+it	-	years=74575174,months=119,minutes=114	-	-	short	f	5	5	auto	74575174,00000 anni, 119,00000 mesi e 114,00000 min	
+es	-	minutes=99	-	-	short	-	-	-	negative	99 min	
+nl	-	years=19451877,weeks=7.0398,hours=112,minutes=-1	unit	long	narrow	-	-	-	-	19451877 jr, 7,04 w, 112 u en -1 m	
+en-GB	beng	months=29,weeks=1,minutes=47031437,seconds=35	-	-	short	-	-	0	-	২৯ mths, ১ wk, ৪৭০৩১৪৩৭ mins, ৩৫ secs	
+de	-	years=0,hours=83,milliseconds=0	disjunction	narrow	short	-	0	6	always	+0 J, +83 Std. oder +0 ms	
+ru	arab	weeks=64,days=99,milliseconds=66506780	-	long	narrow	t	-	1	exceptZero	؜+٦٤ н., ؜+٩٩ д. и ؜+٦٦٬٥٠٦٬٧٨٠ мс	
+ja	-	years=-1,hours=5.6946,minutes=13.4,seconds=14861983	disjunction	-	-	t	-	-	-	-1 年、5.695 時間、13.4 分、または14,861,983 秒	
+pt-BR	arabext	minutes=42,milliseconds=96	disjunction	long	long	-	-	-	negative	۴۲ minutos ou ۹۶ milissegundos	
+ru	-	months=9680538,weeks=82,hours=104	-	long	long	f	-	4	always	+9680538 месяцев, +82 недели и +104 часа	
+de	-	hours=15.4	disjunction	-	-	f	-	-	negative	15,4 Stunden	
+en-GB	-	milliseconds=36	disjunction	short	narrow	-	1	-	-	36.0ms	
+ru	-	hours=82	disjunction	narrow	short	-	-	-	-	82 ч	
+it	arab	days=19.8044	-	-	narrow	f	2	2	-	١٩٫٨٠gg	
+en-US	-	weeks=107,milliseconds=72584110	-	-	narrow	-	-	2	-	107w, 72584110ms	
+en-GB	-	seconds=98,milliseconds=0	-	long	-	f	3	-	-	98.000 seconds and 0.000 milliseconds	
+it	-	years=78027969,hours=29,minutes=-0.094,milliseconds=239492.06	-	-	short	t	-	-	always	+78.027.969 anni, +29 h, -0,094 min e +239.492,06 ms	
+es	-	weeks=-1,minutes=9.26	-	narrow	-	t	5	5	exceptZero	-1,00000 semana y +9,26000 minutos	
+pt-BR	arabext	months=95,seconds=71021428	disjunction	-	narrow	-	-	-	exceptZero	‎+‎۹۵ meses ou ‎+‎۷۱۰۲۱۴۲۸ s	
+de	-	months=48,days=0	conjunction	-	-	t	0	-	-	48 Monate und 0 Tage	
+en-US	-	years=1,weeks=651673.49,days=-1	unit	-	-	t	-	-	-	1 year 651,673.49 weeks -1 day	
+nl	-	years=48,days=13,hours=20.4	conjunction	-	long	-	-	2	exceptZero	+48 jaar, +13 dagen, +20,4 uur	
+ja	-	months=99	-	-	narrow	f	5	5	exceptZero	+99.00000m	
+de	-	years=0	conjunction	-	narrow	f	3	-	-	0,000 J	
+it	-	years=-4.3,minutes=-4812079,milliseconds=4265876	disjunction	-	long	-	-	-	negative	-4,3 anni, -4812079 minuti o 4265876 millisecondi	
+pt-BR	-	months=1,hours=9143027,minutes=433275.87	-	narrow	-	t	-	-	exceptZero	+1 mês, +9.143.027 horas, +433.275,87 minutos	
+ru	-	months=30,minutes=-1	-	short	long	f	-	1	auto	30 месяцев и -1 минута	
+ru	arab	days=24113054,minutes=1	unit	-	long	t	-	-	exceptZero	؜+٢٤٬١١٣٬٠٥٤ дня ؜+١ минута	
+pt-BR	beng	weeks=42,milliseconds=5701281	unit	-	narrow	t	-	-	never	৪২ sem. ৫.৭০১.২৮১ ms	
+fr	-	months=0,weeks=24.4,days=1	-	short	-	t	-	-	-	0 mois, 24,4 semaines et 1 jour	
+es	-	days=59326947	disjunction	short	short	t	-	-	-	59.326.947 d	
+fr	-	years=-1,months=803294.08,weeks=-3,seconds=91209409	-	short	-	t	-	1	always	-1 an, +803 294,1 mois, -3 semaines et +91 209 409 secondes	
+it	-	years=2885467,months=90,weeks=35,hours=-38826636	conjunction	-	short	t	0	-	negative	2.885.467 anni, 90 mesi, 35 sett. e -38.826.636 h	
+fr	-	months=0,days=87	disjunction	short	short	t	3	-	-	0,000 m. ou 87,000 j	
+nl	-	seconds=29,milliseconds=-1.33	unit	-	-	t	-	2	negative	29 seconden, -1,33 milliseconden	
+ja	-	years=57,minutes=93	-	long	short	t	-	6	exceptZero	+57 年、+93 分	
+en-US	-	years=-1,hours=14534396,milliseconds=21275370	disjunction	narrow	-	t	2	-	exceptZero	-1.00 years, +14,534,396.00 hours, or +21,275,370.00 milliseconds	
+en-US	-	years=4139191,minutes=751515.21,seconds=113	-	-	long	t	-	-	-	4,139,191 years, 751,515.21 minutes, 113 seconds	
+de	-	years=21.553,months=-1,seconds=1,milliseconds=24881.47	unit	short	short	-	-	6	-	21,553 J, -1 Mon., 1 Sek. und 24881,47 ms	
+pt-BR	-	months=20,weeks=1,minutes=9	disjunction	-	narrow	t	2	-	never	20,00 meses, 1,00 sem. ou 9,00 min	
+ja	-	years=46,hours=1	disjunction	narrow	short	t	-	-	-	46 年または1 時間	
+ja	-	weeks=0,minutes=95,seconds=3	-	narrow	narrow	f	-	-	never	0w、95m、3s	
+id	-	months=74570.83,weeks=115,hours=912133.24	disjunction	narrow	-	-	-	-	never	74570,83 bulan, 115 minggu, atau 912133,24 jam	
+ru	-	months=76,milliseconds=1	-	short	narrow	t	1	-	exceptZero	+76,0 м. и +1,0 мс	
+de	hanidec	minutes=10	unit	short	narrow	f	3	-	-	一〇,〇〇〇 Min.	
+en-GB	-	years=35,weeks=25456381,milliseconds=93	unit	long	-	-	3	-	-	35.000 years, 25456381.000 weeks, 93.000 milliseconds	
+id	-	months=7.6	conjunction	-	narrow	-	-	-	-	7,6 bln	
+en-GB	-	hours=24.2,seconds=55	-	long	-	f	-	-	negative	24.2 hours and 55 seconds	
+fr	-	years=34753557,milliseconds=0	conjunction	-	-	-	-	-	-	34753557 ans, 0 milliseconde	
+nl	-	hours=1,minutes=13,milliseconds=112	conjunction	short	long	-	2	-	-	1,00 uur, 13,00 minuten & 112,00 milliseconden	
+de	-	months=20169041	unit	narrow	-	-	0	-	-	20169041 Monate	
+fr	hanidec	days=1,minutes=1,seconds=21	unit	narrow	-	f	2	-	-	一,〇〇 jour 一,〇〇 minute 二一,〇〇 secondes	
+de	-	months=42,weeks=19.5569,days=185573.41,minutes=80	-	long	short	-	-	-	-	42 Mon., 19,557 Wo., 185573,41 Tg. und 80 Min.	
+pt-BR	-	milliseconds=1	disjunction	long	-	t	-	2	always	+1 milissegundo	
+fr	arab	minutes=0,milliseconds=761307.93	-	narrow	-	t	3	-	auto	٠٫٠٠٠ minute, ٧٦١٬٣٠٧٫٩٣٠ millisecondes	
+ru	hanidec	minutes=67,milliseconds=21	-	-	long	-	-	4	-	六七 минут, 二一 миллисекунда	
+ru	-	years=11212758,days=86	disjunction	-	long	t	-	4	always	+11 212 758 лет или +86 дней	
+en-GB	-	years=-3.077,weeks=1,days=81939540,seconds=-3.6	disjunction	-	-	-	-	0	negative	-3 years, 1 week, 81939540 days or -4 seconds	
+en-US	-	years=32418163,months=36,milliseconds=38	disjunction	narrow	narrow	t	0	2	-	32,418,163y, 36m, or 38ms	
+fr	-	years=0,weeks=0,milliseconds=21016992	disjunction	short	-	f	-	0	always	+0 an, +0 semaine ou +21016992 millisecondes	
+it	-	weeks=873017.54	-	short	long	f	2	-	exceptZero	+873017,54 settimane	
+ru	-	years=18.3042,months=1,hours=69663061,minutes=32	conjunction	long	-	t	-	-	-	18,304 года, 1 месяц, 69 663 061 час и 32 минуты	
+it	-	years=115,hours=851016.43,minutes=5,milliseconds=3.5	disjunction	long	short	-	2	-	always	+115,00 anni, +851016,43 h, +5,00 min o +3,50 ms	
+es	arabext	minutes=96970075,seconds=49	-	long	-	-	1	1	exceptZero	‎+‎۹۶۹۷۰۰۷۵٫۰ minutos y ‎+‎۴۹٫۰ segundos	
+en-US	-	hours=44	-	narrow	-	-	-	-	never	44 hours	
+ja	-	minutes=11.0539,milliseconds=11.63	-	-	long	f	-	4	exceptZero	+11.0539 分、+11.63 ミリ秒	
+id	-	months=2.1389,milliseconds=1.9	-	-	short	f	0	-	negative	2,139 bln, 1,9 md	
+it	-	weeks=1,hours=-18764902,minutes=-1.0496,seconds=13	disjunction	-	short	t	-	-	always	+1 sett., -18.764.902 h, -1,05 min o +13 s	
+es	-	days=71,minutes=37	disjunction	narrow	-	t	-	-	always	+71 días o +37 minutos	
+ja	-	days=4102124,milliseconds=66770247	-	-	-	f	-	-	negative	4102124 日、66770247 ミリ秒	
+en-GB	-	weeks=14.6,days=-1	unit	-	narrow	-	-	4	-	14.6w -1d	
+ja	-	years=96	-	long	long	-	2	-	-	96.00 年	
+ja	-	days=-18701251	-	long	long	t	0	6	exceptZero	-18,701,251 日	
+ja	-	weeks=110	conjunction	narrow	-	f	0	-	never	110 週間	
+nl	-	weeks=-1.99,days=106,minutes=8.857,seconds=3	disjunction	-	-	f	-	-	-	-1,99 weken, 106 dagen, 8,857 minuten of 3 seconden	
+it	-	milliseconds=-1	conjunction	-	narrow	-	-	-	-	-1ms	
+pt-BR	arabext	years=63,hours=58,minutes=0	disjunction	narrow	-	t	5	5	-	۶۳٫۰۰۰۰۰ anos, ۵۸٫۰۰۰۰۰ horas ou ۰٫۰۰۰۰۰ minuto	
+fr	-	months=295815.34,weeks=-1,hours=108	disjunction	long	narrow	t	-	-	-	295 815,34m., -1sem. ou 108h	
+en-GB	-	years=57224457	-	-	-	t	-	-	-	57,224,457 years	
+fr	-	weeks=6.59	disjunction	short	-	-	1	-	negative	6,59 semaines	
+en-GB	-	seconds=0,milliseconds=0	-	long	narrow	t	0	-	always	+0s and +0ms	
+ru	-	hours=0	-	-	long	t	-	-	never	0 часов	
+ja	-	hours=23.9746,milliseconds=166201.1	disjunction	long	long	-	0	-	negative	23.975 時間または166201.1 ミリ秒	
+fr	beng	months=37	-	-	short	t	-	-	always	+৩৭ m.	
+en-GB	-	years=14.68,weeks=29,minutes=0,seconds=1	-	narrow	narrow	t	3	-	exceptZero	+14.680y, +29.000w, 0.000m, +1.000s	
+de	-	years=82145347,minutes=29476283	disjunction	narrow	-	-	-	6	-	82145347 Jahre oder 29476283 Minuten	
+fr	-	minutes=90,milliseconds=4.614	-	long	-	t	0	-	-	90 minutes et 4,614 millisecondes	
+id	-	seconds=22	conjunction	short	-	-	-	0	-	22 detik	
+ja	-	days=0	-	-	short	t	3	-	always	+0.000 日	
+ja	-	days=1859282,hours=52	-	-	short	t	-	0	-	1,859,282 日、52 時間	
+pt-BR	-	years=60	disjunction	short	short	t	0	4	auto	60 anos	
+pt-BR	-	days=107	disjunction	-	-	-	-	-	negative	107 dias	
+en-US	-	years=50838490,months=61,seconds=1	-	short	-	t	-	1	-	50,838,490 years, 61 months, & 1 second	
+de	arab	years=271072.29	-	-	narrow	t	1	2	negative	٢٧١٬٠٧٢٫٢٩ J	
+nl	-	weeks=11,days=333038.61,hours=1.44,milliseconds=116	-	-	-	t	2	-	negative	11,00 weken, 333.038,61 dagen, 1,44 uur, 116,00 milliseconden	
+it	-	months=79,weeks=0,days=488441.26	unit	long	-	f	-	-	always	+79 mesi, +0 settimane e +488441,26 giorni	
+it	-	milliseconds=0	unit	short	-	-	-	-	-	0 millisecondi	
+en-US	-	minutes=0	-	short	long	-	3	-	-	0.000 minutes	
+de	-	days=-1,minutes=9.6,seconds=14	conjunction	-	-	t	-	-	negative	-1 Tag, 9,6 Minuten und 14 Sekunden	
+fr	-	years=379298.34,days=84414080,seconds=-1.07	conjunction	short	-	-	-	-	auto	379298,34 ans, 84414080 jours et -1,07 seconde	
+it	-	days=1,seconds=40,milliseconds=-4	-	narrow	long	t	-	-	-	1 giorno, 40 secondi e -4 millisecondi	
+en-US	-	weeks=92,hours=32,minutes=46	unit	long	narrow	t	-	6	exceptZero	+92w, +32h, +46m	
+de	-	days=28626685	-	-	narrow	-	-	-	-	28626685 T	
+fr	-	days=25,minutes=12.66	-	short	long	t	2	4	-	25,00 jours et 12,66 minutes	
+ja	-	seconds=0	-	-	long	f	-	-	always	+0 秒	
+it	-	months=84388253	unit	short	long	-	5	5	negative	84388253,00000 mesi	
+ru	-	milliseconds=-2.4	disjunction	long	-	t	1	-	-	-2,4 миллисекунды	
+nl	-	years=14.288,weeks=0,days=0	unit	long	short	t	0	0	-	14 jr, 0 wkn en 0 dagen	
+en-US	-	years=1,milliseconds=117	-	long	-	f	-	0	-	1 year and 117 milliseconds	
+de	-	hours=-1,seconds=105	unit	-	long	t	2	-	negative	-1,00 Stunden, 105,00 Sekunden	
+ru	-	months=1,milliseconds=395569	-	-	narrow	t	-	-	-	1 м., 395 569 мс	
+de	-	weeks=1,seconds=973000.22	-	-	-	t	-	-	-	1 Woche und 973.000,22 Sekunden	
+en-GB	-	days=25,seconds=78	unit	short	long	-	-	-	-	25 days, 78 seconds	
+ja	-	years=67,days=1,minutes=1,milliseconds=48	conjunction	-	long	t	-	-	-	67 年、1 日、1 分、48 ミリ秒	
+en-GB	-	minutes=-4.9,milliseconds=40	disjunction	narrow	-	f	-	-	-	-4.9 minutes or 40 milliseconds	
+en-GB	-	years=-1,milliseconds=1	-	short	narrow	t	-	-	auto	-1y and 1ms	
+es	-	months=17,weeks=-1	disjunction	-	-	t	-	-	-	17 meses o -1 semana	
+nl	-	years=5191237,seconds=12	unit	narrow	short	-	-	-	-	5191237 jr, 12 sec	
+id	-	days=16,milliseconds=1	disjunction	short	-	t	0	-	negative	16 hari atau 1 milidetik	
+de	-	months=0,weeks=71198830,days=1,hours=19	-	narrow	-	-	-	-	exceptZero	0 Monate, +71198830 Wochen, +1 Tag und +19 Stunden	
+en-US	-	months=-55581027,weeks=0,days=-81996921,milliseconds=28	-	-	-	f	-	2	auto	-55581027 months, 0 weeks, -81996921 days, 28 milliseconds	
+id	-	months=1,days=0,hours=1	unit	narrow	-	-	2	-	-	1,00 bulan, 0,00 hari, 1,00 jam	
+en-GB	-	days=7943346	-	short	long	t	5	5	negative	7,943,346.00000 days	
+it	-	months=1,weeks=41,minutes=32044301	unit	short	-	-	0	4	-	1 mese, 41 settimane e 32044301 minuti	
+en-GB	-	months=13.73,days=49	-	-	-	t	-	-	negative	13.73 months, 49 days	
+pt-BR	-	years=75,days=77,seconds=104,milliseconds=1	unit	long	long	-	3	-	auto	75,000 anos, 77,000 dias, 104,000 segundos e 1,000 milissegundo	
+en-GB	-	years=46805660	-	long	short	f	-	0	never	46805660 yrs	
+es	-	years=-0.407,days=71692478,milliseconds=1	conjunction	-	-	f	-	6	-	-0,407 años, 71692478 días y 1 milisegundo	
+pt-BR	-	years=9.1,months=-73916668	disjunction	narrow	narrow	-	1	-	exceptZero	+9,1 anos ou -73916668,0 meses	
+de	-	years=39	-	long	short	t	-	-	never	39 J	
+es	-	months=1,hours=1,minutes=1,milliseconds=1	-	-	long	-	-	1	exceptZero	+1 mes, +1 hora, +1 minuto y +1 milisegundo	
+en-US	-	weeks=73488961,milliseconds=120	unit	-	-	t	-	2	-	73,488,961 weeks 120 milliseconds	
+ja	-	hours=78784781	-	narrow	-	t	-	-	auto	78,784,781 時間	
+fr	-	hours=1	-	-	-	t	-	1	-	1 heure	
+ja	-	weeks=-1,hours=21,minutes=79	disjunction	long	narrow	f	-	-	never	1w、21h、または79m	
+it	hanidec	years=16.1617,weeks=88454357	disjunction	long	-	t	-	-	-	一六,一六二 anni o 八八.四五四.三五七 settimane	
+pt-BR	-	hours=28,minutes=1,milliseconds=9	-	short	-	t	-	-	never	28 horas, 1 minuto e 9 milissegundos	
+en-US	-	weeks=32323891,milliseconds=1	-	-	short	f	-	-	auto	32323891 wks, 1 ms	
+it	hanidec	seconds=110	-	-	long	f	-	-	-	一一〇 secondi	
+es	-	months=59,seconds=26567242	conjunction	-	long	-	5	5	-	59,00000 meses y 26567242,00000 segundos	
+nl	-	hours=82	disjunction	-	-	-	-	1	-	82 uur	
+ja	arabext	seconds=-10997453,milliseconds=75237168	disjunction	long	short	f	0	0	negative	‎-‎۱۰۹۹۷۴۵۳ 秒または۷۵۲۳۷۱۶۸ ms	
+de	hanidec	years=117,months=7,days=-1	-	-	-	t	-	-	-	一一七 Jahre, 七 Monate und -一 Tag	
+nl	-	years=4.7,days=1,minutes=0	disjunction	short	narrow	f	-	-	-	4,7 jr, 1 d of 0 m	
+en-US	-	minutes=65	disjunction	short	narrow	t	-	4	-	65m	
+nl	-	years=-3.98,months=1,weeks=1,days=824901.9	conjunction	-	long	t	-	-	exceptZero	-3,98 jaar, +1 maand, +1 week, +824.901,9 dagen	
+en-US	-	years=22,months=32,days=109,milliseconds=49	-	long	narrow	-	-	-	auto	22y, 32m, 109d, and 49ms	
+ja	-	years=59,hours=31,milliseconds=-1	-	long	-	-	-	-	negative	59 年、31 時間、-1 ミリ秒	
+en-GB	-	years=105,days=45208461,milliseconds=58	disjunction	narrow	-	t	-	-	negative	105 years, 45,208,461 days or 58 milliseconds	
+ja	-	years=27157593,hours=86	unit	long	narrow	-	-	-	-	27157593y 86h	
+ru	arabext	minutes=33583396,seconds=43751701,milliseconds=11.36	-	short	-	t	2	6	negative	۳۳٬۵۸۳٬۳۹۶٫۰۰ минуты, ۴۳٬۷۵۱٬۷۰۱٫۰۰ секунды и ۱۱٫۳۶ миллисекунды	
+nl	-	milliseconds=550502.92	unit	long	-	-	5	6	never	550502,92000 milliseconden	
+de	-	months=24.616,weeks=9.982,hours=4.2,minutes=-2.13	conjunction	short	narrow	-	-	-	-	24,616 M, 9,982 W, 4,2h und -2,13 Min.	
+pt-BR	-	weeks=1	conjunction	-	-	t	-	-	negative	1 semana	
+nl	arab	weeks=75157892,days=0	-	narrow	narrow	f	-	0	-	٧٥١٥٧٨٩٢ w, ٠ d	
+it	-	years=91925741,months=1,seconds=9.63	-	-	long	-	5	5	-	91925741,00000 anni, 1,00000 mesi e 9,63000 secondi	
+it	-	years=25,weeks=33692064,minutes=554948.4	unit	narrow	narrow	t	-	-	negative	25anni 33.692.064sett. 554.948,4min	
+de	-	months=3429532,weeks=1	conjunction	narrow	narrow	-	0	-	negative	3429532 M und 1 W	
+es	-	days=99	disjunction	short	short	t	5	5	negative	99,00000 d	
+en-GB	beng	weeks=-1	-	long	narrow	t	2	-	exceptZero	-১.০০w	
+nl	-	months=85236383,hours=39,seconds=0	conjunction	-	long	-	-	-	-	85236383 maanden, 39 uur, 0 seconden	
+fr	-	weeks=14,days=50,hours=-27475503,minutes=3	-	-	narrow	-	2	-	-	14,00sem., 50,00j, -27475503,00h, 3,00min	
+ru	arab	months=-0.812	disjunction	narrow	narrow	-	3	4	-	؜-٠٫٨١٢ м.	
+ja	beng	years=1,seconds=1	conjunction	-	short	-	-	6	-	১ 年、১ 秒	
+pt-BR	-	hours=-1	disjunction	-	short	t	3	-	negative	-1,000 h	
+pt-BR	-	years=3,weeks=85,minutes=110,milliseconds=-36878958	-	-	long	t	-	-	negative	3 anos, 85 semanas, 110 minutos, -36.878.958 milissegundos	
+id	-	seconds=101	-	-	narrow	t	0	-	-	101 dtk	
+en-GB	-	years=1	conjunction	-	long	-	1	2	never	1.0 years	
+id	-	months=63,seconds=281870.46	unit	short	-	-	-	-	never	63 bulan, 281870,46 detik	
+pt-BR	-	days=92116458	-	-	long	f	3	6	never	92116458,000 dias	
+en-GB	-	hours=1,minutes=0.3859	unit	-	long	f	-	-	auto	1 hour 0.386 minutes	
+en-US	arabext	minutes=1	unit	-	narrow	-	3	4	never	۱٫۰۰۰m	
+en-GB	-	years=23.4339,seconds=9	conjunction	narrow	long	-	-	-	-	23.434 years, 9 seconds	
+id	-	months=-41183262,days=1,minutes=1,seconds=27	unit	long	narrow	t	-	2	negative	-41.183.262 bln, 1 hr, 1 mnt, 27 dtk	
+pt-BR	beng	years=1,months=100,days=92	-	short	narrow	-	5	5	-	১,০০০০০ ano, ১০০,০০০০০ meses e ৯২,০০০০০ dias	
+nl	-	months=2,weeks=139496.67,hours=20.89,minutes=98316250	-	narrow	long	t	-	6	-	2 maanden, 139.496,67 weken, 20,89 uur, 98.316.250 minuten	
+fr	beng	weeks=70707466,seconds=1	-	long	long	-	1	-	-	৭০৭০৭৪৬৬,০ semaines et ১,০ seconde	
+it	arab	days=98625416,hours=18.5623	-	long	-	t	3	-	-	٩٨٬٦٢٥٬٤١٦٫٠٠٠ giorni e ١٨٫٥٦٢ ore	
+it	-	milliseconds=9.635	-	-	-	-	1	-	exceptZero	+9,635 millisecondi	
+en-GB	-	weeks=69757282,days=-1	-	short	narrow	f	-	6	-	69757282w and -1d	
+es	-	months=15,days=17496999,hours=-48188772	-	long	long	t	-	2	negative	15 meses, 17.496.999 días y -48.188.772 horas	
+it	-	years=79721738,months=6.667,days=17.4,minutes=103	-	-	narrow	t	1	-	never	79.721.738,0anni, 6,667 mesi, 17,4gg e 103,0min	
+id	-	weeks=44419821	unit	-	long	t	-	-	-	44.419.821 minggu	
+nl	-	years=0,weeks=61,minutes=32077613	disjunction	-	-	-	-	-	exceptZero	0 jaar, +61 weken of +32077613 minuten	
+id	-	years=18652405	-	narrow	-	-	-	4	exceptZero	+18652405 tahun	
+it	-	years=-1,hours=-1,seconds=561433	-	long	short	f	-	6	negative	-1 anno, -1 h e 561433 s	
+en-GB	arabext	hours=641523.32,milliseconds=74719948	disjunction	narrow	short	t	-	-	always	‎+‎۶۴۱٬۵۲۳٫۳۲ hrs or ‎+‎۷۴٬۷۱۹٬۹۴۸ ms	
+ja	-	months=978621.31,hours=118,minutes=23358855,seconds=1	unit	-	narrow	-	-	0	always	+978621m+118h+23358855m+1s	
+de	-	minutes=52	-	short	long	-	-	-	-	52 Minuten	
+it	-	months=22330910,minutes=0,seconds=93	disjunction	-	long	f	-	-	-	22330910 mesi, 0 minuti o 93 secondi	
+es	-	years=-27182847,months=26,weeks=0,seconds=102	-	narrow	short	-	-	6	negative	-27182847 a, 26 m., 0 sem. y 102 s	
+es	-	years=-1,weeks=0	-	narrow	long	f	-	-	always	-1 año y +0 semanas	
+id	-	months=2076594,days=71492837,hours=79,milliseconds=4.21	-	short	short	f	-	-	-	2076594 bln, 71492837 hr, 79 j, dan 4,21 md	
+en-GB	-	months=16.19	-	long	short	t	-	-	never	16.19 mths	
+pt-BR	-	months=21,weeks=40,seconds=48	-	-	long	t	3	-	-	21,000 meses, 40,000 semanas, 48,000 segundos	
+ja	-	days=3.8,hours=-0.3,minutes=1,seconds=6715383	unit	-	-	-	3	-	auto	3.800 日-0.300 時間1.000 分6715383.000 秒	
+nl	-	years=39581963,hours=46157640,milliseconds=23272908	-	short	-	-	-	-	auto	39581963 jaar, 46157640 uur & 23272908 milliseconden	
+id	arabext	years=59,months=1,days=64831852,seconds=3.539	-	-	long	f	3	-	-	۵۹٫۰۰۰ tahun, ۱٫۰۰۰ bulan, ۶۴۸۳۱۸۵۲٫۰۰۰ hari, ۳٫۵۳۹ detik	
+ru	-	hours=4,minutes=20,seconds=-5	unit	long	narrow	-	0	-	negative	4 ч 20 мин -5 с	
+fr	arab	years=85416193,hours=45957.79,minutes=43	-	narrow	-	-	3	-	always	‏+٨٥٤١٦١٩٣٫٠٠٠ ans, ‏+٤٥٩٥٧٫٧٩٠ heures, ‏+٤٣٫٠٠٠ minutes	
+en-US	-	hours=23.454	unit	short	short	f	-	0	never	23 hr	
+ru	beng	days=20,hours=46511176	-	long	long	-	3	-	exceptZero	+২০,০০০ дня и +৪৬৫১১১৭৬,০০০ часа	
+ru	-	hours=22.5925,minutes=119	-	narrow	-	-	-	-	-	22,593 часа, 119 минут	
+id	-	months=112,weeks=1	conjunction	-	short	t	3	-	-	112,000 bln, 1,000 mgg	
+en-US	-	weeks=114,milliseconds=1	disjunction	short	long	t	-	2	auto	114 weeks or 1 millisecond	
+en-GB	-	days=9.7664,hours=1	conjunction	-	-	f	0	6	-	9.7664 days, 1 hour	
+ja	hanidec	days=0,seconds=-68531120	conjunction	short	-	-	0	-	-	〇 日、-六八五三一一二〇 秒	
+en-US	-	years=85,days=119,seconds=-68506444,milliseconds=72905225	-	narrow	-	t	-	-	-	85 years, 119 days, -68,506,444 seconds, 72,905,225 milliseconds	
+nl	arabext	years=-1,weeks=46203080,milliseconds=37	-	-	short	t	0	-	-	‎-‎۱ jr, ۴۶٬۲۰۳٬۰۸۰ wkn, ۳۷ ms	
+ru	hanidec	months=-1,days=26,seconds=116,milliseconds=72	-	narrow	long	t	3	6	always	-一,〇〇〇 месяца, +二六,〇〇〇 дня, +一一六,〇〇〇 секунды, +七二,〇〇〇 миллисекунды	
+de	-	weeks=82776158,days=-2.437,hours=-89472191,minutes=72884428	-	narrow	-	f	1	-	-	82776158,0 Wochen, -2,437 Tage, -89472191,0 Stunden und 72884428,0 Minuten	
+pt-BR	-	months=49,weeks=48,hours=2.2275	-	-	-	t	-	-	-	49 meses, 48 semanas, 2,228 horas	
+pt-BR	-	days=36	-	short	short	f	-	0	never	36 dias	
+ru	-	months=0,weeks=106	disjunction	narrow	long	-	-	-	-	0 месяцев или 106 недель	
+it	-	years=1,hours=43,minutes=599512.15,seconds=32704295	disjunction	-	narrow	-	-	1	never	1anno, 43h, 599512,2min o 32704295s	
+id	-	days=-1.4334	-	-	-	t	5	5	-	-1,43340 hari	
+en-US	-	years=1,months=0,hours=86	conjunction	-	-	-	2	-	exceptZero	+1.00 years, 0.00 months, +86.00 hours	
+de	-	years=907345.17	-	-	short	t	-	-	always	+907.345,17 J	
+nl	-	days=98,minutes=79,seconds=82	unit	long	narrow	-	-	-	-	98 d, 79 m en 82 s	
+fr	-	minutes=12,seconds=1,milliseconds=4573403	unit	-	narrow	f	1	-	exceptZero	+12,0min +1,0s +4573403,0ms	
+id	-	days=-72699711,minutes=-1,seconds=1	unit	-	long	t	3	-	negative	-72.699.711,000 hari, -1,000 menit, 1,000 detik	
+it	-	years=65,weeks=30654597,hours=21	-	narrow	-	t	-	-	-	65 anni, 30.654.597 settimane e 21 ore	
+en-GB	-	months=0,milliseconds=412441.66	unit	long	long	t	-	1	never	0 months, 412,441.7 milliseconds	
+de	-	months=90	-	-	-	t	-	-	exceptZero	+90 Monate	
+fr	arabext	days=38926572,seconds=23.9	conjunction	narrow	narrow	f	-	-	-	۳۸۹۲۶۵۷۲j, ۲۳٫۹s	
+nl	-	years=101,weeks=25,hours=106,milliseconds=-67646871	unit	-	-	t	0	2	always	+101 jaar, +25 weken, +106 uur, -67.646.871 milliseconden	
+pt-BR	-	hours=12	-	narrow	short	t	-	-	-	12 h	
+de	-	weeks=110	-	-	narrow	-	1	-	never	110,0 W	
+fr	-	months=37,seconds=91,milliseconds=1	disjunction	long	long	-	-	4	-	37 mois, 91 secondes ou 1 milliseconde	
+ru	-	months=81466408,weeks=19081120	disjunction	long	-	f	-	2	never	81466408 месяцев или 19081120 недель	
+ja	-	years=0,months=-50491864,minutes=56	-	long	-	-	0	-	exceptZero	0 年、-50491864 か月、+56 分	
+en-US	-	years=-1	-	narrow	narrow	f	0	-	negative	-1y	
+en-GB	-	months=20,seconds=24.611	conjunction	short	narrow	t	3	-	exceptZero	+20.000m and +24.611s	
+ja	arab	days=46587009,seconds=69,milliseconds=59708141	unit	long	narrow	-	-	-	auto	٤٦٥٨٧٠٠٩d ٦٩s ٥٩٧٠٨١٤١ms	
+en-GB	-	months=15,days=46900435,minutes=13,seconds=8290660	-	-	short	t	1	-	negative	15.0 mths, 46,900,435.0 days, 13.0 mins, 8,290,660.0 secs	
+ru	beng	years=50,milliseconds=46847538	-	long	long	t	3	-	exceptZero	+৫০,০০০ года и +৪৬ ৮৪৭ ৫৩৮,০০০ миллисекунды	
+nl	-	hours=-1,minutes=72	disjunction	-	narrow	-	1	1	-	-1,0 u of 72,0 m	
+it	-	months=38,hours=18.02,seconds=-24812322	-	long	short	-	-	2	-	38 mesi, 18,02 h e -24812322 s	
+es	-	years=95,months=42299727,milliseconds=-3.09	unit	long	narrow	t	5	5	always	+95,00000a, +42.299.727,00000m y -3,09000ms	
+en-US	-	years=11,weeks=65	-	short	-	-	-	0	-	11 years & 65 weeks	
+id	-	years=0.194,hours=93002199	-	long	-	t	-	-	exceptZero	+0,194 tahun dan +93.002.199 jam	
+pt-BR	-	weeks=77992559,days=17.5,milliseconds=15	-	-	narrow	-	-	1	negative	77992559 sem., 17,5 dias, 15 ms	
+pt-BR	-	years=-1,days=607352.24,hours=54,seconds=6029055	-	long	-	f	1	-	-	-1,0 ano, 607352,24 dias, 54,0 horas e 6029055,0 segundos	
+en-US	-	years=118,days=-85941356,hours=1,minutes=59	-	short	narrow	t	-	1	-	118y, -85,941,356d, 1h, & 59m	
+it	beng	minutes=15,seconds=60813557	disjunction	long	-	t	3	-	-	১৫,০০০ minuti o ৬০.৮১৩.৫৫৭,০০০ secondi	
+en-GB	-	years=10118697,days=0,hours=31045545,seconds=38	-	-	long	-	0	1	exceptZero	+10118697 years, 0 days, +31045545 hours, +38 seconds	
+en-GB	-	days=102526.16,minutes=17061783,milliseconds=76862284	conjunction	-	narrow	-	-	-	-	102526.16d, 17061783m, 76862284ms	
+pt-BR	arabext	years=93559746,days=79,seconds=52	disjunction	-	narrow	-	1	-	-	۹۳۵۵۹۷۴۶٫۰ anos, ۷۹٫۰ dias ou ۵۲٫۰ s	
+it	-	years=-4.33,days=2.9301,minutes=-4.395	disjunction	long	long	t	5	5	-	-4,33000 anni, 2,93010 giorni o -4,39500 minuti	
+ru	-	months=88,days=1,milliseconds=0	-	long	narrow	-	-	-	exceptZero	+88 м., +1 д. и 0 мс	
+pt-BR	arab	weeks=1,days=68	disjunction	short	narrow	f	5	5	-	١٫٠٠٠٠٠ sem. ou ٦٨٫٠٠٠٠٠ dias	
+nl	-	months=0,hours=-2	-	-	short	t	-	4	never	0 mnd, 2 uur	
+ru	-	weeks=89686085,milliseconds=-36164340	conjunction	-	narrow	f	-	-	negative	89686085 н., -36164340 мс	
+nl	-	weeks=15362506,days=73692048,seconds=14166440	conjunction	narrow	-	t	-	-	-	15.362.506 weken, 73.692.048 dagen, 14.166.440 seconden	
+en-US	-	milliseconds=0	-	short	long	f	-	-	-	0 milliseconds	
+ja	-	years=1,seconds=120	disjunction	narrow	-	-	-	6	always	+1 年または+120 秒	
+de	-	months=22.528,minutes=28915638,seconds=38115723	-	short	long	t	-	-	always	+22,528 Monate, +28.915.638 Minuten und +38.115.723 Sekunden	
+de	hanidec	years=-1,days=-3.509,minutes=21,seconds=786183.97	disjunction	narrow	-	-	-	6	-	-一 Jahr, -三,五〇九 Tage, 二一 Minuten oder 七八六一八三,九七 Sekunden	
+en-US	-	days=1	-	long	short	-	0	-	-	1 day	
+id	-	months=12.33	conjunction	-	-	f	1	2	auto	12,33 bulan	
+ru	beng	years=848151.96,weeks=92,days=1,minutes=39	conjunction	short	-	-	-	2	never	৮৪৮১৫১,৯৬ года, ৯২ недели, ১ день и ৩৯ минут	
+ja	-	hours=71126172,minutes=50776307,seconds=101	unit	short	short	-	-	-	-	71126172 時間 50776307 分 101 秒	
+es	-	months=1,hours=17.71,minutes=42	-	-	short	f	1	-	negative	1,0 m., 17,71 h y 42,0 min	
+nl	-	months=291365,seconds=1	unit	short	short	t	2	-	-	291.365,00 mnd, 1,00 sec	
+pt-BR	-	years=9	-	long	long	-	-	6	-	9 anos	
+pt-BR	-	days=109,milliseconds=0	disjunction	-	long	f	-	-	-	109 dias ou 0 milissegundo	
+id	-	weeks=1.655	unit	-	narrow	t	-	-	exceptZero	+1,655 mgg	
+fr	-	months=642846.45	unit	long	-	t	1	6	-	642 846,45 mois	
+de	-	months=70	disjunction	-	narrow	f	-	2	-	70 M	
+ja	-	months=15.8303	disjunction	-	-	-	-	0	exceptZero	+16 か月	
+en-US	-	weeks=627644.7	conjunction	-	narrow	t	5	5	negative	627,644.70000w	
+it	-	years=0,months=48,weeks=1,days=-1	disjunction	-	-	t	1	-	-	0,0 anni, 48,0 mesi, 1,0 settimane o -1,0 giorni	
+en-US	-	seconds=80	-	narrow	-	t	-	-	auto	80 seconds	
+id	-	days=-19818606	-	narrow	narrow	f	-	4	-	-19818606 hr	
+en-US	-	weeks=0	conjunction	-	long	-	2	-	-	0.00 weeks	
+en-GB	arabext	years=645633.71,milliseconds=-1	disjunction	long	-	t	-	-	-	۶۴۵٬۶۳۳٫۷۱ years or ‎-‎۱ millisecond	
+ja	-	years=-1,weeks=-61026618,minutes=23	unit	-	-	t	-	6	exceptZero	-1 年-61,026,618 週間+23 分	
+es	arabext	years=-2.94,weeks=1,seconds=195862.02	conjunction	-	-	t	-	2	-	‎-‎۲٫۹۴ años, ۱ semana y ۱۹۵٬۸۶۲٫۰۲ segundos	
+ru	-	years=-1.3,minutes=6154753,seconds=1,milliseconds=1	unit	narrow	-	t	-	-	-	-1,3 года 6 154 753 минуты 1 секунда 1 миллисекунда	
+ru	-	days=17.5,minutes=17.786,seconds=9.143,milliseconds=1	conjunction	short	long	-	1	-	exceptZero	+17,5 дня, +17,786 минуты, +9,143 секунды и +1,0 миллисекунды	
+de	-	years=0,months=1,days=0	unit	narrow	narrow	-	-	-	auto	0 J, 1 M und 0 T	
+ru	-	days=17	unit	short	long	-	-	2	-	17 дней	
+en-US	-	hours=82	-	-	narrow	f	-	-	-	82h	
+it	beng	years=6.967,weeks=107,hours=105	-	short	-	t	5	5	exceptZero	+৬,৯৬৭০০ anni, +১০৭,০০০০০ settimane e +১০৫,০০০০০ ore	
+it	arabext	months=0,hours=0	disjunction	long	short	-	1	-	-	۰٫۰ mesi o ۰٫۰ h	
+es	arabext	months=52,weeks=22,days=83	conjunction	long	-	t	-	-	exceptZero	‎+‎۵۲ meses, ‎+‎۲۲ semanas y ‎+‎۸۳ días	
+it	-	days=3368145,seconds=40664819,milliseconds=8	disjunction	short	long	t	-	-	exceptZero	+3.368.145 giorni, +40.664.819 secondi o +8 millisecondi	
+it	-	months=1,minutes=48,seconds=46254049	-	long	narrow	f	0	0	-	1 mese, 48min e 46254049s	
+nl	-	weeks=0.089,minutes=1,seconds=45	conjunction	-	long	f	1	-	-	0,089 weken, 1,0 minuten, 45,0 seconden	
+es	-	hours=66026384,minutes=-1,seconds=112	conjunction	short	-	f	-	-	-	66026384 horas, -1 minuto y 112 segundos	
+nl	-	years=-1,weeks=0,hours=24	disjunction	short	short	-	0	-	-	-1 jr, 0 wkn of 24 uur	
+en-GB	-	years=92,hours=14,seconds=38,milliseconds=86	-	narrow	long	t	-	-	exceptZero	+92 years, +14 hours, +38 seconds, +86 milliseconds	
+pt-BR	-	weeks=0	conjunction	-	-	f	-	-	always	+0 semana	
+fr	-	days=-30219570,seconds=10339916	-	short	-	-	-	-	never	30219570 jours et 10339916 secondes	
+en-GB	-	weeks=66,days=15	-	-	narrow	-	-	-	never	66w, 15d	
+nl	-	years=10.9284,hours=111,minutes=83,seconds=24.634	conjunction	narrow	long	f	1	-	-	10,928 jaar, 111,0 uur, 83,0 minuten, 24,634 seconden	
+en-GB	-	days=1,seconds=91	disjunction	-	narrow	-	-	-	-	1d or 91s	
+de	-	years=41,hours=-0.4,minutes=1,seconds=79409747	disjunction	-	long	-	-	-	auto	41 Jahre, -0,4 Stunden, 1 Minute oder 79409747 Sekunden	
+es	-	years=23.07,minutes=116,milliseconds=1	unit	-	-	f	1	4	always	+23,07 años +116,0 minutos +1,0 milisegundo	
+es	-	weeks=52,days=-4.23,milliseconds=86	-	long	long	t	-	-	-	52 semanas, -4,23 días y 86 milisegundos	
+en-GB	-	days=94,hours=218535.23,minutes=110	disjunction	long	narrow	-	2	-	never	94.00d, 218535.23h or 110.00m	
+es	-	weeks=53740965,days=77874536	-	-	-	f	-	6	always	+53740965 semanas y +77874536 días	
+en-GB	-	milliseconds=11.972	unit	-	narrow	f	-	6	-	11.972ms	
+nl	-	years=0	-	-	narrow	-	3	-	auto	0,000 jr	
+fr	-	weeks=88	disjunction	-	narrow	-	-	-	negative	88sem.	
+nl	-	months=54236055,minutes=83	unit	long	narrow	f	-	2	-	54236055 m en 83 m	
+nl	-	days=54	-	narrow	-	t	0	-	-	54 dagen	
+it	-	days=-1,milliseconds=35	-	short	long	-	-	-	exceptZero	-1 giorno e +35 millisecondi	
+en-US	-	days=109027.13,minutes=87,seconds=119	unit	-	short	-	3	-	-	109027.130 days 87.000 min 119.000 sec	
+fr	-	years=0,weeks=1,days=45,hours=87	-	-	-	f	-	-	-	0 an, 1 semaine, 45 jours, 87 heures	
+nl	-	years=44,hours=44,seconds=9	-	long	-	t	1	-	always	+44,0 jaar, +44,0 uur en +9,0 seconden	
+pt-BR	-	years=-1,months=-1838628,days=35415146,hours=79686124	conjunction	-	narrow	t	-	4	-	-1 ano, -1.838.628 meses, 35.415.146 dias, 79.686.124 h	
+it	-	days=52,hours=19,milliseconds=9207658	conjunction	narrow	narrow	-	0	-	exceptZero	+52gg, +19h e +9207658ms	
+id	-	years=35283710,minutes=87953809,seconds=108	-	-	narrow	t	-	4	negative	35.283.710 thn, 87.953.809 mnt, 108 dtk	
+it	-	hours=-1	-	long	narrow	f	-	-	-	-1h	
+en-GB	-	days=0,milliseconds=-48106120	-	narrow	narrow	t	0	-	-	0d, -48,106,120ms	
+id	-	months=819765.72,days=19,hours=23971447,seconds=79067825	disjunction	short	long	-	-	-	-	819765,72 bulan, 19 hari, 23971447 jam, atau 79067825 detik	
+es	-	days=21,milliseconds=69	unit	narrow	-	f	2	6	always	+21,00 días +69,00 milisegundos	
+nl	-	years=21,months=120,minutes=93	unit	-	short	f	-	0	-	21 jr, 120 mnd, 93 min	
+es	hanidec	weeks=73,hours=70	-	-	short	-	-	2	exceptZero	+七三 sem. y +七〇 h	
+ru	-	months=64,weeks=87,days=12,hours=6.515	conjunction	-	short	-	3	-	-	64,000 мес., 87,000 нед., 12,000 дн., 6,515 ч	
+pt-BR	-	hours=60,minutes=87	-	long	-	f	-	-	-	60 horas e 87 minutos	
+de	-	years=1,months=7.782,days=2,seconds=0	-	narrow	short	-	-	-	always	+1 J, +7,782 Mon., +2 Tg. und +0 Sek.	
+id	-	minutes=110	conjunction	-	-	-	-	-	always	+110 menit	
+de	-	hours=-1,minutes=23	-	-	-	-	-	-	-	-1 Stunde und 23 Minuten	
+ja	-	years=0,weeks=117,minutes=91339893,milliseconds=89667.09	-	long	-	f	-	-	never	0 年、117 週間、91339893 分、89667.09 ミリ秒	
+ru	-	hours=682722.07	unit	short	short	-	2	-	negative	682722,07 ч	
+nl	-	months=-1	conjunction	-	long	-	0	6	-	-1 maand	
+en-GB	-	weeks=119,hours=10,seconds=29	conjunction	narrow	-	-	-	-	always	+119 weeks, +10 hours, +29 seconds	
+fr	-	days=79927744,milliseconds=224045.53	-	narrow	-	-	-	-	-	79927744 jours, 224045,53 millisecondes	
+fr	-	years=0,seconds=0	unit	-	-	-	-	-	exceptZero	0 an 0 seconde	
+pt-BR	-	hours=111,seconds=213354.29	unit	-	-	-	2	-	exceptZero	+111,00 horas +213354,29 segundos	
+ja	-	months=8.2,days=69,minutes=1	unit	long	narrow	-	-	6	never	8.2m 69d 1m	
+ja	beng	months=97072104	-	short	-	t	-	-	-	৯৭,০৭২,১০৪ か月	
+ru	-	weeks=41,minutes=98	-	long	-	t	2	-	-	41,00 недели и 98,00 минуты	
+de	-	hours=90744662	-	short	long	t	-	6	-	90.744.662 Stunden	
+ja	-	months=1,days=20,hours=1,seconds=83	-	long	-	-	-	-	exceptZero	+1 か月、+20 日、+1 時間、+83 秒	
+nl	-	days=101	unit	narrow	-	-	-	4	-	101 dagen	
+id	-	years=1	-	long	short	f	0	2	-	1 thn	
+it	-	days=0,milliseconds=10623.16	-	narrow	short	-	5	5	always	+0,00000 giorni e +10623,16000 ms	
+nl	-	milliseconds=120	-	narrow	-	-	-	6	-	120 milliseconden	
+en-GB	-	months=56,hours=20	-	-	-	-	-	-	never	56 months, 20 hours	
+pt-BR	-	years=0,days=58030947,milliseconds=31	disjunction	long	-	f	-	4	-	0 ano, 58030947 dias ou 31 milissegundos	
+nl	-	weeks=-1,days=1,hours=84477329,seconds=13.95	unit	short	short	f	-	-	exceptZero	-1 wk, +1 dag, +84477329 uur, +13,95 sec	
+fr	-	months=30032869	disjunction	narrow	long	-	3	-	-	30032869,000 mois	
+en-US	-	days=988551.34	disjunction	long	long	t	-	1	-	988,551.3 days	
+ja	-	seconds=-1,milliseconds=-1	conjunction	-	narrow	t	-	0	never	1s、1ms	
+fr	-	days=0,milliseconds=19.475	-	short	narrow	t	-	0	auto	0j et 19ms	
+ja	-	weeks=72721380	-	-	long	t	-	-	always	+72,721,380 週間	
+ja	-	weeks=1,seconds=96	conjunction	long	short	t	1	-	-	1.0 週間、96.0 秒	
+ru	-	seconds=62369117	-	-	long	-	-	-	exceptZero	+62369117 секунд	
+pt-BR	-	years=37,hours=2,seconds=-1	conjunction	narrow	-	t	-	-	-	37 anos, 2 horas, -1 segundo	
+en-US	-	days=12844406,minutes=3.4434,milliseconds=0	disjunction	short	-	f	0	-	auto	12844406 days, 3.443 minutes, or 0 milliseconds	
+pt-BR	hanidec	months=873257.36,weeks=1,hours=18751376	unit	short	-	f	-	1	negative	八七三二五七,四 meses, 一 semana e 一八七五一三七六 horas	
+es	-	years=110,minutes=17512992,seconds=10.4	-	-	narrow	-	-	-	-	110a, 17512992min y 10,4s	
+nl	-	years=102,hours=-1,seconds=46224953	-	narrow	-	t	2	-	-	102,00 jaar, -1,00 uur, 46.224.953,00 seconden	
+fr	-	weeks=110,milliseconds=1	conjunction	long	narrow	t	-	-	-	110sem. et 1ms	
+nl	-	hours=75897018	disjunction	long	-	-	-	-	never	75897018 uur	
+de	-	months=5169911,weeks=18.7296	-	narrow	narrow	-	5	5	-	5169911,00000 M und 18,72960 W	
+fr	-	weeks=40173921,days=64,minutes=25	unit	long	narrow	t	-	1	-	40 173 921sem., 64j et 25min	
+pt-BR	-	years=-1	unit	long	narrow	-	1	-	auto	-1,0 ano	
+nl	hanidec	weeks=1,days=1,minutes=19034042	conjunction	-	short	-	-	-	-	一 wk, 一 dag, 一九〇三四〇四二 min	
+en-US	-	milliseconds=13.3342	-	long	long	-	-	2	always	+13.33 milliseconds	
+de	hanidec	months=24,minutes=-1,seconds=2.735	disjunction	narrow	short	t	-	-	exceptZero	+二四 Mon., -一 Min. oder +二,七三五 Sek.	
+en-US	-	years=13.7379,months=103,weeks=55,minutes=50949744	-	-	-	-	-	6	-	13.7379 years, 103 months, 55 weeks, 50949744 minutes	
+de	-	months=118,minutes=78010704	conjunction	narrow	-	t	-	4	always	+118 Monate und +78.010.704 Minuten	
+en-US	-	seconds=-1	conjunction	-	long	-	-	4	-	-1 second	
+de	-	years=-1,weeks=16.3104,days=-1,seconds=100	conjunction	narrow	narrow	f	2	-	negative	-1,00 J, 16,31 W, -1,00 T und 100,00 Sek.	
+it	-	days=52,hours=61651832	-	narrow	long	t	0	-	exceptZero	+52 giorni e +61.651.832 ore	
+en-GB	-	hours=1	disjunction	long	-	f	-	-	always	+1 hour	
+de	-	months=-4,seconds=81,milliseconds=1	conjunction	long	-	t	-	2	auto	-4 Monate, 81 Sekunden und 1 Millisekunde	
+nl	beng	years=1,months=14,weeks=86,seconds=7.5033	unit	-	-	-	-	-	-	১ jaar, ১৪ maanden, ৮৬ weken, ৭,৫০৩ seconden	
+fr	-	days=48,milliseconds=0	disjunction	narrow	short	-	3	-	-	48,000 j ou 0,000 ms	
+fr	-	years=56,weeks=44,hours=80	disjunction	-	-	f	-	-	negative	56 ans, 44 semaines ou 80 heures	
+ja	-	months=114,hours=36058471	unit	-	narrow	t	-	-	-	114m36,058,471h	
+ru	-	years=33581273,hours=22.6,milliseconds=1.3309	disjunction	short	long	-	-	2	auto	33581273 года, 22,6 часа или 1,33 миллисекунды	
+fr	-	minutes=29724316	disjunction	short	long	f	-	-	-	29724316 minutes	
+en-GB	-	months=23676877,days=896986.43,hours=10.4755	-	long	-	t	5	5	-	23,676,877.00000 months, 896,986.43000 days and 10.47550 hours	
+de	-	months=116,hours=-39703942,seconds=43	disjunction	-	short	-	-	-	-	116 Mon., -39703942 Std. oder 43 Sek.	
+ru	arab	weeks=26	-	narrow	long	t	-	-	-	٢٦ недель	
+es	-	years=-1,minutes=90,milliseconds=1	disjunction	-	long	f	-	-	negative	-1 año, 90 minutos o 1 milisegundo	
+ja	-	months=22969674,weeks=0,days=111,milliseconds=18	disjunction	-	-	t	-	-	-	22,969,674 か月、0 週間、111 日、または18 ミリ秒	
+fr	-	milliseconds=87	unit	-	-	t	-	-	exceptZero	+87 millisecondes	
+pt-BR	-	months=1182899,weeks=86547496	conjunction	-	short	t	-	2	never	1.182.899 meses, 86.547.496 sem.	
+en-GB	arabext	milliseconds=-34348303	conjunction	long	-	t	0	-	exceptZero	‎-‎۳۴٬۳۴۸٬۳۰۳ milliseconds	
+it	arabext	minutes=56,seconds=55,milliseconds=15.929	-	long	-	t	2	-	-	۵۶٫۰۰ minuti, ۵۵٫۰۰ secondi e ۱۵٫۹۲۹ millisecondi	
+es	-	years=0,days=0,seconds=59	unit	-	short	t	-	-	-	0 a 0 d 59 s	
+en-US	arab	months=-1.42,days=635100.17,milliseconds=43	unit	long	-	t	-	-	negative	؜-١٫٤٢ months, ٦٣٥٬١٠٠٫١٧ days, ٤٣ milliseconds	
+pt-BR	-	days=18610371,seconds=9.6,milliseconds=76	disjunction	narrow	-	-	-	1	-	18610371 dias, 9,6 segundos ou 76 milissegundos	
+it	-	minutes=21	disjunction	short	short	f	3	-	-	21,000 min	
+ja	-	years=1,days=-1	-	-	narrow	-	-	-	negative	1y、-1d	
+ja	-	minutes=85	-	long	-	t	-	-	-	85 分	
+de	-	days=90,hours=36,milliseconds=23297934	-	long	-	-	-	-	-	90 Tage, 36 Stunden und 23297934 Millisekunden	
+ru	-	months=5.6881	conjunction	short	short	f	1	-	auto	5,688 мес.	
+id	-	hours=17,seconds=103,milliseconds=78812524	-	-	long	-	0	-	-	17 jam, 103 detik, 78812524 milidetik	
+pt-BR	beng	weeks=42,days=34538447	-	narrow	narrow	t	-	-	auto	৪২ sem., ৩৪.৫৩৮.৪৪৭ dias	
+pt-BR	-	months=1,minutes=-2	disjunction	long	-	f	-	-	-	1 mês ou -2 minutos	
+nl	-	weeks=82,milliseconds=1	conjunction	long	-	-	-	-	-	82 weken en 1 milliseconde	
+it	-	weeks=1,days=871936.38,milliseconds=53012281	-	-	short	-	-	-	-	1 sett., 871936,38 giorni e 53012281 ms	
+de	-	hours=1.3762,seconds=29,milliseconds=33	-	long	short	-	-	-	exceptZero	+1,376 Std., +29 Sek. und +33 ms	
+nl	-	seconds=108,milliseconds=70	conjunction	-	long	t	0	-	-	108 seconden, 70 milliseconden	
+pt-BR	-	months=92839292	-	narrow	-	-	2	-	exceptZero	+92839292,00 meses	
+fr	-	years=1	disjunction	short	-	t	-	6	-	1 an	
+id	arab	months=6.74,minutes=99,seconds=21,milliseconds=1	unit	-	-	-	-	-	auto	٦٫٧٤ bulan, ٩٩ menit, ٢١ detik, ١ milidetik	
+id	-	weeks=41,days=-1,minutes=26	conjunction	narrow	short	f	-	-	auto	41 mgg, -1 hr, 26 mnt	
+en-GB	-	months=98,hours=50555418	-	long	short	-	-	1	-	98 mths and 50555418 hrs	
+id	-	seconds=66309491,milliseconds=-15523270	unit	long	long	t	-	0	-	66.309.491 detik, -15.523.270 milidetik	
+pt-BR	-	milliseconds=90222507	disjunction	long	narrow	f	2	6	-	90222507,00 ms	
+en-US	arabext	months=0,hours=-90088115	-	short	short	-	-	-	exceptZero	۰ mths & ‎-‎۹۰۰۸۸۱۱۵ hr	
+it	-	seconds=66	unit	long	-	t	1	-	exceptZero	+66,0 secondi	
+pt-BR	-	days=1,hours=87	disjunction	short	short	-	-	-	auto	1 dia ou 87 h	
+ru	-	seconds=41	disjunction	long	short	f	-	-	-	41 с	
+nl	-	weeks=1,minutes=-1	-	long	narrow	-	-	-	-	1 w en -1 m	
+id	-	years=91680259,months=71	-	long	long	f	2	6	auto	91680259,00 tahun dan 71,00 bulan	
+nl	-	years=1,milliseconds=27	conjunction	-	long	-	1	-	-	1,0 jaar, 27,0 milliseconden	
+en-US	-	years=5586055,days=-12376045	disjunction	long	long	t	2	6	exceptZero	+5,586,055.00 years or -12,376,045.00 days	
+en-US	-	months=103,hours=-88509952,minutes=84028558,seconds=47	-	short	short	t	2	-	auto	103.00 mths, -88,509,952.00 hr, 84,028,558.00 min, & 47.00 sec	
+es	-	weeks=341323.52,minutes=92096730,seconds=45	disjunction	long	narrow	-	-	0	-	341324sem, 92096730min o 45s	
+ja	-	years=63,hours=-1,milliseconds=111	conjunction	narrow	short	t	1	4	-	63.0 年、-1.0 時間、111.0 ms	
+id	-	minutes=103,seconds=12.277	conjunction	-	long	t	3	-	exceptZero	+103,000 menit, +12,277 detik	
+ru	-	months=0,days=0	conjunction	narrow	-	t	-	-	-	0 месяцев, 0 дней	
+fr	-	weeks=-65104425,seconds=63,milliseconds=98	-	short	-	t	-	-	-	-65 104 425 semaines, 63 secondes et 98 millisecondes	
+pt-BR	-	years=1,hours=74	-	narrow	-	-	0	-	auto	1 ano, 74 horas	
+pt-BR	-	years=35,weeks=0,days=-1,minutes=0	unit	-	short	t	5	5	negative	35,00000 anos 0,00000 sem. -1,00000 dia 0,00000 min	
+de	-	years=12.3,hours=1,seconds=14.279	unit	long	narrow	-	-	0	-	12 J, 1h und 14 Sek.	
+en-GB	arab	months=10.18,weeks=1,minutes=60,seconds=0	-	short	-	-	-	4	auto	١٠٫١٨ months, ١ week, ٦٠ minutes and ٠ seconds	
+id	-	years=1,days=-1.3284,seconds=1	-	narrow	-	t	0	-	negative	1 tahun, -1,328 hari, 1 detik	
+ru	-	days=89689444,seconds=119	conjunction	-	long	-	0	-	auto	89689444 дня, 119 секунд	
+en-GB	-	weeks=11,hours=43,milliseconds=41	disjunction	-	short	t	-	-	-	11 wks, 43 hrs or 41 ms	
+ru	-	months=1.5	disjunction	-	-	f	-	0	negative	2 месяца	
+de	-	days=0	disjunction	long	long	t	5	5	-	0,00000 Tage	
+ja	hanidec	years=84,weeks=1.015,seconds=48	-	-	long	-	-	-	-	八四 年、一.〇一五 週間、四八 秒	
+pt-BR	-	years=571230.62,months=20.94,hours=12730304	unit	long	-	t	-	-	-	571.230,62 anos, 20,94 meses e 12.730.304 horas	
+de	-	weeks=-1,days=32783696,hours=0	-	-	long	t	-	2	-	-1 Woche, 32.783.696 Tage und 0 Stunden	
+it	-	weeks=53,hours=0,seconds=12.6,milliseconds=0	conjunction	long	-	t	2	4	negative	53,00 settimane, 0,00 ore, 12,60 secondi e 0,00 millisecondi	
+id	-	months=-26190328,weeks=1,days=45045074,minutes=0	-	narrow	short	-	-	-	-	-26190328 bln, 1 mgg, 45045074 hr, 0 mnt	
+pt-BR	-	days=22.75,minutes=1	unit	narrow	-	-	-	-	exceptZero	+22,75 dias +1 minuto	
+nl	-	seconds=814813.32	unit	-	narrow	f	-	-	auto	814813,32 s	
+es	-	weeks=-3.19,days=72	-	long	-	-	-	-	never	3,19 semanas y 72 días	
+it	-	years=-1.8,months=11024268,seconds=65163873	-	-	long	f	-	-	never	1,8 anni, 11024268 mesi e 65163873 secondi	
+fr	-	weeks=0,milliseconds=1	conjunction	long	short	-	-	-	exceptZero	0 sem. et +1 ms	
+nl	-	months=5,weeks=32267038,hours=1,minutes=100	disjunction	short	-	-	0	-	negative	5 maanden, 32267038 weken, 1 uur of 100 minuten	
+it	-	hours=7,minutes=423021.78,seconds=-1	unit	-	short	t	0	-	-	7 h 423.021,78 min -1 s	
+nl	-	hours=43,minutes=84	conjunction	-	short	f	-	0	auto	43 uur, 84 min	
+es	-	years=-14803441,months=32154535,seconds=13	conjunction	long	narrow	-	-	4	-	-14803441a, 32154535m y 13s	
+de	-	weeks=1,minutes=17.9015,seconds=82025.35,milliseconds=1	disjunction	long	narrow	-	0	-	exceptZero	+1 W, +17,902 Min., +82025,35 Sek. oder +1ms	
+id	arabext	months=-1,seconds=623182.41	-	narrow	-	f	-	-	-	‎-‎۱ bulan, ۶۲۳۱۸۲٫۴۱ detik	
+es	-	months=0,days=-3,milliseconds=8716893	conjunction	-	short	t	-	-	-	0 m., -3 d y 8.716.893 ms	
+ru	-	months=-1,days=523224.74	-	long	long	-	2	-	auto	-1,00 месяца и 523224,74 дня	
+en-US	-	hours=71	disjunction	narrow	-	f	3	-	-	71.000 hours	
+de	-	years=107,days=54,seconds=1	disjunction	-	short	f	-	-	negative	107 J, 54 Tg. oder 1 Sek.	
+es	-	days=52	-	narrow	long	-	-	0	-	52 días	
+fr	-	minutes=16.3,milliseconds=17	-	long	long	f	-	-	-	16,3 minutes et 17 millisecondes	
+ja	-	months=21.707,seconds=918419.05	-	-	long	t	-	0	-	22 か月、918,419 秒	
+en-US	-	years=5.5,months=1,weeks=79260868	disjunction	-	narrow	t	0	1	-	5.5y, 1m, or 79,260,868w	
+en-US	-	weeks=-5,seconds=1,milliseconds=53	unit	long	long	f	1	-	auto	-5.0 weeks, 1.0 seconds, 53.0 milliseconds	
+en-US	-	minutes=111,seconds=16	-	short	short	t	1	-	never	111.0 min & 16.0 sec	
+es	-	years=7.6104,months=6557119,seconds=53,milliseconds=1	conjunction	long	narrow	-	-	4	never	7,6104a, 6557119m, 53s y 1ms	
+it	-	years=92335411,weeks=20.5971,hours=-1,minutes=18	-	-	narrow	t	-	-	auto	92.335.411anni, 20,597sett., -1h e 18min	
+ru	arab	years=1,minutes=59	conjunction	-	-	-	3	-	-	١٫٠٠٠ года, ٥٩٫٠٠٠ минуты	
+it	hanidec	days=4,seconds=70333059	disjunction	long	-	t	-	4	-	四 giorni o 七〇.三三三.〇五九 secondi	
+pt-BR	-	weeks=35,days=20.3,hours=406720	-	narrow	short	-	-	1	-	35 sem., 20,3 dias, 406720 h	
+ru	hanidec	weeks=33,days=0	unit	-	-	t	-	0	negative	三三 недели 〇 дней	
+en-GB	-	seconds=15	disjunction	-	long	-	-	-	auto	15 seconds	
+it	-	years=-20454396,milliseconds=95	unit	narrow	-	t	-	-	negative	-20.454.396 anni 95 millisecondi	
+pt-BR	-	milliseconds=101	unit	short	short	t	2	-	always	+101,00 ms	
+pt-BR	-	months=1,days=91	unit	narrow	-	-	0	-	-	1 mês 91 dias	
+de	-	years=0,months=17.59,weeks=1	disjunction	-	short	-	3	-	always	+0,000 J, +17,590 Mon. oder +1,000 Wo.	
+id	-	years=1,hours=24	conjunction	-	short	f	-	6	-	1 thn, 24 j	
+fr	-	minutes=1,seconds=14.99	disjunction	long	long	f	1	2	negative	1,0 minute ou 14,99 secondes	
+ru	-	days=-1.8,hours=65,minutes=23	conjunction	narrow	long	t	5	5	-	-1,80000 дня, 65,00000 часа, 23,00000 минуты	
+pt-BR	-	years=-4.4525,weeks=14.3493,seconds=75	conjunction	-	narrow	-	-	0	-	-4 anos, 14 sem., 75 s	
+en-US	-	years=1,months=653283.75,hours=4.49	-	short	narrow	-	-	-	-	1y, 653283.75m, & 4.49h	
+it	-	days=73,hours=67,seconds=-43431711	unit	narrow	-	-	-	-	exceptZero	+73 giorni +67 ore -43431711 secondi	
+en-GB	hanidec	years=71	-	narrow	narrow	f	-	-	auto	七一y	
+pt-BR	-	days=1,milliseconds=0	-	-	-	t	-	1	-	1 dia, 0 milissegundo	
+pt-BR	-	years=53,hours=0	-	long	-	-	-	-	always	+53 anos e +0 hora	
+ja	-	years=83,months=1,minutes=509846.59	unit	short	short	t	2	6	negative	83.00 年 1.00 か月 509,846.59 分	
+pt-BR	-	months=93,seconds=10.006	-	long	narrow	f	-	-	negative	93 meses e 10,006 s	
+ru	-	weeks=0	disjunction	short	-	t	1	-	-	0,0 недели	
+es	-	years=-1,months=-1,milliseconds=-25150179	disjunction	-	-	t	-	1	-	-1 año, -1 mes o -25.150.179 milisegundos	
+ja	-	days=1,seconds=0,milliseconds=0	disjunction	long	-	t	-	-	auto	1 日、0 秒、または0 ミリ秒	
+nl	-	weeks=33,hours=1,milliseconds=-1	-	short	-	-	3	-	negative	33,000 weken, 1,000 uur & -1,000 milliseconden	
+en-GB	-	minutes=1,milliseconds=33982031	conjunction	-	narrow	-	3	-	auto	1.000m, 33982031.000ms	
+it	-	milliseconds=-1	unit	short	narrow	t	-	0	-	-1ms	
+ru	-	years=-1,weeks=7.86	-	-	long	-	-	1	auto	-1 год, 7,9 недели	
+fr	-	years=97728929,months=-23048109,days=72	disjunction	-	short	-	-	-	-	97728929 ans, -23048109 m. ou 72 j	
+de	-	days=71	conjunction	short	-	t	-	-	auto	71 Tage	
+id	-	years=92,minutes=-4.1829	conjunction	short	narrow	t	-	2	negative	92 thn dan -4,18 mnt	
+fr	-	years=0,weeks=48,days=83,seconds=0	disjunction	long	-	f	3	4	-	0,000 an, 48,000 semaines, 83,000 jours ou 0,000 seconde	
+ru	-	seconds=102	disjunction	long	-	f	-	1	always	+102 секунды	
+en-US	-	weeks=83	-	short	-	t	-	6	-	83 weeks	
+en-US	-	days=1383975,hours=28	conjunction	-	-	f	5	5	never	1383975.00000 days, 28.00000 hours	
+id	-	years=85,days=24.14,milliseconds=48	disjunction	-	-	f	5	5	-	85,00000 tahun, 24,14000 hari, atau 48,00000 milidetik	
+ru	-	months=119,days=103	disjunction	short	short	t	0	-	-	119 мес. или 103 дн.	
+pt-BR	-	weeks=80,days=107,minutes=53	-	long	-	t	-	-	-	80 semanas, 107 dias e 53 minutos	
+id	arab	months=89,weeks=38,minutes=6.641	conjunction	-	-	-	1	2	negative	٨٩٫٠ bulan, ٣٨٫٠ minggu, ٦٫٦٤ menit	
+nl	arabext	months=46063582,minutes=52708995	conjunction	short	narrow	t	-	6	auto	۴۶٬۰۶۳٬۵۸۲ m & ۵۲٬۷۰۸٬۹۹۵ m	
+ru	hanidec	years=-1,weeks=43,hours=-26384391,milliseconds=-7948627	-	narrow	short	t	-	-	auto	-一 г., 四三 нед., -二六 三八四 三九一 ч, -七 九四八 六二七 мс	
+ru	-	years=100,months=101,hours=1,seconds=1	disjunction	-	-	t	5	5	-	100,00000 года, 101,00000 месяца, 1,00000 часа или 1,00000 секунды	
+ja	-	hours=-1	conjunction	short	narrow	f	-	-	-	-1h	
+de	-	months=-3,hours=124379.37,milliseconds=109	disjunction	-	narrow	t	1	-	auto	-3,0 M, 124.379,37h oder 109,0 ms	
+ja	-	months=1,days=96462221,milliseconds=35	conjunction	-	narrow	t	-	-	auto	1m、96,462,221d、35ms	
+en-GB	-	months=355278.59,hours=1,seconds=116	unit	narrow	-	-	-	1	auto	355278.6 months 1 hour 116 seconds	
+pt-BR	-	weeks=86	unit	short	-	-	-	-	exceptZero	+86 semanas	
+ja	-	minutes=72112692	unit	-	-	-	-	-	auto	72112692 分	
+pt-BR	-	months=22.45,seconds=-4.4721	-	narrow	narrow	-	-	-	negative	22,45 meses, -4,472 s	
+ja	-	months=1,days=1	-	short	-	-	-	-	-	1 か月、1 日	
+pt-BR	-	weeks=17.5	disjunction	short	long	t	-	-	-	17,5 semanas	
+nl	-	weeks=73,minutes=113	disjunction	-	-	t	0	-	never	73 weken of 113 minuten	
+en-GB	-	hours=85413913,minutes=93,milliseconds=58	conjunction	short	-	t	-	-	never	85,413,913 hours, 93 minutes and 58 milliseconds	
+en-GB	-	years=74389676,minutes=103,milliseconds=-1	unit	narrow	narrow	f	-	-	auto	74389676y 103m -1ms	
+fr	-	weeks=8,seconds=-4	-	-	-	-	5	5	auto	8,00000 semaines, -4,00000 secondes	
+fr	-	years=41,hours=114,minutes=0	-	long	narrow	-	3	6	-	41,000a, 114,000h et 0,000min	
+id	-	years=1,weeks=-1	-	long	-	t	-	-	negative	1 tahun dan -1 minggu	
+pt-BR	-	months=50342177,weeks=103,minutes=88334252	disjunction	narrow	short	t	-	-	-	50.342.177 meses, 103 sem. ou 88.334.252 min	
+it	-	days=1,minutes=120,milliseconds=21	-	-	-	-	-	-	auto	1 giorno, 120 minuti e 21 millisecondi	
+id	arabext	years=764320.63,weeks=-91913450,seconds=76402595,milliseconds=39048386	-	long	-	t	-	-	always	‎+‎۷۶۴٬۳۲۰٫۶۳ tahun, ‎-‎۹۱٬۹۱۳٬۴۵۰ minggu, ‎+‎۷۶٬۴۰۲٬۵۹۵ detik, dan ‎+‎۳۹٬۰۴۸٬۳۸۶ milidetik	
+nl	-	years=46533836,weeks=-1,days=78419610	conjunction	-	-	t	-	4	-	46.533.836 jaar, -1 week, 78.419.610 dagen	
+es	arab	months=23.39,weeks=1,minutes=0,milliseconds=62	disjunction	narrow	narrow	f	-	-	-	٢٣٫٣٩m, ١sem, ٠min o ٦٢ms	
+ru	-	weeks=6,minutes=20.72,milliseconds=1.19	unit	-	-	f	-	-	-	6 недель 20,72 минуты 1,19 миллисекунды	
+de	-	seconds=9.1723	-	long	-	-	-	-	-	9,172 Sekunden	
+id	-	months=113,weeks=275304.39,hours=33	disjunction	-	short	t	-	-	exceptZero	+113 bln, +275.304,39 mgg, atau +33 j	
+en-GB	-	days=71881530,hours=0	disjunction	short	-	-	-	1	auto	71881530 days or 0 hours	
+fr	-	weeks=48,days=16.066,hours=115	unit	long	-	t	3	-	exceptZero	+48,000 semaines, +16,066 jours et +115,000 heures	
+nl	-	months=-43245113,milliseconds=0	disjunction	narrow	long	f	-	1	always	-43245113 maanden of +0 milliseconden	
+es	-	months=88,seconds=-1	-	narrow	-	t	0	2	exceptZero	+88 meses y -1 segundo	
+ja	-	years=0,months=92	unit	short	narrow	t	3	4	always	+0.000y +92.000m	
+it	-	weeks=1,milliseconds=-3	-	short	long	-	-	-	always	+1 settimana e -3 millisecondi	
+id	-	years=-1,weeks=0	conjunction	narrow	-	f	-	-	never	1 tahun, 0 minggu	
+id	-	years=-27142684,months=-1,weeks=21.6525,seconds=23	disjunction	short	long	t	-	-	-	-27.142.684 tahun, -1 bulan, 21,653 minggu, atau 23 detik	
+pt-BR	arab	years=112,months=23,milliseconds=-1	-	-	narrow	f	-	0	-	١١٢ anos, ٢٣ meses, ؜-١ ms	
+ru	arabext	seconds=21.66	disjunction	-	-	t	-	-	-	۲۱٫۶۶ секунды	
+pt-BR	-	weeks=1,hours=0	disjunction	short	-	t	0	0	negative	1 semana ou 0 hora	
+nl	hanidec	days=24798246,hours=1,seconds=1	unit	-	long	f	-	-	auto	二四七九八二四六 dagen, 一 uur, 一 seconde	
+en-GB	-	minutes=102	conjunction	long	long	-	0	0	-	102 minutes	
+de	-	years=20905383,hours=-1	-	-	short	f	-	-	never	20905383 J und 1 Std.	
+pt-BR	-	months=1,seconds=63	unit	-	-	f	0	-	never	1 mês 63 segundos	
+it	-	months=1	-	-	short	f	-	-	-	1 mese	
+it	-	days=4,hours=677209.02,seconds=1,milliseconds=28	disjunction	-	-	-	3	-	negative	4,000 giorni, 677209,020 ore, 1,000 secondi o 28,000 millisecondi	
+pt-BR	-	years=55,weeks=0	conjunction	long	long	t	-	6	-	55 anos e 0 semana	
+en-US	-	minutes=707499.72	unit	-	short	f	-	-	-	707499.72 min	
+it	-	years=-36545643,hours=120,seconds=1,milliseconds=0	-	long	-	t	0	4	-	-36.545.643 anni, 120 ore, 1 secondo e 0 millisecondi	
+ru	-	years=73,weeks=-48330960,milliseconds=4786688	-	-	-	t	3	-	-	73,000 года, -48 330 960,000 недели, 4 786 688,000 миллисекунды	
+ru	-	months=0,hours=91279355,milliseconds=75	unit	-	-	f	0	0	always	+0 месяцев +91279355 часов +75 миллисекунд	
+es	-	seconds=8092493	disjunction	-	-	t	-	-	exceptZero	+8.092.493 segundos	
+pt-BR	-	years=11.4,months=90,days=0,seconds=28	unit	-	-	-	-	-	exceptZero	+11,4 anos +90 meses 0 dia +28 segundos	
+it	-	years=1,weeks=1,minutes=15,seconds=4788306	-	narrow	-	f	-	4	-	1 anno, 1 settimana, 15 minuti e 4788306 secondi	
+fr	-	years=9455263	disjunction	short	-	-	-	-	always	+9455263 ans	
+nl	-	months=1	-	long	-	-	1	4	auto	1,0 maanden	
+it	-	years=-1	-	short	long	t	-	2	-	-1 anno	
+es	-	minutes=101,seconds=65	-	-	-	t	5	5	negative	101,00000 minutos y 65,00000 segundos	
+es	-	days=0,hours=10809047	-	long	long	t	-	-	auto	0 días y 10.809.047 horas	
+en-GB	-	weeks=-42410976,days=62	unit	-	long	t	-	-	-	-42,410,976 weeks 62 days	
+fr	-	days=1,milliseconds=28813052	-	-	narrow	f	-	-	exceptZero	+1j, +28813052ms	
+es	hanidec	hours=25	-	-	short	t	-	6	-	二五 h	
+ja	-	years=48541863	-	narrow	-	-	3	-	negative	48541863.000 年	
+es	-	years=-0.8592,hours=18.051,milliseconds=-1.8	-	-	long	-	-	-	-	-0,859 años, 18,051 horas y -1,8 milisegundos	
+id	-	weeks=-0.3629	unit	-	-	t	-	-	exceptZero	-0,363 minggu	
+fr	-	months=-0.2106,weeks=69,milliseconds=47	disjunction	narrow	-	-	-	-	-	-0,211 mois, 69 semaines ou 47 millisecondes	
+fr	-	years=-5,days=-1	-	narrow	-	t	2	-	auto	-5,00 ans, -1,00 jour	
+ja	-	years=52028710,seconds=1,milliseconds=7	-	-	narrow	t	5	5	always	+52,028,710.00000y、+1.00000s、+7.00000ms	
+fr	beng	weeks=35811.34,hours=57	-	-	narrow	f	3	-	negative	৩৫৮১১,৩৪০sem., ৫৭,০০০h	
+ru	-	weeks=1	disjunction	-	long	t	0	-	never	1 неделя	
+id	-	milliseconds=17	unit	-	-	t	-	-	negative	17 milidetik	
+fr	-	minutes=36,seconds=23	conjunction	narrow	-	-	-	2	-	36 minutes, 23 secondes	
+en-GB	-	milliseconds=1	unit	-	long	t	2	6	-	1.00 milliseconds	
+es	-	years=7.262,weeks=71,seconds=221870.12	disjunction	-	-	f	3	-	exceptZero	+7,262 años, +71,000 semanas o +221870,120 segundos	
+nl	-	weeks=72169460	unit	long	-	t	-	-	always	+72.169.460 weken	
+ja	beng	months=78599868,seconds=47	disjunction	-	narrow	t	2	-	-	৭৮,৫৯৯,৮৬৮.০০mまたは৪৭.০০s	
+ru	-	months=78,seconds=78	disjunction	-	long	t	-	-	negative	78 месяцев или 78 секунд	
+en-US	-	years=97,months=48892417	conjunction	-	long	t	-	2	-	97 years, 48,892,417 months	
+pt-BR	-	weeks=0,milliseconds=66	-	long	long	f	1	-	always	+0,0 semana e +66,0 milissegundos	
+en-GB	-	years=24.2,months=80,weeks=2622007,minutes=454271.97	conjunction	-	narrow	t	2	-	never	24.20y, 80.00m, 2,622,007.00w, 454,271.97m	
+ja	-	weeks=16170.25,milliseconds=625149.34	unit	-	-	f	1	-	auto	16170.25 週間625149.34 ミリ秒	
+ja	-	years=1,weeks=13,seconds=66	unit	short	-	f	-	-	exceptZero	+1 年 +13 週間 +66 秒	
+ja	-	hours=40349531,minutes=1,milliseconds=-2.02	conjunction	short	short	t	-	-	always	+40,349,531 時間、+1 分、-2.02 ms	
+it	-	weeks=3.6,days=38372254,seconds=9605961	conjunction	-	short	-	2	-	-	3,60 sett., 38372254,00 giorni e 9605961,00 s	
+de	-	days=79	unit	short	long	t	-	-	auto	79 Tage	
+ja	-	days=30	unit	long	short	t	5	5	auto	30.00000 日	
+id	hanidec	weeks=0,hours=1,seconds=1	conjunction	narrow	-	-	-	1	auto	〇 minggu, 一 jam, 一 detik	
+es	-	seconds=23024408	-	short	long	t	-	-	always	+23.024.408 segundos	
+en-US	-	months=-1,days=92655305,hours=-1	unit	short	narrow	-	2	-	always	-1.00m, +92655305.00d, -1.00h	
+it	arabext	years=-1,months=7.19,hours=15.3159,milliseconds=119	conjunction	narrow	-	-	3	-	never	۱٫۰۰۰ anni, ۷٫۱۹۰ mesi, ۱۵٫۳۱۶ ore e ۱۱۹٫۰۰۰ millisecondi	
+nl	-	hours=82,minutes=28698098,seconds=11.374	disjunction	-	-	t	-	-	never	82 uur, 28.698.098 minuten of 11,374 seconden	
+nl	-	months=8938932,seconds=1	disjunction	long	-	t	0	-	never	8.938.932 maanden of 1 seconde	
+de	-	years=1	unit	short	narrow	t	2	4	-	1,00 J	
+nl	-	milliseconds=0	conjunction	-	-	-	-	0	-	0 milliseconden	
+de	-	years=72140603,hours=7754868	disjunction	short	short	-	-	1	-	72140603 J oder 7754868 Std.	
+de	-	milliseconds=1	disjunction	narrow	short	t	3	-	-	1,000 ms	
+fr	-	seconds=47	unit	short	long	-	-	-	-	47 secondes	
+nl	-	years=752445.03,months=49273047	-	-	narrow	-	-	-	-	752445,03 jr, 49273047 m	
+ru	-	months=11,weeks=60,days=1,minutes=18	unit	short	-	-	0	-	exceptZero	+11 месяцев +60 недель +1 день +18 минут	
+de	arab	years=25	disjunction	narrow	long	f	1	6	negative	٢٥٫٠ Jahre	
+nl	-	years=115,minutes=0	conjunction	-	long	-	3	-	-	115,000 jaar, 0,000 minuten	
+id	-	weeks=74,hours=18.361,seconds=154581.05	unit	short	-	-	-	-	-	74 minggu, 18,361 jam, 154581,05 detik	
+de	-	days=17	-	-	long	-	-	2	negative	17 Tage	
+id	-	months=53688094,days=922496.31	unit	-	-	t	-	-	-	53.688.094 bulan, 922.496,31 hari	
+it	-	days=1,hours=47894838,seconds=1	-	long	short	f	-	-	negative	1 giorno, 47894838 h e 1 s	
+ru	-	years=0,months=-17830911,seconds=73,milliseconds=63961139	unit	-	-	t	-	1	always	+0 лет -17 830 911 месяцев +73 секунды +63 961 139 миллисекунд	
+fr	-	years=55616728,days=971159.32,seconds=-1	conjunction	-	-	t	-	-	-	55 616 728 ans, 971 159,32 jours, -1 seconde	
+de	-	months=3,weeks=54,minutes=58348875,seconds=0	conjunction	long	long	-	0	-	negative	3 Monate, 54 Wochen, 58348875 Minuten und 0 Sekunden	
+de	beng	months=16,days=166171.95	-	narrow	narrow	t	-	4	exceptZero	+১৬ M und +১৬৬.১৭১,৯৫ T	
+en-GB	-	days=0,hours=56,minutes=1	-	short	short	-	1	6	-	0.0 days, 56.0 hrs and 1.0 mins	
+en-US	-	years=33,minutes=40	unit	-	narrow	f	-	4	auto	33y 40m	
+fr	-	months=1,weeks=103	disjunction	-	short	-	5	5	always	+1,00000 m. ou +103,00000 sem.	
+id	-	days=-1,milliseconds=13	-	short	-	t	0	-	exceptZero	-1 hari dan +13 milidetik	
+en-GB	-	days=-1,milliseconds=303027.57	unit	-	narrow	t	-	4	-	-1d 303,027.57ms	
+it	-	hours=91,minutes=-1.22	unit	-	long	-	1	-	auto	91,0 ore -1,22 minuti	
+it	-	years=-1,days=76,seconds=65	unit	-	narrow	-	0	-	always	-1anno +76gg +65s	
+ru	-	months=6.8537	-	narrow	-	-	-	-	-	6,854 месяца	
+id	-	years=10169665,months=15801643	unit	-	-	t	3	-	-	10.169.665,000 tahun, 15.801.643,000 bulan	
+fr	-	months=-1,weeks=90	unit	narrow	narrow	-	-	-	always	-1m. +90sem.	
+en-GB	-	days=1	conjunction	-	long	t	-	1	-	1 day	
+nl	-	weeks=55,seconds=18626881	unit	-	-	t	-	-	-	55 weken, 18.626.881 seconden	
+nl	-	months=16.9562,weeks=107,milliseconds=1	unit	-	-	t	-	-	-	16,956 maanden, 107 weken, 1 milliseconde	
+it	-	weeks=4.66,days=40,hours=-81382553,milliseconds=-81446524	-	short	long	-	1	-	-	4,66 settimane, 40,0 giorni, -81382553,0 ore e -81446524,0 millisecondi	
+it	-	months=803054.73,minutes=1	disjunction	-	short	t	-	-	auto	803.054,73 mesi o 1 min	
+ja	arab	months=863538.54,days=-1,minutes=-1,milliseconds=1	unit	short	-	f	-	-	never	٨٦٣٥٣٨٫٥٤ か月 ١ 日 ١ 分 ١ ミリ秒	
+ja	-	months=0	-	-	-	t	-	-	negative	0 か月	
+ru	hanidec	weeks=-1,days=1	-	narrow	short	f	-	0	-	-一 нед., 一 дн.	
+it	-	days=240874	-	-	-	f	-	0	-	240874 giorni	
+nl	-	years=-1.82,weeks=23.72,minutes=630522.5	conjunction	narrow	-	f	0	6	-	-1,82 jaar, 23,72 weken, 630522,5 minuten	
+es	-	days=7	conjunction	-	long	-	-	-	-	7 días	
+es	-	minutes=1	-	long	long	t	-	-	exceptZero	+1 minuto	
+id	-	years=62,months=-1,weeks=-1,seconds=66	-	short	-	t	-	-	-	62 tahun, -1 bulan, -1 minggu, dan 66 detik	
+nl	-	years=-1,weeks=-79352486,minutes=31898462	-	short	narrow	-	-	-	-	-1 jr, -79352486 w & 31898462 m	
+ja	-	months=79192251	disjunction	narrow	narrow	t	-	-	never	79,192,251m	
+ja	-	weeks=119,seconds=9.3	-	long	narrow	-	0	4	exceptZero	+119w、+9.3s	
+id	-	hours=1,minutes=53	-	long	narrow	f	3	-	negative	1,000 j dan 53,000 mnt	
+pt-BR	-	years=78,weeks=22,seconds=22	conjunction	-	-	t	-	-	-	78 anos, 22 semanas, 22 segundos	
+fr	-	weeks=0,seconds=1,milliseconds=9.6	disjunction	-	long	f	-	1	-	0 semaine, 1 seconde ou 9,6 millisecondes	
+ja	-	months=13,days=421869.4	-	-	short	-	-	0	-	13 か月、421869 日	
+en-US	arab	years=79,weeks=57,seconds=-2.628	-	short	short	-	-	4	-	٧٩ yrs, ٥٧ wks, & ؜-٢٫٦٢٨ sec	
+ja	-	months=637892.34,hours=30015.13	-	short	-	t	-	-	-	637,892.34 か月、30,015.13 時間	
+fr	-	days=0,seconds=17.967	disjunction	-	short	-	5	5	-	0,00000 j ou 17,96700 s	
+ja	-	days=1,hours=112,milliseconds=36	conjunction	narrow	-	t	-	-	-	1 日、112 時間、36 ミリ秒	
+id	-	days=-1	-	-	narrow	-	-	-	exceptZero	-1 hr	
+nl	-	weeks=62810893	-	narrow	narrow	t	-	4	never	62.810.893 w	
+de	-	weeks=97002532,hours=4780148	-	short	long	t	-	-	-	97.002.532 Wochen und 4.780.148 Stunden	
+nl	-	years=197484.52,minutes=1	-	narrow	narrow	-	-	2	always	+197484,52 jr, +1 m	
+pt-BR	-	hours=2.8	disjunction	narrow	long	-	3	-	-	2,800 horas	
+pt-BR	-	years=13.175,months=61545391,weeks=-1,days=20669078	conjunction	-	-	-	-	-	-	13,175 anos, 61545391 meses, -1 semana, 20669078 dias	
+pt-BR	-	milliseconds=-1	unit	-	-	f	-	-	exceptZero	-1 milissegundo	
+de	-	seconds=1	-	-	narrow	-	-	2	always	+1 Sek.	
+nl	-	weeks=17.533,milliseconds=1	disjunction	short	narrow	t	-	-	exceptZero	+17,533 w of +1 ms	
+it	-	years=0,weeks=85,days=1,milliseconds=40	-	-	short	-	-	6	-	0 anni, 85 sett., 1 giorno e 40 ms	
+en-GB	arab	minutes=9.8,seconds=109	unit	narrow	-	t	-	-	exceptZero	؜+٩٫٨ minutes ؜+١٠٩ seconds	
+fr	-	years=1,milliseconds=0	conjunction	short	-	f	-	4	-	1 an et 0 milliseconde	
+ru	beng	hours=19,milliseconds=41	unit	-	long	t	-	4	-	১৯ часов ৪১ миллисекунда	
+de	-	milliseconds=1	-	-	-	t	-	-	-	1 Millisekunde	
+en-GB	-	minutes=41470919	disjunction	-	-	t	-	-	auto	41,470,919 minutes	
+nl	-	months=33548056,hours=54,minutes=0,milliseconds=59348992	conjunction	narrow	long	t	-	-	-	33.548.056 maanden, 54 uur, 0 minuten, 59.348.992 milliseconden	
+ja	-	minutes=76314452	unit	short	narrow	-	3	-	-	76314452.000m	
+de	-	seconds=90	conjunction	narrow	narrow	f	-	-	-	90 Sek.	
+es	-	minutes=-3,milliseconds=1	-	-	short	-	-	-	-	-3 min y 1 ms	
+id	-	days=85741434,hours=21.6,milliseconds=1	disjunction	long	long	f	5	5	never	85741434,00000 hari, 21,60000 jam, atau 1,00000 milidetik	
+de	-	weeks=-56943970	unit	short	short	t	0	-	-	-56.943.970 Wo.	
+en-US	-	weeks=15,hours=6	disjunction	-	narrow	t	5	5	never	15.00000w or 6.00000h	
+id	-	years=1,months=934070.44,minutes=74659585	conjunction	-	narrow	-	-	-	always	+1 thn, +934070,44 bln, +74659585 mnt	
+es	-	months=94	-	narrow	narrow	-	0	-	negative	94m	
+id	-	seconds=24.2041	-	-	narrow	f	-	-	exceptZero	+24,204 dtk	
+ru	-	seconds=1	unit	short	-	t	-	-	exceptZero	+1 секунда	
+fr	-	hours=0,seconds=-67028149,milliseconds=38	-	-	-	t	-	-	negative	0 heure, -67 028 149 secondes, 38 millisecondes	
+en-US	-	years=63,weeks=64514752,seconds=-85947312	unit	short	short	t	-	-	exceptZero	+63 yrs, +64,514,752 wks, -85,947,312 sec	
+en-US	-	years=10.9807,seconds=673687	-	-	narrow	f	-	-	auto	10.981y, 673687s	
+en-GB	-	weeks=103	-	short	long	t	0	-	never	103 weeks	
+ru	-	weeks=1,milliseconds=36	disjunction	long	narrow	t	1	-	auto	1,0 н. или 36,0 мс	
+fr	-	years=96,minutes=-1	disjunction	long	narrow	t	0	-	-	96a ou -1min	
+en-GB	beng	months=8688111,weeks=55,days=68137248	-	short	short	t	0	2	-	৮,৬৮৮,১১১ mths, ৫৫ wks and ৬৮,১৩৭,২৪৮ days	
+pt-BR	-	minutes=4.8	disjunction	short	-	-	-	-	-	4,8 minutos	
+pt-BR	-	years=1	unit	-	-	f	-	1	-	1 ano	
+it	-	years=-1,hours=-1.1	disjunction	long	short	t	5	5	-	-1,00000 anni o -1,10000 h	
+de	-	weeks=43578479,hours=19,milliseconds=-1	unit	short	long	-	1	-	exceptZero	+43578479,0 Wochen, +19,0 Stunden und -1,0 Millisekunden	
+ru	-	weeks=13.73,hours=10	unit	short	long	-	-	0	-	14 недель 10 часов	
+fr	-	milliseconds=59	unit	short	short	f	-	4	-	59 ms	
+de	-	months=5.371,weeks=-1,hours=-1	disjunction	short	narrow	t	-	1	exceptZero	+5,4 M, -1 W oder -1h	
+fr	-	minutes=25,milliseconds=6.66	unit	narrow	-	f	-	1	exceptZero	+25 minutes +6,7 millisecondes	
+nl	-	years=98,months=31841777,minutes=85864227,seconds=29652579	conjunction	short	-	-	-	-	never	98 jaar, 31841777 maanden, 85864227 minuten & 29652579 seconden	
+de	-	months=63	-	short	short	-	1	2	never	63,0 Mon.	
+nl	-	years=18.6478,milliseconds=1	disjunction	narrow	-	-	2	6	-	18,6478 jaar of 1,00 milliseconden	
+es	-	years=20739930,minutes=14,milliseconds=95	unit	-	-	-	-	0	auto	20739930 años 14 minutos 95 milisegundos	
+en-GB	-	weeks=75688195,hours=37,minutes=677445.82,milliseconds=6.76	-	long	long	t	-	-	auto	75,688,195 weeks, 37 hours, 677,445.82 minutes and 6.76 milliseconds	
+fr	-	minutes=0,seconds=95744842	conjunction	-	-	-	-	2	negative	0 minute, 95744842 secondes	
+it	-	weeks=3.1,seconds=36	conjunction	long	-	t	-	0	auto	3 settimane e 36 secondi	
+id	-	months=0,days=167643.75,hours=0	unit	-	narrow	t	1	-	-	0,0 bln, 167.643,75 hr, 0,0 j	
+de	hanidec	days=67	unit	-	narrow	t	2	-	-	六七,〇〇 T	
+en-GB	-	years=8,weeks=1,days=48191721	-	-	long	t	1	-	-	8.0 years, 1.0 weeks, 48,191,721.0 days	
+pt-BR	-	years=1,hours=22.7949,milliseconds=35	conjunction	short	short	-	-	4	exceptZero	+1 ano, +22,7949 h e +35 ms	
+it	-	hours=44	disjunction	narrow	narrow	-	-	-	exceptZero	+44h	
+ru	-	years=51,months=1,hours=0	conjunction	-	-	t	-	-	exceptZero	+51 год, +1 месяц, 0 часов	
+en-US	-	days=-1	unit	short	long	f	1	-	always	-1.0 days	
+nl	-	weeks=57262744,minutes=43,seconds=930157.9	disjunction	-	short	-	-	-	-	57262744 wkn, 43 min of 930157,9 sec	
+ru	-	months=85,hours=-1,milliseconds=1	-	long	narrow	-	-	-	-	85 м., -1 ч и 1 мс	
+ru	-	years=8	unit	long	narrow	-	-	0	always	+8 л.	
+fr	-	years=64,minutes=12863037	conjunction	narrow	-	-	-	-	-	64 ans, 12863037 minutes	
+de	-	minutes=49,milliseconds=38	-	short	short	-	-	1	-	49 Min. und 38 ms	
+nl	-	hours=0,minutes=1,milliseconds=68	-	-	long	t	-	-	-	0 uur, 1 minuut, 68 milliseconden	
+ja	-	years=84426540,weeks=-5,hours=99,milliseconds=72	-	-	short	t	0	6	always	+84,426,540 年、-5 週間、+99 時間、+72 ms	
+nl	-	days=111,hours=36,minutes=112,milliseconds=1	conjunction	-	narrow	t	-	-	-	111 d, 36 u, 112 m, 1 ms	
+en-GB	-	years=0,seconds=175905.57,milliseconds=0	unit	-	-	-	1	-	-	0.0 years 175905.57 seconds 0.0 milliseconds	
+pt-BR	-	weeks=68035979,seconds=12.074	-	long	-	f	2	2	exceptZero	+68035979,00 semanas e +12,07 segundos	
+en-US	-	months=24153026,weeks=43	-	narrow	-	-	-	0	always	+24153026 months, +43 weeks	
+id	-	seconds=837001.65	disjunction	narrow	-	f	1	-	exceptZero	+837001,65 detik	
+es	-	minutes=17	-	short	-	f	1	-	-	17,0 minutos	
+it	-	months=-3,weeks=-1,hours=54,milliseconds=67	-	-	-	t	-	-	-	-3 mesi, -1 settimana, 54 ore e 67 millisecondi	
+nl	-	weeks=86426789,days=53,hours=-1,milliseconds=1	-	long	narrow	t	-	-	exceptZero	+86.426.789 w, +53 d, -1 u en +1 ms	
+ja	-	years=62,hours=25	-	long	short	-	5	5	-	62.00000 年、25.00000 時間	
+fr	-	months=1,hours=70748957,seconds=0	disjunction	short	-	t	1	1	-	1,0 mois, 70 748 957,0 heures ou 0,0 seconde	
+it	-	hours=34478020	disjunction	narrow	-	-	-	1	never	34478020 ore	
+ru	hanidec	seconds=0	-	narrow	-	f	-	1	-	〇 секунд	
+fr	-	seconds=5.2	conjunction	short	-	f	-	-	always	+5,2 secondes	
+nl	-	weeks=-71109806,hours=1,seconds=-64150780	unit	-	-	t	3	-	exceptZero	-71.109.806,000 weken, +1,000 uur, -64.150.780,000 seconden	
+ru	-	years=-4.42,weeks=8,hours=37	unit	short	narrow	-	0	-	never	4,42 г. 8 н. 37 ч	
+es	-	months=1,weeks=73,days=20,seconds=109	unit	long	narrow	f	-	1	-	1m, 73sem, 20d y 109s	
+it	-	months=-53183551	-	short	-	f	-	0	-	-53183551 mesi	
+ja	-	weeks=40,days=-18597774,minutes=118	disjunction	long	-	-	-	0	-	40 週間、-18597774 日、または118 分	
+pt-BR	-	hours=-1,seconds=53,milliseconds=30	unit	-	short	t	0	-	-	-1 h 53 s 30 ms	
+it	-	months=0,weeks=14.6802,hours=-79691127	-	long	narrow	-	-	4	-	0 mesi, 14,6802sett. e -79691127h	
+ru	-	months=1,seconds=-1,milliseconds=34842224	-	long	-	t	-	-	always	+1 месяц, -1 секунда и +34 842 224 миллисекунды	
+pt-BR	-	weeks=65,minutes=46	disjunction	narrow	-	-	0	-	negative	65 semanas ou 46 minutos	
+es	-	minutes=63	disjunction	narrow	long	f	2	-	negative	63,00 minutos	
+en-US	-	months=7702298,days=0,hours=1,milliseconds=0	conjunction	long	short	f	-	-	-	7702298 mths, 0 days, 1 hr, and 0 ms	
+ja	-	weeks=1,minutes=42888385	unit	-	-	t	-	0	auto	1 週間42,888,385 分	
+en-US	-	years=22.2051,weeks=60,hours=1,seconds=506255.48	conjunction	short	-	t	2	-	-	22.205 years, 60.00 weeks, 1.00 hours, & 506,255.48 seconds	
+ru	-	days=1,milliseconds=0	-	short	-	t	-	-	-	1 день и 0 миллисекунд	
+pt-BR	-	months=87,weeks=7.294	unit	-	narrow	t	0	1	-	87 meses 7,3 sem.	
+es	arab	weeks=-1	-	narrow	narrow	t	-	0	always	؜-١sem	
+de	-	years=39268608,seconds=34831083	conjunction	-	-	t	-	4	negative	39.268.608 Jahre und 34.831.083 Sekunden	
+nl	-	years=0,weeks=1,minutes=-30330931	unit	-	short	t	-	1	-	0 jr, 1 wk, -30.330.931 min	
+de	-	years=-83124771,months=43,weeks=9.27,minutes=-1	disjunction	-	-	f	-	-	-	-83124771 Jahre, 43 Monate, 9,27 Wochen oder -1 Minute	
+en-GB	-	minutes=1	disjunction	-	long	t	2	-	exceptZero	+1.00 minutes	
+de	-	years=18,months=9383596,days=11	disjunction	short	narrow	t	1	-	always	+18,0 J, +9.383.596,0 M oder +11,0 T	
+es	hanidec	weeks=14,hours=61241012	disjunction	short	-	t	-	-	-	一四 semanas o 六一.二四一.〇一二 horas	
+de	-	years=1	conjunction	-	short	-	3	4	-	1,000 J	
+ru	-	weeks=1	-	narrow	short	t	1	-	negative	1,0 нед.	
+ja	-	years=38,months=15.2923,seconds=8,milliseconds=0	unit	short	short	f	-	2	never	38 年 15.29 か月 8 秒 0 ms	
+en-GB	beng	months=41,minutes=227357.51,seconds=28097887	-	narrow	narrow	-	-	-	-	৪১m, ২২৭৩৫৭.৫১m, ২৮০৯৭৮৮৭s	
+id	-	years=117,hours=-0.5138	conjunction	-	long	t	5	5	-	117,00000 tahun, -0,51380 jam	
+ru	-	hours=1	-	short	-	t	-	-	-	1 час	
+pt-BR	-	years=0.1,weeks=0,minutes=91	-	-	short	-	-	-	never	0,1 ano, 0 sem., 91 min	
+nl	-	days=15.76,seconds=1,milliseconds=35678901	unit	-	-	t	0	2	-	15,76 dagen, 1 seconde, 35.678.901 milliseconden	
+es	-	years=0,weeks=93,minutes=75554142	-	-	narrow	t	-	4	never	0a, 93sem y 75.554.142min	
+id	-	weeks=73,minutes=67379977,seconds=73,milliseconds=82849540	conjunction	short	long	f	-	-	-	73 minggu, 67379977 menit, 73 detik, dan 82849540 milidetik	
+fr	-	years=14120913,hours=828874.81,milliseconds=91255622	-	short	-	-	-	-	never	14120913 ans, 828874,81 heures et 91255622 millisecondes	
+ru	-	years=62139761,weeks=15,days=32	unit	narrow	-	-	1	2	-	62139761,0 года 15,0 недели 32,0 дня	
+pt-BR	-	years=24,hours=0	unit	long	-	t	3	6	-	24,000 anos e 0,000 hora	
+es	-	years=42,days=-4.94,minutes=48	conjunction	short	-	t	-	0	negative	42 años, -5 días y 48 minutos	
+pt-BR	-	hours=31,milliseconds=9	-	-	short	f	1	-	auto	31,0 h, 9,0 ms	
+id	-	years=20.532,months=93,days=5.054	disjunction	long	long	t	-	-	-	20,532 tahun, 93 bulan, atau 5,054 hari	
+id	-	months=63204947,hours=61,minutes=1,seconds=1	conjunction	narrow	narrow	t	-	-	exceptZero	+63.204.947 bln, +61 j, +1 mnt, +1 dtk	
+en-US	-	months=22,days=0,minutes=41	conjunction	-	short	f	-	-	-	22 mths, 0 days, 41 min	
+id	-	years=48,minutes=1369632	unit	-	narrow	t	2	-	-	48,00 thn, 1.369.632,00 mnt	
+pt-BR	-	years=86,hours=1,milliseconds=598704.94	-	-	narrow	t	-	-	exceptZero	+86 anos, +1 h, +598.704,94 ms	
+nl	-	weeks=1,hours=7.808,seconds=32	-	-	-	f	1	-	-	1,0 weken, 7,808 uur, 32,0 seconden	
+it	-	days=48477575,hours=-0.6,seconds=1	conjunction	-	long	t	-	-	never	48.477.575 giorni, 0,6 ore e 1 secondo	
+it	-	hours=33,seconds=0	-	-	short	t	-	-	negative	33 h e 0 s	
+ja	-	years=91,weeks=44709	unit	narrow	short	f	3	-	never	91.000 年44709.000 週間	
+it	arab	seconds=59,milliseconds=45	-	narrow	short	t	-	-	never	٥٩ s e ٤٥ ms	
+ru	-	months=-23898000,days=112	-	-	short	t	-	1	-	-23 898 000 мес., 112 дн.	
+ja	arab	years=43271874,months=39716184	conjunction	narrow	long	f	-	1	negative	٤٣٢٧١٨٧٤ 年、٣٩٧١٦١٨٤ か月	
+en-GB	-	seconds=6.6569	disjunction	short	narrow	f	-	1	-	6.7s	
+fr	-	years=114,days=1,seconds=79	unit	narrow	-	t	2	-	always	+114,00 ans +1,00 jour +79,00 secondes	
+en-GB	-	days=1,minutes=1	disjunction	-	narrow	-	3	-	always	+1.000d or +1.000m	
+es	arab	days=108,seconds=36,milliseconds=0	-	long	long	t	-	0	never	١٠٨ días, ٣٦ segundos y ٠ milisegundos	
+pt-BR	arabext	months=66,weeks=77,days=2.45	disjunction	long	short	-	0	-	negative	۶۶ meses, ۷۷ sem. ou ۲٫۴۵ dias	
+en-US	-	weeks=-1,days=-1	-	short	long	t	0	-	-	-1 week & -1 day	
+nl	-	days=27334013,seconds=0	-	-	-	-	-	0	negative	27334013 dagen, 0 seconden	
+it	-	years=19,days=6	unit	narrow	long	t	-	-	-	19 anni 6 giorni	
+it	-	seconds=83100054	-	narrow	-	f	-	-	never	83100054 secondi	
+es	-	weeks=5923865	-	-	long	f	-	-	never	5923865 semanas	
+es	beng	hours=1,minutes=1	-	-	long	-	-	-	exceptZero	+১ hora y +১ minuto	
+it	-	years=48,minutes=13.774,seconds=70638333	-	narrow	narrow	f	-	-	-	48anni, 13,774min e 70638333s	
+en-US	-	weeks=1	-	long	long	f	0	-	negative	1 week	
+de	-	minutes=0	-	-	short	f	-	-	-	0 Min.	
+it	-	seconds=0	-	-	short	-	1	4	never	0,0 s	
+nl	-	years=0,seconds=84997544	unit	narrow	-	f	5	5	exceptZero	0,00000 jaar, +84997544,00000 seconden	
+es	-	weeks=1,hours=76708930,minutes=886494.41	-	long	long	t	-	0	-	1 semana, 76.708.930 horas y 886.494 minutos	
+pt-BR	-	days=1,milliseconds=1	disjunction	-	short	f	-	0	-	1 dia ou 1 ms	
+nl	-	days=48,hours=1,milliseconds=7.0014	conjunction	-	short	-	2	2	auto	48,00 dagen, 1,00 uur, 7,00 ms	
+de	-	hours=33,minutes=8.4281,milliseconds=115	-	long	narrow	t	2	-	never	33,00h, 8,428 Min. und 115,00 ms	
+es	-	minutes=38	unit	-	long	t	-	-	auto	38 minutos	
+en-US	-	months=1,minutes=13.1247,milliseconds=117666.94	unit	long	-	t	3	-	-	1.000 months, 13.125 minutes, 117,666.940 milliseconds	
+en-GB	-	seconds=10.35,milliseconds=-1	conjunction	-	long	-	-	-	-	10.35 seconds, -1 millisecond	
+es	arabext	months=77931282,days=86,milliseconds=933081.57	conjunction	long	-	f	-	0	-	۷۷۹۳۱۲۸۲ meses, ۸۶ días y ۹۳۳۰۸۲ milisegundos	
+nl	beng	months=523389.75	unit	short	-	t	-	1	-	৫২৩.৩৮৯,৮ maanden	
+es	-	milliseconds=-1	-	short	-	t	-	6	-	-1 milisegundo	
+ja	-	weeks=112	-	long	-	t	-	-	never	112 週間	
+de	-	months=10935936,weeks=62,hours=68,milliseconds=1	unit	short	-	-	2	-	auto	10935936,00 Monate, 62,00 Wochen, 68,00 Stunden und 1,00 Millisekunden	
+pt-BR	-	years=87,weeks=642016.32,days=4.293	disjunction	long	narrow	-	-	1	always	+87 anos, +642016,3 sem. ou +4,3 dias	
+id	-	milliseconds=0	disjunction	-	narrow	-	-	6	auto	0 md	
+en-GB	hanidec	months=4.3,weeks=95	disjunction	narrow	short	t	2	4	-	四.三〇 mths or 九五.〇〇 wks	
+ja	-	months=0,days=21.3,milliseconds=0	disjunction	long	narrow	-	0	-	-	0m、21.3d、または0ms	
+it	-	months=22.169	conjunction	-	narrow	-	5	5	-	22,16900 mesi	
+de	-	years=49,weeks=18.2508,hours=1,seconds=-15248840	disjunction	short	narrow	f	3	-	exceptZero	+49,000 J, +18,251 W, +1,000h oder -15248840,000 Sek.	
+ru	-	months=2728207,milliseconds=0	disjunction	-	long	t	2	-	-	2 728 207,00 месяца или 0,00 миллисекунды	
+en-US	-	weeks=81	unit	long	narrow	f	-	0	-	81w	
+ja	-	milliseconds=53	conjunction	long	narrow	-	-	-	-	53ms	
+es	-	seconds=-8644076	-	short	-	-	5	5	-	-8644076,00000 segundos	
+en-US	-	years=35612820,milliseconds=99	unit	-	narrow	f	-	6	never	35612820y 99ms	
+fr	-	years=23279953,months=51,minutes=-2.6586	unit	-	narrow	-	-	-	-	23279953a 51m. -2,659min	
+de	-	months=-65317006	-	short	long	t	-	1	never	65.317.006 Monate	
+es	-	months=85,weeks=71645339,seconds=0	-	-	short	t	-	-	-	85 m., 71.645.339 sem. y 0 s	
+ru	-	days=13.0226,minutes=83261705	conjunction	long	narrow	t	1	6	negative	13,0226 д. и 83 261 705,0 мин	
+pt-BR	-	years=-0.98,hours=-1,seconds=11.56	-	narrow	short	-	-	4	exceptZero	-0,98 ano, -1 h, +11,56 s	
+es	-	years=-1,weeks=1,seconds=0.547,milliseconds=5223.77	-	-	short	-	0	2	negative	-1 a, 1 sem., 0,55 s y 5223,77 ms	
+fr	hanidec	days=23.5,seconds=94620634	-	short	-	t	2	-	auto	二三,五〇 jours et 九四 六二〇 六三四,〇〇 secondes	
+ja	-	years=1,hours=84,seconds=23	-	-	long	t	-	4	never	1 年、84 時間、23 秒	
+it	-	hours=0,minutes=-1,milliseconds=0	-	-	-	-	-	2	-	0 ore, -1 minuto e 0 millisecondi	
+en-US	-	hours=24,seconds=103	-	long	-	-	-	-	-	24 hours and 103 seconds	
+id	arab	years=0,months=9,minutes=-1	-	narrow	long	-	1	6	always	؜+٠٫٠ tahun, ؜+٩٫٠ bulan, ؜-١٫٠ menit	
+ja	-	years=499667.64,months=711710.71	unit	narrow	-	t	3	-	exceptZero	+499,667.640 年+711,710.710 か月	
+ja	-	days=98348404,hours=1	-	narrow	narrow	t	0	1	negative	98,348,404d、1h	
+es	-	seconds=33661250,milliseconds=0	-	long	-	t	-	-	-	33.661.250 segundos y 0 milisegundos	
+de	-	years=9,days=4.7637,milliseconds=-3	conjunction	short	short	t	-	-	-	9 J, 4,764 Tg. und -3 ms	
+en-US	-	years=1,months=1,weeks=73,minutes=60	conjunction	-	-	-	-	6	-	1 year, 1 month, 73 weeks, 60 minutes	
+en-US	-	years=0,minutes=49,milliseconds=9563640	conjunction	narrow	-	t	-	6	exceptZero	0 years, +49 minutes, +9,563,640 milliseconds	
+it	-	days=5,hours=46404814,milliseconds=71047344	unit	narrow	-	-	2	-	-	5,00 giorni 46404814,00 ore 71047344,00 millisecondi	
+ja	-	seconds=-1	conjunction	narrow	-	f	-	4	-	-1 秒	
+ja	-	days=-70139416	disjunction	-	narrow	t	-	-	-	-70,139,416d	
+ja	-	years=32160470	disjunction	long	narrow	-	-	4	exceptZero	+32160470y	
+nl	-	minutes=32,milliseconds=1	disjunction	-	short	f	-	-	auto	32 min of 1 ms	
+ru	-	days=-18595650,hours=21461775,milliseconds=7.6	unit	-	-	f	-	6	negative	-18595650 дней 21461775 часов 7,6 миллисекунды	
+en-US	-	months=11.2	disjunction	short	short	f	-	-	-	11.2 mths	
+it	-	hours=120,minutes=14.8	conjunction	narrow	short	-	0	-	auto	120 h e 14,8 min	
+en-US	-	hours=52	conjunction	narrow	-	-	5	5	-	52.00000 hours	
+fr	-	weeks=2.249,days=16.87	disjunction	short	-	f	-	-	never	2,249 semaines ou 16,87 jours	
+it	-	years=1,days=33501077,milliseconds=46	-	-	short	-	-	-	never	1 anno, 33501077 giorni e 46 ms	
+ja	-	months=1,minutes=21.021,milliseconds=51	disjunction	-	-	-	-	4	exceptZero	+1 か月、+21.021 分、または+51 ミリ秒	
+es	-	days=105,hours=0	disjunction	long	-	t	0	-	-	105 días o 0 horas	
+es	-	hours=-1,seconds=79820519	-	-	long	-	-	-	never	1 hora y 79820519 segundos	
+de	-	months=40,seconds=8	unit	short	short	t	-	2	never	40 Mon., 8 Sek.	
+de	-	weeks=1,days=117	-	-	narrow	t	-	-	-	1 W und 117 T	
+ru	arab	years=1,days=-4642146	disjunction	-	narrow	t	-	-	negative	١ г. или ؜-٤٬٦٤٢٬١٤٦ д.	
+es	-	minutes=0,milliseconds=2	-	short	short	-	-	-	always	+0 min y +2 ms	
+id	-	milliseconds=57126618	-	short	long	-	-	-	-	57126618 milidetik	
+nl	-	months=36326134	-	short	short	-	-	-	-	36326134 mnd	
+es	beng	days=0,hours=1,seconds=-2.5096	-	-	-	t	3	-	-	০,০০০ días, ১,০০০ hora y -২,৫১০ segundos	
+ja	-	days=1	-	short	long	f	-	-	always	+1 日	
+ru	-	years=14191871,weeks=877061.02,minutes=10.76	-	-	-	t	0	-	-	14 191 871 год, 877 061,02 недели, 10,76 минуты	
+it	-	weeks=5.4,days=5.5427,hours=134674.75	unit	long	narrow	t	-	6	auto	5,4sett., 5,5427gg e 134.674,75h	
+ja	-	minutes=17	conjunction	-	long	f	0	-	-	17 分	
+pt-BR	-	seconds=0.64	-	long	-	f	2	-	-	0,64 segundo	
+de	arabext	years=-1,weeks=72,days=110	-	narrow	narrow	f	-	2	negative	‎-‎۱ J, ۷۲ W und ۱۱۰ T	
+fr	-	milliseconds=14.551	unit	-	long	t	-	-	-	14,551 millisecondes	
+fr	-	years=81391012,minutes=-3,seconds=1	-	short	narrow	-	0	2	-	81391012a, -3min et 1s	
+en-GB	-	months=1,milliseconds=-4.8	disjunction	short	short	t	-	-	-	1 mth or -4.8 ms	
+id	-	years=-36279328,hours=483846.99,minutes=-1,milliseconds=66	unit	-	long	-	-	-	always	-36279328 tahun, +483846,99 jam, -1 menit, +66 milidetik	
+en-GB	-	minutes=0,milliseconds=65	disjunction	long	-	f	-	0	never	0 minutes or 65 milliseconds	
+id	-	months=-48798847,days=0,minutes=58096105	-	narrow	-	f	-	-	-	-48798847 bulan, 0 hari, 58096105 menit	
+ja	-	weeks=-1,hours=1,seconds=83	-	-	long	-	2	-	negative	-1.00 週間、1.00 時間、83.00 秒	
+fr	-	months=104,hours=19.824,milliseconds=-1	disjunction	-	-	t	5	5	-	104,00000 mois, 19,82400 heures ou -1,00000 milliseconde	
+de	-	weeks=7.5,milliseconds=65361494	disjunction	-	long	f	-	0	-	8 Wochen oder 65361494 Millisekunden	
+nl	-	years=1,weeks=-1,milliseconds=-1.1125	-	narrow	short	f	-	-	-	1 jr, -1 wk, -1,113 ms	
+fr	-	minutes=96	-	-	narrow	t	2	-	never	96,00min	
+it	-	months=1,weeks=96671136,minutes=1,milliseconds=4	unit	-	short	t	2	2	exceptZero	+1,00 mesi +96.671.136,00 sett. +1,00 min +4,00 ms	
+ja	-	hours=18288117	-	-	narrow	-	-	-	-	18288117h	
+es	-	seconds=998510.12	conjunction	-	short	-	2	6	negative	998510,12 s	
+en-US	-	seconds=97	unit	-	short	f	-	2	never	97 sec	
+it	-	milliseconds=8	-	long	narrow	t	2	-	never	8,00ms	
+en-GB	-	milliseconds=17.1	-	-	-	t	-	0	never	17 milliseconds	
+pt-BR	-	hours=59,seconds=61	-	-	long	t	-	2	always	+59 horas, +61 segundos	
+id	-	months=1,hours=-1	disjunction	narrow	short	-	-	-	-	1 bln atau -1 j	
+es	hanidec	days=1	unit	short	-	-	-	0	-	一 día	
+en-US	-	years=20,hours=12.0124	-	-	short	t	-	-	-	20 yrs, 12.012 hr	
+de	-	days=108,hours=-1	disjunction	-	-	t	-	-	exceptZero	+108 Tage oder -1 Stunde	
+fr	arabext	hours=8.2,seconds=1	unit	long	long	-	2	4	-	۸٫۲۰ heures et ۱٫۰۰ seconde	
+ru	arabext	weeks=28,days=1	-	-	long	-	-	0	auto	۲۸ недель, ۱ день	
+ru	hanidec	hours=0,seconds=25	-	short	narrow	-	0	-	always	+〇 ч и +二五 с	
+en-US	-	months=635654.68,weeks=6.775,hours=6	-	narrow	-	f	-	2	-	635654.68 months, 6.78 weeks, 6 hours	
+id	-	seconds=23.21	unit	long	long	-	-	-	-	23,21 detik	
+pt-BR	-	minutes=19	-	long	short	-	1	-	always	+19,0 min	
+es	-	weeks=-1	conjunction	-	long	-	2	-	-	-1,00 semana	
+ru	-	years=2600061,months=21.552,days=-11196840,seconds=52	disjunction	-	short	t	-	-	-	2 600 061 г., 21,552 мес., -11 196 840 дн. или 52 с	
+id	-	years=13,days=76,seconds=964320.81	-	long	narrow	-	-	-	-	13 thn, 76 hr, dan 964320,81 dtk	
+fr	-	months=36236612,days=0	-	short	short	-	1	-	auto	36236612,0 m. et 0,0 j	
+ru	-	years=90,minutes=1,seconds=51	disjunction	long	-	f	-	-	-	90 лет, 1 минута или 51 секунда	
+it	-	seconds=77	disjunction	narrow	-	t	-	-	exceptZero	+77 secondi	
+en-US	-	hours=96,minutes=65	-	-	narrow	t	-	-	-	96h, 65m	
+de	-	months=1,hours=29846862	conjunction	long	narrow	t	-	-	-	1 M und 29.846.862h	
+en-US	-	weeks=68,days=0,milliseconds=71	conjunction	-	-	t	-	-	always	+68 weeks, +0 days, +71 milliseconds	
+en-GB	-	weeks=11917376,minutes=112	unit	long	-	t	-	6	auto	11,917,376 weeks, 112 minutes	
+en-GB	-	weeks=13.7	-	narrow	-	-	5	5	auto	13.70000 weeks	
+de	-	minutes=-1,seconds=95,milliseconds=15	disjunction	long	-	t	-	0	negative	-1 Minute, 95 Sekunden oder 15 Millisekunden	
+fr	-	years=106,weeks=1,seconds=86	-	narrow	-	-	-	-	negative	106 ans, 1 semaine, 86 secondes	
+es	-	weeks=1.8	unit	long	-	-	-	-	-	1,8 semanas	
+es	-	hours=36,seconds=-1	-	long	long	f	-	-	exceptZero	+36 horas y -1 segundo	
+es	-	months=976803.8,hours=90,minutes=90116551	-	long	short	-	5	5	always	+976803,80000 m., +90,00000 h y +90116551,00000 min	
+es	-	weeks=112,hours=36	-	long	-	t	-	0	-	112 semanas y 36 horas	
+ru	-	months=-89445922	-	-	short	-	-	0	never	89445922 мес.	
+es	-	years=0	unit	-	short	-	-	-	-	0 a	
+en-US	-	years=61	conjunction	long	-	t	3	6	-	61.000 years	
+en-US	-	years=112,months=67,days=14.5	unit	narrow	-	-	-	-	-	112 years 67 months 14.5 days	
+en-GB	-	years=5,months=19619161	disjunction	narrow	short	-	-	-	-	5 yrs or 19619161 mths	
+fr	-	years=1,hours=70,seconds=0	disjunction	narrow	narrow	-	0	-	never	1a, 70h ou 0s	
+nl	-	hours=68,seconds=93,milliseconds=8	conjunction	short	short	-	-	0	-	68 uur, 93 sec & 8 ms	
+pt-BR	-	months=-1,weeks=74339093,minutes=22	disjunction	-	short	f	2	2	exceptZero	-1,00 mês, +74339093,00 sem. ou +22,00 min	
+de	-	minutes=0,seconds=62,milliseconds=1	unit	short	-	f	5	5	-	0,00000 Minuten, 62,00000 Sekunden und 1,00000 Millisekunden	
+pt-BR	-	years=14.23,minutes=35184737	-	-	short	-	-	2	never	14,23 anos, 35184737 min	
+it	-	weeks=100,minutes=17.605,milliseconds=1	-	-	short	-	-	-	-	100 sett., 17,605 min e 1 ms	
+fr	arab	days=-1,hours=-1,milliseconds=0	-	narrow	-	f	-	0	exceptZero	؜-١ jour, ؜-١ heure, ٠ milliseconde	
+en-US	-	years=35410880,minutes=31	conjunction	narrow	-	-	2	-	never	35410880.00 years, 31.00 minutes	
+de	beng	seconds=91	unit	long	-	t	-	6	always	+৯১ Sekunden	
+pt-BR	-	milliseconds=82	disjunction	long	short	t	-	-	-	82 ms	
+es	-	weeks=1	conjunction	-	-	-	5	5	-	1,00000 semana	
+ja	hanidec	seconds=47	conjunction	short	short	t	-	0	auto	四七 秒	
+it	-	days=2.3	-	long	short	t	-	-	never	2,3 giorni	
+de	-	months=114,days=14	-	narrow	short	t	-	0	-	114 Mon. und 14 Tg.	
+es	-	years=21,minutes=1	conjunction	-	long	t	-	-	-	21 años y 1 minuto	
+it	-	hours=28,seconds=-1	disjunction	short	short	f	-	-	-	28 h o -1 s	
+nl	-	years=41111826,days=83496418,milliseconds=822312.13	-	-	short	-	-	-	negative	41111826 jr, 83496418 dagen, 822312,13 ms	
+ru	-	milliseconds=9395.75	-	short	narrow	f	-	-	-	9395,75 мс	
+ja	-	seconds=14	-	long	long	-	-	-	auto	14 秒	
+nl	beng	minutes=1	-	narrow	long	t	5	5	-	১,০০০০০ minuten	
+fr	-	days=32	-	long	short	-	-	6	-	32 j	
+nl	arab	hours=82,minutes=17417259	conjunction	narrow	-	-	-	-	always	؜+٨٢ uur, ؜+١٧٤١٧٢٥٩ minuten	
+nl	-	years=1,hours=46,minutes=-67477304	-	-	short	f	-	1	auto	1 jr, 46 uur, -67477304 min	
+ru	-	months=62,hours=38	-	narrow	-	f	0	-	exceptZero	+62 месяца, +38 часов	
+fr	-	minutes=54868410	unit	long	narrow	-	0	-	negative	54868410min	
+id	-	years=97,milliseconds=-89506704	unit	long	long	-	-	4	-	97 tahun, -89506704 milidetik	
+it	-	hours=2,minutes=917509.52,seconds=13813130	-	-	short	-	-	-	auto	2 h, 917509,52 min e 13813130 s	
+de	-	weeks=233289.72	unit	-	short	f	-	-	-	233289,72 Wo.	
+id	-	hours=11.2,milliseconds=601527.64	-	long	-	f	-	-	-	11,2 jam dan 601527,64 milidetik	
+ru	-	months=69684817,days=0	disjunction	-	narrow	-	-	1	-	69684817 м. или 0 д.	
+ru	-	weeks=0,minutes=49047054,seconds=114,milliseconds=86	disjunction	narrow	-	-	0	-	always	+0 недель, +49047054 минуты, +114 секунд или +86 миллисекунд	
+nl	-	months=26,seconds=100	unit	narrow	-	-	-	1	-	26 maanden, 100 seconden	
+en-US	-	months=1,weeks=37	conjunction	short	long	f	2	-	-	1.00 months & 37.00 weeks	
+es	beng	weeks=1	-	long	narrow	-	2	-	-	১,০০sem	
+pt-BR	-	milliseconds=24075043	-	short	-	-	-	-	auto	24075043 milissegundos	
+id	-	months=7.6098,weeks=1,seconds=86,milliseconds=1	-	narrow	short	-	-	2	-	7,61 bln, 1 mgg, 86 dtk, 1 md	
+it	-	days=-3.7,minutes=13,seconds=11.7798	-	narrow	-	f	3	-	exceptZero	-3,700 giorni, +13,000 minuti e +11,780 secondi	
+id	-	years=1,weeks=0,seconds=-94310192	conjunction	narrow	short	f	-	-	-	1 thn, 0 mgg, -94310192 dtk	
+en-US	-	months=0,minutes=104	-	-	long	-	5	5	-	0.00000 months, 104.00000 minutes	
+it	-	weeks=29,hours=101	conjunction	-	-	f	-	1	-	29 settimane e 101 ore	
+ru	-	seconds=1	conjunction	short	narrow	-	3	-	-	1,000 с	
+en-GB	-	weeks=0	conjunction	-	-	-	5	5	exceptZero	0.00000 weeks	
+en-GB	-	minutes=11.9	-	short	-	f	-	-	-	11.9 minutes	
+en-GB	-	milliseconds=19.74	-	narrow	-	t	-	-	-	19.74 milliseconds	
+ru	-	minutes=1	-	-	short	f	3	-	always	+1,000 мин	
+fr	-	months=1,weeks=98,hours=345932.11	unit	-	-	t	-	-	-	1 mois 98 semaines 345 932,11 heures	
+nl	arab	years=1,hours=55	unit	-	-	t	-	0	-	١ jaar, ٥٥ uur	
+en-GB	hanidec	years=18.711,weeks=1,minutes=52268412,seconds=20	conjunction	-	-	f	-	-	-	一八.七一一 years, 一 week, 五二二六八四一二 minutes, 二〇 seconds	
+it	-	days=81950709	-	-	narrow	f	-	-	-	81950709gg	
+ru	-	years=0	-	-	-	f	-	1	auto	0 лет	
+es	-	days=613768.11,seconds=24639306	unit	short	short	-	-	-	negative	613768,11 d y 24639306 s	
+nl	-	months=95165468,days=16.7233,milliseconds=87	-	short	-	t	-	-	exceptZero	+95.165.468 maanden, +16,723 dagen & +87 milliseconden	
+nl	-	years=39,months=-1,hours=1,minutes=12	-	long	long	-	0	-	exceptZero	+39 jaar, -1 maand, +1 uur en +12 minuten	
+ja	beng	years=1,days=119,milliseconds=0	-	narrow	-	t	3	-	-	১.০০০ 年、১১৯.০০০ 日、০.০০০ ミリ秒	
+ja	-	weeks=62	conjunction	narrow	long	f	-	2	-	62 週間	
+pt-BR	-	years=96941462	unit	narrow	short	-	-	0	auto	96941462 anos	
+es	-	hours=64	-	short	-	-	-	-	-	64 horas	
+en-US	-	years=12.6,months=-40230285,weeks=89545626,days=75	-	-	long	-	2	-	exceptZero	+12.60 years, -40230285.00 months, +89545626.00 weeks, +75.00 days	
+fr	-	years=39,hours=1	disjunction	-	long	-	-	-	auto	39 ans ou 1 heure	
+pt-BR	-	years=10.26,days=95,seconds=70	unit	long	-	f	5	5	always	+10,26000 anos, +95,00000 dias e +70,00000 segundos	
+de	-	years=1.5,minutes=1	disjunction	long	long	t	1	-	never	1,5 Jahre oder 1,0 Minuten	
+ru	-	milliseconds=-15296013	-	narrow	-	t	-	4	-	-15 296 013 миллисекунд	
+ja	beng	years=-39955015,days=0,minutes=92033269,milliseconds=-21684716	disjunction	narrow	long	f	-	-	negative	-৩৯৯৫৫০১৫ 年、০ 日、৯২০৩৩২৬৯ 分、または-২১৬৮৪৭১৬ ミリ秒	
+id	-	minutes=15,milliseconds=47867330	disjunction	narrow	long	-	2	-	exceptZero	+15,00 menit atau +47867330,00 milidetik	
+es	-	hours=10	unit	short	-	-	-	0	negative	10 horas	
+de	-	months=87065315,days=62,hours=99,seconds=39371468	-	narrow	long	f	-	-	always	+87065315 Monate, +62 Tage, +99 Stunden und +39371468 Sekunden	
+es	-	days=-1,hours=84336544	unit	narrow	short	t	-	-	negative	-1 d 84.336.544 h	
+pt-BR	-	years=44131.31,hours=71179273	disjunction	long	long	-	2	-	always	+44131,31 anos ou +71179273,00 horas	
+de	-	weeks=59	-	long	-	-	-	-	-	59 Wochen	
+ru	-	weeks=1,milliseconds=79929.45	unit	short	short	t	0	-	always	+1 нед. +79 929,45 мс	
+fr	-	years=37,months=-70422225,days=-1	disjunction	short	long	t	-	-	-	37 ans, -70 422 225 mois ou -1 jour	
+id	-	years=1,hours=1,seconds=65	disjunction	-	short	-	-	-	-	1 thn, 1 j, atau 65 dtk	
+fr	-	seconds=64,milliseconds=8.088	unit	-	-	-	-	-	-	64 secondes 8,088 millisecondes	
+id	-	seconds=61	-	short	narrow	-	-	-	always	+61 dtk	
+id	-	years=0	disjunction	short	short	f	1	-	never	0,0 thn	
+it	-	weeks=-1,hours=10,seconds=-90463462,milliseconds=17.5027	unit	long	short	f	-	-	negative	-1 sett., 10 h, -90463462 s e 17,503 ms	
+pt-BR	arab	months=35941948,hours=248557.13	-	-	long	f	-	-	-	٣٥٩٤١٩٤٨ meses, ٢٤٨٥٥٧٫١٣ horas	
+id	-	years=0,weeks=94,milliseconds=16122174	disjunction	long	-	t	-	-	exceptZero	0 tahun, +94 minggu, atau +16.122.174 milidetik	
+pt-BR	-	hours=1,minutes=111	-	long	long	-	-	-	exceptZero	+1 hora e +111 minutos	
+fr	-	years=710419.45,seconds=21.8	conjunction	-	narrow	t	2	-	never	710 419,45a, 21,80s	
+pt-BR	-	months=24,weeks=-1,hours=107	-	short	-	-	-	0	-	24 meses, -1 semana e 107 horas	
+ja	-	minutes=1,seconds=66776920	-	narrow	-	-	-	1	negative	1 分、66776920 秒	
+pt-BR	-	minutes=96	-	narrow	-	t	3	-	-	96,000 minutos	
+fr	-	months=-1	disjunction	-	narrow	f	2	-	-	-1,00m.	
+fr	-	hours=26808838	unit	-	long	-	2	-	auto	26808838,00 heures	
+pt-BR	-	years=-44495993,seconds=1,milliseconds=28327366	unit	-	long	t	1	6	-	-44.495.993,0 anos 1,0 segundo 28.327.366,0 milissegundos	
+nl	-	weeks=-57029507,milliseconds=1	conjunction	short	-	t	2	-	always	-57.029.507,00 weken & +1,00 milliseconden	
+nl	-	months=103,milliseconds=74	conjunction	long	-	f	1	-	-	103,0 maanden en 74,0 milliseconden	
+es	beng	years=92,weeks=89	-	short	-	t	-	-	auto	৯২ años y ৮৯ semanas	
+id	-	hours=-1,minutes=-2.34	disjunction	long	long	t	-	-	-	-1 jam atau -2,34 menit	
+es	-	months=1,milliseconds=895884.75	-	long	-	t	-	6	-	1 mes y 895.884,75 milisegundos	
+id	-	years=1,months=1,hours=0,milliseconds=79	-	-	-	t	-	0	-	1 tahun, 1 bulan, 0 jam, 79 milidetik	
+en-GB	-	months=77	conjunction	-	short	t	1	-	-	77.0 mths	
+nl	-	months=18.8209,milliseconds=0	conjunction	-	-	-	-	2	always	+18,82 maanden, +0 milliseconden	
+es	-	months=3773804,seconds=548206.73	conjunction	narrow	long	-	-	-	negative	3773804 meses y 548206,73 segundos	
+nl	-	months=67,days=92,hours=-1	unit	long	-	f	-	-	auto	67 maanden, 92 dagen en -1 uur	
+ru	-	minutes=-4.4757	conjunction	long	long	f	1	-	-	-4,476 минуты	
+es	-	months=55	-	short	-	t	-	-	auto	55 meses	
+en-GB	-	months=0,minutes=340617.35	-	narrow	short	f	0	-	-	0 mths, 340617.35 mins	
+it	-	years=30,months=0,weeks=77467297	disjunction	-	-	t	-	0	-	30 anni, 0 mesi o 77.467.297 settimane	
+ru	-	years=80,seconds=79	-	short	long	-	-	1	-	80 лет и 79 секунд	
+it	-	months=57920345	-	short	-	t	-	-	-	57.920.345 mesi	
+id	-	years=12.5118,weeks=92267755,days=-1.956,seconds=55357846	conjunction	narrow	narrow	t	-	0	exceptZero	+13 thn, +92.267.755 mgg, -2 hr, +55.357.846 dtk	
+fr	beng	minutes=1	conjunction	short	long	f	5	5	exceptZero	+১,০০০০০ minute	
+pt-BR	-	days=20120481,minutes=79730454,seconds=86	unit	long	long	t	5	5	exceptZero	+20.120.481,00000 dias, +79.730.454,00000 minutos e +86,00000 segundos	
+ru	-	years=33588468	unit	narrow	-	-	-	-	-	33588468 лет	
+es	-	hours=15551629,minutes=1,seconds=101,milliseconds=93	conjunction	long	long	-	-	4	-	15551629 horas, 1 minuto, 101 segundos y 93 milisegundos	
+de	-	months=1,minutes=66,milliseconds=10	unit	-	narrow	-	-	0	-	1 M, 66 Min. und 10 ms	
+fr	-	days=54,seconds=110	conjunction	long	-	t	-	-	never	54 jours et 110 secondes	
+nl	-	weeks=15	conjunction	short	long	t	1	-	always	+15,0 weken	
+es	-	weeks=1,hours=1143512,seconds=57749387	conjunction	narrow	short	f	-	4	never	1 sem., 1143512 h y 57749387 s	
+pt-BR	-	months=88,days=5	-	-	-	t	1	-	auto	88,0 meses, 5,0 dias	
+en-US	-	months=1,weeks=6717430,days=40,minutes=-1	-	-	-	f	-	0	-	1 month, 6717430 weeks, 40 days, -1 minute	

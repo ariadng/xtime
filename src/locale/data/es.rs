@@ -4802,7 +4802,47 @@ pub(crate) static ES: LocaleData = LocaleData {
             end: s("{0} y {1}"),
         },
     ],
-    plural: PluralRule::OneOther,
+    lists_or: [
+        ListPattern {
+            pair: s("{0} o {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} o {1}"),
+        },
+        ListPattern {
+            pair: s("{0} o {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} o {1}"),
+        },
+        ListPattern {
+            pair: s("{0} o {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} o {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0} y {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} y {1}"),
+        },
+        ListPattern {
+            pair: s("{0} y {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+    ],
+    plural: PluralRule::OneIsOne,
     date_skeletons: Cow::Borrowed(&ES_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&ES_TIME_TABLE),
     range_patterns: Cow::Borrowed(&ES_RANGES),

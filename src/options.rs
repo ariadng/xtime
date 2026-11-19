@@ -550,6 +550,8 @@ pub struct StartOfOptions {
 #[derive(Debug, Clone, Default)]
 pub struct DiffOptions {
     pub(crate) conversion_accuracy: Option<ConversionAccuracy>,
+    pub(crate) loc: LocaleOptions,
+    pub(crate) matrix: Option<std::sync::Arc<crate::duration::ConversionMatrix>>,
 }
 
 impl DiffOptions {
@@ -570,6 +572,67 @@ impl DiffOptions {
     #[must_use]
     pub fn conversion_accuracy(mut self, accuracy: ConversionAccuracy) -> Self {
         self.conversion_accuracy = Some(accuracy);
+        self
+    }
+
+    /// The locale of the resulting duration (Luxon `diff(…, { locale })`).
+    /// Without it the duration has the locale of the value `diff` is
+    /// called on.
+    ///
+    /// ```
+    /// use xtime::{DateTime, DiffOptions, Unit};
+    /// let a = DateTime::utc_ymd(2017, 2, 13).unwrap();
+    /// let b = DateTime::utc_ymd(2017, 3, 13).unwrap();
+    /// let d = b.diff_with(&a, Unit::Day, &DiffOptions::new().locale("fr")).unwrap();
+    /// assert_eq!(d.locale(), "fr");
+    /// ```
+    #[must_use]
+    pub fn locale(mut self, tag: &str) -> Self {
+        self.loc = self.loc.locale(tag);
+        self
+    }
+
+    /// The numbering system of the resulting duration (Luxon
+    /// `diff(…, { numberingSystem })`). Without it the duration has the
+    /// numbering system of the value `diff` is called on.
+    ///
+    /// ```
+    /// use xtime::{DateTime, DiffOptions, NumberingSystem, Unit};
+    /// let a = DateTime::utc_ymd(2017, 2, 13).unwrap();
+    /// let b = DateTime::utc_ymd(2017, 3, 13).unwrap();
+    /// let arab = DiffOptions::new().numbering_system(NumberingSystem::Arab);
+    /// let d = b.diff_with(&a, Unit::Day, &arab).unwrap();
+    /// assert_eq!(d.numbering_system(), Some(NumberingSystem::Arab));
+    /// ```
+    #[must_use]
+    pub fn numbering_system(mut self, ns: NumberingSystem) -> Self {
+        self.loc = self.loc.numbering_system(ns);
+        self
+    }
+
+    /// A conversion matrix for the resulting duration (Luxon
+    /// `diff(…, { matrix })`). The calendar units of the difference (years
+    /// to days) are counted on the calendar and do not use it; the rest,
+    /// spread over hours, minutes, seconds and milliseconds, does, and so
+    /// does every later `shift_to` or `normalize` of the result.
+    ///
+    /// ```
+    /// use xtime::{ConversionAccuracy, ConversionMatrix, DateTime, DiffOptions, Unit};
+    /// // A matrix with 50-minute hours.
+    /// let lessons = ConversionMatrix::custom(
+    ///     ConversionAccuracy::Casual,
+    ///     &[(Unit::Hour, Unit::Minute, 50.0)],
+    /// )
+    /// .unwrap();
+    /// let a = DateTime::utc(2017, 2, 13, 8, 0, 0, 0).unwrap();
+    /// let b = DateTime::utc(2017, 2, 13, 10, 30, 0, 0).unwrap();
+    /// let opts = DiffOptions::new().matrix(lessons);
+    /// let d = b.diff_with(&a, Unit::Hour | Unit::Minute, &opts).unwrap();
+    /// assert_eq!((d.hours(), d.minutes()), (3.0, 0.0));
+    /// ```
+    #[must_use]
+    pub fn matrix(mut self, matrix: crate::duration::ConversionMatrix) -> Self {
+        self.matrix = Some(std::sync::Arc::new(matrix));
         self
     }
 }

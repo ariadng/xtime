@@ -117,8 +117,15 @@ fn shift_millis(remaining: f64, units: UnitSet, values: &mut [Option<f64>; 9]) {
     }
 }
 
-/// Luxon `diffImpl` (R§3.8) for `earlier <= later`.
-fn diff_impl(earlier: &DateTime, later: &DateTime, units: UnitSet) -> Result<[Option<f64>; 9]> {
+/// Luxon `diffImpl` (R§3.8) for `earlier <= later`. A custom matrix is
+/// used the way Luxon uses the duration options: to spread what is left
+/// after the calendar units over the time units.
+fn diff_impl(
+    earlier: &DateTime,
+    later: &DateTime,
+    units: UnitSet,
+    custom: Option<&std::sync::Arc<crate::duration::ConversionMatrix>>,
+) -> Result<[Option<f64>; 9]> {
     let mut results: [Option<i64>; 9] = [None; 9];
     let mut cursor = earlier.clone();
     let mut high_water = HighWater::Unset;
@@ -175,6 +182,26 @@ fn diff_impl(earlier: &DateTime, later: &DateTime, units: UnitSet) -> Result<[Op
         .fold(UnitSet::EMPTY, |set, (unit, _)| set.with(*unit));
 
     if !lower.is_empty() {
+        if let Some(matrix) = custom {
+            // Luxon: `Duration.fromMillis(rest, opts).shiftTo(...lower)`.
+            let mut rest = [None; 9];
+            if let Some(slot) = rest.get_mut(Unit::Millisecond.index()) {
+                *slot = Some(remaining);
+            }
+            let shifted = Duration::from_values(
+                rest,
+                LocaleConfig::en_us(),
+                ConversionAccuracy::Casual,
+                Matrix::Custom(matrix.clone()),
+            )
+            .shift_to(lower);
+            for (slot, part) in values.iter_mut().zip(shifted.values()) {
+                if let Some(part) = part {
+                    *slot = Some(part + slot.unwrap_or(0.0));
+                }
+            }
+            return Ok(values);
+        }
         if crate::settings::release372() {
             // The published release: its own `shiftTo`, then `plus`.
             let shifted = crate::duration::shift::release_shift_millis(remaining, lower);
@@ -322,28 +349,58 @@ impl DateTime {
             // Both instants are within ±8.64e15: the difference fits.
             *slot = Some(self.ts.saturating_sub(other.ts) as f64);
         }
+        // The default options name no locale: this cannot fail.
         self.diff_duration(values, &DiffOptions::default(), &ctx())
+            .unwrap_or_else(|_| Duration::from_millis(self.ts.saturating_sub(other.ts)))
     }
 
-    /// The `Duration` of a diff: this value's locale and numbering system,
-    /// the accuracy of the options.
-    fn diff_duration(&self, values: [Option<f64>; 9], o: &DiffOptions, ctx: &Ctx) -> Duration {
+    /// The `Duration` of a diff: the locale and numbering system of the
+    /// options, else those of this value; the accuracy and matrix of the
+    /// options. Fails only when the options name a locale tag that asks
+    /// for a calendar that is not built in.
+    fn diff_duration(
+        &self,
+        values: [Option<f64>; 9],
+        o: &DiffOptions,
+        ctx: &Ctx,
+    ) -> Result<Duration> {
         let opts = LocaleOptions {
-            locale: Some(self.loc.locale.tag().to_string()),
-            numbering_system: self.loc.numbering,
+            locale: Some(
+                o.loc
+                    .locale
+                    .clone()
+                    .unwrap_or_else(|| self.loc.locale.tag().to_string()),
+            ),
+            numbering_system: o.loc.numbering_system.or(self.loc.numbering),
             output_calendar: None,
             week_settings: None,
         };
-        let loc = LocaleConfig::from_options(&opts, ctx).unwrap_or_else(|_| self.loc.clone());
-        let (accuracy, matrix) = match o.conversion_accuracy {
-            Some(ConversionAccuracy::Longterm) => (ConversionAccuracy::Longterm, Matrix::Longterm),
-            _ => (ConversionAccuracy::Casual, Matrix::Casual),
+        let loc = match LocaleConfig::from_options(&opts, ctx) {
+            Ok(loc) => loc,
+            // A tag given in the options is checked; the tag of the value
+            // was accepted when the value was made.
+            Err(e) if o.loc.locale.is_some() => return Err(e),
+            Err(_) => self.loc.clone(),
         };
-        Duration::from_values(values, loc, accuracy, matrix)
+        let accuracy = match o.conversion_accuracy {
+            Some(ConversionAccuracy::Longterm) => ConversionAccuracy::Longterm,
+            _ => ConversionAccuracy::Casual,
+        };
+        let matrix = match (&o.matrix, accuracy) {
+            (Some(custom), _) => Matrix::Custom(custom.clone()),
+            (None, ConversionAccuracy::Longterm) => Matrix::Longterm,
+            (None, ConversionAccuracy::Casual) => Matrix::Casual,
+        };
+        Ok(Duration::from_values(values, loc, accuracy, matrix))
     }
 
-    /// [`DateTime::diff`] with options (conversion accuracy of the
-    /// resulting duration; it does not change the values).
+    /// [`DateTime::diff`] with options: the locale, numbering system,
+    /// conversion accuracy and conversion matrix of the resulting duration
+    /// (Luxon passes every duration option of `diff` through). The
+    /// accuracy does not change the values; a custom matrix decides how
+    /// the part below a day is spread over the time units. Fails, beyond
+    /// the cases of [`DateTime::diff`], when the locale tag of the options
+    /// asks for a calendar that is not built in.
     ///
     /// ```
     /// use xtime::{ConversionAccuracy, DateTime, DiffOptions, Unit};
@@ -381,7 +438,7 @@ impl DateTime {
         } else {
             (other, self)
         };
-        let mut values = diff_impl(earlier, later, units)?;
+        let mut values = diff_impl(earlier, later, units, o.matrix.as_ref())?;
         if other_is_later {
             // Luxon `negate`: zero stays (positive) zero.
             for v in values.iter_mut().flatten() {
@@ -391,7 +448,7 @@ impl DateTime {
         if values.iter().flatten().any(|v| !v.is_finite()) {
             return Err(Error::InvalidInput);
         }
-        Ok(self.diff_duration(values, o, ctx))
+        self.diff_duration(values, o, ctx)
     }
 
     /// Luxon `diffNow`: `self - now` in the given units.
@@ -406,9 +463,23 @@ impl DateTime {
     /// "Now" is [`DateTime::now`]: a custom default zone that reports an
     /// out-of-range offset is replaced by UTC there, and here too.
     pub fn diff_now(&self, units: impl Into<UnitSet>) -> Result<Duration> {
+        self.diff_now_with(units, &DiffOptions::default())
+    }
+
+    /// [`DateTime::diff_now`] with the options of
+    /// [`DateTime::diff_with`] (Luxon `diffNow(unit, opts)`).
+    ///
+    /// ```
+    /// use xtime::{DateTime, DiffOptions, Settings, SettingsOverride, Unit};
+    /// let _guard = Settings::scoped(SettingsOverride::builtin().now(0).zone("utc").unwrap());
+    /// let dt = DateTime::utc_ymd(1970, 1, 3).unwrap();
+    /// let d = dt.diff_now_with(Unit::Day, &DiffOptions::new().locale("fr")).unwrap();
+    /// assert_eq!((d.days(), d.locale()), (2.0, "fr"));
+    /// ```
+    pub fn diff_now_with(&self, units: impl Into<UnitSet>, o: &DiffOptions) -> Result<Duration> {
         let ctx = ctx();
         let now = DateTime::now_in(&ctx);
-        self.diff_in(&now, units.into(), &DiffOptions::default(), &ctx)
+        self.diff_in(&now, units.into(), o, &ctx)
     }
 
     /// Luxon `until`: the interval from this value to `other`

@@ -152,7 +152,12 @@ pub(super) fn validate(data: &LocaleData) -> Result<()> {
     for forms in data.units.units.iter().flatten() {
         c.forms("a unit pattern", forms)?;
     }
-    for list in &data.lists {
+    for list in data
+        .lists
+        .iter()
+        .chain(&data.lists_or)
+        .chain(&data.lists_unit)
+    {
         c.list(list)?;
     }
 

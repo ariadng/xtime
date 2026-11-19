@@ -4664,6 +4664,46 @@ pub(crate) static EN_US: LocaleData = LocaleData {
             end: s("{0}, {1}"),
         },
     ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0} or {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, or {1}"),
+        },
+        ListPattern {
+            pair: s("{0} or {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, or {1}"),
+        },
+        ListPattern {
+            pair: s("{0} or {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, or {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+    ],
     plural: PluralRule::OneOther,
     date_skeletons: Cow::Borrowed(&EN_US_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&EN_US_TIME_TABLE),
@@ -9248,6 +9288,46 @@ pub(crate) static EN_GB: LocaleData = LocaleData {
             start: s("{0}, {1}"),
             middle: s("{0}, {1}"),
             end: s("{0}, {1}"),
+        },
+    ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0} or {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} or {1}"),
+        },
+        ListPattern {
+            pair: s("{0} or {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} or {1}"),
+        },
+        ListPattern {
+            pair: s("{0} or {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} or {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0}, {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0}, {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
         },
     ],
     plural: PluralRule::OneOther,
