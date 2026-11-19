@@ -28,17 +28,26 @@ This is the orchestrator's sign-off for xtime 2026.11.0. Every package that was 
 - Read directly: DST resolution (`src/datetime/resolve.rs`), zone-name validation and path handling (`src/zone/db.rs`), a sample of parity cases for substance.
 - Acceptance probes on the final build, run as an outside user of the crate: zone math, DST gap and overlap rules, offset checks, limits of the range, hostile zone names, over-long input, both Luxon references, locale output.
 
+## Additions before 2026.11.0
+
+- A separate Opus research session started six Sonnet helpers itself and checked the 77 "missing" items of the audit against the code and real Luxon: 33 same, 29 adapted, 7 deliberate, 6 missing, 2 undocumented differences (`../research/missing-items-coverage.md`).
+- One more build agent then added: the five Islamic calendars of ICU, per-locale names and patterns for all non-Gregorian calendars, the Indonesian locale (`id`), the six missing options (diff options, `to_human` options, `Interval::to_duration_with`, `-u-fw-`, `TokenParser::units`), deviation rows for the rest, `CHANGELOG.md` and the platform notes.
+- Evidence from that work: about 980,000 calendar conversions equal to ICU 78.3 (every day of 1300–1600 AH for all five calendars, plus samples over the whole range); about 19,000 formatting rows equal to Luxon, with 5 pinned Russian range rows (a narrow space before "г.").
+- Orchestrator check after the merge: full tests, `tools/check.sh --release`, and an outside probe of 189 dates (7 calendars × 3 locales × 9 instants, both range limits included) against Node's Intl: all equal.
+
 ## Final state
 
-- 1,406 tests pass, with and without default features. `tools/check.sh --release` passes, including its self-test.
+- 1,459 tests pass with default features; the suite also passes without them. `tools/check.sh --release` passes, including its self-test.
 - Parity, computed by `tests/parity.rs`: 98.1% plain, 94.2% conservative, 92.1% strict. Against the published 3.7.2 release with the reference setting available: the same. For a program that never changes the setting, against the published release: 95.3% plain, 89.3% on the strictest count (printed, not gated).
 - One package in `Cargo.lock`. No `unsafe`. No build script.
 
 ## Still open
 
-- Not run on Windows or macOS.
+- Not run on Windows or macOS. 2026.11.0 is a Linux-tested release; both are planned for 2026.11.1.
 - No coverage-guided fuzzing.
-- Buddhist and Minguo calendars use English era names; other calendars are not supported.
+- Calendars other than Gregorian, Buddhist, Minguo and the five Islamic ones (`hebrew`, `persian`, `japanese`, `chinese`, …) are not supported. Parsing reads Gregorian dates only.
+- The astronomical Islamic calendars (`islamic`, `islamic-rgsa`) use floating-point trigonometry; they match ICU on every tested day on Linux x86-64 and are untested elsewhere.
+- Offset names in text are English only, also for Indonesian.
 - About 4% of long zone names in text still differ from ICU.
 - The zone-file race has a narrow residue on systems without `/proc` (see `../security.md`, R1).
 - Embedded zone data is pinned by checksum but not rebuilt from upstream in CI.
