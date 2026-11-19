@@ -11,7 +11,8 @@ xtime follows [Luxon](https://moment.github.io/luxon/): the same names (in `snak
 - **Zero dependencies.** No crates, no build script, no `unsafe`.
 - **No panics.** Every function that can fail returns `Result<_, xtime::Error>`.
 - **Time zones included.** A hardened reader for the system time zone database, plus an embedded copy of the IANA database (tzdata 2026e).
-- **Locales included.** `en-US`, `en-GB`, `de`, `fr`, `es`, `it`, `pt-BR`, `nl`, `ru`, `ja`; you can register more.
+- **Locales included.** `en-US`, `en-GB`, `de`, `fr`, `es`, `it`, `pt-BR`, `nl`, `ru`, `ja`, `id`; you can register more.
+- **Calendars for output.** Gregorian, Buddhist, Minguo and the five Islamic calendars of ICU (civil, tabular, Umm al-Qura, astronomical), with each locale's own month and era names.
 - **Deterministic.** The clock, the default zone and the default locale can be pinned per thread, so tests give the same answer everywhere.
 
 ## Install
@@ -30,6 +31,14 @@ xtime uses calendar versions: `YEAR.MONTH.PATCH`. The first release is `2026.11.
 - Within one calendar year, releases only add things. `xtime = "2026.11"` is safe to update through all of 2026.
 - A breaking change can only come with the first release of a new year.
 - A new tzdata or locale-data snapshot is a patch release.
+- [`CHANGELOG.md`](CHANGELOG.md) lists what each release holds.
+
+### Platform support
+
+**2026.11.0 is tested on Linux only.** macOS and Windows are expected to work, because the embedded time zone database needs nothing from the host, but they are untested in this release. They will be tested in CI and supported in 2026.11.1.
+
+- macOS: the system zone files and the system zone (`TZ`, `/etc/localtime`) are read as on Linux; untested.
+- Windows: there are no system zone files to read, so zones come from the embedded database, and the system zone is `TZ` or UTC (Windows' own zone setting is not read yet). Set a default zone (`Settings::set_default_zone`) if you need local time there.
 
 ## Quick start
 
@@ -137,6 +146,26 @@ assert_eq!(Duration::from_iso("P1Y2M3DT4H")?.months(), 2.0);
 assert_eq!(d.to_human(), "2 hours, 90 minutes");
 ```
 
+### Calendars and locales
+
+A locale and an output calendar change what is printed, never the value: the fields stay Gregorian.
+
+```rust
+use xtime::{Calendar, DateTime, FormatOptions, LocaleOptions};
+
+let dt = DateTime::utc(2014, 8, 6, 13, 7, 4, 0)?;
+let hijri = dt.reconfigure(&LocaleOptions::new().output_calendar(Calendar::IslamicUmalqura))?;
+assert_eq!(hijri.to_locale_string(FormatOptions::DATE_MED), "Shaw. 10, 1435 AH");
+assert_eq!(hijri.to_format("d MMMM y G"), "10 Shawwal 1435 AH");
+assert_eq!(hijri.year(), 2014); // the fields stay Gregorian
+
+let id = dt.set_locale("id");
+assert_eq!(id.to_locale_string(FormatOptions::DATE_HUGE), "Rabu, 6 Agustus 2014");
+assert_eq!(id.to_locale_string(FormatOptions::TIME_SIMPLE), "13.07");
+let both = dt.set_locale("id-u-ca-islamic-civil");
+assert_eq!(both.to_locale_string(FormatOptions::DATE_FULL), "9 Syawal 1435 H");
+```
+
 ### Deterministic tests
 
 `Settings::scoped` overrides settings for the current thread until the guard is dropped. Tests stay parallel.
@@ -207,7 +236,7 @@ Names are Luxon's in `snake_case`. A method that takes an options object in Luxo
 | `dt.toUTC(offset, opts)` | `dt.to_utc()`, `dt.to_utc_offset(min)`, `dt.to_utc_keep_local(min)` |
 | `dt.toLocal()`, `dt.setZone(z, { keepLocalTime })` | `dt.to_local()`, `dt.set_zone(z)`, `dt.set_zone_keep_local(z)`, `dt.to_zone(&zone)` |
 | `dt.reconfigure(opts)`, `dt.setLocale(tag)` | `dt.reconfigure(&LocaleOptions)`, `dt.set_locale(tag)` |
-| `dt.diff(other, units, opts)`, `diffNow` | `dt.diff(&other, units)`, `diff_with`, `diff_now`, `diff_millis` |
+| `dt.diff(other, units, opts)`, `diffNow` | `dt.diff(&other, units)`, `diff_with(&other, units, &DiffOptions)`, `diff_now`, `diff_now_with`, `diff_millis` |
 | `dt.until(other)` | `dt.until(&other)` |
 | `dt.hasSame(other, unit)`, `dt.equals(other)` | `dt.has_same(&other, unit)`, `dt.equals(&other)` |
 | `dt1 < dt2`, `+dt1 === +dt2` | `dt1 < dt2`, `dt1 == dt2` (compare the instant) |
@@ -246,7 +275,7 @@ Names are Luxon's in `snake_case`. A method that takes an options object in Luxo
 | Luxon | xtime |
 |---|---|
 | `Interval.fromDateTimes`, `after`, `before`, `fromISO` | `Interval::from_date_times`, `after`, `before`, `from_iso` |
-| `i.start`, `i.end`, `i.length(unit)`, `i.count(unit)`, `i.toDuration(units)` | `i.start()`, `i.end()`, `i.length(unit)`, `i.count(unit)`, `i.to_duration(units)` |
+| `i.start`, `i.end`, `i.length(unit)`, `i.count(unit)`, `i.toDuration(units, opts)` | `i.start()`, `i.end()`, `i.length(unit)`, `i.count(unit)`, `i.to_duration(units)`, `to_duration_with(units, &DiffOptions)` |
 | `i.contains`, `isBefore`, `isAfter`, `isEmpty`, `hasSame` | `i.contains`, `i.is_before`, `i.is_after`, `i.is_empty()`, `i.has_same` |
 | `i.overlaps`, `abutsStart`, `abutsEnd`, `engulfs`, `equals` | `i.overlaps`, `i.abuts_start`, `i.abuts_end`, `i.engulfs`, `i.equals` |
 | `i.splitAt`, `splitBy`, `divideEqually` | `i.split_at(&[…])`, `i.split_by(d)` and `i.divide_equally(n)` (lazy iterators) |
@@ -289,18 +318,38 @@ xtime reads compiled time zone files (TZif) and POSIX TZ rules. `Settings::set_t
 
 ## Locales
 
-- `en-US` and `en-GB` are always built in. With the `locales` feature: `de`, `fr`, `es`, `it`, `pt-BR`, `nl`, `ru`, `ja`.
+- `en-US` and `en-GB` are always built in. With the `locales` feature: `de`, `fr`, `es`, `it`, `pt-BR`, `nl`, `ru`, `ja`, `id` (Indonesian; `id-ID` and the old tag `in` resolve to it).
 - The default locale is `en-US`. xtime never reads the host locale unless you call `Settings::set_default_locale_from_env()`.
 - An unknown locale falls back to `en-US` data. `Locale::is_available(tag)` tells you in advance.
 - `Locale::register(data)` adds your own locale under a tag of your own. Start from a copy of an existing one: `Locale::resolve("en-US").data().clone()`. Built-in tags cannot be replaced, strings are capped at 256 bytes, and a pattern may use each of its placeholders once.
-- 21 numbering systems (`arab`, `deva`, `thai`, `hanidec`, …) work with every locale. Output calendars: `gregory`, `iso8601`, `buddhist`, `roc`.
+- 21 numbering systems (`arab`, `deva`, `thai`, `hanidec`, …) work with every locale and every calendar.
+- The `-u-` keywords `nu` (numbering system), `ca` (calendar) and `fw` (first day of the week) of a tag are read: `en-GB-u-ca-islamic-umalqura-nu-arab`, `en-US-u-fw-mon`.
+
+### Calendars
+
+Output calendars change how a date is printed (`to_locale_string`, `to_locale_parts`, the date tokens of `to_format`, `Info::months`, `Interval::to_locale_string`). Set one with `LocaleOptions::output_calendar`, `Settings::set_default_output_calendar` or `-u-ca-` in the locale tag. `Calendar` reads and writes the BCP-47 names (`"islamic-civil".parse()`, `to_string()`).
+
+| `Calendar` | Name | Rule |
+|---|---|---|
+| `Gregory`, `Iso8601` | `gregory`, `iso8601` | the Gregorian calendar |
+| `Buddhist` | `buddhist` | Gregorian year + 543, era `BE` |
+| `Roc` | `roc` | Minguo: Gregorian year − 1911, with an era before 1912 |
+| `IslamicCivil` | `islamic-civil` | tabular, 30-year cycle; 1 Muharram 1 is Friday 16 July 622 (Julian) |
+| `IslamicTbla` | `islamic-tbla` | the same table, epoch Thursday 15 July 622 (Julian) |
+| `IslamicUmalqura` | `islamic-umalqura` | the Umm al-Qura calendar of Saudi Arabia: ICU's table for 1300–1600 AH, `islamic-civil` outside it |
+| `Islamic`, `IslamicRgsa` | `islamic`, `islamic-rgsa` | ICU's astronomical calendar (a simulated moon; ICU 78 uses the same rule for both names) |
+
+- Every calendar is computed as ICU 78 computes it, because `Intl` is what Luxon prints: all five Islamic calendars give ICU's date for every day of 1300–1600 AH and for sampled instants over the whole supported range. Like ICU, the Buddhist and Minguo calendars are Julian before 15 October 1582, and the Islamic calendars count the years before the Hijra down through zero in their one era.
+- Each built-in locale has its own names and patterns for these calendars (`Syawal 1435 H` in Indonesian, `E. B.` in French, `AH1435年10月9日` in Japanese): `LocaleData::calendars`. A registered locale without them prints the English names with its Gregorian patterns.
+- Other calendars (`hebrew`, `persian`, `japanese`, `chinese`, `coptic`, `ethiopic`, `indian`) are `Error::UnsupportedCalendar`.
+- Parsing reads Gregorian dates only: `from_format` does not read the month names or years of another calendar.
 
 ## Features
 
 | Feature | Default | What it adds |
 |---|---|---|
 | `embedded-tzdb` | on | the embedded IANA time zone database |
-| `locales` | on | the eight locales besides English |
+| `locales` | on | the nine locales besides English |
 
 Both only add data. `default-features = false` gives a smaller build with UTC, fixed offsets, system zone files and English.
 
@@ -323,7 +372,8 @@ Both only add data. `default-features = false` gives a smaller build with UTC, f
 - **What `Release372` does not copy.** Where the release throws, returns an invalid object or prints text that cannot be read back, xtime keeps its own behaviour under both references: `was_hole` and `IanaZone::normalize_zone` exist, `to_human` folds quarters into months, ISO durations never print exponents (the release prints `P1e-7Y`), the explanation of a failed `from_http` names the input, and fixed offsets are whole minutes. The security defaults below (offset next to a `[Zone]`, offset minutes, weekday 0, a second `/`) hold under both references too.
 - **Some Luxon quirks are fixed.** For example `DateObject::from_pairs` refuses `quarter`, and durations never print exponents in ISO text.
 - **The full list** of differences, with the reason for each, is in [`docs/plan/deviations.md`](docs/plan/deviations.md).
-- **Not included:** the deprecated aliases, calendars other than the Gregorian family, and free-form `Intl` option bags beyond the fields of `FormatOptions`.
+- **Timestamps are whole milliseconds.** `from_seconds(1.0005)` is 1000 ms and `plus` of half a millisecond adds nothing; Luxon keeps the fraction.
+- **Not included:** the deprecated aliases, calendars beyond the Gregorian, Buddhist, Minguo and Islamic ones, and free-form `Intl` option bags beyond the fields of `FormatOptions`.
 
 ## Security
 

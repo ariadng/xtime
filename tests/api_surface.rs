@@ -14,18 +14,19 @@ use std::str::FromStr;
 use std::sync::Arc;
 use std::time::{Duration as StdDuration, SystemTime, UNIX_EPOCH};
 use xtime::{
-    Calendar, ConversionAccuracy, ConversionMatrix, DateField, DateObject, DateTime,
-    DateTimeOptions, DiffOptions, Disambiguation, Duration, DurationFormatOptions, DurationObject,
-    DurationOptions, Error, ErrorKind, Explain, Features, FixedOffsetZone, FormatOptions,
-    FormatOverrides, FormatPart, FormatToken, HourCycle, HumanOptions, IanaZone, Info, Interval,
-    IntoDuration, IsoFormat, IsoOptions, LeapSecondPolicy, ListPattern, ListStyle, LocalResolution,
-    Locale, LocaleData, LocaleOptions, LuxonReference, MatchValue, MonthWidth, NameForms, NumWidth,
-    NumberingSystem, OffsetNameFormat, OffsetStyle, PartKind, PluralCategory, PluralForms,
-    PluralRule, PresetPatterns, RelativeData, RelativeOptions, RelativeStyle,
-    ResolvedLocaleOptions, Rounding, Settings, SettingsGuard, SettingsOverride, SignMode, SplitBy,
-    SqlOptions, StartOfOptions, SystemZone, SystemZoneDetection, TextWidth, TimeZone, ToZone,
-    TokenParser, TzDataError, TzDataSource, TzSource, Unit, UnitData, UnitDisplay, UnitSet,
-    WeekSettings, Widths, Zone, ZoneKind, ZoneNameWidth,
+    Calendar, CalendarData, CalendarTables, ConversionAccuracy, ConversionMatrix, DateField,
+    DateObject, DateTime, DateTimeOptions, DiffOptions, Disambiguation, Duration,
+    DurationFormatOptions, DurationObject, DurationOptions, Error, ErrorKind, Explain, Features,
+    FixedOffsetZone, FormatOptions, FormatOverrides, FormatPart, FormatToken, HourCycle,
+    HumanOptions, IanaZone, Info, Interval, IntoDuration, IsoFormat, IsoOptions, LeapSecondPolicy,
+    ListPattern, ListStyle, ListType, LocalResolution, Locale, LocaleData, LocaleOptions,
+    LuxonReference, MatchValue, MonthWidth, NameForms, NumWidth, NumberingSystem, OffsetNameFormat,
+    OffsetStyle, ParserUnit, PartKind, PluralCategory, PluralForms, PluralRule, PresetPatterns,
+    RelativeData, RelativeOptions, RelativeStyle, ResolvedLocaleOptions, Rounding, Settings,
+    SettingsGuard, SettingsOverride, SignDisplay, SignMode, SplitBy, SqlOptions, StartOfOptions,
+    SystemZone, SystemZoneDetection, TextWidth, TimeZone, ToZone, TokenParser, TzDataError,
+    TzDataSource, TzSource, Unit, UnitData, UnitDisplay, UnitSet, WeekSettings, Widths, Zone,
+    ZoneKind, ZoneNameWidth,
 };
 
 type R = Result<(), Error>;
@@ -520,9 +521,25 @@ fn locales() -> R {
     let _ = &units.units[0][0].other;
     let list: &ListPattern = &data.lists[0];
     let _ = (&list.pair, &list.start, &list.middle, &list.end);
+    let _: (&ListPattern, &ListPattern) = (&data.lists_or[0], &data.lists_unit[2]);
+    // The tables of the other calendars.
+    let calendars: &CalendarTables = &data.calendars;
+    let islamic: &CalendarData = calendars.islamic.as_deref().expect("built in");
+    let _: (Option<&CalendarData>, Option<&CalendarData>) =
+        (calendars.buddhist.as_deref(), calendars.roc.as_deref());
+    let _: (&NameForms<12>, &NameForms<7>) = (&islamic.months, &islamic.weekdays);
+    let _: (&[[std::borrow::Cow<'static, str>; 2]; 3], &PresetPatterns) =
+        (&islamic.eras, &islamic.patterns);
+    let _ = (
+        islamic.date_skeletons.len(),
+        islamic.time_skeletons.len(),
+        islamic.range_patterns.len(),
+    );
+    assert!(CalendarTables::default().islamic.is_none());
     let _: PluralRule = data.plural;
     let _ = [
         PluralRule::OneOther,
+        PluralRule::OneIsOne,
         PluralRule::ZeroOneIsOne,
         PluralRule::Slavic,
         PluralRule::NoPlural,
@@ -560,12 +577,22 @@ fn locales() -> R {
         (1, 4)
     );
     assert_eq!(Calendar::from_str("buddhist")?, Calendar::Buddhist);
-    let _ = [
+    let all_calendars = [
         Calendar::Gregory,
         Calendar::Iso8601,
         Calendar::Buddhist,
         Calendar::Roc,
+        Calendar::Islamic,
+        Calendar::IslamicCivil,
+        Calendar::IslamicTbla,
+        Calendar::IslamicUmalqura,
+        Calendar::IslamicRgsa,
     ];
+    for calendar in all_calendars {
+        // `Display` writes the BCP-47 identifier `FromStr` reads.
+        assert_eq!(Calendar::from_str(&calendar.to_string())?, calendar);
+    }
+    assert_eq!(Calendar::IslamicUmalqura.to_string(), "islamic-umalqura");
     assert_eq!(NumberingSystem::from_str("arab")?, NumberingSystem::Arab);
     assert_eq!(NumberingSystem::Arab.name(), "arab");
     assert_eq!(NumberingSystem::Thai.digits()[0], '๐');
@@ -652,6 +679,10 @@ fn options() -> R {
     };
     let _ = (
         DiffOptions::new().conversion_accuracy(ConversionAccuracy::Longterm),
+        DiffOptions::new()
+            .locale("fr")
+            .numbering_system(NumberingSystem::Arab)
+            .matrix(ConversionMatrix::custom(ConversionAccuracy::Casual, &[])?),
         DiffOptions::default(),
     );
     let _ = FormatOverrides::new()
@@ -894,6 +925,9 @@ fn datetime_creation() -> R {
     assert_eq!(parser.locale(), "en-US");
     assert_eq!(parser.tokens().len(), 9);
     assert!(!parser.pattern().is_empty());
+    let units: Vec<ParserUnit<'_>> = parser.units();
+    let first: &ParserUnit<'_> = &units[0];
+    let _: (&FormatToken, &str, Option<char>) = (first.token, first.pattern, first.key);
     assert_eq!(
         DateTime::from_format_parser("29/02/2024 12:30", &parser, &utc)?.to_millis(),
         expected
@@ -1108,6 +1142,11 @@ fn datetime_math() -> R {
         1.0
     );
     assert!(dt.diff_now(Unit::Year)?.years() < -5.0);
+    assert_eq!(
+        dt.diff_now_with(Unit::Year, &DiffOptions::new().locale("fr"))?
+            .locale(),
+        "fr"
+    );
     let _: xtime::Result<Interval> = dt.until(&other);
     assert!(dt.has_same(&other, Unit::Month) && !dt.has_same(&other, Unit::Day));
     assert!(dt.has_same_with(&other, Unit::Week, locale_weeks));
@@ -1290,6 +1329,22 @@ fn durations() -> R {
         .show_zeros(false)
         .maximum_fraction_digits(1);
     assert_eq!(hours.to_human_with(&human), "36 hr");
+    let more = HumanOptions::new()
+        .list_type(ListType::Disjunction)
+        .minimum_fraction_digits(1)
+        .use_grouping(true)
+        .sign_display(SignDisplay::Always);
+    assert_eq!(hours.to_human_with(&more), "+36.0 hours");
+    let _ = (
+        [ListType::Conjunction, ListType::Disjunction, ListType::Unit],
+        [
+            SignDisplay::Auto,
+            SignDisplay::Always,
+            SignDisplay::Never,
+            SignDisplay::ExceptZero,
+            SignDisplay::Negative,
+        ],
+    );
     let _ = (
         HumanOptions::default(),
         [ListStyle::Long, ListStyle::Short, ListStyle::Narrow],
@@ -1424,6 +1479,7 @@ fn interval_and_info_items(a: &DateTime, b: &DateTime, i: &Interval) -> R {
     let _: Option<Interval> = split.clone().next();
     let _: SplitBy = i.divide_equally(3)?;
     let _: Duration = i.to_duration(Unit::Day | Unit::Hour)?;
+    let _: Duration = i.to_duration_with(Unit::Day, &DiffOptions::new().locale("de"))?;
     let _: Interval = i.map_endpoints(|dt| dt.plus(&d))?;
     let _: String = i.to_iso();
     let _: String = i.to_iso_with(&IsoOptions::new())?;

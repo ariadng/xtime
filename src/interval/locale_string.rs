@@ -103,7 +103,7 @@ fn greatest_difference(start: &DateTime, end: &DateTime, loc: &LocaleConfig) -> 
             i64::from(c.day),
         ),
     };
-    let (da, db) = (date(start, &a), date(end, &b));
+    let (da, db) = (date(start, a), date(end, b));
     let year_differs = (da.0, da.1) != (db.0, db.1);
     let pairs = [
         ('y', i64::from(year_differs), 0),

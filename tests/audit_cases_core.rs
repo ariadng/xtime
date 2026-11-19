@@ -510,7 +510,7 @@ fn run(id: &str) -> Outcome {
             let exact = zone.offset(ts) == f64::from(zone.offset_seconds(ts)) / 60.0;
             let year = dobj().year(1800);
             let at = |name: &str| {
-                DateTime::from_object_with(year.clone(), &DateTimeOptions::new().zone(name))
+                DateTime::from_object_with(year, &DateTimeOptions::new().zone(name))
                     .map(|dt| dt.to_millis())
             };
             let apart = match (at("system"), at(&zone.name())) {

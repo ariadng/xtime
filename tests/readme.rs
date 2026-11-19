@@ -112,12 +112,13 @@ fn the_extractors_find_what_is_there() {
 }
 
 /// The examples, in the order of the README.
-const EXAMPLES: [&str; 6] = [
+const EXAMPLES: [&str; 7] = [
     "quick_start",
     "creating_values",
     "formatting",
     "math_and_time_zones",
     "durations",
+    "calendars_and_locales",
     "deterministic_tests",
 ];
 
@@ -236,6 +237,26 @@ fn durations() -> R {
 }
 
 #[rustfmt::skip]
+fn calendars_and_locales() -> R {
+    // >>> README
+    use xtime::{Calendar, DateTime, FormatOptions, LocaleOptions};
+
+    let dt = DateTime::utc(2014, 8, 6, 13, 7, 4, 0)?;
+    let hijri = dt.reconfigure(&LocaleOptions::new().output_calendar(Calendar::IslamicUmalqura))?;
+    assert_eq!(hijri.to_locale_string(FormatOptions::DATE_MED), "Shaw. 10, 1435 AH");
+    assert_eq!(hijri.to_format("d MMMM y G"), "10 Shawwal 1435 AH");
+    assert_eq!(hijri.year(), 2014); // the fields stay Gregorian
+
+    let id = dt.set_locale("id");
+    assert_eq!(id.to_locale_string(FormatOptions::DATE_HUGE), "Rabu, 6 Agustus 2014");
+    assert_eq!(id.to_locale_string(FormatOptions::TIME_SIMPLE), "13.07");
+    let both = dt.set_locale("id-u-ca-islamic-civil");
+    assert_eq!(both.to_locale_string(FormatOptions::DATE_FULL), "9 Syawal 1435 H");
+    // <<< README
+    Ok(())
+}
+
+#[rustfmt::skip]
 fn deterministic_tests() -> R {
     // >>> README
     use xtime::{DateTime, FormatOptions, Settings, SettingsOverride, TzSource};
@@ -292,6 +313,17 @@ fn math_and_time_zones_runs() -> R {
 fn durations_runs() -> R {
     let _guard = common::zoned_ctx();
     durations()
+}
+
+#[test]
+fn calendars_and_locales_runs() -> R {
+    let _guard = common::zoned_ctx();
+    // The example prints Indonesian.
+    if !xtime::Locale::is_available("id") {
+        println!("skipped: locale data not built in");
+        return Ok(());
+    }
+    calendars_and_locales()
 }
 
 #[test]

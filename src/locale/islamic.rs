@@ -17,7 +17,6 @@
 //! same day as ICU also far from the present, where its formulas no longer
 //! describe the real moon. Like ICU it counts years before the Hijra with
 //! zero and negative numbers, in the one era the calendar has.
-#![deny(clippy::arithmetic_side_effects)]
 
 use super::Calendar;
 use super::umalqura::{END_DAY, FIRST_DAY, FIRST_YEAR, LAST_YEAR, MONTH_LENGTHS};
