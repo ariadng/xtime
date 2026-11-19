@@ -147,7 +147,7 @@ pub use options::{
     Rounding, SqlOptions, StartOfOptions, TextWidth, ZoneNameWidth,
 };
 pub use parse::tokens::{Explain, MatchValue, TokenParser};
-pub use settings::{Settings, SettingsGuard, SettingsOverride};
+pub use settings::{LuxonReference, Settings, SettingsGuard, SettingsOverride};
 pub use unit::{DateField, DateObject, DurationObject, Unit, UnitSet};
 pub use zone::{
     FixedOffsetZone, IanaZone, LocalResolution, SystemZone, SystemZoneDetection, TimeZone, ToZone,

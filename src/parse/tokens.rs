@@ -47,6 +47,9 @@ enum Atom {
     Dot,
     /// One white-space character.
     Ws,
+    /// A space or U+00A0: the only white space the published 3.7.2
+    /// release treats as interchangeable inside a name.
+    Blank,
 }
 
 /// One alternative of a name list.
@@ -61,6 +64,9 @@ struct Name {
     trailing_dots: usize,
     /// Luxon `stripInsensitivities`: no dots, plain spaces, lower case.
     stripped: String,
+    /// Built with the white-space rule of the published 3.7.2 release:
+    /// only a space and U+00A0 are interchangeable.
+    blank_only: bool,
     /// The value the name stands for.
     value: i64,
 }
@@ -146,12 +152,28 @@ fn space_char(c: char) -> bool {
     is_js_whitespace(c) && c != '\n' && c != '\r'
 }
 
-fn build_name(text: &str, value: i64) -> Name {
+/// `true` for the two characters the published 3.7.2 release reads as
+/// one inside a name: the space and the no-break space.
+fn blank_char(c: char) -> bool {
+    c == ' ' || c == '\u{a0}'
+}
+
+/// Builds a name with the white-space rule of Luxon master (`release`
+/// false: any white space matches any white space) or of the published
+/// 3.7.2 release (`release` true: only a space and U+00A0 are
+/// interchangeable; every other character must be itself).
+fn build_name_for(text: &str, value: i64, release: bool) -> Name {
     let mut atoms: Vec<Atom> = text
         .chars()
         .map(|c| {
             if c == '.' {
                 Atom::Dot
+            } else if release {
+                if blank_char(c) {
+                    Atom::Blank
+                } else {
+                    Atom::Char(canon(c))
+                }
             } else if is_js_whitespace(c) {
                 Atom::Ws
             } else {
@@ -168,16 +190,25 @@ fn build_name(text: &str, value: i64) -> Name {
         text: text.to_string(),
         atoms,
         trailing_dots,
-        stripped: strip_insensitivities(text.chars()),
+        stripped: strip_insensitivities(text.chars(), release),
+        blank_only: release,
         value,
     }
 }
 
-/// Luxon `stripInsensitivities`.
-fn strip_insensitivities(chars: impl Iterator<Item = char>) -> String {
+/// Luxon `stripInsensitivities`: without dots, white space as a plain
+/// space (with `release`, only the space and U+00A0), in lower case.
+fn strip_insensitivities(chars: impl Iterator<Item = char>, release: bool) -> String {
     let plain: String = chars
         .filter(|c| *c != '.')
-        .map(|c| if is_js_whitespace(c) { ' ' } else { c })
+        .map(|c| {
+            let space = if release {
+                blank_char(c)
+            } else {
+                is_js_whitespace(c)
+            };
+            if space { ' ' } else { c }
+        })
         .collect();
     plain.to_lowercase()
 }
@@ -186,8 +217,9 @@ fn strip_insensitivities(chars: impl Iterator<Item = char>) -> String {
 fn names<T: AsRef<str>>(list: &[T], start: i64) -> Vec<Name> {
     let mut out = Vec::with_capacity(list.len());
     let mut value = start;
+    let release = crate::settings::release372();
     for text in list {
-        out.push(build_name(text.as_ref(), value));
+        out.push(build_name_for(text.as_ref(), value, release));
         value = value.saturating_add(1);
     }
     out
@@ -279,6 +311,12 @@ fn names_source(list: &[Name]) -> String {
         for c in name.text.chars() {
             if c == '.' {
                 out.push_str("\\.?");
+            } else if name.blank_only {
+                if blank_char(c) {
+                    out.push_str("[ \u{a0}]");
+                } else {
+                    out.push(c);
+                }
             } else if is_js_whitespace(c) {
                 out.push_str("\\s");
             } else {
@@ -534,6 +572,12 @@ fn match_name(name: &Name, inp: &Input, pos: usize, steps: &mut usize) -> Option
             }
             Atom::Ws => {
                 if !inp.raw(p).is_some_and(is_js_whitespace) {
+                    return None;
+                }
+                p = p.saturating_add(1);
+            }
+            Atom::Blank => {
+                if !inp.raw(p).is_some_and(blank_char) {
                     return None;
                 }
                 p = p.saturating_add(1);
@@ -867,7 +911,9 @@ fn capture(
             // Luxon looks the matched text up again, ignoring dots, white
             // space and case; the alternative that matched is the answer
             // whenever that lookup finds nothing.
-            let stripped = strip_insensitivities(inp.raw.get(start..end)?.iter().copied());
+            let release = list.first().is_some_and(|n| n.blank_only);
+            let stripped =
+                strip_insensitivities(inp.raw.get(start..end)?.iter().copied(), release);
             let found = list
                 .iter()
                 .find(|n| n.stripped == stripped)
@@ -1257,7 +1303,10 @@ fn date_time_from_matches(mut matches: Vec<(char, MatchValue)>, ctx: &Ctx) -> Ou
     let meridiem = number(&matches, 'a');
     let mut hour_error = None;
     if let Some(hour) = number(&matches, 'h') {
-        if meridiem.is_some() && !(1..=12).contains(&hour) {
+        // The published 3.7.2 release has no range check: `13 PM` is 13
+        // and `0 AM` is 0 there.
+        let checked = !ctx.reference.is_release();
+        if checked && meridiem.is_some() && !(1..=12).contains(&hour) {
             hour_error = Some(Error::InvalidHour12 { value: hour });
         } else if hour < 12 && meridiem == Some(1) {
             upsert(
@@ -1391,7 +1440,7 @@ mod tests {
         assert_eq!(months("Sep"), Some(9));
         assert_eq!(months("Sept"), None);
         assert_eq!(raw("Sep.", "LLL."), strs(&["Sep", "."]));
-        let n = build_name("a. m.", 0);
+        let n = build_name_for("a. m.", 0, false);
         assert_eq!(n.atoms.len(), 4);
         assert_eq!(n.trailing_dots, 1);
         assert_eq!(n.stripped, "a m");
@@ -1406,7 +1455,7 @@ mod tests {
 
     #[test]
     fn trailing_dots_can_be_given_back() {
-        let list = vec![build_name("sept.", 9)];
+        let list = vec![build_name_for("sept.", 9, false)];
         let units = vec![
             Unit {
                 source: names_source(&list),

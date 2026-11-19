@@ -242,12 +242,25 @@ pub struct IanaZone {
     /// `Etc/Unknown`): extended ISO output prints the numeric offset in the
     /// bracket instead.
     numeric_bracket: bool,
+    /// The name as the caller spelled it, when that is what the zone
+    /// reports (`LuxonReference::Release372`: the published release does
+    /// not put names into their canonical spelling). `name` stays the
+    /// canonical name, which the data tables are keyed by.
+    label: Option<Arc<str>>,
 }
 
 impl IanaZone {
+    /// The name the zone reports.
+    fn shown_name(&self) -> &str {
+        self.label.as_deref().unwrap_or(&self.name)
+    }
+
     /// Luxon `IANAZone.create`: the zone with the given name, looked up in
     /// the configured source (`Settings::tz_source`). Names are matched
-    /// ignoring case and reported in canonical case.
+    /// ignoring case and reported in canonical case. Under
+    /// [`LuxonReference::Release372`](crate::LuxonReference) the zone
+    /// reports the name as it was given (`america/new_york`), and two
+    /// spellings of one zone are not equal, as in the published release.
     ///
     /// Loaded zones are cached under their canonical name (at most 2 048;
     /// further zones are loaded on every use). A name that does not
@@ -288,12 +301,21 @@ impl IanaZone {
     /// [`IanaZone::create`] against an explicit source (no settings read).
     pub(crate) fn create_in(name: &str, source: &TzSource) -> Result<IanaZone> {
         match super::db::load_zone(name, source) {
-            Ok((name, data, source)) => Ok(IanaZone {
-                name,
-                data,
-                source,
-                numeric_bracket: false,
-            }),
+            Ok((canonical, data, source)) => {
+                // The published 3.7.2 release keeps the name as typed.
+                let label = if *canonical != *name && crate::settings::release372() {
+                    Some(Arc::from(name))
+                } else {
+                    None
+                };
+                Ok(IanaZone {
+                    name: canonical,
+                    data,
+                    source,
+                    numeric_bracket: false,
+                    label,
+                })
+            }
             Err(detail) => Err(Error::unsupported_zone(name, Some(detail))),
         }
     }
@@ -369,6 +391,7 @@ impl IanaZone {
                 data: Arc::new(data),
                 source: TzDataSource::User,
                 numeric_bracket: name.eq_ignore_ascii_case(UNKNOWN_ZONE),
+                label: None,
             }),
             Err(detail) => Err(Error::unsupported_zone(name, Some(detail))),
         }
@@ -410,6 +433,7 @@ impl IanaZone {
                 data: Arc::new(TzInfo::from_posix(rule)),
                 source: TzDataSource::User,
                 numeric_bracket: true,
+                label: None,
             }),
             Err(detail) => Err(Error::unsupported_zone(tz, Some(detail))),
         }
@@ -431,7 +455,8 @@ impl PartialEq for IanaZone {
     /// Same name and same zone data (where the data came from does not
     /// matter).
     fn eq(&self, other: &IanaZone) -> bool {
-        self.name == other.name && (Arc::ptr_eq(&self.data, &other.data) || self.data == other.data)
+        self.shown_name() == other.shown_name()
+            && (Arc::ptr_eq(&self.data, &other.data) || self.data == other.data)
     }
 }
 
@@ -443,7 +468,7 @@ impl Zone for IanaZone {
     }
 
     fn name(&self) -> String {
-        self.name.to_string()
+        self.shown_name().to_string()
     }
 
     /// The zone name. For a zone built from a POSIX TZ string, and for
@@ -454,7 +479,7 @@ impl Zone for IanaZone {
         if self.numeric_bracket {
             numeric_name(self.data.standard_offset())
         } else {
-            self.name.to_string()
+            self.shown_name().to_string()
         }
     }
 
@@ -465,7 +490,7 @@ impl Zone for IanaZone {
         if self.numeric_bracket {
             numeric_name(self.offset_seconds(ts))
         } else {
-            self.name.to_string()
+            self.shown_name().to_string()
         }
     }
 

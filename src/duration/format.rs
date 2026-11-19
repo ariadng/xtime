@@ -277,8 +277,9 @@ impl Duration {
             if is_negative && largest_only {
                 if !is_largest {
                     value = -value;
-                } else if value == 0.0 {
-                    // Keeps the minus sign on a largest unit that is zero.
+                } else if value == 0.0 && !crate::settings::release372() {
+                    // Keeps the minus sign on a largest unit that is zero
+                    // (master; the published release prints `0`).
                     value = -0.0;
                 }
             }

@@ -94,6 +94,12 @@ impl Interval {
     /// - A `/` inside a bracketed zone name does not split the text, so
     ///   `2007-11-13T09:00[Europe/Paris]/12:00` works (Luxon rejects it).
     ///
+    /// Under [`LuxonReference::Release372`](crate::LuxonReference) both
+    /// halves are read on their own, as the published release does: what
+    /// the end leaves out comes from the clock (`2007-12-14T13:30/15:30`
+    /// ends today), it does not inherit the start's offset, and the
+    /// abbreviated date forms are `Unparsable`.
+    ///
     /// Errors: `Unparsable` when the text is not an interval,
     /// `EndBeforeStart` when it is one that runs backwards, `InputTooLong`
     /// above 2 049 bytes.
@@ -145,21 +151,30 @@ impl Interval {
         }
         let ctx = ctx();
 
-        // The zone of the text is needed for the end, so the start is
-        // parsed with `set_zone` and converted afterwards.
-        let mut keep = o.clone();
-        keep.set_zone = true;
-        let start = DateTime::from_iso_with(s, &keep).ok();
-        let end = parse_end(e, start.as_ref(), o, &ctx).ok();
-
-        let (start, end) = if o.set_zone {
-            (start, end)
-        } else {
-            let zone = o.resolved_zone(&ctx)?;
+        let (start, end) = if ctx.reference.is_release() {
+            // The published 3.7.2 release reads both halves on their own
+            // with `DateTime.fromISO`: what the end leaves out comes from
+            // the clock, and the end does not inherit the start's offset.
             (
-                start.map(|dt| dt.to_zone(&zone)),
-                end.map(|dt| dt.to_zone(&zone)),
+                DateTime::from_iso_with(s, o).ok(),
+                DateTime::from_iso_with(e, o).ok(),
             )
+        } else {
+            // The zone of the text is needed for the end, so the start is
+            // parsed with `set_zone` and converted afterwards.
+            let mut keep = o.clone();
+            keep.set_zone = true;
+            let start = DateTime::from_iso_with(s, &keep).ok();
+            let end = parse_end(e, start.as_ref(), o, &ctx).ok();
+            if o.set_zone {
+                (start, end)
+            } else {
+                let zone = o.resolved_zone(&ctx)?;
+                (
+                    start.map(|dt| dt.to_zone(&zone)),
+                    end.map(|dt| dt.to_zone(&zone)),
+                )
+            }
         };
 
         match (start, end) {

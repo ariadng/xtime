@@ -299,7 +299,9 @@ impl Interval {
     /// ```
     pub fn has_same(&self, unit: Unit) -> bool {
         if self.is_empty() {
-            return self.s.has_same(&self.e, unit);
+            // The published 3.7.2 release answers `true` for every empty
+            // interval; master compares the two ends.
+            return crate::settings::release372() || self.s.has_same(&self.e, unit);
         }
         match self.e.minus(1i64) {
             Ok(last) => last.has_same(&self.s, unit),
