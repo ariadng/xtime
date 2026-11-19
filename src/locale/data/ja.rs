@@ -1312,7 +1312,7 @@ static JA_ISLAMIC_DATE_TABLE: [(S, S); 317] = [
     (s("EEEEEkkss"), s("EEEEE s ('時': HH'時')")),
 ];
 
-static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
+static JA_ISLAMIC_RANGES: [(S, [S; 3]); 150] = [
     (s("yMd/y"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
     (s("yMd/M"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
     (s("yMd/d"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
@@ -1347,8 +1347,8 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         [s("Gy/MM/dd(EEEE)'～'"), s("y/MM/dd(EEEE"), s(")")],
     ),
     (s("jm/y"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("jm/M"), [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")]),
-    (s("jm/d"), [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")]),
+    (s("jm/M"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
+    (s("jm/d"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
     (s("jm/a"), [s("H'時'mm'分～'"), s("HH'時'mm"), s("'分'")]),
     (s("jm/h"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
     (s("jm/m"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
@@ -1358,11 +1358,11 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     ),
     (
         s("jms/M"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
+        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
     ),
     (
         s("jms/d"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
+        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
     ),
     (s("jms/a"), [s("H:mm:ss'～'"), s("HH:mm:ss"), s("")]),
     (s("jms/h"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
@@ -1380,7 +1380,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("jmsz/M"),
         [
             s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/dd H:mm:ss ZZZZ"),
+            s("Gy/M/d H:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1388,7 +1388,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("jmsz/d"),
         [
             s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/dd H:mm:ss ZZZZ"),
+            s("Gy/M/d H:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1420,7 +1420,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("jmszzzz/M"),
         [
             s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/dd H'時'mm'分'ss'秒' ZZZZZ"),
+            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
             s(""),
         ],
     ),
@@ -1428,7 +1428,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("jmszzzz/d"),
         [
             s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/dd H'時'mm'分'ss'秒' ZZZZZ"),
+            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
             s(""),
         ],
     ),
@@ -1465,8 +1465,8 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         ],
     ),
     (s("Hm/y"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("Hm/M"), [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")]),
-    (s("Hm/d"), [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")]),
+    (s("Hm/M"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
+    (s("Hm/d"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
     (s("Hm/a"), [s("H'時'mm'分～'"), s("HH'時'mm"), s("'分'")]),
     (s("Hm/h"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
     (s("Hm/m"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
@@ -1476,11 +1476,11 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     ),
     (
         s("Hms/M"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
+        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
     ),
     (
         s("Hms/d"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
+        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
     ),
     (s("Hms/a"), [s("H:mm:ss'～'"), s("HH:mm:ss"), s("")]),
     (s("Hms/h"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
@@ -1498,7 +1498,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("Hmsz/M"),
         [
             s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/dd H:mm:ss ZZZZ"),
+            s("Gy/M/d H:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1506,7 +1506,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("Hmsz/d"),
         [
             s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/dd H:mm:ss ZZZZ"),
+            s("Gy/M/d H:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1538,7 +1538,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("Hmszzzz/M"),
         [
             s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/dd H'時'mm'分'ss'秒' ZZZZZ"),
+            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
             s(""),
         ],
     ),
@@ -1546,7 +1546,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("Hmszzzz/d"),
         [
             s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/dd H'時'mm'分'ss'秒' ZZZZZ"),
+            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
             s(""),
         ],
     ),
@@ -1583,14 +1583,6 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         ],
     ),
     (
-        s("yMdjm/M"),
-        [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")],
-    ),
-    (
-        s("yMdjm/d"),
-        [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")],
-    ),
-    (
         s("yMdjm/a"),
         [s("Gy/M/d H'時'mm'分～'"), s("HH'時'mm"), s("'分'")],
     ),
@@ -1601,14 +1593,6 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     (
         s("yMdjm/m"),
         [s("Gy/M/d H'時'mm'分～'"), s("H'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMdjms/M"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
-    ),
-    (
-        s("yMdjms/d"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
     ),
     (
         s("yMdjms/a"),
@@ -1632,11 +1616,11 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     ),
     (
         s("yMMMdjm/M"),
-        [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")],
+        [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")],
     ),
     (
         s("yMMMdjm/d"),
-        [s("Gy/M/d H:mm'～'"), s("Gy/M/dd H:mm"), s("")],
+        [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")],
     ),
     (
         s("yMMMdjm/a"),
@@ -1656,11 +1640,11 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     ),
     (
         s("yMMMdjms/M"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
+        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
     ),
     (
         s("yMMMdjms/d"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/dd H:mm:ss"), s("")],
+        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
     ),
     (
         s("yMMMdjms/a"),
@@ -1684,11 +1668,11 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     ),
     (
         s("yMMMdEjm/M"),
-        [s("Gy/M/d(EEE) H:mm'～'"), s("Gy/M/dd(EEE) H:mm"), s("")],
+        [s("Gy/M/d(EEE) H:mm'～'"), s("Gy/M/d(EEE) H:mm"), s("")],
     ),
     (
         s("yMMMdEjm/d"),
-        [s("Gy/M/d(EEE) H:mm'～'"), s("Gy/M/dd(EEE) H:mm"), s("")],
+        [s("Gy/M/d(EEE) H:mm'～'"), s("Gy/M/d(EEE) H:mm"), s("")],
     ),
     (
         s("yMMMdEjm/a"),
@@ -1708,11 +1692,11 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     ),
     (
         s("yMMMMdjmz/M"),
-        [s("Gy/M/d H:mm ZZZZ'～'"), s("Gy/M/dd H:mm ZZZZ"), s("")],
+        [s("Gy/M/d H:mm ZZZZ'～'"), s("Gy/M/d H:mm ZZZZ"), s("")],
     ),
     (
         s("yMMMMdjmz/d"),
-        [s("Gy/M/d H:mm ZZZZ'～'"), s("Gy/M/dd H:mm ZZZZ"), s("")],
+        [s("Gy/M/d H:mm ZZZZ'～'"), s("Gy/M/d H:mm ZZZZ"), s("")],
     ),
     (
         s("yMMMMdjmz/a"),
@@ -1738,7 +1722,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("yMMMMdjmsz/M"),
         [
             s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/dd H:mm:ss ZZZZ"),
+            s("Gy/M/d H:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1746,7 +1730,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("yMMMMdjmsz/d"),
         [
             s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/dd H:mm:ss ZZZZ"),
+            s("Gy/M/d H:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1778,7 +1762,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("yMMMMdEEEEjmzzzz/M"),
         [
             s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'"),
-            s("Gy'年'M'月'dd'日'EEEE H:mm ZZZZZ"),
+            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ"),
             s(""),
         ],
     ),
@@ -1786,7 +1770,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("yMMMMdEEEEjmzzzz/d"),
         [
             s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'"),
-            s("Gy'年'M'月'dd'日'EEEE H:mm ZZZZZ"),
+            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ"),
             s(""),
         ],
     ),
@@ -1826,7 +1810,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("yMMMMdEEEEjmszzzz/M"),
         [
             s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy'年'M'月'dd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ"),
+            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ"),
             s(""),
         ],
     ),
@@ -1834,7 +1818,7 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
         s("yMMMMdEEEEjmszzzz/d"),
         [
             s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy'年'M'月'dd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ"),
+            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ"),
             s(""),
         ],
     ),
@@ -1893,13 +1877,13 @@ static JA_ISLAMIC_RANGES: [(S, [S; 3]); 154] = [
     (s("MMMdE/M"), [s("MM/dd(EEE)'～'"), s("MM/dd(EEE"), s(")")]),
     (s("MMMdE/d"), [s("MM/dd(EEE)'～'"), s("MM/dd(EEE"), s(")")]),
     (s("j/y"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("j/M"), [s("Gy/M/d H'時～'"), s("Gy/M/dd H"), s("'時'")]),
-    (s("j/d"), [s("Gy/M/d H'時～'"), s("Gy/M/dd H"), s("'時'")]),
+    (s("j/M"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
+    (s("j/d"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
     (s("j/a"), [s("H'時～'"), s("HH"), s("'時'")]),
     (s("j/h"), [s("H'時～'"), s("H"), s("'時'")]),
     (s("H/y"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("H/M"), [s("Gy/M/d H'時～'"), s("Gy/M/dd H"), s("'時'")]),
-    (s("H/d"), [s("Gy/M/d H'時～'"), s("Gy/M/dd H"), s("'時'")]),
+    (s("H/M"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
+    (s("H/d"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
     (s("H/a"), [s("H'時～'"), s("HH"), s("'時'")]),
     (s("H/h"), [s("H'時～'"), s("H"), s("'時'")]),
 ];
@@ -2854,582 +2838,6 @@ static JA_BUDDHIST_RANGES: [(S, [S; 3]); 138] = [
     (s("H/h"), [s("H'時～'"), s("H"), s("'時'")]),
 ];
 
-static JA_ROC_RANGES: [(S, [S; 3]); 150] = [
-    (s("yMd/y"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("yMd/M"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("yMd/d"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("yMMMd/y"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("yMMMd/M"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("yMMMd/d"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (
-        s("yMMMdE/y"),
-        [s("Gy/MM/dd(EEE)'～'"), s("y/MM/dd(EEE"), s(")")],
-    ),
-    (
-        s("yMMMdE/M"),
-        [s("Gy/MM/dd(EEE)'～'"), s("y/MM/dd(EEE"), s(")")],
-    ),
-    (
-        s("yMMMdE/d"),
-        [s("Gy/MM/dd(EEE)'～'"), s("y/MM/dd(EEE"), s(")")],
-    ),
-    (s("yMMMMd/y"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("yMMMMd/M"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("yMMMMd/d"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (
-        s("yMMMMdEEEE/y"),
-        [s("Gy/MM/dd(EEEE)'～'"), s("y/MM/dd(EEEE"), s(")")],
-    ),
-    (
-        s("yMMMMdEEEE/M"),
-        [s("Gy/MM/dd(EEEE)'～'"), s("y/MM/dd(EEEE"), s(")")],
-    ),
-    (
-        s("yMMMMdEEEE/d"),
-        [s("Gy/MM/dd(EEEE)'～'"), s("y/MM/dd(EEEE"), s(")")],
-    ),
-    (s("jm/y"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("jm/M"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("jm/d"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("jm/a"), [s("H'時'mm'分～'"), s("HH'時'mm"), s("'分'")]),
-    (s("jm/h"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
-    (s("jm/m"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
-    (
-        s("jms/y"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (
-        s("jms/M"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (
-        s("jms/d"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (s("jms/a"), [s("H:mm:ss'～'"), s("HH:mm:ss"), s("")]),
-    (s("jms/h"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
-    (s("jms/m"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
-    (s("jms/s"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
-    (
-        s("jmsz/y"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmsz/M"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmsz/d"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmsz/a"),
-        [s("H:mm:ss ZZZZ'～'"), s("HH:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("jmsz/h"),
-        [s("H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("jmsz/m"),
-        [s("H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("jmsz/s"),
-        [s("H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("jmszzzz/y"),
-        [
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmszzzz/M"),
-        [
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmszzzz/d"),
-        [
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmszzzz/a"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("HH'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmszzzz/h"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmszzzz/m"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("jmszzzz/s"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (s("Hm/y"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("Hm/M"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("Hm/d"), [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")]),
-    (s("Hm/a"), [s("H'時'mm'分～'"), s("HH'時'mm"), s("'分'")]),
-    (s("Hm/h"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
-    (s("Hm/m"), [s("H'時'mm'分～'"), s("H'時'mm"), s("'分'")]),
-    (
-        s("Hms/y"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (
-        s("Hms/M"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (
-        s("Hms/d"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (s("Hms/a"), [s("H:mm:ss'～'"), s("HH:mm:ss"), s("")]),
-    (s("Hms/h"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
-    (s("Hms/m"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
-    (s("Hms/s"), [s("H:mm:ss'～'"), s("H:mm:ss"), s("")]),
-    (
-        s("Hmsz/y"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmsz/M"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmsz/d"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmsz/a"),
-        [s("H:mm:ss ZZZZ'～'"), s("HH:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("Hmsz/h"),
-        [s("H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("Hmsz/m"),
-        [s("H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("Hmsz/s"),
-        [s("H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("Hmszzzz/y"),
-        [
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmszzzz/M"),
-        [
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmszzzz/d"),
-        [
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy/M/d H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmszzzz/a"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("HH'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmszzzz/h"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmszzzz/m"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("Hmszzzz/s"),
-        [
-            s("H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMdjm/a"),
-        [s("Gy/M/d H'時'mm'分～'"), s("HH'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMdjm/h"),
-        [s("Gy/M/d H'時'mm'分～'"), s("H'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMdjm/m"),
-        [s("Gy/M/d H'時'mm'分～'"), s("H'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMdjms/a"),
-        [s("Gy/M/d H:mm:ss'～'"), s("HH:mm:ss"), s("")],
-    ),
-    (
-        s("yMdjms/h"),
-        [s("Gy/M/d H:mm:ss'～'"), s("H:mm:ss"), s("")],
-    ),
-    (
-        s("yMdjms/m"),
-        [s("Gy/M/d H:mm:ss'～'"), s("H:mm:ss"), s("")],
-    ),
-    (
-        s("yMdjms/s"),
-        [s("Gy/M/d H:mm:ss'～'"), s("H:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdjm/y"),
-        [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")],
-    ),
-    (
-        s("yMMMdjm/M"),
-        [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")],
-    ),
-    (
-        s("yMMMdjm/d"),
-        [s("Gy/M/d H:mm'～'"), s("Gy/M/d H:mm"), s("")],
-    ),
-    (
-        s("yMMMdjm/a"),
-        [s("Gy/M/d H'時'mm'分～'"), s("HH'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMMMdjm/h"),
-        [s("Gy/M/d H'時'mm'分～'"), s("H'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMMMdjm/m"),
-        [s("Gy/M/d H'時'mm'分～'"), s("H'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMMMdjms/y"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdjms/M"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdjms/d"),
-        [s("Gy/M/d H:mm:ss'～'"), s("Gy/M/d H:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdjms/a"),
-        [s("Gy/M/d H:mm:ss'～'"), s("HH:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdjms/h"),
-        [s("Gy/M/d H:mm:ss'～'"), s("H:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdjms/m"),
-        [s("Gy/M/d H:mm:ss'～'"), s("H:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdjms/s"),
-        [s("Gy/M/d H:mm:ss'～'"), s("H:mm:ss"), s("")],
-    ),
-    (
-        s("yMMMdEjm/y"),
-        [s("Gy/M/d(EEE) H:mm'～'"), s("Gy/M/d(EEE) H:mm"), s("")],
-    ),
-    (
-        s("yMMMdEjm/M"),
-        [s("Gy/M/d(EEE) H:mm'～'"), s("Gy/M/d(EEE) H:mm"), s("")],
-    ),
-    (
-        s("yMMMdEjm/d"),
-        [s("Gy/M/d(EEE) H:mm'～'"), s("Gy/M/d(EEE) H:mm"), s("")],
-    ),
-    (
-        s("yMMMdEjm/a"),
-        [s("Gy/M/d(EEE) H'時'mm'分～'"), s("HH'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMMMdEjm/h"),
-        [s("Gy/M/d(EEE) H'時'mm'分～'"), s("H'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMMMdEjm/m"),
-        [s("Gy/M/d(EEE) H'時'mm'分～'"), s("H'時'mm"), s("'分'")],
-    ),
-    (
-        s("yMMMMdjmz/y"),
-        [s("Gy/M/d H:mm ZZZZ'～'"), s("Gy/M/d H:mm ZZZZ"), s("")],
-    ),
-    (
-        s("yMMMMdjmz/M"),
-        [s("Gy/M/d H:mm ZZZZ'～'"), s("Gy/M/d H:mm ZZZZ"), s("")],
-    ),
-    (
-        s("yMMMMdjmz/d"),
-        [s("Gy/M/d H:mm ZZZZ'～'"), s("Gy/M/d H:mm ZZZZ"), s("")],
-    ),
-    (
-        s("yMMMMdjmz/a"),
-        [s("Gy/M/d H'時'mm'分～'"), s("HH'時'mm"), s("'分'(ZZZZ)")],
-    ),
-    (
-        s("yMMMMdjmz/h"),
-        [s("Gy/M/d H'時'mm'分～'"), s("H'時'mm"), s("'分'(ZZZZ)")],
-    ),
-    (
-        s("yMMMMdjmz/m"),
-        [s("Gy/M/d H'時'mm'分～'"), s("H'時'mm"), s("'分'(ZZZZ)")],
-    ),
-    (
-        s("yMMMMdjmsz/y"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdjmsz/M"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdjmsz/d"),
-        [
-            s("Gy/M/d H:mm:ss ZZZZ'～'"),
-            s("Gy/M/d H:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdjmsz/a"),
-        [s("Gy/M/d H:mm:ss ZZZZ'～'"), s("HH:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("yMMMMdjmsz/h"),
-        [s("Gy/M/d H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("yMMMMdjmsz/m"),
-        [s("Gy/M/d H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("yMMMMdjmsz/s"),
-        [s("Gy/M/d H:mm:ss ZZZZ'～'"), s("H:mm:ss ZZZZ"), s("")],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/y"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'"),
-            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/M"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'"),
-            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/d"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'"),
-            s("Gy'年'M'月'd'日'EEEE H:mm ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/a"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分～'"),
-            s("HH'時'mm"),
-            s("'分'(ZZZZZ)"),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/h"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分～'"),
-            s("H'時'mm"),
-            s("'分'(ZZZZZ)"),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/m"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分～'"),
-            s("H'時'mm"),
-            s("'分'(ZZZZZ)"),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmszzzz/y"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmszzzz/M"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmszzzz/d"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'"),
-            s("Gy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmszzzz/a"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'"),
-            s("HH:mm:ss ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmszzzz/h"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'"),
-            s("H:mm:ss ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmszzzz/m"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'"),
-            s("H:mm:ss ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmszzzz/s"),
-        [
-            s("Gy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'"),
-            s("H:mm:ss ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (s("y/y"), [s("Gy'年～'"), s("y"), s("'年'")]),
-    (s("yM/y"), [s("Gy/MM'～'"), s("y/MM"), s("")]),
-    (s("yM/M"), [s("Gy/MM'～'"), s("y/MM"), s("")]),
-    (s("yMMM/y"), [s("Gy/MM'～'"), s("y/MM"), s("")]),
-    (s("yMMM/M"), [s("Gy/MM'～'"), s("y/MM"), s("")]),
-    (s("yMMMM/y"), [s("Gy/MM'～'"), s("y/MM"), s("")]),
-    (s("yMMMM/M"), [s("Gy/MM'～'"), s("y/MM"), s("")]),
-    (s("Md/y"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("Md/M"), [s("MM/dd'～'"), s("MM/dd"), s("")]),
-    (s("Md/d"), [s("MM/dd'～'"), s("MM/dd"), s("")]),
-    (s("MMMd/y"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("MMMd/M"), [s("MM/dd'～'"), s("MM/dd"), s("")]),
-    (s("MMMd/d"), [s("MM/dd'～'"), s("MM/dd"), s("")]),
-    (s("MMMMd/y"), [s("Gy/MM/dd'～'"), s("y/MM/dd"), s("")]),
-    (s("MMMMd/M"), [s("MM/dd'～'"), s("MM/dd"), s("")]),
-    (s("MMMMd/d"), [s("MM/dd'～'"), s("MM/dd"), s("")]),
-    (
-        s("MMMdE/y"),
-        [s("Gy/MM/dd(EEE)'～'"), s("y/MM/dd(EEE"), s(")")],
-    ),
-    (s("MMMdE/M"), [s("MM/dd(EEE)'～'"), s("MM/dd(EEE"), s(")")]),
-    (s("MMMdE/d"), [s("MM/dd(EEE)'～'"), s("MM/dd(EEE"), s(")")]),
-    (s("j/y"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("j/M"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("j/d"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("j/a"), [s("H'時～'"), s("HH"), s("'時'")]),
-    (s("j/h"), [s("H'時～'"), s("H"), s("'時'")]),
-    (s("H/y"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("H/M"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("H/d"), [s("Gy/M/d H'時～'"), s("Gy/M/d H"), s("'時'")]),
-    (s("H/a"), [s("H'時～'"), s("HH"), s("'時'")]),
-    (s("H/h"), [s("H'時～'"), s("H"), s("'時'")]),
-];
-
 /// `ja` in the Islamic calendars (`ja-u-ca-islamic-civil`).
 static JA_ISLAMIC: CalendarData = CalendarData {
     months: NameForms {
@@ -3975,7 +3383,7 @@ static JA_ROC: CalendarData = CalendarData {
     },
     date_skeletons: Cow::Borrowed(&JA_ISLAMIC_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&JA_TIME_TABLE),
-    range_patterns: Cow::Borrowed(&JA_ROC_RANGES),
+    range_patterns: Cow::Borrowed(&JA_ISLAMIC_RANGES),
 };
 
 /// Japanese (`ja`).

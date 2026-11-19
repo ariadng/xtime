@@ -358,7 +358,9 @@ impl Info {
 
     /// Luxon `Info.eras`: the two Gregorian era names, before and after
     /// year 1. The numbering system and output calendar of the options do
-    /// not change them.
+    /// not change them; a calendar inside the locale tag does, as in Luxon:
+    /// `en-u-ca-islamic` gives the one era of that calendar twice, and
+    /// `en-u-ca-roc` the two eras of the Minguo calendar.
     ///
     /// ```
     /// use xtime::{Info, LocaleOptions, TextWidth};
@@ -368,9 +370,16 @@ impl Info {
     /// assert_eq!(Info::eras(TextWidth::Narrow, &en), ["B", "A"]);
     /// ```
     pub fn eras(length: TextWidth, loc: &LocaleOptions) -> Vec<String> {
-        let loc = config(loc);
+        let mut loc = config(loc);
+        // Luxon asks for the Gregorian calendar here, which a calendar in
+        // the locale tag overrides (`en-u-ca-islamic` lists `AH` twice,
+        // `en-u-ca-roc` lists `B.R.O.C.` and `Minguo`).
+        loc.calendar = crate::locale::parse_locale_tag(loc.locale.tag())
+            .ok()
+            .and_then(|parsed| parsed.calendar)
+            .and_then(|name| name.parse().ok());
         // `[short, long, narrow] × [BC, AD]`.
-        let [short, long, narrow] = &loc.data().eras;
+        let [short, long, narrow] = loc.calendar_names().map_or(&loc.data().eras, |c| &c.eras);
         names(match length {
             TextWidth::Short => short,
             TextWidth::Long => long,

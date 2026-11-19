@@ -21,6 +21,9 @@
 //   R  toLocaleParts(DateTime.<argument>), as `type=value` joined by U+001F
 //   I  Info.months / Info.monthsFormat (`<function>:<length>`), joined by U+001F
 //   G  the getter <argument> (monthShort, monthLong)
+//   V  Interval#toLocaleString: argument `<preset>|<end in epoch ms>`; the
+//      value keeps the white space of `formatRange` (U+2009, U+202F,
+//      U+00A0), written as `\u{…}`
 //
 // A calendar written as `tag:<name>` is given to Luxon inside the locale
 // tag (`fr-u-ca-<name>`); otherwise it is the `outputCalendar` option.
@@ -29,7 +32,7 @@
 
 import { pathToFileURL } from "node:url";
 
-const { DateTime, Info, Settings } = await import(pathToFileURL(process.argv[2]).href);
+const { DateTime, Info, Interval, Settings } = await import(pathToFileURL(process.argv[2]).href);
 Settings.defaultLocale = "en-US";
 Settings.defaultZone = "utc";
 
@@ -100,10 +103,13 @@ const FIXED = [
 const instant = () => (rnd() < 0.2 ? pick(FIXED) : Math.floor(RANGE[0] + rnd() * (RANGE[1] - RANGE[0])));
 
 const SEP = "\x1f";
-const clean = (text) => String(text).replace(/[  ]/g, " ");
+const clean = (text) => String(text).replace(/[\u202f\u00a0]/g, " ");
+const escaped = (text) => String(text).replace(/[\u2009\u202f\u00a0]/g, (c) => `\\u{${c.codePointAt(0).toString(16)}}`);
+const RANGE_PRESETS = ["DATE_SHORT", "DATE_MED", "DATE_MED_WITH_WEEKDAY", "DATE_FULL", "DATE_HUGE", "DATETIME_SHORT", "DATETIME_MED", "TIME_SIMPLE"];
+const RANGE_STEPS = [{ hours: 3 }, { hours: 14 }, { days: 3 }, { days: 40 }, { months: 14 }, { minutes: 20 }];
 const rows = [];
 function row(kind, locale, cal, nu, zone, ms, arg, value) {
-  const text = clean(value);
+  const text = kind === "V" ? escaped(value) : clean(value);
   if (/[\t\n]/.test(text)) throw new Error("tab in output");
   rows.push([kind, locale, cal, nu ?? "-", zone, ms, arg, text].join("\t"));
 }
@@ -152,6 +158,14 @@ function block(locale, calName, nu, counts) {
       row("R", locale, cal, nu, zone, ms, preset, parts.map((p) => `${p.type}=${p.value}`).join(SEP));
     }
   }
+  for (let i = 0; i < (counts.ranges ?? 0); i++) {
+    const cal = how();
+    const preset = pick(RANGE_PRESETS);
+    const ms = Math.floor(RANGE[0] + rnd() * (RANGE[1] - RANGE[0]));
+    const start = make(locale, cal, nu, "utc", ms);
+    const end = start.plus(pick(RANGE_STEPS));
+    row("V", locale, cal, nu, "utc", ms, `${preset}|${end.toMillis()}`, Interval.fromDateTimes(start, end).toLocaleString(DateTime[preset]));
+  }
   if (counts.info) {
     for (const fn of ["months", "monthsFormat"]) {
       for (const length of ["numeric", "2-digit", "narrow", "short", "long"]) {
@@ -169,7 +183,7 @@ function block(locale, calName, nu, counts) {
 }
 
 for (const locale of LOCALES) {
-  for (const cal of CALENDARS) block(locale, cal, null, { presets: 3, formats: 3, parts: 2, info: true });
+  for (const cal of CALENDARS) block(locale, cal, null, { presets: 3, formats: 3, parts: 2, info: true, ranges: 10 });
 }
 // Numbering systems together with a calendar.
 for (const locale of ["en-US", "id", "fr", "ja"]) {

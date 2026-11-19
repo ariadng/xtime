@@ -1752,8 +1752,8 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMd/y"),
         [s("d/M/y 'à' "), s("d/M/y"), s("'\u{a0}'GGGGG")],
     ),
-    (s("yMd/M"), [s("d/M 'à' "), s("dd/M"), s("/y'\u{a0}'GGGGG")]),
-    (s("yMd/d"), [s("d'–'"), s("dd"), s("/M/y'\u{a0}'GGGGG")]),
+    (s("yMd/M"), [s("d/M 'à' "), s("d/M"), s("/y'\u{a0}'GGGGG")]),
+    (s("yMd/d"), [s("d'–'"), s("d"), s("/M/y'\u{a0}'GGGGG")]),
     (
         s("yMMMd/y"),
         [
@@ -1766,13 +1766,13 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMd/M"),
         [
             s("d'\u{a0}'MMM 'à' "),
-            s("dd'\u{a0}'MMM"),
+            s("d'\u{a0}'MMM"),
             s("'\u{a0}'y'\u{a0}'G"),
         ],
     ),
     (
         s("yMMMd/d"),
-        [s("d'–'"), s("dd"), s("'\u{a0}'MMM'\u{a0}'y'\u{a0}'G")],
+        [s("d'–'"), s("d"), s("'\u{a0}'MMM'\u{a0}'y'\u{a0}'G")],
     ),
     (
         s("yMMMdE/y"),
@@ -1786,7 +1786,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdE/M"),
         [
             s("EEE d'\u{a0}'MMM 'à' "),
-            s("EEE dd'\u{a0}'MMM"),
+            s("EEE d'\u{a0}'MMM"),
             s("'\u{a0}'y'\u{a0}'G"),
         ],
     ),
@@ -1794,7 +1794,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdE/d"),
         [
             s("EEE d 'à' "),
-            s("EEE dd"),
+            s("EEE d"),
             s("'\u{a0}'MMM'\u{a0}'y'\u{a0}'G"),
         ],
     ),
@@ -1810,13 +1810,13 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMd/M"),
         [
             s("d'\u{a0}'MMMM 'à' "),
-            s("dd'\u{a0}'MMMM"),
+            s("d'\u{a0}'MMMM"),
             s("'\u{a0}'y'\u{a0}'G"),
         ],
     ),
     (
         s("yMMMMd/d"),
-        [s("d'–'"), s("dd"), s("'\u{a0}'MMMM'\u{a0}'y'\u{a0}'G")],
+        [s("d'–'"), s("d"), s("'\u{a0}'MMMM'\u{a0}'y'\u{a0}'G")],
     ),
     (
         s("yMMMMdEEEE/y"),
@@ -1830,7 +1830,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdEEEE/M"),
         [
             s("EEEE d'\u{a0}'MMMM 'à' "),
-            s("EEEE dd'\u{a0}'MMMM"),
+            s("EEEE d'\u{a0}'MMMM"),
             s("'\u{a0}'y'\u{a0}'G"),
         ],
     ),
@@ -1838,7 +1838,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdEEEE/d"),
         [
             s("EEEE d 'à' "),
-            s("EEEE dd"),
+            s("EEEE d"),
             s("'\u{a0}'MMMM'\u{a0}'y'\u{a0}'G"),
         ],
     ),
@@ -1854,7 +1854,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jm/M"),
         [
             s("d/M/y GGGGG HH:mm'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm"),
+            s("d/M/y GGGGG HH:mm"),
             s(""),
         ],
     ),
@@ -1862,7 +1862,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jm/d"),
         [
             s("d/M/y GGGGG HH:mm'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm"),
+            s("d/M/y GGGGG HH:mm"),
             s(""),
         ],
     ),
@@ -1890,7 +1890,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jms/M"),
         [
             s("d/M/y GGGGG HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss"),
+            s("d/M/y GGGGG HH:mm:ss"),
             s(""),
         ],
     ),
@@ -1898,7 +1898,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jms/d"),
         [
             s("d/M/y GGGGG HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss"),
+            s("d/M/y GGGGG HH:mm:ss"),
             s(""),
         ],
     ),
@@ -1930,7 +1930,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jmsz/M"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1938,7 +1938,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jmsz/d"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -1986,7 +1986,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jmszzzz/M"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -1994,7 +1994,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("jmszzzz/d"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -2042,7 +2042,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hm/M"),
         [
             s("d/M/y GGGGG HH:mm'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm"),
+            s("d/M/y GGGGG HH:mm"),
             s(""),
         ],
     ),
@@ -2050,7 +2050,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hm/d"),
         [
             s("d/M/y GGGGG HH:mm'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm"),
+            s("d/M/y GGGGG HH:mm"),
             s(""),
         ],
     ),
@@ -2078,7 +2078,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hms/M"),
         [
             s("d/M/y GGGGG HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss"),
+            s("d/M/y GGGGG HH:mm:ss"),
             s(""),
         ],
     ),
@@ -2086,7 +2086,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hms/d"),
         [
             s("d/M/y GGGGG HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss"),
+            s("d/M/y GGGGG HH:mm:ss"),
             s(""),
         ],
     ),
@@ -2118,7 +2118,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hmsz/M"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -2126,7 +2126,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hmsz/d"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -2174,7 +2174,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hmszzzz/M"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -2182,7 +2182,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("Hmszzzz/d"),
         [
             s("d/M/y GGGGG HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss ZZZZZ"),
+            s("d/M/y GGGGG HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -2230,7 +2230,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMdjm/M"),
         [
             s("d/M/y GGGGG HH:mm'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm"),
+            s("d/M/y GGGGG HH:mm"),
             s(""),
         ],
     ),
@@ -2238,7 +2238,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMdjm/d"),
         [
             s("d/M/y GGGGG HH:mm'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm"),
+            s("d/M/y GGGGG HH:mm"),
             s(""),
         ],
     ),
@@ -2278,7 +2278,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMdjms/M"),
         [
             s("d/M/y GGGGG HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss"),
+            s("d/M/y GGGGG HH:mm:ss"),
             s(""),
         ],
     ),
@@ -2286,7 +2286,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMdjms/d"),
         [
             s("d/M/y GGGGG HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH:mm:ss"),
+            s("d/M/y GGGGG HH:mm:ss"),
             s(""),
         ],
     ),
@@ -2334,7 +2334,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdjm/M"),
         [
             s("d MMM y G, HH:mm'\u{2009}–\u{2009}'"),
-            s("dd MMM y G, HH:mm"),
+            s("d MMM y G, HH:mm"),
             s(""),
         ],
     ),
@@ -2342,7 +2342,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdjm/d"),
         [
             s("d MMM y G, HH:mm'\u{2009}–\u{2009}'"),
-            s("dd MMM y G, HH:mm"),
+            s("d MMM y G, HH:mm"),
             s(""),
         ],
     ),
@@ -2370,7 +2370,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdjms/M"),
         [
             s("d MMM y G, HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd MMM y G, HH:mm:ss"),
+            s("d MMM y G, HH:mm:ss"),
             s(""),
         ],
     ),
@@ -2378,7 +2378,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdjms/d"),
         [
             s("d MMM y G, HH:mm:ss'\u{2009}–\u{2009}'"),
-            s("dd MMM y G, HH:mm:ss"),
+            s("d MMM y G, HH:mm:ss"),
             s(""),
         ],
     ),
@@ -2426,7 +2426,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdEjm/M"),
         [
             s("EEE d MMM y G, HH:mm'\u{2009}–\u{2009}'"),
-            s("EEE dd MMM y G, HH:mm"),
+            s("EEE d MMM y G, HH:mm"),
             s(""),
         ],
     ),
@@ -2434,7 +2434,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMdEjm/d"),
         [
             s("EEE d MMM y G, HH:mm'\u{2009}–\u{2009}'"),
-            s("EEE dd MMM y G, HH:mm"),
+            s("EEE d MMM y G, HH:mm"),
             s(""),
         ],
     ),
@@ -2474,7 +2474,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdjmz/M"),
         [
             s("d MMMM y G 'à' HH:mm ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd MMMM y G 'à' HH:mm ZZZZ"),
+            s("d MMMM y G 'à' HH:mm ZZZZ"),
             s(""),
         ],
     ),
@@ -2482,7 +2482,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdjmz/d"),
         [
             s("d MMMM y G 'à' HH:mm ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd MMMM y G 'à' HH:mm ZZZZ"),
+            s("d MMMM y G 'à' HH:mm ZZZZ"),
             s(""),
         ],
     ),
@@ -2522,7 +2522,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdjmsz/M"),
         [
             s("d MMMM y G 'à' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd MMMM y G 'à' HH:mm:ss ZZZZ"),
+            s("d MMMM y G 'à' HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -2530,7 +2530,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdjmsz/d"),
         [
             s("d MMMM y G 'à' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'"),
-            s("dd MMMM y G 'à' HH:mm:ss ZZZZ"),
+            s("d MMMM y G 'à' HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -2578,7 +2578,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdEEEEjmzzzz/M"),
         [
             s("EEEE d MMMM y G 'à' HH:mm ZZZZZ'\u{2009}–\u{2009}'"),
-            s("EEEE dd MMMM y G 'à' HH:mm ZZZZZ"),
+            s("EEEE d MMMM y G 'à' HH:mm ZZZZZ"),
             s(""),
         ],
     ),
@@ -2586,7 +2586,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdEEEEjmzzzz/d"),
         [
             s("EEEE d MMMM y G 'à' HH:mm ZZZZZ'\u{2009}–\u{2009}'"),
-            s("EEEE dd MMMM y G 'à' HH:mm ZZZZZ"),
+            s("EEEE d MMMM y G 'à' HH:mm ZZZZZ"),
             s(""),
         ],
     ),
@@ -2626,7 +2626,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdEEEEjmszzzz/M"),
         [
             s("EEEE d MMMM y G 'à' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'"),
-            s("EEEE dd MMMM y G 'à' HH:mm:ss ZZZZZ"),
+            s("EEEE d MMMM y G 'à' HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -2634,7 +2634,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("yMMMMdEEEEjmszzzz/d"),
         [
             s("EEEE d MMMM y G 'à' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'"),
-            s("EEEE dd MMMM y G 'à' HH:mm:ss ZZZZZ"),
+            s("EEEE d MMMM y G 'à' HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -2707,18 +2707,18 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
     ),
     (
         s("MMMd/M"),
-        [s("d MMM'\u{2009}–\u{2009}'"), s("dd MMM"), s("")],
+        [s("d MMM'\u{2009}–\u{2009}'"), s("d MMM"), s("")],
     ),
-    (s("MMMd/d"), [s("d'–'"), s("dd"), s(" MMM")]),
+    (s("MMMd/d"), [s("d'–'"), s("d"), s(" MMM")]),
     (
         s("MMMMd/y"),
         [s("d MMMM y'\u{2009}–\u{2009}'"), s("d MMMM y"), s(" G")],
     ),
     (
         s("MMMMd/M"),
-        [s("d MMMM'\u{2009}–\u{2009}'"), s("dd MMMM"), s("")],
+        [s("d MMMM'\u{2009}–\u{2009}'"), s("d MMMM"), s("")],
     ),
-    (s("MMMMd/d"), [s("d'–'"), s("dd"), s(" MMMM")]),
+    (s("MMMMd/d"), [s("d'–'"), s("d"), s(" MMMM")]),
     (
         s("MMMdE/y"),
         [
@@ -2729,11 +2729,11 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
     ),
     (
         s("MMMdE/M"),
-        [s("EEE d MMM'\u{2009}–\u{2009}'"), s("EEE dd MMM"), s("")],
+        [s("EEE d MMM'\u{2009}–\u{2009}'"), s("EEE d MMM"), s("")],
     ),
     (
         s("MMMdE/d"),
-        [s("EEE d MMM'\u{2009}–\u{2009}'"), s("EEE dd MMM"), s("")],
+        [s("EEE d MMM'\u{2009}–\u{2009}'"), s("EEE d MMM"), s("")],
     ),
     (
         s("j/y"),
@@ -2747,7 +2747,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("j/M"),
         [
             s("d/M/y GGGGG HH'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH"),
+            s("d/M/y GGGGG HH"),
             s(""),
         ],
     ),
@@ -2755,7 +2755,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("j/d"),
         [
             s("d/M/y GGGGG HH'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH"),
+            s("d/M/y GGGGG HH"),
             s(""),
         ],
     ),
@@ -2773,7 +2773,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("H/M"),
         [
             s("d/M/y GGGGG HH'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH"),
+            s("d/M/y GGGGG HH"),
             s(""),
         ],
     ),
@@ -2781,7 +2781,7 @@ static FR_ISLAMIC_RANGES: [(S, [S; 3]); 156] = [
         s("H/d"),
         [
             s("d/M/y GGGGG HH'\u{2009}–\u{2009}'"),
-            s("dd/M/y GGGGG HH"),
+            s("d/M/y GGGGG HH"),
             s(""),
         ],
     ),

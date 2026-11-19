@@ -1692,7 +1692,7 @@ static RU_ISLAMIC_TIME_TABLE: [(S, S); 164] = [
     (s("kksszzzz"), s("HH ZZZZZ ('секунда': s)")),
 ];
 
-static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
+static RU_ISLAMIC_RANGES: [(S, [S; 3]); 124] = [
     (
         s("yMd/y"),
         [s("dd.MM.y'\u{202f}—\u{2009}'"), s("dd.MM.y"), s(" G")],
@@ -1717,14 +1717,11 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMd/M"),
         [
             s("d MMM'\u{202f}—\u{2009}'"),
-            s("dd MMM"),
+            s("d MMM"),
             s(" y'\u{202f}г'. G"),
         ],
     ),
-    (
-        s("yMMMd/d"),
-        [s("d'–'"), s("dd"), s(" MMM y'\u{202f}г'. G")],
-    ),
+    (s("yMMMd/d"), [s("d'–'"), s("d"), s(" MMM y'\u{202f}г'. G")]),
     (
         s("yMMMdE/y"),
         [
@@ -1737,7 +1734,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMdE/M"),
         [
             s("EEE, d MMM'\u{202f}—\u{2009}'"),
-            s("EEE, dd MMM"),
+            s("EEE, d MMM"),
             s(" y'\u{202f}г'. G"),
         ],
     ),
@@ -1745,7 +1742,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMdE/d"),
         [
             s("EEE, d MMM'\u{202f}—\u{2009}'"),
-            s("EEE, dd MMM"),
+            s("EEE, d MMM"),
             s(" y'\u{202f}г'. G"),
         ],
     ),
@@ -1761,13 +1758,13 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMMd/M"),
         [
             s("d MMMM'\u{202f}—\u{2009}'"),
-            s("dd MMMM"),
+            s("d MMMM"),
             s(" y'\u{202f}г'. G"),
         ],
     ),
     (
         s("yMMMMd/d"),
-        [s("d'–'"), s("dd"), s(" MMMM y'\u{202f}г'. G")],
+        [s("d'–'"), s("d"), s(" MMMM y'\u{202f}г'. G")],
     ),
     (
         s("yMMMMdEEEE/y"),
@@ -1781,7 +1778,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMMdEEEE/M"),
         [
             s("EEE, d MMMM'\u{202f}—\u{2009}'"),
-            s("EEE, dd MMMM"),
+            s("EEE, d MMMM"),
             s(" y'\u{202f}г'. G"),
         ],
     ),
@@ -1789,7 +1786,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMMdEEEE/d"),
         [
             s("EEE, d MMMM'\u{202f}—\u{2009}'"),
-            s("EEE, dd MMMM"),
+            s("EEE, d MMMM"),
             s(" y'\u{202f}г'. G"),
         ],
     ),
@@ -2187,22 +2184,6 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         ],
     ),
     (
-        s("yMMMdjm/M"),
-        [
-            s("d MMM y'\u{202f}г'. G, HH:mm'\u{202f}—\u{2009}'"),
-            s("dd MMM y'\u{202f}г'. G, HH:mm"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMdjm/d"),
-        [
-            s("d MMM y'\u{202f}г'. G, HH:mm'\u{202f}—\u{2009}'"),
-            s("dd MMM y'\u{202f}г'. G, HH:mm"),
-            s(""),
-        ],
-    ),
-    (
         s("yMMMdjm/a"),
         [s("d MMM y'\u{202f}г'. G, H:mm'–'"), s("HH:mm"), s("")],
     ),
@@ -2213,22 +2194,6 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
     (
         s("yMMMdjm/m"),
         [s("d MMM y'\u{202f}г'. G, H:mm'–'"), s("H:mm"), s("")],
-    ),
-    (
-        s("yMMMdjms/M"),
-        [
-            s("d MMM y'\u{202f}г'. G, HH:mm:ss'\u{202f}—\u{2009}'"),
-            s("dd MMM y'\u{202f}г'. G, HH:mm:ss"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMdjms/d"),
-        [
-            s("d MMM y'\u{202f}г'. G, HH:mm:ss'\u{202f}—\u{2009}'"),
-            s("dd MMM y'\u{202f}г'. G, HH:mm:ss"),
-            s(""),
-        ],
     ),
     (
         s("yMMMdjms/a"),
@@ -2263,22 +2228,6 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         ],
     ),
     (
-        s("yMMMdEjm/M"),
-        [
-            s("EEE, d MMM y'\u{202f}г'. G, HH:mm'\u{202f}—\u{2009}'"),
-            s("EEE, dd MMM y'\u{202f}г'. G, HH:mm"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMdEjm/d"),
-        [
-            s("EEE, d MMM y'\u{202f}г'. G, HH:mm'\u{202f}—\u{2009}'"),
-            s("EEE, dd MMM y'\u{202f}г'. G, HH:mm"),
-            s(""),
-        ],
-    ),
-    (
         s("yMMMdEjm/a"),
         [s("EEE, d MMM y'\u{202f}г'. G, H:mm'–'"), s("HH:mm"), s("")],
     ),
@@ -2289,22 +2238,6 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
     (
         s("yMMMdEjm/m"),
         [s("EEE, d MMM y'\u{202f}г'. G, H:mm'–'"), s("H:mm"), s("")],
-    ),
-    (
-        s("yMMMMdjmz/M"),
-        [
-            s("d MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZ'\u{202f}—\u{2009}'"),
-            s("dd MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdjmz/d"),
-        [
-            s("d MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZ'\u{202f}—\u{2009}'"),
-            s("dd MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZ"),
-            s(""),
-        ],
     ),
     (
         s("yMMMMdjmz/a"),
@@ -2330,7 +2263,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMMdjmsz/M"),
         [
             s("d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZ'\u{202f}—\u{2009}'"),
-            s("dd MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZ"),
+            s("d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -2338,7 +2271,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMMdjmsz/d"),
         [
             s("d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZ'\u{202f}—\u{2009}'"),
-            s("dd MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZ"),
+            s("d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZ"),
             s(""),
         ],
     ),
@@ -2371,22 +2304,6 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         [
             s("d MMMM y'\u{202f}г'. G, HH:mm:ss ZZZZ'\u{202f}—\u{2009}'"),
             s("HH:mm:ss ZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/M"),
-        [
-            s("EEEE, d MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZZ'\u{202f}—\u{2009}'"),
-            s("EEEE, dd MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZZ"),
-            s(""),
-        ],
-    ),
-    (
-        s("yMMMMdEEEEjmzzzz/d"),
-        [
-            s("EEEE, d MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZZ'\u{202f}—\u{2009}'"),
-            s("EEEE, dd MMMM y'\u{202f}г'. G 'в' HH:mm ZZZZZ"),
             s(""),
         ],
     ),
@@ -2426,7 +2343,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMMdEEEEjmszzzz/M"),
         [
             s("EEEE, d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZZ'\u{202f}—\u{2009}'"),
-            s("EEEE, dd MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZZ"),
+            s("EEEE, d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -2434,7 +2351,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
         s("yMMMMdEEEEjmszzzz/d"),
         [
             s("EEEE, d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZZ'\u{202f}—\u{2009}'"),
-            s("EEEE, dd MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZZ"),
+            s("EEEE, d MMMM y'\u{202f}г'. G 'в' HH:mm:ss ZZZZZ"),
             s(""),
         ],
     ),
@@ -2491,11 +2408,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
             s("'\u{202f}г'. G"),
         ],
     ),
-    (
-        s("MMMd/M"),
-        [s("d MMM'\u{202f}—\u{2009}'"), s("dd MMM"), s("")],
-    ),
-    (s("MMMd/d"), [s("d'–'"), s("dd"), s(" MMM")]),
+    (s("MMMd/d"), [s("d'–'"), s("d"), s(" MMM")]),
     (
         s("MMMMd/y"),
         [
@@ -2504,19 +2417,7 @@ static RU_ISLAMIC_RANGES: [(S, [S; 3]); 138] = [
             s("'\u{202f}г'. G"),
         ],
     ),
-    (
-        s("MMMMd/M"),
-        [s("d MMMM'\u{202f}—\u{2009}'"), s("dd MMMM"), s("")],
-    ),
-    (s("MMMMd/d"), [s("d'–'"), s("dd"), s(" MMMM")]),
-    (
-        s("MMMdE/M"),
-        [s("EEE, d MMM'\u{202f}—\u{2009}'"), s("EEE, dd MMM"), s("")],
-    ),
-    (
-        s("MMMdE/d"),
-        [s("EEE, d MMM'\u{202f}—\u{2009}'"), s("EEE, dd MMM"), s("")],
-    ),
+    (s("MMMMd/d"), [s("d'–'"), s("d"), s(" MMMM")]),
     (
         s("j/y"),
         [

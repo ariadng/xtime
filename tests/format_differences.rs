@@ -399,6 +399,37 @@ fn no_sampled_bag_differs() {
     assert_eq!(differing, 0);
 }
 
+/// A range in another calendar whose two ends are printed in full (the
+/// generic range, used where the locale has no pattern for the pair of
+/// fields) is the two single dates around the range separator. ICU builds
+/// it from its own date pattern, which in Russian has a narrow no-break
+/// space before `г.`; a single date printed through `Intl` has a plain
+/// space there, and that is what xtime joins. Five of the 770 range rows
+/// of `tests/calendar_vectors/format.tsv` differ in this way, all Russian.
+#[test]
+#[cfg(feature = "locales")]
+fn calendar_ranges_in_full_keep_plain_spaces() {
+    let _guard = common::zoned_ctx();
+    let o = xtime::LocaleOptions::new()
+        .locale("ru")
+        .output_calendar(Calendar::Roc);
+    let start = DateTime::from_millis(749_045_923_868)
+        .unwrap()
+        .to_utc()
+        .reconfigure(&o)
+        .unwrap();
+    let end = DateTime::from_millis(785_852_323_868).unwrap().to_utc();
+    let range = xtime::Interval::from_date_times(&start, &end)
+        .unwrap()
+        .to_locale_string(FormatOptions::DATETIME_MED);
+    // Luxon: "26 сент. 82\u{202f}г. Minguo, 12:18\u{202f}—\u{2009}26 нояб. 83\u{202f}г. Minguo, 12:18"
+    eq(
+        range,
+        "26 сент. 82 г. Minguo, 12:18\u{202f}—\u{2009}26 нояб. 83 г. Minguo, 12:18",
+    );
+    done();
+}
+
 /// A registered locale without skeleton tables gets the best fit of
 /// `to_locale_string`: the closest preset pattern with the fields that
 /// were not asked for removed. That is an approximation; the built-in

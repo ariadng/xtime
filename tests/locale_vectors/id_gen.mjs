@@ -86,7 +86,7 @@ const int = (lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
 const FIXED = [Date.UTC(2014, 7, 6, 13, 7, 4, 54), Date.UTC(2009, 0, 5, 3, 4, 5), Date.UTC(1983, 9, 14, 13, 30, 23), Date.UTC(-43, 2, 15, 0, 0, 0)];
 const instant = () => (rnd() < 0.3 ? pick(FIXED) : Math.floor(Date.UTC(1900, 0, 1) + rnd() * (Date.UTC(2100, 0, 1) - Date.UTC(1900, 0, 1))));
 
-const clean = (text) => String(text).replace(/[  ]/g, " ");
+const clean = (text) => String(text).replace(/[\u202f\u00a0]/g, " ");
 const rows = [];
 function row(kind, tag, zone, ms, arg, value) {
   const text = clean(value);

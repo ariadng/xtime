@@ -541,6 +541,35 @@ function pairOf(start, cls) {
   return [new Date(Date.UTC(y, mo, d, h, mi, s)), new Date(Date.UTC(y + dy, mo + dmo, d + dd, h + dh, mi + dmi, s + ds))];
 }
 
+const samplePairs = new Map();
+
+// The pair a range pattern is read from: the first start whose two ends
+// have one-digit months and days in the calendar of the tag (the digits
+// show the padding of the pattern) and differ in exactly the fields the
+// class says. For the Gregorian calendar that is the first of RANGE_STARTS
+// itself; the Islamic calendars need a start some days later.
+function samplePair(tag, cls) {
+  const key = `${calOf(tag)}|${cls}`;
+  if (!samplePairs.has(key)) {
+    const [y, mo, d, h, mi, s] = RANGE_STARTS[0];
+    let found = null;
+    for (let shift = 0; shift < 60 && !found; shift++) {
+      const [a, b] = pairOf([y, mo, d + shift, h, mi, s], cls);
+      const fa = fieldsOf(a, tag);
+      const fb = fieldsOf(b, tag);
+      const oneDigit = [fa, fb].every((f) => f.month < 10 && f.day < 10);
+      const sameYear = fa.year === fb.year && fa.era === fb.era;
+      const sameMonth = sameYear && fa.month === fb.month;
+      const sameDay = sameMonth && fa.day === fb.day;
+      const fits = cls === "y" ? !sameYear : cls === "M" ? sameYear && !sameMonth : cls === "d" ? sameMonth && !sameDay : sameDay;
+      if (oneDigit && fits) found = [a, b];
+    }
+    if (!found) throw new Error(`${tag}: no sample pair for the range class ${cls}`);
+    samplePairs.set(key, found);
+  }
+  return samplePairs.get(key);
+}
+
 function rangeParts(fmt, a, b) {
   const text = fmt.formatRange(a, b);
   const parts = fmt.formatRangeToParts(a, b);
@@ -603,7 +632,7 @@ export function rangePatterns(data) {
     const fmt = new Intl.DateTimeFormat(tag, { ...opts, timeZone: TZ });
     for (const cls of Object.keys(CLASSES)) {
       const dateClass = "yMd".includes(cls);
-      const [a, b] = pairOf(RANGE_STARTS[0], cls);
+      const [a, b] = samplePair(tag, cls);
       // Nothing that is shown differs: Intl prints one value.
       if (fmt.format(a) === fmt.format(b)) continue;
       let canon;
