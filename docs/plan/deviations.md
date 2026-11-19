@@ -2,23 +2,48 @@
 
 ## Luxon reference version
 
-Wherever this project says "Luxon", "as in Luxon", "Luxon 3.7.2" or "the oracle", it means one exact source tree:
+Wherever this project says "Luxon", "as in Luxon", "Luxon 3.7.2" or "the oracle" without naming the published release, it means one exact source tree:
 
 - repository `moment/luxon`, branch `master`, commit **`f427515`** ("Rewrite Duration#shiftTo and normalize…", 2026-08-09);
 - its `package.json` says version 3.7.2, but the commit is **later than the published 3.7.2 tag and has not been released**. It is not the npm package `luxon@3.7.2`.
 
-xtime follows that newer upstream code deliberately. The research report, the differential test vectors (`tests/parse_vectors/*.tsv`, `tests/interval_vectors/*.tsv`, `tests/info_vectors/*.tsv`), the expected values in the tests and the parity matrix (`docs/parity.md`) were all produced from that commit. The crate says so in `xtime::LUXON_PARITY_COMMIT` (`"f427515"`) next to `xtime::LUXON_PARITY_VERSION` (`"3.7.2"`, the version number of that tree), in `README.md` and in the crate documentation.
+That commit is xtime's **default** reference. The research report, the differential test vectors (`tests/parse_vectors/*.tsv`, `tests/interval_vectors/*.tsv`, `tests/info_vectors/*.tsv`), the expected values of the tests that run under the default settings and the parity matrix (`docs/parity.md`) were produced from it. The crate says so in `xtime::LUXON_PARITY_COMMIT` (`"f427515"`) next to `xtime::LUXON_PARITY_VERSION` (`"3.7.2"`, the version number of that tree), in `README.md` and in the crate documentation.
 
-What this means for a user who compares xtime with the npm package `luxon@3.7.2`:
+The **published release** (tag `3.7.2`, commit **`4262a38`**, byte-identical to npm `luxon@3.7.2`) is the second reference, and it is selectable: `xtime::LuxonReference::Release372`, set with `Settings::set_luxon_reference` or, for one thread, `SettingsOverride::luxon_reference`. The default is `LuxonReference::Master`.
 
-- `DateTime::diff` and `Duration::shift_to`: `Duration#shiftTo` and `normalize` were rewritten after the release. Fractional results can differ from the package in the last digits of a float. Measured by the core review: 2 020 of 15 000 random `diff` cases differ from the package, none from the commit. Example: `fromMillis(3661001).diff(fromMillis(0), ["hours", "minutes"])` gives minutes `1.0166833333333334` at the commit (and in xtime) and `1.016683333333333` in the package.
-- `plus` and `minus` with fractional units: the commit has `snapFloatingPoint`, the package does not. 9 of 15 000 random cases differ from the package by one millisecond, none from the commit.
-- `DateTime::was_hole` mirrors `wasHole`, which exists at the commit only.
-- Reported by the parsing review as likely absent from the tag (not verified offline): the message for a 12-hour value out of range in `fromFormat` (parity rows L372, L035), abbreviated ends in ISO interval text through `parseISOIntervalEnd` (L231, L409), and possibly the `rounding` option of `toRelative` (L168) and `signMode` (L222).
+The two builds differ in nineteen behaviours, D1 to D19 of [`docs/research/luxon-research-audit.md`](../research/luxon-research-audit.md), section 1. Every one of them was verified by running both builds under Node 22 (the audit, and again when the setting was written). What `Release372` does with each:
 
-The detailed list of behavioural differences between the commit and the 3.7.2 tag is kept in [`docs/research/luxon-research-audit.md`](../research/luxon-research-audit.md).
+| D | Difference | Under `LuxonReference::Release372` |
+|---|---|---|
+| D1 | `wasHole` exists on master only | Not copied: `DateTime::was_hole` stays. The value of the DateTime is the same on both builds. |
+| D2 | Basic-format ISO offsets: `-0400` on master, `-04:00` in the release | Reproduced (`DateTime` and `Interval`, `to_iso*_with`). |
+| D3 | `reconfigure` takes week settings on master only | Reproduced: week settings given to `DateTime::reconfigure` are ignored. |
+| D4 | `fromHTTP` explanation prints `[object Object]` in the release | Not copied: the explanation names the input. |
+| D5 | `Interval.fromISO`: master reads the end relative to the start; the release reads both halves on their own | Reproduced: missing parts of the end come from the clock, the end does not inherit the start's offset, abbreviated date forms are `Unparsable`. A second `/` stays an error (S-4) and a `/` inside `[...]` still does not split (quirk 11). |
+| D6 | `Interval#hasSame` on an empty interval: the release always answers `true` | Reproduced. |
+| D7 | `Duration#shiftTo` algorithm | Reproduced: the release's algorithm (boil down, then `normalizeValues`) is ported from the tag and runs instead. `DateTime::diff`, `Interval::to_duration`, `Interval::count`, relative text, `Duration::to_format` and fractional `plus`/`minus` are built on it. |
+| D8 | `shiftTo()` with no units: the release returns the duration | Reproduced. |
+| D9 | `normalize()`: the release has its own `normalizeValues` | Reproduced, with one limit: a `Duration` has no key order, so `{minutes: 61, hours: 0}` normalizes to the release's values in the canonical order. |
+| D10 | `rescale()`: the release normalizes first | Reproduced. |
+| D11 | Near-integers are snapped in `shiftTo` and `as` on master only | Reproduced: nothing is snapped. |
+| D12 | `Duration#toISO`: the release prints `String(v)`, so `P1e-7Y` | Not copied: exponent notation is not ISO 8601 and neither build reads it back. Plain decimals under both references (and no `P1e+3Y`, master's bug for 1e30). All other values print the same on both builds. |
+| D13 | `signMode: "negativeLargestOnly"` with a zero largest unit: `-0:30` on master, `0:30` in the release | Reproduced. |
+| D14 | `toHuman` with quarters throws in the release | Not copied: quarters are folded into months. |
+| D15 | `fromFormat`: master checks 12-hour values against 1 to 12 | Reproduced: no check (`13:07 PM` is 13:07, `00 AM` is 00:00). |
+| D16 | White space inside a localized name in `fromFormat`: any on master; only space and U+00A0 in the release | Reproduced. The rule is fixed when a `TokenParser` is built. |
+| D17 | RFC 2822 zone `UT`: UTC on master, invalid in the release | Reproduced as an error. The reason is `unparsable`; the release's own reason (`mismatched weekday`, or `invalid input` without a weekday) is an accident of an undefined offset and is not copied. |
+| D18 | IANA names: canonical spelling on master, as typed in the release | Reproduced: `IanaZone::create("america/new_york").name()` is the input, and two spellings of one zone are not equal. `IanaZone::normalize_zone` stays (the release has no such function). |
+| D19 | `FixedOffsetZone#isValid`: fractional offsets are valid in the release | Not applicable: offsets are whole minutes by type. |
 
-The column heading "Luxon 3.7.2" further down in this file means the same commit.
+Evidence: `tests/release372.rs` replays 29 069 calls recorded from the published release by `tests/release372_vectors/gen.mjs` (which checks that it runs on commit `4262a38`) and requires exact equality, floats bit for bit; `tests/parity/release372.rs` holds one case per affected parity row; `tests/audit_cases.rs` and `tests/audit_cases_core.rs` run the audit's 46 edge cases that differ between the builds a second time under `Release372` and compare with the tag's value. `tests/parity_published.rs` asserts master's side of each difference under the default reference.
+
+What a user sees who compares xtime, with the default reference, with the npm package `luxon@3.7.2`:
+
+- `DateTime::diff` and `Duration::shift_to`: fractional results can differ from the package in the last digits of a float. Measured by the core review: 2 020 of 15 000 random `diff` cases differ from the package, none from the commit. Example: `fromMillis(3661001).diff(fromMillis(0), ["hours", "minutes"])` gives minutes `1.0166833333333334` at the commit (and in xtime) and `1.016683333333333` in the package (and in xtime under `Release372`).
+- `plus` and `minus` with fractional units: the commit snaps the millisecond sum to a whole number when it is within a few ulps of one, the package does not. The results agree except for rare random doubles (1 of 1 650 recorded `plus` calls).
+- The other differences are those of the table above and of the rows M-1 to M-8 further down.
+
+The column heading "Luxon 3.7.2" further down in this file means the commit `f427515`.
 
 Each entry: what differs from `docs/plan/proposal.md`, and why. Later packages should read this before relying on a signature from the proposal.
 
@@ -112,22 +137,22 @@ Changes made after the package reviews `docs/review/format-locale.md`, `docs/rev
 
 ### Luxon master `f427515`, not the published 3.7.2
 
-xtime follows moment/luxon master at commit `f427515` ("Rewrite Duration#shiftTo and normalize…"). That commit is later than the published 3.7.2 release (tag commit `4262a38`, what npm installs) and is unreleased; both report `VERSION = "3.7.2"`. Every "matches Luxon" statement in the code, the tests and `docs/parity.md` means that commit. The test vectors (`tests/*_vectors/`, the tables in `tests/duration_*.rs`) are its answers, and the generators name it in their headers.
+By default xtime follows moment/luxon master at commit `f427515` ("Rewrite Duration#shiftTo and normalize…"). That commit is later than the published 3.7.2 release (tag commit `4262a38`, what npm installs) and is unreleased; both report `VERSION = "3.7.2"`. Every "matches Luxon" statement in the code, the tests and `docs/parity.md` means that commit unless it names the release. The test vectors (`tests/*_vectors/`, the tables in `tests/duration_*.rs`) are its answers, and the generators name it in their headers; the one exception is `tests/release372_vectors/`, which holds the answers of the published release.
 
-The differences a user sees when comparing with `npm i luxon@3.7.2` (xtime equals master in every row):
+The differences a user sees when comparing with `npm i luxon@3.7.2` under the default reference (xtime equals master in every row). The last column says what `LuxonReference::Release372` gives:
 
-| # | Call | Published 3.7.2 | Master `f427515` and xtime |
-|---|---|---|---|
-| M-1 | `{weeks: 66}.shiftTo("years", "seconds")` | `{years: 1, seconds: 8380800}` | `{years: 1, seconds: 8467200}` |
-| M-2 | `{minutes: 1, seconds: -0.5}.normalize()` | `{minutes: 0, seconds: 59.5}` | `{minutes: 1, seconds: -0.5}` |
-| M-3 | `{days: 1.1}.shiftTo("days", "hours")` | `hours: 2.4000000000000004` | `hours: 2.400000000000002` |
-| M-4 | `{quarters: 2, months: 1}.toHuman()` | throws `RangeError` (unit `quarter`) | `"7 months"` |
-| M-5 | `{hours: 1e-7}.toISO()` | `PT1e-7H` | `PT0.0000001H` |
-| M-6 | `{hours: 0, minutes: -30}.toFormat("h:mm", {signMode: "negativeLargestOnly"})` | `0:30` | `-0:30` |
-| M-7 | `Interval.fromISO("2007-12-14T13:30/15:30")` | the end is today at 15:30 | the end is 2007-12-14T15:30 |
-| M-8 | empty interval with a Paris start and a UTC end, `hasSame("hours")` | `true` | `false` |
+| # | Call | Published 3.7.2 | Master `f427515` and xtime by default | xtime under `Release372` |
+|---|---|---|---|---|
+| M-1 | `{weeks: 66}.shiftTo("years", "seconds")` | `{years: 1, seconds: 8380800}` | `{years: 1, seconds: 8467200}` | the release's answer |
+| M-2 | `{minutes: 1, seconds: -0.5}.normalize()` | `{minutes: 0, seconds: 59.5}` | `{minutes: 1, seconds: -0.5}` | the release's answer |
+| M-3 | `{days: 1.1}.shiftTo("days", "hours")` | `hours: 2.4000000000000004` | `hours: 2.400000000000002` | the release's answer |
+| M-4 | `{quarters: 2, months: 1}.toHuman()` | throws `RangeError` (unit `quarter`) | `"7 months"` | `"7 months"` (the release throws; not copied) |
+| M-5 | `{hours: 1e-7}.toISO()` | `PT1e-7H` | `PT0.0000001H` | `PT0.0000001H` (exponent notation is not copied) |
+| M-6 | `{hours: 0, minutes: -30}.toFormat("h:mm", {signMode: "negativeLargestOnly"})` | `0:30` | `-0:30` | the release's answer |
+| M-7 | `Interval.fromISO("2007-12-14T13:30/15:30")` | the end is today at 15:30 | the end is 2007-12-14T15:30 | the release's answer |
+| M-8 | empty interval with a Paris start and a UTC end, `hasSame("hours")` | `true` | `false` | the release's answer |
 
-Measured by the review on random input: `shift_to` differs from the release in 35 % of cases (half of them in more than the last digit), `normalize` in 20 %, `shift_to_all` and `rescale` in about 56 %, `as_unit` in 3.5 % (last digit), `to_format` in 12 %, `Interval::to_duration` in 1 %. The full list of nineteen differences (D1–D19: also basic-format ISO offsets, `reconfigure` with week settings, the 12-hour check of `from_format`, canonical IANA names, the `UT` zone, `wasHole`) is in `docs/research/luxon-research-audit.md`, section 1; `docs/parity.md` marks the 39 affected rows and scores them (95.0 % against the published release on the nominal weights, 89.1 % together with the strict weights), and `tests/parity_published.rs` asserts each difference.
+Measured by the review on random input, with the default reference: `shift_to` differs from the release in 35 % of cases (half of them in more than the last digit), `normalize` in 20 %, `shift_to_all` and `rescale` in about 56 %, `as_unit` in 3.5 % (last digit), `to_format` in 12 %, `Interval::to_duration` in 1 %. Under `LuxonReference::Release372` none of the 29 069 recorded calls differs (`tests/release372.rs`). The full list of nineteen differences (D1–D19) and what the setting does with each is in the section "Luxon reference version" at the top of this file; `docs/parity.md` marks the 39 affected rows: 24 as `c` (both answers available) and 15 as `a` (xtime only adds behaviour where the release throws, is invalid or prints unreadable text). The scores are 98.1 % nominal and 92.1 % strict, against master and against the published release alike; with the default reference only, against the release, 95.3 % and 89.3 %.
 
 ### Behaviour
 
@@ -234,4 +259,40 @@ Changes made after the package reviews in `docs/review/` (`zones.md`, `datetime-
 | R-33 | `Zone::__fixed`, `ToZone::__is_default_spec` | New `#[doc(hidden)]` provided methods, like `Zone::__iana`: the first lets fixed zones compare by minutes, the second lets options and settings see the specifier `"default"` (R-25). Not part of the API. |
 | R-34 | Test helpers (`tests/common/mod.rs`) | New `zoned_ctx()`, `zoned_ctx_utc()`, `zones_or_skip!()`, `zones_available()`, `test_tz_source()`: like `fixed_ctx()` and `tz_or_skip!()`, but they fall back to the system zone files when the embedded database is not compiled in (zones finding 2). The tests of the zone, core and parsing areas use them, so `cargo test --no-default-features` runs the real-zone tests through the system-file reader wherever tzdata is installed. `fixed_ctx()` and `tz_or_skip!()` keep their embedded-only meaning for the test files that pin `TzSource::Embedded` themselves. |
 | R-35 | `tools/check.sh` | Rewritten rule checks, `tools/clippy-allow.txt`, `tools/check-selftest.sh`, `--allow-missing-tools`; see `docs/security.md`, section 7. |
+
+## Selectable Luxon reference and the audit's edge cases
+
+### Public API added (nothing removed or changed)
+
+| # | Item | Note |
+|---|---|---|
+| L-1 | `enum LuxonReference { Master, Release372 }` (`#[non_exhaustive]`, `Default` = `Master`, `Copy`, `Eq`, `Hash`, `Debug`) | Which Luxon build is reproduced where the two differ. Re-exported from the crate root. |
+| L-2 | `Settings::luxon_reference() -> LuxonReference`, `Settings::set_luxon_reference(LuxonReference)` | The process setting. `Settings::reset()` puts it back to `Master`. |
+| L-3 | `SettingsOverride::luxon_reference(LuxonReference) -> Self` | The thread-scoped override. `SettingsOverride::builtin()` pins `Master`. |
+
+Internally the value travels in the per-call `Ctx` snapshot (`Ctx::reference`); the pure `Duration` functions, which take no snapshot, read it with `settings::luxon_reference()`, one `Copy` value. A `TokenParser` fixes the white-space rule of names (D16) when it is built and applies the 12-hour rule (D15) when it runs; `from_format` does both in one call.
+
+### Bug found by the audit rows and fixed
+
+| # | Topic | Before | Now | Test |
+|---|---|---|---|---|
+| L-4 | Relative text (`to_relative`, `to_relative_calendar`) in a locale whose tag carries a `-u-` extension, such as `en-US-u-nu-arab` (audit row E032). | Luxon's own English wording with JavaScript digits: `in 3 days`. | As in Luxon, which takes its English path only for the plain tags `en` and `en-US`: the `Intl` path, with the digits the tag asks for (`in ٣ days`). | `tests/audit_cases_core.rs`, `relative_text_uses_the_digits_of_a_tagged_locale` |
+
+### Differences from Luxon that the audit rows pin
+
+`tests/audit_cases_core.rs` runs the 148 edge cases of the audit for DateTime core, zones, settings, parsing and validity (`tests/audit_cases.rs` runs the other 123). Where xtime differs on purpose the value is pinned in `audit_core_deviations_are_pinned`. Most of those rows are differences already listed above (R-4, R-9, R-13, S-1, S-5, S-6, quirks 13 and 24, parity row L416). The ones that were not written down before:
+
+| # | Topic (audit row) | Luxon | xtime | Why |
+|---|---|---|---|---|
+| A-1 | White space before AM/PM in `to_locale_string` for fixed-offset zones (E031, E192) | U+202F for some zones, a plain space for others, depending on which ICU code path the zone takes (`4:07:00 AM UTC+15`, `2:07:00 PM GMT+1`). | Always a plain space. | A property of the host ICU, not a rule; noted in `docs/parity.md` under "How to read the rows". |
+| A-2 | A locale tag with `-u-nu-` and an explicit numbering system that contradicts it (E189): `locale: "en-US-u-nu-arab", numberingSystem: "latn"` | Arabic digits: the option is appended to the tag after the keyword, where ICU ignores it. | Latin digits: the explicit option wins. | The option is the more specific request; Luxon's answer is an accident of string concatenation. |
+| A-3 | Formatting with a locale tag that is not well formed (E191): `locale: "not a locale"` | The value is created; formatting it throws a `RangeError`. | `en-US` text (deviation 26). | Nothing may panic or fail late. |
+| A-4 | Local mean time of `Europe/Amsterdam` before 1937 (E161) | +0:17:30: ICU reads the zone as `Europe/Brussels`. | +0:19:32: the zone's own history, from the IANA database as packaged. | Data, not code; only dates before 1970 are affected (see R-16). |
+| A-5 | Names reported for IANA zones (E164): `etc/gmt`, `Asia/Kolkata`, `US/Eastern`, `CET` | `IANAZone.create(name).name` is the input unless ICU's canonical name differs only by case; `normalizeZone` gives ICU's canonical zone (`Asia/Calcutta`, `America/New_York`, `Europe/Brussels`). | The name in the spelling of the IANA database (`Etc/GMT`); a link keeps its own name. | xtime has the IANA database, not ICU's alias table. Under `Release372` the name is the input, as in the release. |
+| A-6 | Offset names in other locales (E168): `offsetName` for `fr` | CLDR text (`UTC−4`, `heure d’été de l’Est nord-américain`). | English abbreviations and names (`EDT`, `Eastern Daylight Time`). | Parity row L276 (status P). |
+| A-7 | `diff` with an empty set of units (E251) | Throws `InvalidUnitError: Invalid unit undefined`. | Milliseconds, the default of `diff`. | An empty `UnitSet` is "no units given". |
+| A-8 | `diff` in years between the first and the last representable instant (E257) | Throws `InvalidArgumentError: Invalid unit value NaN`. | `Err` with the reason `invalid input`. | The same failure (a step past the last instant), reported as the error it is. |
+| A-9 | `from_format_explain(...).result` for a quarter token (E210) | `{year, quarter, month}`. | `DateObject` with year and month; the quarter is in `Explain::matches`. | A `DateObject` has no quarter field (quirk 2). |
+| A-10 | An unknown default zone (E172) | Stored as an invalid zone; every later DateTime is invalid. | `Settings::set_default_zone` and `SettingsOverride::zone` return `Err` and nothing is stored. | There is no invalid zone value. |
+| A-11 | An ambiguous local time and the clock (E194) | The offset of "now" decides, through a cache that outlives a change of the clock. | The earlier instant by default; with `Disambiguation::LuxonCompat` the offset of "now", read on every call. | Determinism; no hidden cache. |
 

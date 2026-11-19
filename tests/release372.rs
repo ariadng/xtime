@@ -384,6 +384,7 @@ fn needs(f: &[&str]) -> (bool, bool) {
 fn published_release_vectors() {
     let have_tz = common::zones_available();
     let have_locales = xtime::Locale::is_available("fr");
+    let have_backward = common::backward_names_available();
     let _ctx = release_ctx();
     assert_eq!(Settings::luxon_reference(), LuxonReference::Release372);
 
@@ -396,7 +397,10 @@ fn published_release_vectors() {
         }
         let f: Vec<&str> = line.split('\t').collect();
         let (tz, locales) = needs(&f);
-        if (tz && !have_tz) || (locales && !have_locales) {
+        // `[Japan]` is an old spelling of the database, which a system may
+        // not install.
+        let backward = f[0] == "iviso" && f[1].contains("[Japan]") && !have_backward;
+        if (tz && !have_tz) || (locales && !have_locales) || backward {
             skipped += 1;
             continue;
         }
@@ -427,7 +431,7 @@ fn published_release_vectors() {
         panic!("the published release is not reproduced:\n{report}");
     }
     // Every behaviour has lines that ran (in a build with zone data).
-    if have_tz && have_locales {
+    if have_tz && have_locales && have_backward {
         for op in [
             "shift",
             "normalize",
@@ -462,8 +466,11 @@ fn published_release_vectors() {
 /// setting.
 #[test]
 fn the_vectors_tell_the_two_references_apart() {
-    if !common::zones_available() || !xtime::Locale::is_available("fr") {
-        println!("skipped: needs zone data and the optional locales");
+    if !common::zones_available()
+        || !xtime::Locale::is_available("fr")
+        || !common::backward_names_available()
+    {
+        println!("skipped: needs zone data with the old names and the optional locales");
         return;
     }
     let _guard = common::zoned_ctx();

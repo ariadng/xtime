@@ -1293,7 +1293,9 @@ fn audit_core_edge_cases() {
         let (id, build, deps, expected, tag) = (cols[0], cols[2], cols[3], cols[5], cols[6]);
         rows += 1;
         let (tz, locales) = needs(id, deps);
-        if (tz && !have_tz) || (locales && !have_locales) {
+        // The old spellings of the database (`US/Eastern`, `Asia/Calcutta`).
+        let backward = matches!(id, "E164" | "E165") && !common::backward_names_available();
+        if (tz && !have_tz) || (locales && !have_locales) || backward {
             master.unavailable += 1;
             continue;
         }

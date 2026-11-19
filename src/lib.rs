@@ -10,9 +10,23 @@
 //! `moment/luxon` at commit `f427515` ([`LUXON_PARITY_COMMIT`]). That
 //! commit is later than the published 3.7.2 release, still carries the
 //! version number 3.7.2 ([`LUXON_PARITY_VERSION`]) and is not released.
-//! xtime follows that newer code on purpose; where it differs from the
+//! By default xtime follows that newer code; where it differs from the
 //! npm package `luxon@3.7.2` (the last digits of some `diff` results, for
-//! example), xtime agrees with the commit, not with the package.
+//! example), xtime agrees with the commit.
+//!
+//! The published release is selectable. With
+//! [`LuxonReference::Release372`], set through
+//! [`Settings::set_luxon_reference`] or, for one thread,
+//! [`SettingsOverride::luxon_reference`], xtime reproduces the npm
+//! package wherever the package returns a valid answer; [`LuxonReference`]
+//! lists what changes and what does not. Of the 422 items of Luxon that
+//! `docs/parity.md` tracks, 98.1% are covered (92.1% on the strictest
+//! weights), against either build.
+//!
+//! Deliberate differences from both builds (errors instead of invalid
+//! objects, a deterministic rule for repeated wall times, strict reading
+//! of offsets next to a `[Zone]`, and the rest) are listed in the README
+//! and, with the reason for each, in `docs/plan/deviations.md`.
 //!
 //! The three value types are immutable and `Clone + Send + Sync`:
 //!
@@ -96,24 +110,24 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// That tree is not the published 3.7.2 release. It is the `master` branch
 /// of `moment/luxon` at the commit [`LUXON_PARITY_COMMIT`], which is later
 /// than the 3.7.2 tag, still calls itself 3.7.2 and has not been released.
-/// Where the two differ, xtime follows the newer code. See
+/// Where the two differ, xtime follows the newer code by default and the
+/// published release under [`LuxonReference::Release372`]. See
 /// [`LUXON_PARITY_COMMIT`].
 pub const LUXON_PARITY_VERSION: &str = "3.7.2";
 
-/// The commit of the `moment/luxon` repository that is xtime's reference
-/// ("the oracle"): every "as in Luxon" in this documentation, every
-/// expected value in the tests and every row of the parity matrix means
-/// Luxon as of this commit on `master`.
+/// The commit of the `moment/luxon` repository that is xtime's default
+/// reference ("the oracle"): every "as in Luxon" in this documentation
+/// and every row of the parity matrix means Luxon as of this commit on
+/// `master`, unless it names the published release.
 ///
-/// The commit is later than the published 3.7.2 release and is not itself a
-/// release. It differs from npm `luxon@3.7.2` in places that xtime follows
-/// deliberately, among them: `Duration#shiftTo` and `normalize` were
-/// rewritten (so `diff` and fractional `plus` can differ from the release
-/// in the last digits of a float, or by a millisecond), the validation of
-/// 12-hour values in `fromFormat`, and abbreviated ends in ISO interval
-/// text. The full list of known differences between this commit and the
-/// 3.7.2 tag is kept in `docs/research/luxon-research-audit.md` of the
-/// repository.
+/// The commit is later than the published 3.7.2 release (tag commit
+/// `4262a38`) and is not itself a release. It differs from npm
+/// `luxon@3.7.2` in nineteen behaviours, among them: `Duration#shiftTo`
+/// and `normalize` were rewritten (so `diff` can differ from the release
+/// in the last digits of a float), the validation of 12-hour values in
+/// `fromFormat`, and abbreviated ends in ISO interval text. The list is
+/// kept in `docs/research/luxon-research-audit.md` of the repository.
+/// [`LuxonReference::Release372`] selects the release's behaviour.
 ///
 /// ```
 /// assert_eq!(xtime::LUXON_PARITY_VERSION, "3.7.2");

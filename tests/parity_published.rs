@@ -7,12 +7,17 @@
 //! builds. This file is the evidence for the "3.7.2" column of
 //! `docs/parity.md` and for the fourth score of `tests/parity.rs`:
 //!
-//! - class `b`: for input both builds accept, xtime returns master's
-//!   answer and the published release returns another valid answer. Each
-//!   assertion below is master's value; the comment gives the release's.
+//! - class `c` (class `b` before the setting existed): for input both
+//!   builds accept, xtime returns master's
+//!   answer by default and the published release returns another valid
+//!   answer. Each assertion below is master's value under the default
+//!   reference; the comment gives the release's, which xtime returns
+//!   under `LuxonReference::Release372` (asserted in
+//!   `tests/parity/release372.rs` and `tests/release372.rs`).
 //! - class `a`: xtime returns the release's answer wherever the release
 //!   has one, and only adds behaviour where the release throws, returns
-//!   an invalid object, prints garbage, or has no such API.
+//!   an invalid object, prints text that cannot be read back (D12), or
+//!   has no such API.
 //!
 //! The values of both builds were produced with Node 22 (ICU 78.3,
 //! tzdata 2026e), now = 2020-07-15T12:34:56.789Z, default zone
@@ -39,7 +44,7 @@ fn dur(o: DurationObject) -> Duration {
     Duration::from_object(o).unwrap()
 }
 
-// ------------------------------------------------------------- class b
+// ------------------------------------------------------------- class c
 
 /// D2 (L141, L142, L151, L266, L268): basic-format ISO offsets have no
 /// colon on master; the release prints `-04:00`.
