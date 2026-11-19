@@ -206,7 +206,7 @@ fn f4_year_zero_is_one_bc() {
 #[test]
 fn f5_overrides_do_not_revalidate_the_stored_tag() {
     let _guard = common::zoned_ctx_utc();
-    let d = sample().set_locale("en-GB-u-ca-islamic");
+    let d = sample().set_locale("en-GB-u-ca-hebrew");
     assert_eq!(d.to_format("yyyy LLL"), "2014 Aug");
     let arab = FormatOverrides::new().numbering_system(NumberingSystem::Arab);
     assert_eq!(d.to_format_with("yyyy", &arab).unwrap(), "٢٠١٤");
@@ -225,7 +225,7 @@ fn f5_overrides_do_not_revalidate_the_stored_tag() {
         .unwrap();
     assert_eq!(re.to_format("d"), "٦");
     // A tag given in the call itself is still checked.
-    let bad = FormatOverrides::new().locale("fr-u-ca-islamic");
+    let bad = FormatOverrides::new().locale("fr-u-ca-hebrew");
     assert!(d.to_format_with("yyyy", &bad).is_err());
     // An explicit calendar makes it acceptable, as before.
     let ok = bad.output_calendar(Calendar::Gregory);
@@ -254,16 +254,16 @@ fn f6_calendar_era_placement_follows_the_locale() {
     if !has_locales() {
         return;
     }
-    // Luxon: 仏暦2557年8月6日 (the era name is not translated here).
+    // The era names and patterns are the locale's own for the calendar.
     assert_eq!(
         show("ja", FormatOptions::DATE_FULL, &buddhist),
-        "BE2557年8月6日"
+        "仏暦2557年8月6日"
     );
     assert_eq!(
         show("ja", FormatOptions::DATE_SHORT, &buddhist),
         "BE2557/8/6"
     );
-    // Luxon: "6 августа 2557 г. BE".
+    // Luxon prints the same.
     assert_eq!(
         show("ru", FormatOptions::DATE_FULL, &buddhist),
         "6 августа 2557 г. BE"
@@ -353,6 +353,7 @@ fn f10_language_specifics_live_in_the_locale_data() {
         ("de", "vorgestern", "übermorgen"),
         ("es", "anteayer", "pasado mañana"),
         ("fr", "avant-hier", "après-demain"),
+        ("id", "kemarin dulu", "lusa"),
         ("it", "l’altro ieri", "dopodomani"),
         ("ja", "一昨日", "明後日"),
         ("nl", "eergisteren", "overmorgen"),
@@ -443,10 +444,10 @@ fn f12_extlang_tags_and_registration_tags() {
 #[test]
 fn f11_expand_format_and_parse_format_for_opts_on_a_bad_calendar() {
     let _guard = common::zoned_ctx_utc();
-    let islamic = LocaleOptions::new().locale("en-GB-u-ca-islamic");
-    assert_eq!(DateTime::expand_format("D", &islamic), "M/d/yyyyy");
+    let hebrew = LocaleOptions::new().locale("en-GB-u-ca-hebrew");
+    assert_eq!(DateTime::expand_format("D", &hebrew), "M/d/yyyyy");
     assert_eq!(
-        DateTime::parse_format_for_opts(FormatOptions::DATE_SHORT, &islamic),
+        DateTime::parse_format_for_opts(FormatOptions::DATE_SHORT, &hebrew),
         None
     );
 }

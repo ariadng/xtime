@@ -49,8 +49,9 @@ Each row was checked against the source. "Tested by" names the test file that ex
 | T20 | Supply chain | `Cargo.lock` lists one package. `Cargo.toml` has no dependency, target, patch, workspace or lints table and no build script, however such a table is written. The generators in `tools/` are not part of the package. | `tools/check.sh`, `tools/check-selftest.sh` |
 | T21 | Timing side channels | Out of scope. xtime is not constant-time. Do not use it to compare secrets. | — |
 | T22 | Two readers disagreeing about one string (parser differential) | ISO text with a numeric offset and a `[Zone]` is accepted only when the zone has that offset at that wall time (RFC 9557); `Z[Zone]` is the UTC instant. The same holds for `z` with `Z` in `from_format`. Offset minutes above 59, weekday 0 and week number 0 are refused. `Interval::from_iso` reads the whole text: a second `/` is an error. The lenient Luxon readings need an explicit `strict_offset(false)` or `Disambiguation::LuxonCompat`. | `tests/parse_iso.rs`, `tests/security_regressions.rs` (`c2_…`, `c8_…`, `c10_…`, `c11_…`) |
-| T23 | Hostile locale data | `Locale::register` caps every string (256 bytes) and the whole locale (65 536 bytes), refuses control characters, refuses list, unit, relative-time and join patterns whose placeholders repeat or are malformed, and refuses the tags of built-in locales. | `src/locale/validate.rs` unit tests, `tests/never_panic.rs` (`hostile_locale_data`), `tests/security_regressions.rs` (`c3_…`, `c16_…`, `g3_…`) |
+| T23 | Hostile locale data | `Locale::register` caps every string (256 bytes) and the text of the locale (65 536 bytes for its Gregorian tables, and the same again for each of its at most three calendar entries, which get the same checks), refuses control characters, refuses list, unit, relative-time and join patterns whose placeholders repeat or are malformed, and refuses the tags of built-in locales. | `src/locale/validate.rs` unit tests, `tests/never_panic.rs` (`hostile_locale_data`), `tests/security_regressions.rs` (`c3_…`, `c16_…`, `g3_…`) |
 | T24 | Zone confusion by name | Two `IanaZone` values are equal only when name and zone data are equal, so `set_zone` to a zone of the same name with other rules really changes the zone. The zone cache never serves an entry whose name differs in case from the file that the request resolves to. | `tests/security_regressions.rs` (`c6_…`, `c7_…`) |
+| T25 | The output calendars | The three tabular Islamic calendars, the Umm al-Qura table and the Julian dates of the Buddhist and Minguo calendars are integer arithmetic on clamped day numbers (saturating or checked, no indexing: the 301-entry table is walked with an iterator). The two astronomical calendars (`islamic`, `islamic-rgsa`) follow ICU's floating-point rule; their two searches are loops with fixed bounds (2 000 days, 64 months), a search that does not end falls back to the tabular date, and the one float-to-integer conversion is the checked `f64_to_i64_trunc`. No input can make a conversion fail, allocate or run long: the cost is a few hundred evaluations of a closed formula at the limits of the range and a handful near the present. | `src/locale/islamic.rs` and `src/locale/calendar.rs` unit tests, `tests/calendar_islamic.rs` (`never_panics_on_any_input`), `tests/calendar_format.rs` (`formatting_never_panics_at_the_limits`), `tests/never_panic.rs` |
 
 ## 4. Gaps found while writing these notes, and what became of them
 
@@ -93,7 +94,7 @@ All limits are constants in `src/limits.rs` (the last five rows are local consta
 | `MAX_ZONE_CACHE` | 2 048 entries | zone cache |
 | `MAX_LOCALES` | 1 024 entries | locale registry |
 | `MAX_LOCALE_STRING` | 256 bytes | one name or pattern of a registered locale |
-| `MAX_LOCALE_DATA` | 65 536 bytes | all text of one registered locale |
+| `MAX_LOCALE_DATA` | 65 536 bytes | all text of the Gregorian tables of one registered locale, and of each of its calendar entries (`LocaleData::calendars`, at most three) |
 | `MAX_SEPARATOR` | 64 bytes | separator of `Interval::to_format_with` |
 | `MAX_ENV_VALUE` | 4 096 bytes | one environment variable |
 | `MAX_ERROR_ECHO` | 120 characters | input repeated in an error |
@@ -114,7 +115,7 @@ All limits are constants in `src/limits.rs` (the last five rows are local consta
 | Zone cache | parsed zones, one entry per source, directory and canonical zone name | 2 048 entries; when full, further zones are loaded on every use and not stored | `Settings::reset_caches()` or `IanaZone::reset_cache()` |
 | Spelling map | for a request in another spelling than the canonical one (`america/new_york`): the canonical name that exact spelling resolved to, per source and directory | 2 048 entries; when full, further spellings are resolved through the directory on every use | the same calls |
 | System-zone detection | the detected zone per tz source, `TZ` value and `TZDIR` value | 16 entries, then cleared | the same calls |
-| Locale registry | registered locales | 1 024 entries of at most 65 536 bytes of text | never (a tag can be registered again, which replaces its data) |
+| Locale registry | registered locales | 1 024 entries of at most 4 × 65 536 bytes of text (the Gregorian tables and three calendar entries) | never (a tag can be registered again, which replaces its data) |
 
 Things to know:
 

@@ -539,6 +539,11 @@ impl DateTime {
     /// Luxon `DateTime.fromMillis`: an instant from epoch milliseconds, in
     /// the default zone. Outside ±8.64e15 gives `TimestampOutOfRange`.
     ///
+    /// An instant is a whole number of milliseconds. Luxon's timestamp is a
+    /// JavaScript number and can carry a fraction (`fromMillis(1000.5)`);
+    /// here the argument is an integer, so there is none to keep
+    /// (`docs/plan/deviations.md`, row M-1).
+    ///
     /// ```
     /// use xtime::{DateTime, ErrorKind, Settings, SettingsOverride};
     /// let _guard = Settings::scoped(SettingsOverride::builtin().zone("utc").unwrap());
@@ -568,14 +573,20 @@ impl DateTime {
         DateTime::from_ts(ms, zone, loc)
     }
 
-    /// Luxon `DateTime.fromSeconds`: an instant from epoch seconds
-    /// (fractions are truncated to milliseconds). NaN, infinities and
-    /// values outside the representable range give `InvalidInput`.
+    /// Luxon `DateTime.fromSeconds`: an instant from epoch seconds. NaN,
+    /// infinities and values outside the representable range give
+    /// `InvalidInput`.
+    ///
+    /// An instant is a whole number of milliseconds: what is left below a
+    /// millisecond is cut off toward zero, so `from_seconds(1.0005)` is
+    /// 1000 ms where Luxon keeps 1000.5 (`docs/plan/deviations.md`, row
+    /// M-1).
     ///
     /// ```
     /// use xtime::{DateTime, Settings, SettingsOverride};
     /// let _guard = Settings::scoped(SettingsOverride::builtin().zone("utc").unwrap());
     /// assert_eq!(DateTime::from_seconds(1.5).unwrap().to_millis(), 1500);
+    /// assert_eq!(DateTime::from_seconds(1.0005).unwrap().to_millis(), 1000);
     /// assert!(DateTime::from_seconds(f64::NAN).is_err());
     /// assert!(DateTime::from_seconds(1e20).is_err());
     /// ```

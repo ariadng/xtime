@@ -363,6 +363,7 @@ cases! {
         assert!(!ud(2014, 8, 10).reconfigure(&he).unwrap().is_weekend());
     }
     "L420" => output_calendars {
+        // Intl.DateTimeFormat of ICU 78.3 for 2014-08-06 in each calendar.
         let cal = |c: Calendar| dtu().reconfigure(&LocaleOptions::new().output_calendar(c)).unwrap();
         let buddhist = cal(Calendar::Buddhist);
         assert_eq!(buddhist.to_format("yyyy MM dd G"), "2557 08 06 BE");
@@ -373,8 +374,20 @@ cases! {
         // Formatting only: the fields stay Gregorian.
         assert_eq!(buddhist.year(), 2014);
         assert_eq!("buddhist".parse::<Calendar>().unwrap(), Calendar::Buddhist);
-        // Not available: Luxon prints `1435 10 11 Shawwal` for islamic.
-        for name in ["islamic", "hebrew", "japanese", "persian"] {
+        // The five Islamic calendars of ICU (Luxon: `1435 10 11 AH`).
+        let islamic = cal(Calendar::Islamic);
+        assert_eq!(islamic.to_format("y M d G"), "1435 10 11 AH");
+        assert_eq!(islamic.to_locale_string(FormatOptions::DATE_FULL), "Shawwal 11, 1435 AH");
+        let civil = cal(Calendar::IslamicCivil);
+        assert_eq!(civil.to_locale_string(FormatOptions::DATE_MED), "Shaw. 9, 1435 AH");
+        let umalqura = dtu().set_locale("en-GB-u-ca-islamic-umalqura");
+        assert_eq!(umalqura.output_calendar(), Some(Calendar::IslamicUmalqura));
+        assert_eq!(umalqura.to_locale_string(FormatOptions::DATE_HUGE), "Wednesday, 10 Shawwal 1435 AH");
+        assert_eq!(cal(Calendar::IslamicTbla).to_format("d MMMM y"), "10 Shawwal 1435");
+        assert_eq!(cal(Calendar::IslamicRgsa).to_format("d MMMM y"), "11 Shawwal 1435");
+        assert_eq!(islamic.year(), 2014);
+        // Not available: Luxon prints `5774 Av 10` for hebrew.
+        for name in ["hebrew", "japanese", "persian", "chinese", "coptic", "ethiopic", "indian"] {
             let e = name.parse::<Calendar>().unwrap_err();
             assert_eq!(e.kind(), ErrorKind::UnsupportedCalendar, "{name}");
         }

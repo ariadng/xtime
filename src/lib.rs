@@ -61,7 +61,20 @@
 //! - `embedded-tzdb` (default): embeds a snapshot of the IANA time zone
 //!   database, used when the system has none.
 //! - `locales` (default): builds in `de`, `fr`, `es`, `it`, `pt-BR`, `nl`,
-//!   `ru` and `ja` next to the always-present `en-US` and `en-GB`.
+//!   `ru`, `ja` and `id` next to the always-present `en-US` and `en-GB`.
+//!
+//! ## Output calendars
+//!
+//! Formatting can use the Buddhist, Minguo and the five Islamic calendars
+//! of ICU ([`Calendar`]), with each locale's own month and era names. The
+//! fields of a [`DateTime`] stay Gregorian.
+//!
+//! ## Platform support
+//!
+//! 2026.11.0 is tested on Linux only. macOS and Windows are expected to
+//! work through the embedded time zone database but are untested; they
+//! will be tested and supported in 2026.11.1. On Windows the system zone
+//! is `TZ` or UTC for now.
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs, rust_2018_idioms, unused_must_use)]
@@ -143,7 +156,7 @@ pub const TZDB_VERSION: Option<&str> = zone::embedded::TZDB_VERSION;
 pub use datetime::DateTime;
 pub use duration::{
     ConversionAccuracy, ConversionMatrix, Duration, DurationFormatOptions, DurationOptions,
-    HumanOptions, IntoDuration, ListStyle, SignMode, UnitDisplay,
+    HumanOptions, IntoDuration, ListStyle, ListType, SignDisplay, SignMode, UnitDisplay,
 };
 pub use error::{Error, ErrorKind, Result, TzDataError};
 pub use format::tokens::FormatToken;
@@ -151,8 +164,9 @@ pub use info::{Features, Info};
 pub use interval::{Interval, SplitBy};
 pub use locale::numbering::NumberingSystem;
 pub use locale::{
-    Calendar, ListPattern, Locale, LocaleData, NameForms, PluralCategory, PluralForms, PluralRule,
-    PresetPatterns, RelativeData, UnitData, WeekSettings, Widths,
+    Calendar, CalendarData, CalendarTables, ListPattern, Locale, LocaleData, NameForms,
+    PluralCategory, PluralForms, PluralRule, PresetPatterns, RelativeData, UnitData, WeekSettings,
+    Widths,
 };
 pub use options::{
     DateTimeOptions, DiffOptions, Disambiguation, FormatOptions, FormatOverrides, FormatPart,
@@ -160,7 +174,7 @@ pub use options::{
     OffsetNameFormat, OffsetStyle, PartKind, RelativeOptions, RelativeStyle, ResolvedLocaleOptions,
     Rounding, SqlOptions, StartOfOptions, TextWidth, ZoneNameWidth,
 };
-pub use parse::tokens::{Explain, MatchValue, TokenParser};
+pub use parse::tokens::{Explain, MatchValue, ParserUnit, TokenParser};
 pub use settings::{LuxonReference, Settings, SettingsGuard, SettingsOverride};
 pub use unit::{DateField, DateObject, DurationObject, Unit, UnitSet};
 pub use zone::{
@@ -196,6 +210,27 @@ pub mod __internal {
 
     pub fn civil_from_days(days: i64) -> (i64, u8, u8) {
         math::civil_from_days(days)
+    }
+
+    /// `(year, month, day)` of a day number (from 1970-01-01) in an
+    /// Islamic calendar; `utc_ms` is the instant being formatted.
+    pub fn hijri_from_day_number(
+        calendar: crate::Calendar,
+        day_number: i64,
+        utc_ms: i64,
+    ) -> (i64, u8, i64) {
+        let d = crate::locale::islamic::hijri_from_day_number(calendar, day_number, utc_ms);
+        (d.year, d.month, d.day)
+    }
+
+    /// The inverse of [`hijri_from_day_number`].
+    pub fn hijri_to_day_number(
+        calendar: crate::Calendar,
+        year: i64,
+        month: u8,
+        day: i64,
+    ) -> Option<i64> {
+        crate::locale::islamic::hijri_to_day_number(calendar, year, month, day)
     }
 
     /// `fields` is `[year, month, day, hour, minute, second, millisecond]`.

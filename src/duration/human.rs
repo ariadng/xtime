@@ -7,11 +7,11 @@
 //! patterns of CLDR.
 
 use super::Duration;
-use super::format::write_number;
+use super::format::{NumberSymbols, number_symbols};
 use crate::locale::plural::plural_category;
-use crate::locale::{ListPattern, PluralCategory, PluralForms};
+use crate::locale::{ListPattern, LocaleConfig, PluralCategory, PluralForms, PluralRule};
 use crate::unit::Unit;
-use crate::util::num::{SignDisplay, format_decimal};
+use crate::util::num::{SignDisplay as PlainSign, digit_char, format_decimal};
 
 /// English unit patterns `[long, short, narrow]` × `[one, other]`, in
 /// `Unit` order (quarters are never printed).
@@ -73,6 +73,61 @@ const ENGLISH_LISTS: [[&str; 4]; 3] = [
     ["{0}, {1}", "{0}, {1}", "{0}, {1}", "{0}, {1}"],
 ];
 
+/// English list patterns of the type `disjunction`.
+const ENGLISH_OR_LISTS: [[&str; 4]; 3] = [["{0} or {1}", "{0}, {1}", "{0}, {1}", "{0}, or {1}"]; 3];
+
+/// English list patterns of the type `unit`.
+const ENGLISH_UNIT_LISTS: [[&str; 4]; 3] = [["{0}, {1}"; 4], ["{0}, {1}"; 4], ["{0} {1}"; 4]];
+
+/// What kind of list the units form (`Intl.ListFormat` `type`).
+///
+/// ```
+/// use xtime::{Duration, DurationObject, HumanOptions, ListStyle, ListType};
+/// let d = Duration::from_object(DurationObject::new().hours(1).minutes(2)).unwrap();
+/// let or = HumanOptions::new().list_type(ListType::Disjunction);
+/// assert_eq!(d.to_human_with(&or), "1 hour or 2 minutes");
+/// let unit = HumanOptions::new().list_type(ListType::Unit).list_style(ListStyle::Narrow);
+/// assert_eq!(d.to_human_with(&unit), "1 hour 2 minutes");
+/// assert_eq!(ListType::default(), ListType::Conjunction);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[non_exhaustive]
+pub enum ListType {
+    /// `1 day, 2 hours, and 3 minutes`. Luxon's default.
+    #[default]
+    Conjunction,
+    /// `1 day, 2 hours, or 3 minutes`
+    Disjunction,
+    /// `1 day, 2 hours, 3 minutes`: a list of measurements.
+    Unit,
+}
+
+/// When a number carries its sign (`Intl.NumberFormat` `signDisplay`).
+///
+/// ```
+/// use xtime::{Duration, HumanOptions, SignDisplay};
+/// let d = Duration::from_hours(3);
+/// let always = HumanOptions::new().sign_display(SignDisplay::Always);
+/// assert_eq!(d.to_human_with(&always), "+3 hours");
+/// assert_eq!(SignDisplay::default(), SignDisplay::Auto);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[non_exhaustive]
+pub enum SignDisplay {
+    /// A minus sign on negative values, negative zero included. Luxon's
+    /// (and `Intl`'s) default.
+    #[default]
+    Auto,
+    /// A plus or minus sign on every value.
+    Always,
+    /// No sign.
+    Never,
+    /// A plus or minus sign on every value that does not print as zero.
+    ExceptZero,
+    /// A minus sign on negative values that do not print as zero.
+    Negative,
+}
+
 /// Width of a list (`Intl.ListFormat` style).
 ///
 /// ```
@@ -114,9 +169,13 @@ pub enum UnitDisplay {
 #[derive(Debug, Clone)]
 pub struct HumanOptions {
     pub(crate) list_style: ListStyle,
+    pub(crate) list_type: ListType,
     pub(crate) unit_display: UnitDisplay,
     pub(crate) show_zeros: bool,
     pub(crate) maximum_fraction_digits: Option<u8>,
+    pub(crate) minimum_fraction_digits: u8,
+    pub(crate) use_grouping: bool,
+    pub(crate) sign_display: SignDisplay,
 }
 
 impl Default for HumanOptions {
@@ -124,9 +183,13 @@ impl Default for HumanOptions {
     fn default() -> Self {
         HumanOptions {
             list_style: ListStyle::Narrow,
+            list_type: ListType::Conjunction,
             unit_display: UnitDisplay::Long,
             show_zeros: true,
             maximum_fraction_digits: None,
+            minimum_fraction_digits: 0,
+            use_grouping: false,
+            sign_display: SignDisplay::Auto,
         }
     }
 }
@@ -184,6 +247,60 @@ impl HumanOptions {
         self.maximum_fraction_digits = Some(digits);
         self
     }
+
+    /// The kind of list the units form (`Intl.ListFormat` `type`;
+    /// default: a conjunction).
+    ///
+    /// ```
+    /// let _ = xtime::HumanOptions::new().list_type(xtime::ListType::Disjunction);
+    /// ```
+    #[must_use]
+    pub fn list_type(mut self, list_type: ListType) -> Self {
+        self.list_type = list_type;
+        self
+    }
+
+    /// The smallest number of fraction digits printed (default 0):
+    /// `1.50 hours` with 2. When it is larger than the maximum, the
+    /// maximum is raised to it. At most 100 are used.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject, HumanOptions};
+    /// let d = Duration::from_object(DurationObject::new().hours(1.5)).unwrap();
+    /// let two = HumanOptions::new().minimum_fraction_digits(2);
+    /// assert_eq!(d.to_human_with(&two), "1.50 hours");
+    /// ```
+    #[must_use]
+    pub fn minimum_fraction_digits(mut self, digits: u8) -> Self {
+        self.minimum_fraction_digits = digits;
+        self
+    }
+
+    /// Whether the integer digits are grouped (`Intl.NumberFormat`
+    /// `useGrouping: true`; default `false`, as in Luxon): `1,234 hours`.
+    ///
+    /// ```
+    /// use xtime::{Duration, HumanOptions};
+    /// let d = Duration::from_hours(1234);
+    /// assert_eq!(d.to_human(), "1234 hours");
+    /// assert_eq!(d.to_human_with(&HumanOptions::new().use_grouping(true)), "1,234 hours");
+    /// ```
+    #[must_use]
+    pub fn use_grouping(mut self, on: bool) -> Self {
+        self.use_grouping = on;
+        self
+    }
+
+    /// When a number carries its sign (`Intl.NumberFormat` `signDisplay`).
+    ///
+    /// ```
+    /// let _ = xtime::HumanOptions::new().sign_display(xtime::SignDisplay::ExceptZero);
+    /// ```
+    #[must_use]
+    pub fn sign_display(mut self, sign: SignDisplay) -> Self {
+        self.sign_display = sign;
+        self
+    }
 }
 
 impl ListStyle {
@@ -230,7 +347,77 @@ fn plural_form(forms: &PluralForms, category: PluralCategory) -> &str {
     specific.unwrap_or(&forms.other)
 }
 
-/// `Intl.ListFormat` (type conjunction) with the four CLDR patterns
+/// The number of one unit as `Intl.NumberFormat` writes it with the
+/// options of `to_human`, and the same number in plain ASCII without its
+/// sign (it decides the plural form: 1.0004 prints as `1` and is singular).
+fn human_number(value: f64, o: &HumanOptions, loc: &LocaleConfig) -> (String, String) {
+    // More fraction digits than an f64 holds change nothing.
+    let min_frac = o.minimum_fraction_digits.min(100);
+    let max_frac = o.maximum_fraction_digits.unwrap_or(3).max(min_frac);
+    let mut plain = String::new();
+    format_decimal(
+        &mut plain,
+        value.abs(),
+        1,
+        max_frac,
+        PlainSign::Never,
+        &ASCII_DIGITS,
+        '.',
+    );
+    if !value.is_finite() {
+        return (plain.clone(), plain);
+    }
+    let shown_frac = plain.split_once('.').map_or(0, |(_, frac)| frac.len());
+    if shown_frac < usize::from(min_frac) {
+        if shown_frac == 0 {
+            plain.push('.');
+        }
+        // At most 100 zeros.
+        for _ in shown_frac..usize::from(min_frac) {
+            plain.push('0');
+        }
+    }
+    let is_zero = plain.bytes().all(|b| b == b'0' || b == b'.');
+    let negative = value.is_sign_negative();
+    let NumberSymbols {
+        decimal,
+        group,
+        minus,
+        plus,
+    } = number_symbols(loc);
+    let sign: &str = match o.sign_display {
+        SignDisplay::Auto if negative => &minus,
+        SignDisplay::Always if negative => &minus,
+        SignDisplay::Always => &plus,
+        SignDisplay::ExceptZero if is_zero => "",
+        SignDisplay::ExceptZero if negative => &minus,
+        SignDisplay::ExceptZero => &plus,
+        SignDisplay::Negative if negative && !is_zero => &minus,
+        SignDisplay::Auto | SignDisplay::Never | SignDisplay::Negative => "",
+    };
+    let digits = loc.digits();
+    let (int_part, frac_part) = plain.split_once('.').unwrap_or((&plain, ""));
+    let mut out = String::with_capacity(plain.len().saturating_add(16));
+    out.push_str(sign);
+    let len = int_part.len();
+    for (i, b) in int_part.bytes().enumerate() {
+        // `useGrouping: true` groups every number, also where the locale
+        // would leave a four-digit number alone. `i < len`.
+        if o.use_grouping && i > 0 && len.saturating_sub(i) % 3 == 0 {
+            out.push_str(&group);
+        }
+        out.push(digit_char(&digits, b.wrapping_sub(b'0')));
+    }
+    if !frac_part.is_empty() {
+        out.push(decimal);
+        for b in frac_part.bytes() {
+            out.push(digit_char(&digits, b.wrapping_sub(b'0')));
+        }
+    }
+    (out, plain)
+}
+
+/// `Intl.ListFormat` with the four CLDR patterns
 /// `[pair, start, middle, end]`.
 fn join_list(parts: &[String], patterns: [&str; 4]) -> String {
     let [pair, start, middle, end] = patterns;
@@ -254,7 +441,8 @@ impl Duration {
     /// Every unit that is set is printed, largest first, zero units
     /// included; nothing is normalized. Quarters are folded into months.
     /// Numbers have at most three fraction digits and no grouping, and use
-    /// the numbering system of the duration. Unit names and the list
+    /// the numbering system of the duration ([`HumanOptions`] changes the
+    /// fraction digits, the grouping, the sign and the kind of list). Unit names and the list
     /// pattern come from the duration's locale; a locale that has none uses
     /// English. An empty duration gives an empty string.
     ///
@@ -288,10 +476,26 @@ impl Duration {
     /// applies the rule to the value. And for values with more than 15
     /// significant digits the review found four cases in 4 000 where the
     /// last fraction digit differs from ICU.
+    ///
+    /// Of the options Luxon passes on to `Intl.NumberFormat` and
+    /// `Intl.ListFormat`, these are offered: `listStyle`, `type`,
+    /// `unitDisplay`, `maximumFractionDigits`, `minimumFractionDigits`,
+    /// `useGrouping` (on or off) and `signDisplay`. The others (`notation`,
+    /// `roundingMode`, significant digits, …) are not.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationObject, HumanOptions, ListType, SignDisplay};
+    /// let d = Duration::from_object(DurationObject::new().hours(1234).minutes(-2.5)).unwrap();
+    /// let opts = HumanOptions::new()
+    ///     .list_type(ListType::Disjunction)
+    ///     .use_grouping(true)
+    ///     .minimum_fraction_digits(1)
+    ///     .sign_display(SignDisplay::Always);
+    /// assert_eq!(d.to_human_with(&opts), "+1,234.0 hours or -2.5 minutes");
+    /// ```
     pub fn to_human_with(&self, o: &HumanOptions) -> String {
         let loc = self.loc();
         let data = loc.data();
-        let max_frac = o.maximum_fraction_digits.unwrap_or(3);
         let width = o.unit_display.index();
 
         let mut parts: Vec<String> = Vec::with_capacity(Unit::ALL.len());
@@ -313,21 +517,7 @@ impl Duration {
                 continue;
             }
 
-            let mut number = String::new();
-            write_number(&mut number, value, 1, max_frac, SignDisplay::Auto, loc);
-
-            // The number as printed, in ASCII: it decides the plural form
-            // (1.0004 prints as "1" and is singular).
-            let mut plain = String::new();
-            format_decimal(
-                &mut plain,
-                value.abs(),
-                1,
-                max_frac,
-                SignDisplay::Never,
-                &ASCII_DIGITS,
-                '.',
-            );
+            let (number, plain) = human_number(value, o, loc);
             let forms = data
                 .units
                 .units
@@ -337,7 +527,17 @@ impl Duration {
             let pattern = match forms {
                 Some(forms) => {
                     let shown = plain.parse::<f64>().unwrap_or(value.abs());
-                    plural_form(forms, plural_category(data.plural, shown))
+                    // A number written with fraction digits (`1.0`) is
+                    // never the singular in these two rules, also when the
+                    // digits are zeros.
+                    let fraction_shown = plain.contains('.');
+                    let category = match data.plural {
+                        PluralRule::OneOther | PluralRule::Slavic if fraction_shown => {
+                            PluralCategory::Other
+                        }
+                        rule => plural_category(rule, shown),
+                    };
+                    plural_form(forms, category)
                 }
                 None => ENGLISH_UNITS
                     .get(unit.index())
@@ -350,13 +550,17 @@ impl Duration {
         }
 
         let style = o.list_style.index();
-        let from_locale = data
-            .lists
+        let (lists, english) = match o.list_type {
+            ListType::Conjunction => (&data.lists, &ENGLISH_LISTS),
+            ListType::Disjunction => (&data.lists_or, &ENGLISH_OR_LISTS),
+            ListType::Unit => (&data.lists_unit, &ENGLISH_UNIT_LISTS),
+        };
+        let from_locale = lists
             .get(style)
             .filter(|p: &&ListPattern| !p.pair.is_empty());
         let patterns: [&str; 4] = match from_locale {
             Some(p) => [&p.pair, &p.start, &p.middle, &p.end],
-            None => ENGLISH_LISTS.get(style).copied().unwrap_or(["{0}, {1}"; 4]),
+            None => english.get(style).copied().unwrap_or(["{0}, {1}"; 4]),
         };
         join_list(&parts, patterns)
     }

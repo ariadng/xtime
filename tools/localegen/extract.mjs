@@ -6,16 +6,104 @@ export const LOCALES = [
   { tag: "en-GB", ident: "EN_GB", plural: "OneOther" },
   { tag: "de", ident: "DE", file: "de", keys: ["de"], plural: "OneOther" },
   { tag: "fr", ident: "FR", file: "fr", keys: ["fr"], plural: "ZeroOneIsOne" },
-  { tag: "es", ident: "ES", file: "es", keys: ["es"], plural: "OneOther" },
+  { tag: "es", ident: "ES", file: "es", keys: ["es"], plural: "OneIsOne" },
   { tag: "it", ident: "IT", file: "it", keys: ["it"], plural: "OneOther" },
   { tag: "pt-BR", ident: "PT_BR", file: "pt_br", keys: ["pt", "pt-br"], plural: "ZeroOneIsOne" },
   { tag: "nl", ident: "NL", file: "nl", keys: ["nl"], plural: "OneOther" },
   { tag: "ru", ident: "RU", file: "ru", keys: ["ru"], plural: "Slavic" },
   { tag: "ja", ident: "JA", file: "ja", keys: ["ja"], plural: "NoPlural" },
+  { tag: "id", ident: "ID", file: "id", keys: ["id", "in"], plural: "NoPlural" },
 ];
 
 export const WIDTHS = ["long", "short", "narrow"];
 export const TZ = "America/New_York";
+
+// The calendars with tables of their own, as `[field of CalendarTables, the
+// calendar the data is read from]`. ICU has one set of names and patterns
+// for the five Islamic calendars (CLDR aliases them to `islamic`); gen.mjs
+// checks that.
+export const CALENDARS = [
+  ["islamic", "islamic-civil"],
+  ["buddhist", "buddhist"],
+  ["roc", "roc"],
+];
+export const ISLAMIC_VARIANTS = ["islamic", "islamic-civil", "islamic-tbla", "islamic-umalqura", "islamic-rgsa"];
+
+/** The calendar a tag asks for with `-u-ca-`, or null. */
+export function calOf(tag) {
+  const m = /-u-ca-([a-z0-9]+(?:-[a-z0-9]{3,8})*)$/.exec(tag);
+  return m ? m[1] : null;
+}
+
+const fieldFormats = new Map();
+
+/**
+ * The fields of a date in a zone and a calendar, as numbers: year (of the
+ * era), month, day, hour, minute, second, weekday (0 = Monday) and era
+ * (0 = the era before the calendar's epoch, 1 = the current one).
+ */
+export function calFields(date, cal, timeZone) {
+  const key = `${cal}|${timeZone}`;
+  if (!fieldFormats.has(key)) {
+    const base = { timeZone, hourCycle: "h23", year: n, month: n, day: n, hour: n, minute: n, second: n };
+    fieldFormats.set(key, [
+      new Intl.DateTimeFormat("en-US", base),
+      new Intl.DateTimeFormat(cal ? `en-US-u-ca-${cal}` : "en-US", { ...base, era: "short" }),
+    ]);
+  }
+  const [greg, own] = fieldFormats.get(key);
+  const read = (fmt) =>
+    Object.fromEntries(
+      fmt
+        .formatToParts(date)
+        .filter((x) => x.type !== "literal")
+        .map((x) => [x.type, x.value]),
+    );
+  const g = read(greg);
+  const c = read(own);
+  const f = { hour: Number(g.hour), minute: Number(g.minute), second: Number(g.second) };
+  f.weekday = (new Date(Date.UTC(Number(g.year), Number(g.month) - 1, Number(g.day))).getUTCDay() + 6) % 7;
+  f.year = Number(c.year);
+  f.month = Number(c.month);
+  f.day = Number(c.day);
+  f.era = c.era === "B.R.O.C." || c.era === "BC" || c.era === "B" ? 0 : 1;
+  if (![f.year, f.month, f.day].every(Number.isInteger)) throw new Error(`${cal}: fields ${JSON.stringify(c)}`);
+  return f;
+}
+
+/** The token of a year part, or null. Two digits are told from the whole year by the request when both fit. */
+export function yearToken(value, year, wanted) {
+  const full = String(year);
+  const two = String(((year % 100) + 100) % 100).padStart(2, "0");
+  if (wanted === "2-digit" && value === two) return "yy";
+  if (value === full) return "y";
+  if (value === two) return "yy";
+  return null;
+}
+
+// A date before the Republic of China, to tell the era widths apart where
+// the current era has one name in several widths (German `Minguo`, but
+// `BROC` and `v. VR China` before 1912).
+const BEFORE_ROC = new Date(Date.UTC(1900, 0, 5, 8, 4, 5));
+
+/**
+ * The token of an era part: the requested width when it fits, else the
+ * first width with that name. `tag` and `opts` are the request the part
+ * comes from.
+ */
+export function eraToken(nm, value, era, wanted, tag, opts) {
+  const order = ["short", "long", "narrow"];
+  const tokens = ["G", "GG", "GGGGG"];
+  let fits = [0, 1, 2].filter((i) => nm.eras[i][era] === value);
+  if (fits.length > 1 && era === 1 && calOf(tag) === "roc") {
+    const other = new Intl.DateTimeFormat(tag, { ...opts, timeZone: TZ }).formatToParts(BEFORE_ROC).find((p) => p.type === "era")?.value;
+    const both = fits.filter((i) => nm.eras[i][0] === other);
+    if (both.length > 0) fits = both;
+  }
+  const w = order.indexOf(wanted);
+  if (fits.includes(w)) return tokens[w];
+  return fits.length > 0 ? tokens[fits[0]] : null;
+}
 
 /** Problems found while extracting; printed by the caller. */
 export const notes = [];
@@ -42,6 +130,10 @@ export function names(tag) {
         w,
         Array.from({ length: 12 }, (_, m) => {
           const date = new Date(Date.UTC(2009, m, 1));
+          // In 2009 the Islamic months begin within days of the Gregorian
+          // ones (which is why Luxon samples that year): month m + 1 of
+          // either calendar.
+          if (calFields(date, calOf(tag), "UTC").month !== m + 1) throw new Error(`${tag}: 2009-${m + 1}-01 is in another month`);
           // Luxon's special case: Japanese month names are the whole
           // formatted string (the month part alone is a bare number).
           if (ja) return new Intl.DateTimeFormat(tag, { month: w, timeZone: "UTC" }).format(date);
@@ -174,7 +266,6 @@ function quoteLiteral(tag, text) {
 // A sample with one-digit fields everywhere, to see the padding:
 // Monday 2009-01-05 03:04:05 in New York.
 export const SAMPLE = new Date(Date.UTC(2009, 0, 5, 8, 4, 5));
-const SAMPLE_FIELDS = { year: 2009, month: 1, day: 5, weekday: 1 };
 
 export function digits(tag, value, type) {
   if (!/^\d+$/.test(value)) throw new Error(`${tag}: ${type} ${JSON.stringify(value)} is not Latin digits`);
@@ -206,6 +297,7 @@ function patternOf(tag, nm, opts) {
   // there where `formatToParts` has U+202F or U+2009, so literals are read
   // from the formatted string, at the position of their part.
   const formatted = fmt.format(SAMPLE);
+  const SAMPLE_FIELDS = calFields(SAMPLE, calOf(tag), TZ);
   let at = 0;
   let out = "";
   for (const p of fmt.formatToParts(SAMPLE)) {
@@ -215,11 +307,18 @@ function patternOf(tag, nm, opts) {
       case "literal":
         out += text;
         break;
-      case "year":
-        if (p.value === "2009") out += tok("y");
-        else if (p.value === "09") out += tok("yy");
-        else throw new Error(`${tag}: year ${p.value}`);
+      case "year": {
+        const token = yearToken(p.value, SAMPLE_FIELDS.year, opts.year);
+        if (!token) throw new Error(`${tag}: year ${p.value}`);
+        out += tok(token);
         break;
+      }
+      case "era": {
+        const token = eraToken(nm, p.value, SAMPLE_FIELDS.era, opts.era, tag, opts);
+        if (!token) throw new Error(`${tag}: era ${p.value} is not in the era table`);
+        out += tok(token);
+        break;
+      }
       case "month": {
         if (/^\d+$/.test(p.value)) {
           out += tok("M".repeat(digits(tag, p.value, "month")));
@@ -237,7 +336,7 @@ function patternOf(tag, nm, opts) {
         break;
       case "weekday": {
         const w = opts.weekday;
-        const i = SAMPLE_FIELDS.weekday - 1;
+        const i = SAMPLE_FIELDS.weekday;
         if (nm.weekdays.format[w][i] === p.value) out += tok(w === "long" ? "EEEE" : "EEE");
         else if (nm.weekdays.standalone[w][i] === p.value) out += tok(w === "long" ? "cccc" : "ccc");
         else throw new Error(`${tag}: weekday ${p.value} is in no name table`);
@@ -389,22 +488,8 @@ export function tokenize(fmt) {
 
 /** Formats a pattern with the extracted names, the way `to_format` will. */
 export function render(data, pattern, date, zoneName) {
-  const f = Object.fromEntries(
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: TZ,
-      hourCycle: "h23",
-      year: n,
-      month: n,
-      day: n,
-      hour: n,
-      minute: n,
-      second: n,
-    })
-      .formatToParts(date)
-      .filter((x) => x.type !== "literal")
-      .map((x) => [x.type, Number(x.value)]),
-  );
-  const wd = (new Date(Date.UTC(f.year, f.month - 1, f.day)).getUTCDay() + 6) % 7;
+  const f = calFields(date, calOf(data.tag), TZ);
+  const wd = f.weekday;
   const pad = (v, len) => String(v).padStart(len, "0");
   const h12 = f.hour % 12 === 0 ? 12 : f.hour % 12;
   const nm = data.names;
@@ -423,6 +508,9 @@ export function render(data, pattern, date, zoneName) {
     EEEE: nm.weekdays.format.long[wd],
     ccc: nm.weekdays.standalone.short[wd],
     cccc: nm.weekdays.standalone.long[wd],
+    G: nm.eras[0][f.era],
+    GG: nm.eras[1][f.era],
+    GGGGG: nm.eras[2][f.era],
     h: h12,
     hh: pad(h12, 2),
     H: f.hour,
@@ -486,6 +574,7 @@ export function verifyPatterns(data) {
 
 export const PLURAL_MODELS = {
   OneOther: (x) => (x === 1 ? "one" : "other"),
+  OneIsOne: (x) => (x === 1 ? "one" : "other"),
   ZeroOneIsOne: (x) => (x >= 0 && x < 2 ? "one" : "other"),
   Slavic: (x) => {
     if (!Number.isInteger(x)) return "other";
@@ -514,6 +603,11 @@ function checkPlural(loc) {
     const got = model(v);
     if (want !== got) throw new Error(`${loc.tag}: plural(${v}) is ${want}, the ${loc.plural} model says ${got}`);
   }
+  // A 1 written with fraction digits (`1.0`): singular only where the rule
+  // looks at the value and not at how it is written.
+  const written = new Intl.PluralRules(loc.tag, { minimumFractionDigits: 1 }).select(1);
+  const singular = loc.plural === "OneIsOne" || loc.plural === "ZeroOneIsOne";
+  if ((written === "one") !== singular) throw new Error(`${loc.tag}: plural("1.0") is ${written}, not what ${loc.plural} says`);
   // CLDR gives fr, es, it and pt a "many" category for whole millions. The
   // patterns of that category must equal "other" for the model to be right;
   // pluralForms() checks that.
@@ -654,14 +748,28 @@ function units(loc) {
   );
 }
 
-function lists(tag) {
+function lists(tag, type) {
   return WIDTHS.map((style) => {
-    const lf = new Intl.ListFormat(tag, { type: "conjunction", style });
+    const lf = new Intl.ListFormat(tag, { type, style });
     const shape = (items) => {
       const parts = lf.formatToParts(items);
-      const ok = parts.length === items.length * 2 - 1 && parts.every((p, i) => (i % 2 === 0) === (p.type === "element"));
-      if (!ok || parts.some((p) => /[{}]/.test(p.value))) throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
-      return parts.filter((p) => p.type === "literal").map((p) => `{0}${p.value}{1}`);
+      // The text between two elements; none at all in a Japanese narrow
+      // unit list (`AB`).
+      const between = [];
+      let seen = 0;
+      for (const p of parts) {
+        if (p.type === "element") {
+          if (p.value !== items[seen]) throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
+          seen += 1;
+          if (seen < items.length) between.push("");
+        } else if (seen === 0 || seen === items.length || /[{}]/.test(p.value)) {
+          throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
+        } else {
+          between[seen - 1] += p.value;
+        }
+      }
+      if (seen !== items.length) throw new Error(`${tag}: list shape ${JSON.stringify(parts)}`);
+      return between.map((text) => `{0}${text}{1}`);
     };
     const [pair] = shape(["A", "B"]);
     const [start, middle, end] = shape(["A", "B", "C", "D"]);
@@ -708,9 +816,28 @@ export function extract(loc) {
     patterns: patterns(tag, nm),
     relative: tag === "en-US" ? luxonEnglishRelative() : relative(loc),
     units: units(loc),
-    lists: lists(tag),
+    lists: lists(tag, "conjunction"),
+    listsOr: lists(tag, "disjunction"),
+    listsUnit: lists(tag, "unit"),
   };
   if (manyIgnored) note(tag, 'the CLDR "many" category (whole millions) has the patterns of "other" and is not modelled');
+  data.deviations = verifyPatterns(data);
+  for (const d of data.deviations) {
+    note(tag, `${d.preset}: Intl prints ${JSON.stringify(d.want)}, the stored patterns give ${JSON.stringify(d.got)}`);
+  }
+  return data;
+}
+
+/**
+ * The names and patterns of a locale in another calendar: the same shape as
+ * `extract` gives, with the calendar's month and era names, for the tag
+ * `<locale>-u-ca-<calendar>`.
+ */
+export function extractCalendar(loc, cal, quiet = false) {
+  const tag = `${loc.tag}-u-ca-${cal}`;
+  const nm = names(tag);
+  const data = { tag, cal, ident: loc.ident, names: nm, patterns: patterns(tag, nm) };
+  if (quiet) return data;
   data.deviations = verifyPatterns(data);
   for (const d of data.deviations) {
     note(tag, `${d.preset}: Intl prints ${JSON.stringify(d.want)}, the stored patterns give ${JSON.stringify(d.got)}`);

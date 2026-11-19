@@ -91,23 +91,25 @@ pub enum SignMode {
     NegativeLargestOnly,
 }
 
-/// Writes a number the way `Intl.NumberFormat` does without grouping: at
-/// least `min_int` integer digits, at most `max_frac` fraction digits
-/// (rounded half away from zero), in the digits, decimal separator and sign
-/// characters of the locale configuration.
+/// The characters a number is written with besides its digits.
 ///
-/// The two Arabic numbering systems bring their own decimal separator and
-/// wrap the sign in a direction mark, as ICU does (for `arab` the mark is
-/// the locale's, `LocaleData::arab_signs`); every other system uses the
-/// decimal separator of the locale and plain `-` / `+`.
-pub(super) fn write_number(
-    out: &mut String,
-    v: f64,
-    min_int: usize,
-    max_frac: u8,
-    sign: SignDisplay,
-    loc: &LocaleConfig,
-) {
+/// The two Arabic numbering systems bring their own separators and wrap
+/// the sign in a direction mark, as ICU does (for `arab` the mark is the
+/// locale's, `LocaleData::arab_signs`); every other system uses the
+/// separators of the locale and plain `-` / `+`.
+pub(super) struct NumberSymbols {
+    /// The decimal separator.
+    pub decimal: char,
+    /// The grouping separator.
+    pub group: String,
+    /// The minus sign, with its direction marks.
+    pub minus: String,
+    /// The plus sign, with its direction marks.
+    pub plus: String,
+}
+
+/// The number symbols of a locale configuration (see [`NumberSymbols`]).
+pub(super) fn number_symbols(loc: &LocaleConfig) -> NumberSymbols {
     // The signs of the `arab` system depend on the locale (French writes
     // U+200F before the plus sign, the others U+061C): `arab_signs`.
     let [arab_minus, arab_plus] = &loc.data().arab_signs;
@@ -118,23 +120,46 @@ pub(super) fn write_number(
             own.to_string()
         }
     };
-    let (decimal, minus, plus): (char, String, String) = match loc.numbering_system() {
-        NumberingSystem::Arab => (
-            '\u{66b}',
-            or_default(arab_minus, "\u{61c}-"),
-            or_default(arab_plus, "\u{61c}+"),
-        ),
-        NumberingSystem::Arabext => (
-            '\u{66b}',
-            "\u{200e}-\u{200e}".to_string(),
-            "\u{200e}+\u{200e}".to_string(),
-        ),
-        _ => (
-            loc.data().decimal_separator,
-            "-".to_string(),
-            "+".to_string(),
-        ),
-    };
+    match loc.numbering_system() {
+        NumberingSystem::Arab => NumberSymbols {
+            decimal: '\u{66b}',
+            group: "\u{66c}".to_string(),
+            minus: or_default(arab_minus, "\u{61c}-"),
+            plus: or_default(arab_plus, "\u{61c}+"),
+        },
+        NumberingSystem::Arabext => NumberSymbols {
+            decimal: '\u{66b}',
+            group: "\u{66c}".to_string(),
+            minus: "\u{200e}-\u{200e}".to_string(),
+            plus: "\u{200e}+\u{200e}".to_string(),
+        },
+        _ => NumberSymbols {
+            decimal: loc.data().decimal_separator,
+            group: loc.data().group_separator.to_string(),
+            minus: "-".to_string(),
+            plus: "+".to_string(),
+        },
+    }
+}
+
+/// Writes a number as `Intl.NumberFormat` does without grouping: at
+/// least `min_int` integer digits, at most `max_frac` fraction digits
+/// (rounded half away from zero), in the digits, decimal separator and sign
+/// characters of the locale configuration ([`NumberSymbols`]).
+pub(super) fn write_number(
+    out: &mut String,
+    v: f64,
+    min_int: usize,
+    max_frac: u8,
+    sign: SignDisplay,
+    loc: &LocaleConfig,
+) {
+    let NumberSymbols {
+        decimal,
+        minus,
+        plus,
+        ..
+    } = number_symbols(loc);
     let (minus, plus) = (minus.as_str(), plus.as_str());
     let negative = v.is_sign_negative();
     match sign {

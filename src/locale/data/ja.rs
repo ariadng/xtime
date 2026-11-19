@@ -5,13 +5,18 @@
 use crate::locale::en::{p1, s};
 use crate::locale::numbering::NumberingSystem;
 use crate::locale::{
-    ListPattern, LocaleData, NameForms, PluralRule, PresetPatterns, RelativeData, S, UnitData,
-    WeekSettings, Widths,
+    CalendarData, CalendarTables, ListPattern, LocaleData, NameForms, PluralRule, PresetPatterns,
+    RelativeData, S, UnitData, WeekSettings, Widths,
 };
 use crate::options::HourCycle;
 use std::borrow::Cow;
 
-/// Date skeleton patterns of `ja`: `(skeleton, pattern)`.
+// Skeleton tables of `ja`: `(skeleton, pattern)` for dates and times,
+// `(skeleton/field, [before, end, after])` for ranges; first the Gregorian
+// ones, then those of the other calendars, packed: one line per entry, the
+// cells separated by tabs. A table that equals an earlier one is not
+// written again.
+
 static JA_DATE_TABLE: [(S, S); 317] = [
     (s("E"), s("EEE")),
     (s("EEEE"), s("EEEE")),
@@ -332,7 +337,6 @@ static JA_DATE_TABLE: [(S, S); 317] = [
     (s("EEEEEkkss"), s("EEEEE s ('時': HH'時')")),
 ];
 
-/// Time skeleton patterns of `ja`.
 static JA_TIME_TABLE: [(S, S); 147] = [
     (s("s"), s("s")),
     (s("sz"), s("s ZZZZ")),
@@ -483,7 +487,6 @@ static JA_TIME_TABLE: [(S, S); 147] = [
     (s("kksszzzz"), s("HH'時' ZZZZZ ('秒': s)")),
 ];
 
-/// Range patterns of `ja`: `(skeleton/field, [before, end, after])`.
 static JA_RANGES: [(S, [S; 3]); 150] = [
     (s("yMd/y"), [s("y/MM/dd'～'"), s("y/MM/dd"), s("")]),
     (s("yMd/M"), [s("y/MM/dd'～'"), s("y/MM/dd"), s("")]),
@@ -991,6 +994,1676 @@ static JA_RANGES: [(S, [S; 3]); 150] = [
     (s("H/h"), [s("H'時～'"), s("H"), s("'時'")]),
 ];
 
+static JA_ISLAMIC_DATES: &str = "\
+    E\tEEE\n\
+    EEEE\tEEEE\n\
+    EEEEE\tEEEEE\n\
+    d\td'日'\n\
+    dE\td'日'(EEE)\n\
+    dEEEE\td'日'(EEEE)\n\
+    dEEEEE\td'日'(EEEEE)\n\
+    M\tM'月'\n\
+    ME\tM'月' EEE\n\
+    MEEEE\tM'月' EEEE\n\
+    MEEEEE\tM'月' EEEEE\n\
+    Md\tM/d\n\
+    MdE\tM/d(EEE)\n\
+    MdEEEE\tM/d(EEEE)\n\
+    MdEEEEE\tM/d(EEEEE)\n\
+    MMM\tM'月'\n\
+    MMME\tM'月' EEE\n\
+    MMMEEEE\tM'月' EEEE\n\
+    MMMEEEEE\tM'月' EEEEE\n\
+    MMMd\tM'月'd'日'\n\
+    MMMdE\tM'月'd'日'(EEE)\n\
+    MMMdEEEE\tM'月'd'日'(EEEE)\n\
+    MMMdEEEEE\tM'月'd'日'(EEEEE)\n\
+    MMMM\tM'月'\n\
+    MMMME\tEEE ('月': M'月')\n\
+    MMMMEEEE\tM'月' EEEE\n\
+    MMMMEEEEE\tM'月' EEEEE\n\
+    MMMMd\tM'月'd'日'\n\
+    MMMMdE\tM'月'd'日'(EEE)\n\
+    MMMMdEEEE\tM'月'd'日'(EEEE)\n\
+    MMMMdEEEEE\tM'月'd'日'(EEEEE)\n\
+    MMMMM\tM'月'\n\
+    MMMMME\tEEE ('月': M'月')\n\
+    MMMMMEEEE\tEEEE ('月': M'月')\n\
+    MMMMMEEEEE\tM'月' EEEEE\n\
+    MMMMMd\tM'月'd'日'\n\
+    MMMMMdE\tM'月'd'日'(EEE)\n\
+    MMMMMdEEEE\tM'月'd'日'(EEEE)\n\
+    MMMMMdEEEEE\tM'月'd'日'(EEEEE)\n\
+    y\tGy'年'\n\
+    yE\tGy'年' EEE\n\
+    yEEEE\tGy'年' EEEE\n\
+    yEEEEE\tGy'年' EEEEE\n\
+    yd\tGy'年 (日': d'日')\n\
+    ydE\tGy'年' d'日'(EEE)\n\
+    ydEEEE\tGy'年' d'日'(EEEE)\n\
+    ydEEEEE\tGy'年' d'日'(EEEEE)\n\
+    yM\tGy/M\n\
+    yME\tGy/M EEE\n\
+    yMEEEE\tGy/M EEEE\n\
+    yMEEEEE\tGy/M EEEEE\n\
+    yMdE\tGy/M/d(EEE)\n\
+    yMdEEEE\tGy/M/d(EEEE)\n\
+    yMdEEEEE\tGy/M/d(EEEEE)\n\
+    yMMM\tGy'年'M'月'\n\
+    yMMME\tGy'年'M'月' EEE\n\
+    yMMMEEEE\tGy'年'M'月' EEEE\n\
+    yMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    yMMMdEEEE\tGy'年'M'月'd'日'(EEEE)\n\
+    yMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    yMMMM\tGy'年'M'月'\n\
+    yMMMME\tGy'年'M'月' EEE\n\
+    yMMMMEEEE\tGy'年'M'月' EEEE\n\
+    yMMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    yMMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    yMMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    yMMMMM\tGy'年'M'月'\n\
+    yMMMMME\tGy'年'M'月' EEE\n\
+    yMMMMMEEEE\tGy'年'M'月' EEEE\n\
+    yMMMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    yMMMMMd\tGy'年'M'月'd'日'\n\
+    yMMMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    yMMMMMdEEEE\tGy'年'M'月'd'日'(EEEE)\n\
+    yMMMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    G\tGy/M/d\n\
+    GE\tG EEE\n\
+    GEEEE\tG EEEE\n\
+    GEEEEE\tG EEEEE\n\
+    Gd\tG ('日': d'日')\n\
+    GdE\tG d'日'(EEE)\n\
+    GdEEEE\tG d'日'(EEEE)\n\
+    GdEEEEE\tG d'日'(EEEEE)\n\
+    GM\tG ('月': M'月')\n\
+    GME\tG ('月': M'月')\n\
+    GMEEEE\tG ('月': M'月')\n\
+    GMEEEEE\tG ('月': M'月')\n\
+    GMd\tG M/d\n\
+    GMdE\tG M/d(EEE)\n\
+    GMdEEEE\tG M/d(EEEE)\n\
+    GMdEEEEE\tG M/d(EEEEE)\n\
+    GMMM\tG ('月': M'月')\n\
+    GMMME\tG ('月': M'月')\n\
+    GMMMEEEE\tG ('月': M'月')\n\
+    GMMMEEEEE\tG ('月': M'月')\n\
+    GMMMd\tG M'月'd'日'\n\
+    GMMMdE\tG M'月'd'日'(EEE)\n\
+    GMMMdEEEE\tG M'月'd'日'(EEEE)\n\
+    GMMMdEEEEE\tG M'月'd'日'(EEEEE)\n\
+    GMMMM\tG ('月': M'月')\n\
+    GMMMME\tG EEE\n\
+    GMMMMEEEE\tG ('月': M'月')\n\
+    GMMMMEEEEE\tG ('月': M'月')\n\
+    GMMMMd\tG M'月'd'日'\n\
+    GMMMMdE\tG M'月'd'日'(EEE)\n\
+    GMMMMdEEEE\tG M'月'd'日'(EEEE)\n\
+    GMMMMdEEEEE\tG M'月'd'日'(EEEEE)\n\
+    GMMMMM\tG ('月': M'月')\n\
+    GMMMMME\tG EEE\n\
+    GMMMMMEEEE\tG EEEE\n\
+    GMMMMMEEEEE\tG ('月': M'月')\n\
+    GMMMMMd\tG M'月'd'日'\n\
+    GMMMMMdE\tG M'月'd'日'(EEE)\n\
+    GMMMMMdEEEE\tG M'月'd'日'(EEEE)\n\
+    GMMMMMdEEEEE\tG M'月'd'日'(EEEEE)\n\
+    Gy\tGy'年'\n\
+    GyE\tGy'年' EEE\n\
+    GyEEEE\tGy'年' EEEE\n\
+    GyEEEEE\tGy'年' EEEEE\n\
+    Gyd\tGy'年 (日': d'日')\n\
+    GydE\tGy'年 (日': d'日'(EEE))\n\
+    GydEEEE\tGy'年 (日': d'日'(EEEE))\n\
+    GydEEEEE\tGy'年 (日': d'日'(EEEEE))\n\
+    GyM\tGy/M\n\
+    GyME\tGy/M EEE\n\
+    GyMEEEE\tGy/M EEEE\n\
+    GyMEEEEE\tGy/M EEEEE\n\
+    GyMd\tGy/M/d\n\
+    GyMdE\tGy/M/d(EEE)\n\
+    GyMdEEEE\tGy'年'M'月'd'日'EEEE\n\
+    GyMdEEEEE\tGy/M/d(EEEEE)\n\
+    GyMMM\tGy'年'M'月'\n\
+    GyMMME\tGy'年'M'月' EEE\n\
+    GyMMMEEEE\tGy'年'M'月' EEEE\n\
+    GyMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    GyMMMd\tGy'年'M'月'd'日'\n\
+    GyMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    GyMMMdEEEE\tGy'年'M'月'd'日'(EEEE)\n\
+    GyMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    GyMMMM\tGy'年'M'月'\n\
+    GyMMMME\tGy'年'M'月' EEE\n\
+    GyMMMMEEEE\tGy'年'M'月' EEEE\n\
+    GyMMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    GyMMMMd\tGy'年'M'月'd'日'\n\
+    GyMMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    GyMMMMdEEEE\tGy'年'M'月'd'日'(EEEE)\n\
+    GyMMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    GyMMMMM\tGy'年'M'月'\n\
+    GyMMMMME\tGy'年'M'月' EEE\n\
+    GyMMMMMEEEE\tGy'年'M'月' EEEE\n\
+    GyMMMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    GyMMMMMd\tGy'年'M'月'd'日'\n\
+    GyMMMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    GyMMMMMdEEEE\tGy'年'M'月'd'日'(EEEE)\n\
+    GyMMMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    MME\tEEE ('月': MM'月')\n\
+    yMdd\tGy/M/dd\n\
+    yMMd\tGy/MM/d\n\
+    yMMdd\tGy/MM/dd\n\
+    yMMMdd\tGy'年'M'月'dd'日'\n\
+    yMMMddE\tGy'年'M'月'dd'日'(EEE)\n\
+    yMMMMdd\tGy'年'M'月'dd'日'\n\
+    yMMMMddEEEE\tGy'年'M'月'dd'日'(EEEE)\n\
+    yyd\tGyy'年' d'日'\n\
+    yyMd\tGyy/M/d\n\
+    yyMdd\tGyy/M/dd\n\
+    yyMMd\tGyy/MM/d\n\
+    yyMMdd\tGyy/MM/dd\n\
+    yyMMMd\tGyy'年'M'月'd'日'\n\
+    yyMMMdE\tGyy'年'M'月'd'日'(EEE)\n\
+    yyMMMdd\tGyy'年'M'月'dd'日'\n\
+    yyMMMddE\tGyy'年'M'月'dd'日'(EEE)\n\
+    yyMMMMd\tGyy'年'M'月'd'日'\n\
+    yyMMMMdEEEE\tGyy'年'M'月'd'日'(EEEE)\n\
+    yyMMMMdd\tGyy'年'M'月'dd'日'\n\
+    yyMMMMddEEEE\tGyy'年'M'月'dd'日'(EEEE)\n\
+    GMME\tG EEE\n\
+    GyydE\tGyy'年' d'日'(EEE)\n\
+    GyydEEEE\tGyy'年' d'日'(EEEE)\n\
+    GGGGd\tGG d'日'\n\
+    GGGGM\tGG M'月'\n\
+    GGGGME\tM'月' EEE\n\
+    GGGGMEEEE\tGG M'月'\n\
+    GGGGMEEEEE\tGG M'月'\n\
+    GGGGMME\tGG EEE\n\
+    GGGGMMM\tGG M'月'\n\
+    GGGGMMME\tM'月' EEE\n\
+    GGGGMMMEEEE\tGG M'月'\n\
+    GGGGMMMEEEEE\tGG M'月'\n\
+    GGGGydE\tGGy'年' d'日'(EEE)\n\
+    GGGGydEEEE\tGGy'年' d'日'(EEEE)\n\
+    GGGGyydE\tGGyy'年' d'日'(EEE)\n\
+    GGGGyydEEEE\tGGyy'年' d'日'(EEEE)\n\
+    GGGGyyddE\tGGyy'年' dd'日'(EEE)\n\
+    GGGGyyddEEEE\tGGyy'年' dd'日'(EEEE)\n\
+    GGGGGd\tGGGGG d'日'\n\
+    GGGGGdd\tGGGGG dd'日'\n\
+    GGGGGM\tGGGGG M'月'\n\
+    GGGGGME\tM'月' EEE\n\
+    GGGGGMEEEE\tM'月' EEEE\n\
+    GGGGGMEEEEE\tGGGGG M'月'\n\
+    GGGGGMM\tGGGGG MM'月'\n\
+    GGGGGMME\tEEE ('月': MM'月')\n\
+    GGGGGMMEEEE\tMM'月' EEEE\n\
+    GGGGGMMEEEEE\tGGGGG MM'月'\n\
+    GGGGGMMM\tGGGGG M'月'\n\
+    GGGGGMMME\tM'月' EEE\n\
+    GGGGGMMMEEEE\tM'月' EEEE\n\
+    GGGGGMMMEEEEE\tGGGGG M'月'\n\
+    GGGGGMMMM\tGGGGG M'月'\n\
+    GGGGGMMMME\tEEE ('月': M'月')\n\
+    GGGGGMMMMEEEE\tM'月' EEEE\n\
+    GGGGGMMMMEEEEE\tGGGGG M'月'\n\
+    GGGGGydE\tGGGGGy'年' d'日'(EEE)\n\
+    GGGGGydEEEE\tGGGGGy'年' d'日'(EEEE)\n\
+    GGGGGyddE\tGGGGGy'年' dd'日'(EEE)\n\
+    GGGGGyddEEEE\tGGGGGy'年' dd'日'(EEEE)\n\
+    GGGGGyydE\tGGGGGyy'年' d'日'(EEE)\n\
+    GGGGGyydEEEE\tGGGGGyy'年' d'日'(EEEE)\n\
+    GGGGGyydEEEEE\tGGGGGyy'年' d'日'(EEEEE)\n\
+    GGGGGyyddE\tGGGGGyy'年' dd'日'(EEE)\n\
+    GGGGGyyddEEEE\tGGGGGyy'年' dd'日'(EEEE)\n\
+    Ej\tEEE H'時'\n\
+    Ejs\tEEE H'時 (秒': s)\n\
+    Ejm\tH:mm (EEE)\n\
+    Ejms\tH:mm:ss (EEE)\n\
+    Eh\tah'時' (EEE)\n\
+    Ehs\tEEE ah'時 (秒': s)\n\
+    Ehm\tah:mm (EEE)\n\
+    Ehms\tah:mm:ss (EEE)\n\
+    EH\tEEE H'時'\n\
+    EHs\tEEE H'時 (秒': s)\n\
+    EHm\tH:mm (EEE)\n\
+    EHms\tH:mm:ss (EEE)\n\
+    EK\tah'時' (EEE)\n\
+    EKs\tEEE ah'時 (秒': s)\n\
+    EKm\tah:mm (EEE)\n\
+    EKms\tah:mm:ss (EEE)\n\
+    Ek\tEEE H'時'\n\
+    Eks\tEEE s ('時': H'時')\n\
+    Ekm\tH:mm (EEE)\n\
+    Ekms\tH:mm:ss (EEE)\n\
+    EEEEj\tEEEE H'時'\n\
+    EEEEjs\tEEEE H'時 (秒': s)\n\
+    EEEEjm\tH:mm (EEEE)\n\
+    EEEEjms\tH:mm:ss (EEEE)\n\
+    EEEEh\tah'時' (EEEE)\n\
+    EEEEhs\tEEEE ah'時 (秒': s)\n\
+    EEEEhm\tah:mm (EEEE)\n\
+    EEEEhms\tah:mm:ss (EEEE)\n\
+    EEEEH\tEEEE H'時'\n\
+    EEEEHs\tEEEE H'時 (秒': s)\n\
+    EEEEHm\tH:mm (EEEE)\n\
+    EEEEHms\tH:mm:ss (EEEE)\n\
+    EEEEK\tah'時' (EEEE)\n\
+    EEEEKs\tEEEE ah'時 (秒': s)\n\
+    EEEEKm\tah:mm (EEEE)\n\
+    EEEEKms\tah:mm:ss (EEEE)\n\
+    EEEEk\tEEEE H'時'\n\
+    EEEEks\tEEEE s ('時': H'時')\n\
+    EEEEkm\tH:mm (EEEE)\n\
+    EEEEkms\tH:mm:ss (EEEE)\n\
+    EEEEEj\tEEEEE H'時'\n\
+    EEEEEjs\tEEEEE H'時 (秒': s)\n\
+    EEEEEjm\tH:mm (EEEEE)\n\
+    EEEEEjms\tH:mm:ss (EEEEE)\n\
+    EEEEEh\tah'時' (EEEEE)\n\
+    EEEEEhs\tEEEEE ah'時 (秒': s)\n\
+    EEEEEhm\tah:mm (EEEEE)\n\
+    EEEEEhms\tah:mm:ss (EEEEE)\n\
+    EEEEEH\tEEEEE H'時'\n\
+    EEEEEHs\tEEEEE H'時 (秒': s)\n\
+    EEEEEHm\tH:mm (EEEEE)\n\
+    EEEEEHms\tH:mm:ss (EEEEE)\n\
+    EEEEEK\tah'時' (EEEEE)\n\
+    EEEEEKs\tEEEEE ah'時 (秒': s)\n\
+    EEEEEKm\tah:mm (EEEEE)\n\
+    EEEEEKms\tah:mm:ss (EEEEE)\n\
+    EEEEEk\tEEEEE H'時'\n\
+    EEEEEks\tEEEEE s ('時': H'時')\n\
+    EEEEEkm\tH:mm (EEEEE)\n\
+    EEEEEkms\tH:mm:ss (EEEEE)\n\
+    Ejss\tEEE H'時 (秒': s)\n\
+    Ejjs\tEEE s ('時': HH'時')\n\
+    Ejjss\tEEE HH'時 (秒': s)\n\
+    Ehss\tEEE ah'時 (秒': s)\n\
+    Ehhss\tEEE ahh'時 (秒': s)\n\
+    EHss\tEEE H'時 (秒': s)\n\
+    EHHs\tEEE s ('時': HH'時')\n\
+    EHHss\tEEE HH'時 (秒': s)\n\
+    EKss\tEEE ah'時 (秒': s)\n\
+    EKKss\tEEE ahh'時 (秒': s)\n\
+    Ekss\tEEE s ('時': H'時')\n\
+    Ekkss\tEEE s ('時': HH'時')\n\
+    EEEEjss\tEEEE H'時 (秒': s)\n\
+    EEEEjjs\tEEEE s ('時': HH'時')\n\
+    EEEEjjss\tEEEE HH'時 (秒': s)\n\
+    EEEEhss\tEEEE ah'時 (秒': s)\n\
+    EEEEhhss\tEEEE ahh'時 (秒': s)\n\
+    EEEEHss\tEEEE H'時 (秒': s)\n\
+    EEEEHHs\tEEEE s ('時': HH'時')\n\
+    EEEEHHss\tEEEE HH'時 (秒': s)\n\
+    EEEEKss\tEEEE ah'時 (秒': s)\n\
+    EEEEKKss\tEEEE ahh'時 (秒': s)\n\
+    EEEEkss\tEEEE s ('時': H'時')\n\
+    EEEEkkss\tEEEE s ('時': HH'時')\n\
+    EEEEEjss\tEEEEE H'時 (秒': s)\n\
+    EEEEEjjs\tEEEEE s ('時': HH'時')\n\
+    EEEEEjjss\tEEEEE HH'時 (秒': s)\n\
+    EEEEEhss\tEEEEE ah'時 (秒': s)\n\
+    EEEEEhhss\tEEEEE ahh'時 (秒': s)\n\
+    EEEEEHss\tEEEEE H'時 (秒': s)\n\
+    EEEEEHHs\tEEEEE s ('時': HH'時')\n\
+    EEEEEHHss\tEEEEE HH'時 (秒': s)\n\
+    EEEEEKss\tEEEEE ah'時 (秒': s)\n\
+    EEEEEKKss\tEEEEE ahh'時 (秒': s)\n\
+    EEEEEkss\tEEEEE s ('時': H'時')\n\
+    EEEEEkkss\tEEEEE s ('時': HH'時')\n\
+";
+
+static JA_ISLAMIC_TIMES: &str = "\
+    s\ts\n\
+    sz\ts ZZZZ\n\
+    szzzz\ts ZZZZZ\n\
+    m\tm\n\
+    mz\tm ZZZZ\n\
+    mzzzz\tm ZZZZZ\n\
+    ms\tmm:ss\n\
+    msz\tmm:ss ZZZZ\n\
+    mszzzz\tmm:ss ZZZZZ\n\
+    j\tH'時'\n\
+    jz\tH'時' ZZZZ\n\
+    jzzzz\tH'時' ZZZZZ\n\
+    js\tH'時 (秒': s)\n\
+    jsz\tH'時' ZZZZ ('秒': s)\n\
+    jszzzz\tH'時' ZZZZZ ('秒': s)\n\
+    jmszzzz\tH'時'mm'分'ss'秒' ZZZZZ\n\
+    h\tah'時'\n\
+    hz\tah'時' ZZZZ\n\
+    hzzzz\tah'時' ZZZZZ\n\
+    hs\tah'時 (秒': s)\n\
+    hsz\tah'時' ZZZZ ('秒': s)\n\
+    hszzzz\tah'時' ZZZZZ ('秒': s)\n\
+    hmz\tah:mm ZZZZ\n\
+    hmzzzz\tah:mm ZZZZZ\n\
+    hmsz\tah:mm:ss ZZZZ\n\
+    hmszzzz\tah:mm:ss ZZZZZ\n\
+    H\tH'時'\n\
+    Hz\tH'時' ZZZZ\n\
+    Hzzzz\tH'時' ZZZZZ\n\
+    Hs\tH'時 (秒': s)\n\
+    Hsz\tH'時' ZZZZ ('秒': s)\n\
+    Hszzzz\tH'時' ZZZZZ ('秒': s)\n\
+    Hmz\tH:mm ZZZZ\n\
+    Hmzzzz\tH:mm ZZZZZ\n\
+    Hmszzzz\tH'時'mm'分'ss'秒' ZZZZZ\n\
+    K\tah'時'\n\
+    Kz\tah'時' ZZZZ\n\
+    Kzzzz\tah'時' ZZZZZ\n\
+    Ks\tah'時 (秒': s)\n\
+    Ksz\tah'時' ZZZZ ('秒': s)\n\
+    Kszzzz\tah'時' ZZZZZ ('秒': s)\n\
+    Km\tah:mm\n\
+    Kmz\tah:mm ZZZZ\n\
+    Kmzzzz\tah:mm ZZZZZ\n\
+    Kms\tah:mm:ss\n\
+    Kmsz\tah:mm:ss ZZZZ\n\
+    Kmszzzz\tah:mm:ss ZZZZZ\n\
+    k\tH'時'\n\
+    kz\tH'時' ZZZZ\n\
+    kzzzz\tH'時' ZZZZZ\n\
+    ks\ts ('時': H'時')\n\
+    ksz\tH'時' ZZZZ ('秒': s)\n\
+    kszzzz\tH'時' ZZZZZ ('秒': s)\n\
+    km\tH:mm\n\
+    kmz\tH:mm ZZZZ\n\
+    kmzzzz\tH:mm ZZZZZ\n\
+    kms\tH:mm:ss\n\
+    kmsz\tH:mm:ss ZZZZ\n\
+    kmszzzz\tH'時'mm'分'ss'秒' ZZZZZ\n\
+    ss\ts\n\
+    ssz\ts ZZZZ\n\
+    sszzzz\ts ZZZZZ\n\
+    mm\tm\n\
+    mmz\tm ZZZZ\n\
+    mmzzzz\tm ZZZZZ\n\
+    jss\tH'時 (秒': s)\n\
+    jssz\tH'時' ZZZZ ('秒': s)\n\
+    jsszzzz\tH'時' ZZZZZ ('秒': s)\n\
+    jmss\tH:mm:ss\n\
+    jmssz\tH:mm:ss ZZZZ\n\
+    jmm\tH:mm\n\
+    jmmz\tH:mm ZZZZ\n\
+    jmmzzzz\tH:mm ZZZZZ\n\
+    jmms\tH:mm:ss\n\
+    jmmsz\tH:mm:ss ZZZZ\n\
+    jmmss\tH:mm:ss\n\
+    jmmssz\tH:mm:ss ZZZZ\n\
+    jjs\ts ('時': HH'時')\n\
+    jjss\tHH'時 (秒': s)\n\
+    jjssz\tHH'時' ZZZZ ('秒': s)\n\
+    jjsszzzz\tHH'時' ZZZZZ ('秒': s)\n\
+    jjm\tHH:mm\n\
+    jjmz\tHH:mm ZZZZ\n\
+    jjmzzzz\tHH:mm ZZZZZ\n\
+    jjms\tHH:mm:ss\n\
+    jjmsz\tHH:mm:ss ZZZZ\n\
+    jjmss\tHH:mm:ss\n\
+    jjmssz\tHH:mm:ss ZZZZ\n\
+    jjmm\tHH:mm\n\
+    jjmmz\tHH:mm ZZZZ\n\
+    jjmmzzzz\tHH:mm ZZZZZ\n\
+    jjmms\tHH:mm:ss\n\
+    jjmmsz\tHH:mm:ss ZZZZ\n\
+    jjmmss\tHH:mm:ss\n\
+    jjmmssz\tHH:mm:ss ZZZZ\n\
+    hss\tah'時 (秒': s)\n\
+    hssz\tah'時' ZZZZ ('秒': s)\n\
+    hsszzzz\tah'時' ZZZZZ ('秒': s)\n\
+    hmss\tah:mm:ss\n\
+    hmm\tah:mm\n\
+    hmms\tah:mm:ss\n\
+    hmmss\tah:mm:ss\n\
+    hhss\tahh'時 (秒': s)\n\
+    hhssz\tahh'時' ZZZZ ('秒': s)\n\
+    hhsszzzz\tahh'時' ZZZZZ ('秒': s)\n\
+    hhm\tahh:mm\n\
+    hhms\tahh:mm:ss\n\
+    hhmss\tahh:mm:ss\n\
+    hhmm\tahh:mm\n\
+    hhmms\tahh:mm:ss\n\
+    hhmmss\tahh:mm:ss\n\
+    Hss\tH'時 (秒': s)\n\
+    Hssz\tH'時' ZZZZ ('秒': s)\n\
+    Hsszzzz\tH'時' ZZZZZ ('秒': s)\n\
+    Hmss\tH:mm:ss\n\
+    Hmssz\tH:mm:ss ZZZZ\n\
+    Hmm\tH:mm\n\
+    Hmms\tH:mm:ss\n\
+    Hmmsz\tH:mm:ss ZZZZ\n\
+    Hmmss\tH:mm:ss\n\
+    Hmmssz\tH:mm:ss ZZZZ\n\
+    HHs\ts ('時': HH'時')\n\
+    HHss\tHH'時 (秒': s)\n\
+    HHssz\tHH'時' ZZZZ ('秒': s)\n\
+    HHsszzzz\tHH'時' ZZZZZ ('秒': s)\n\
+    HHm\tHH:mm\n\
+    HHms\tHH:mm:ss\n\
+    HHmsz\tHH:mm:ss ZZZZ\n\
+    HHmss\tHH:mm:ss\n\
+    HHmssz\tHH:mm:ss ZZZZ\n\
+    HHmm\tHH:mm\n\
+    HHmms\tHH:mm:ss\n\
+    HHmmsz\tHH:mm:ss ZZZZ\n\
+    HHmmss\tHH:mm:ss\n\
+    HHmmssz\tHH:mm:ss ZZZZ\n\
+    Kss\tah'時 (秒': s)\n\
+    Kssz\tah'時' ZZZZ ('秒': s)\n\
+    Ksszzzz\tah'時' ZZZZZ ('秒': s)\n\
+    KKss\tahh'時 (秒': s)\n\
+    KKssz\tahh'時' ZZZZ ('秒': s)\n\
+    KKsszzzz\tahh'時' ZZZZZ ('秒': s)\n\
+    kss\ts ('時': H'時')\n\
+    kssz\tH'時' ZZZZ ('秒': s)\n\
+    ksszzzz\tH'時' ZZZZZ ('秒': s)\n\
+    kkss\ts ('時': HH'時')\n\
+    kkssz\tHH'時' ZZZZ ('秒': s)\n\
+    kksszzzz\tHH'時' ZZZZZ ('秒': s)\n\
+";
+
+static JA_ISLAMIC_RANGES: &str = "\
+    yMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMd/M\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMd/d\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMd/M\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMd/d\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMdE/y\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    yMMMdE/M\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    yMMMdE/d\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    yMMMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMMd/M\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMMd/d\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMMdEEEE/y\tGy/MM/dd(EEEE)'～'\ty/MM/dd(EEEE\t)\n\
+    yMMMMdEEEE/M\tGy/MM/dd(EEEE)'～'\ty/MM/dd(EEEE\t)\n\
+    yMMMMdEEEE/d\tGy/MM/dd(EEEE)'～'\ty/MM/dd(EEEE\t)\n\
+    jm/y\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    jm/M\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    jm/d\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    jm/a\tH'時'mm'分～'\tHH'時'mm\t'分'\n\
+    jm/h\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    jm/m\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    jms/y\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    jms/M\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    jms/d\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    jms/a\tH:mm:ss'～'\tHH:mm:ss\t\n\
+    jms/h\tH:mm:ss'～'\tH:mm:ss\t\n\
+    jms/m\tH:mm:ss'～'\tH:mm:ss\t\n\
+    jms/s\tH:mm:ss'～'\tH:mm:ss\t\n\
+    jmsz/y\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    jmsz/M\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    jmsz/d\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    jmsz/a\tH:mm:ss ZZZZ'～'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/h\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    jmsz/m\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    jmsz/s\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    jmszzzz/y\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/M\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/d\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/a\tH'時'mm'分'ss'秒' ZZZZZ'～'\tHH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/h\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/m\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/s\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hm/y\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    Hm/M\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    Hm/d\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    Hm/a\tH'時'mm'分～'\tHH'時'mm\t'分'\n\
+    Hm/h\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    Hm/m\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    Hms/y\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    Hms/M\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    Hms/d\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    Hms/a\tH:mm:ss'～'\tHH:mm:ss\t\n\
+    Hms/h\tH:mm:ss'～'\tH:mm:ss\t\n\
+    Hms/m\tH:mm:ss'～'\tH:mm:ss\t\n\
+    Hms/s\tH:mm:ss'～'\tH:mm:ss\t\n\
+    Hmsz/y\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    Hmsz/M\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    Hmsz/d\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    Hmsz/a\tH:mm:ss ZZZZ'～'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/h\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    Hmsz/m\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    Hmsz/s\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    Hmszzzz/y\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/M\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/d\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/a\tH'時'mm'分'ss'秒' ZZZZZ'～'\tHH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/h\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/m\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/s\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    yMdjm/a\tGy/M/d H'時'mm'分～'\tHH'時'mm\t'分'\n\
+    yMdjm/h\tGy/M/d H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMdjm/m\tGy/M/d H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMdjms/a\tGy/M/d H:mm:ss'～'\tHH:mm:ss\t\n\
+    yMdjms/h\tGy/M/d H:mm:ss'～'\tH:mm:ss\t\n\
+    yMdjms/m\tGy/M/d H:mm:ss'～'\tH:mm:ss\t\n\
+    yMdjms/s\tGy/M/d H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdjm/y\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    yMMMdjm/M\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    yMMMdjm/d\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    yMMMdjm/a\tGy/M/d H'時'mm'分～'\tHH'時'mm\t'分'\n\
+    yMMMdjm/h\tGy/M/d H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMdjm/m\tGy/M/d H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMdjms/y\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    yMMMdjms/M\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    yMMMdjms/d\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    yMMMdjms/a\tGy/M/d H:mm:ss'～'\tHH:mm:ss\t\n\
+    yMMMdjms/h\tGy/M/d H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdjms/m\tGy/M/d H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdjms/s\tGy/M/d H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdEjm/y\tGy/M/d(EEE) H:mm'～'\tGy/M/d(EEE) H:mm\t\n\
+    yMMMdEjm/M\tGy/M/d(EEE) H:mm'～'\tGy/M/d(EEE) H:mm\t\n\
+    yMMMdEjm/d\tGy/M/d(EEE) H:mm'～'\tGy/M/d(EEE) H:mm\t\n\
+    yMMMdEjm/a\tGy/M/d(EEE) H'時'mm'分～'\tHH'時'mm\t'分'\n\
+    yMMMdEjm/h\tGy/M/d(EEE) H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMdEjm/m\tGy/M/d(EEE) H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMMdjmz/y\tGy/M/d H:mm ZZZZ'～'\tGy/M/d H:mm ZZZZ\t\n\
+    yMMMMdjmz/M\tGy/M/d H:mm ZZZZ'～'\tGy/M/d H:mm ZZZZ\t\n\
+    yMMMMdjmz/d\tGy/M/d H:mm ZZZZ'～'\tGy/M/d H:mm ZZZZ\t\n\
+    yMMMMdjmz/a\tGy/M/d H'時'mm'分～'\tHH'時'mm\t'分'(ZZZZ)\n\
+    yMMMMdjmz/h\tGy/M/d H'時'mm'分～'\tH'時'mm\t'分'(ZZZZ)\n\
+    yMMMMdjmz/m\tGy/M/d H'時'mm'分～'\tH'時'mm\t'分'(ZZZZ)\n\
+    yMMMMdjmsz/y\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/M\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/d\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/a\tGy/M/d H:mm:ss ZZZZ'～'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/h\tGy/M/d H:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/m\tGy/M/d H:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/s\tGy/M/d H:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    yMMMMdEEEEjmzzzz/y\tGy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'\tGy'年'M'月'd'日'EEEE H:mm ZZZZZ\t\n\
+    yMMMMdEEEEjmzzzz/M\tGy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'\tGy'年'M'月'd'日'EEEE H:mm ZZZZZ\t\n\
+    yMMMMdEEEEjmzzzz/d\tGy'年'M'月'd'日'EEEE H:mm ZZZZZ'～'\tGy'年'M'月'd'日'EEEE H:mm ZZZZZ\t\n\
+    yMMMMdEEEEjmzzzz/a\tGy'年'M'月'd'日'EEEE H'時'mm'分～'\tHH'時'mm\t'分'(ZZZZZ)\n\
+    yMMMMdEEEEjmzzzz/h\tGy'年'M'月'd'日'EEEE H'時'mm'分～'\tH'時'mm\t'分'(ZZZZZ)\n\
+    yMMMMdEEEEjmzzzz/m\tGy'年'M'月'd'日'EEEE H'時'mm'分～'\tH'時'mm\t'分'(ZZZZZ)\n\
+    yMMMMdEEEEjmszzzz/y\tGy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'\tGy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/M\tGy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'\tGy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/d\tGy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ'～'\tGy'年'M'月'd'日'EEEE H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/a\tGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/h\tGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/m\tGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/s\tGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tH:mm:ss ZZZZZ\t\n\
+    y/y\tGy'年～'\ty\t'年'\n\
+    yM/y\tGy/MM'～'\ty/MM\t\n\
+    yM/M\tGy/MM'～'\ty/MM\t\n\
+    yMMM/y\tGy/MM'～'\ty/MM\t\n\
+    yMMM/M\tGy/MM'～'\ty/MM\t\n\
+    yMMMM/y\tGy/MM'～'\ty/MM\t\n\
+    yMMMM/M\tGy/MM'～'\ty/MM\t\n\
+    Md/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    Md/M\tMM/dd'～'\tMM/dd\t\n\
+    Md/d\tMM/dd'～'\tMM/dd\t\n\
+    MMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    MMMd/M\tMM/dd'～'\tMM/dd\t\n\
+    MMMd/d\tMM/dd'～'\tMM/dd\t\n\
+    MMMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    MMMMd/M\tMM/dd'～'\tMM/dd\t\n\
+    MMMMd/d\tMM/dd'～'\tMM/dd\t\n\
+    MMMdE/y\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    MMMdE/M\tMM/dd(EEE)'～'\tMM/dd(EEE\t)\n\
+    MMMdE/d\tMM/dd(EEE)'～'\tMM/dd(EEE\t)\n\
+    j/y\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    j/M\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    j/d\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    j/a\tH'時～'\tHH\t'時'\n\
+    j/h\tH'時～'\tH\t'時'\n\
+    H/y\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    H/M\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    H/d\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    H/a\tH'時～'\tHH\t'時'\n\
+    H/h\tH'時～'\tH\t'時'\n\
+";
+
+static JA_BUDDHIST_DATES: &str = "\
+    E\tEEE\n\
+    EEEE\tEEEE\n\
+    EEEEE\tEEEEE\n\
+    d\td'日'\n\
+    dE\td'日'(EEE)\n\
+    dEEEE\td'日'EEEE\n\
+    dEEEEE\td'日'(EEEEE)\n\
+    M\tM'月'\n\
+    ME\tM'月' EEE\n\
+    MEEEE\tM'月' EEEE\n\
+    MEEEEE\tM'月' EEEEE\n\
+    Md\tM/d\n\
+    MdE\tM/d(EEE)\n\
+    MdEEEE\tM/dEEEE\n\
+    MdEEEEE\tM/d(EEEEE)\n\
+    MMM\tM'月'\n\
+    MMME\tM'月' EEE\n\
+    MMMEEEE\tM'月' EEEE\n\
+    MMMEEEEE\tM'月' EEEEE\n\
+    MMMd\tM'月'd'日'\n\
+    MMMdE\tM'月'd'日'(EEE)\n\
+    MMMdEEEE\tM'月'd'日'EEEE\n\
+    MMMdEEEEE\tM'月'd'日'(EEEEE)\n\
+    MMMM\tM'月'\n\
+    MMMME\tEEE ('月': M'月')\n\
+    MMMMEEEE\tM'月' EEEE\n\
+    MMMMEEEEE\tM'月' EEEEE\n\
+    MMMMd\tM'月'd'日'\n\
+    MMMMdE\tM'月'd'日'(EEE)\n\
+    MMMMdEEEE\tM'月'd'日'EEEE\n\
+    MMMMdEEEEE\tM'月'd'日'(EEEEE)\n\
+    MMMMM\tM'月'\n\
+    MMMMME\tEEE ('月': M'月')\n\
+    MMMMMEEEE\tEEEE ('月': M'月')\n\
+    MMMMMEEEEE\tM'月' EEEEE\n\
+    MMMMMd\tM'月'd'日'\n\
+    MMMMMdE\tM'月'd'日'(EEE)\n\
+    MMMMMdEEEE\tM'月'd'日'EEEE\n\
+    MMMMMdEEEEE\tM'月'd'日'(EEEEE)\n\
+    y\tGGy'年'\n\
+    yE\tGGy'年' EEE\n\
+    yEEEE\tGGy'年' EEEE\n\
+    yEEEEE\tGGy'年' EEEEE\n\
+    yd\tGGy'年 (日': d'日')\n\
+    ydE\tGGy'年' d'日'(EEE)\n\
+    ydEEEE\tGGy'年' d'日'EEEE\n\
+    ydEEEEE\tGGy'年' d'日'(EEEEE)\n\
+    yM\tGGy'年'M'月'\n\
+    yME\tGGy'年'M'月' EEE\n\
+    yMEEEE\tGGy'年'M'月' EEEE\n\
+    yMEEEEE\tGGy'年'M'月' EEEEE\n\
+    yMdE\tGGy'年'M/d(EEE)\n\
+    yMdEEEE\tGGy'年'M/dEEEE\n\
+    yMdEEEEE\tGGy'年'M/d(EEEEE)\n\
+    yMMM\tGGy'年'M'月'\n\
+    yMMME\tGGy'年'M'月' EEE\n\
+    yMMMEEEE\tGGy'年'M'月' EEEE\n\
+    yMMMEEEEE\tGGy'年'M'月' EEEEE\n\
+    yMMMdEEEE\tGGy'年'M'月'd'日'EEEE\n\
+    yMMMdEEEEE\tGGy'年'M'月'd'日'(EEEEE)\n\
+    yMMMM\tGGy'年'M'月'\n\
+    yMMMME\tGGy'年'M'月' EEE\n\
+    yMMMMEEEE\tGGy'年'M'月' EEEE\n\
+    yMMMMEEEEE\tGGy'年'M'月' EEEEE\n\
+    yMMMMdE\tGGy'年'M'月'd'日'(EEE)\n\
+    yMMMMdEEEEE\tGGy'年'M'月'd'日'(EEEEE)\n\
+    yMMMMM\tGGy'年'M'月'\n\
+    yMMMMME\tGGy'年'M'月' EEE\n\
+    yMMMMMEEEE\tGGy'年'M'月' EEEE\n\
+    yMMMMMEEEEE\tGGy'年'M'月' EEEEE\n\
+    yMMMMMd\tGGy'年'M'月'd'日'\n\
+    yMMMMMdE\tGGy'年'M'月'd'日'(EEE)\n\
+    yMMMMMdEEEE\tGGy'年'M'月'd'日'EEEE\n\
+    yMMMMMdEEEEE\tGGy'年'M'月'd'日'(EEEEE)\n\
+    G\tGy'年'M'月'd'日'\n\
+    GE\tG EEE\n\
+    GEEEE\tG EEEE\n\
+    GEEEEE\tG EEEEE\n\
+    Gd\tG ('日': d'日')\n\
+    GdE\tG d'日'(EEE)\n\
+    GdEEEE\tG d'日'EEEE\n\
+    GdEEEEE\tG d'日'(EEEEE)\n\
+    GM\tG ('月': M'月')\n\
+    GME\tG ('月': M'月')\n\
+    GMEEEE\tG ('月': M'月')\n\
+    GMEEEEE\tG ('月': M'月')\n\
+    GMd\tG M/d\n\
+    GMdE\tG M/d(EEE)\n\
+    GMdEEEE\tG M/dEEEE\n\
+    GMdEEEEE\tG M/d(EEEEE)\n\
+    GMMM\tG ('月': M'月')\n\
+    GMMME\tG ('月': M'月')\n\
+    GMMMEEEE\tG ('月': M'月')\n\
+    GMMMEEEEE\tG ('月': M'月')\n\
+    GMMMd\tG M'月'd'日'\n\
+    GMMMdE\tG M'月'd'日'(EEE)\n\
+    GMMMdEEEE\tG M'月'd'日'EEEE\n\
+    GMMMdEEEEE\tG M'月'd'日'(EEEEE)\n\
+    GMMMM\tG ('月': M'月')\n\
+    GMMMME\tG EEE\n\
+    GMMMMEEEE\tG ('月': M'月')\n\
+    GMMMMEEEEE\tG ('月': M'月')\n\
+    GMMMMd\tG M'月'd'日'\n\
+    GMMMMdE\tG M'月'd'日'(EEE)\n\
+    GMMMMdEEEE\tG M'月'd'日'EEEE\n\
+    GMMMMdEEEEE\tG M'月'd'日'(EEEEE)\n\
+    GMMMMM\tG ('月': M'月')\n\
+    GMMMMME\tG EEE\n\
+    GMMMMMEEEE\tG EEEE\n\
+    GMMMMMEEEEE\tG ('月': M'月')\n\
+    GMMMMMd\tG M'月'd'日'\n\
+    GMMMMMdE\tG M'月'd'日'(EEE)\n\
+    GMMMMMdEEEE\tG M'月'd'日'EEEE\n\
+    GMMMMMdEEEEE\tG M'月'd'日'(EEEEE)\n\
+    Gy\tGy'年'\n\
+    GyE\tGy'年' EEE\n\
+    GyEEEE\tGy'年' EEEE\n\
+    GyEEEEE\tGy'年' EEEEE\n\
+    Gyd\tGy'年 (日': d'日')\n\
+    GydE\tGy'年 (日': d'日'(EEE))\n\
+    GydEEEE\tGy'年 (日': d'日'EEEE)\n\
+    GydEEEEE\tGy'年 (日': d'日'(EEEEE))\n\
+    GyM\tGy/M\n\
+    GyME\tGy/M EEE\n\
+    GyMEEEE\tGy/M EEEE\n\
+    GyMEEEEE\tGy/M EEEEE\n\
+    GyMd\tGy'年'M'月'd'日'\n\
+    GyMdE\tGy/M/d(EEE)\n\
+    GyMdEEEE\tGy'年'M'月'd'日'EEEE\n\
+    GyMdEEEEE\tGy/M/d(EEEEE)\n\
+    GyMMM\tGy'年'M'月'\n\
+    GyMMME\tGy'年'M'月' EEE\n\
+    GyMMMEEEE\tGy'年'M'月' EEEE\n\
+    GyMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    GyMMMd\tGy'年'M'月'd'日'\n\
+    GyMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    GyMMMdEEEE\tGy'年'M'月'd'日'EEEE\n\
+    GyMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    GyMMMM\tGy'年'M'月'\n\
+    GyMMMME\tGy'年'M'月' EEE\n\
+    GyMMMMEEEE\tGy'年'M'月' EEEE\n\
+    GyMMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    GyMMMMd\tGy'年'M'月'd'日'\n\
+    GyMMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    GyMMMMdEEEE\tGy'年'M'月'd'日'EEEE\n\
+    GyMMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    GyMMMMM\tGy'年'M'月'\n\
+    GyMMMMME\tGy'年'M'月' EEE\n\
+    GyMMMMMEEEE\tGy'年'M'月' EEEE\n\
+    GyMMMMMEEEEE\tGy'年'M'月' EEEEE\n\
+    GyMMMMMd\tGy'年'M'月'd'日'\n\
+    GyMMMMMdE\tGy'年'M'月'd'日'(EEE)\n\
+    GyMMMMMdEEEE\tGy'年'M'月'd'日'EEEE\n\
+    GyMMMMMdEEEEE\tGy'年'M'月'd'日'(EEEEE)\n\
+    MME\tEEE ('月': MM'月')\n\
+    yMdd\tGy/M/dd\n\
+    yMM\tGy/MM\n\
+    yMME\tGy/MM EEE\n\
+    yMMEEEE\tGy/MM EEEE\n\
+    yMMEEEEE\tGy/MM EEEEE\n\
+    yMMd\tGy/MM/d\n\
+    yMMdd\tGy/MM/dd\n\
+    yMMMdd\tGGy'年'M'月'dd'日'\n\
+    yMMMddE\tGGy'年'M'月'dd'日'(EEE)\n\
+    yMMMMdd\tGGy'年'M'月'dd'日'\n\
+    yMMMMddEEEE\tGGy'年'M'月'dd'日'EEEE\n\
+    yyd\tGGyy'年' d'日'\n\
+    yyMd\tGyy/M/d\n\
+    yyMdd\tGyy/M/dd\n\
+    yyMM\tGyy/MM\n\
+    yyMME\tGyy/MM EEE\n\
+    yyMMEEEE\tGyy/MM EEEE\n\
+    yyMMEEEEE\tGyy/MM EEEEE\n\
+    yyMMd\tGyy/MM/d\n\
+    yyMMdd\tGyy/MM/dd\n\
+    yyMMMd\tGGyy'年'M'月'd'日'\n\
+    yyMMMdE\tGGyy'年'M'月'd'日'(EEE)\n\
+    yyMMMdd\tGGyy'年'M'月'dd'日'\n\
+    yyMMMddE\tGGyy'年'M'月'dd'日'(EEE)\n\
+    yyMMMMd\tGGyy'年'M'月'd'日'\n\
+    yyMMMMdEEEE\tGGyy'年'M'月'd'日'EEEE\n\
+    yyMMMMdd\tGGyy'年'M'月'dd'日'\n\
+    yyMMMMddEEEE\tGGyy'年'M'月'dd'日'EEEE\n\
+    GMME\tG EEE\n\
+    GyMdd\tGy/M/dd\n\
+    GyMMd\tGy/MM/d\n\
+    GyMMdd\tGy/MM/dd\n\
+    GyydE\tGyy'年' d'日'(EEE)\n\
+    GyydEEEE\tGyy'年' d'日'EEEE\n\
+    GyyMdd\tGyy/M/dd\n\
+    GyyMMd\tGyy/MM/d\n\
+    GyyMMdd\tGyy/MM/dd\n\
+    GGGGd\tGG d'日'\n\
+    GGGGM\tGG M'月'\n\
+    GGGGME\tM'月' EEE\n\
+    GGGGMEEEE\tGG M'月'\n\
+    GGGGMEEEEE\tGG M'月'\n\
+    GGGGMME\tGG EEE\n\
+    GGGGMMM\tGG M'月'\n\
+    GGGGMMME\tM'月' EEE\n\
+    GGGGMMMEEEE\tGG M'月'\n\
+    GGGGMMMEEEEE\tGG M'月'\n\
+    GGGGydE\tGGy'年' d'日'(EEE)\n\
+    GGGGydEEEE\tGGy'年' d'日'EEEE\n\
+    GGGGyMdE\tGGy'年'M'月'd'日'EEE\n\
+    GGGGyMdEEEEE\tGGy'年'M'月'd'日'EEEEE\n\
+    GGGGyMddE\tGGy'年'M'月'dd'日'EEE\n\
+    GGGGyMddEEEEE\tGGy'年'M'月'dd'日'EEEEE\n\
+    GGGGyMMdE\tGGy'年'MM'月'd'日'EEE\n\
+    GGGGyMMdEEEEE\tGGy'年'MM'月'd'日'EEEEE\n\
+    GGGGyMMdd\tGGy/MM/dd\n\
+    GGGGyMMddE\tGGy'年'MM'月'dd'日'EEE\n\
+    GGGGyMMddEEEEE\tGGy'年'MM'月'dd'日'EEEEE\n\
+    GGGGyydE\tGGyy'年' d'日'(EEE)\n\
+    GGGGyydEEEE\tGGyy'年' d'日'EEEE\n\
+    GGGGyyddE\tGGyy'年' dd'日'(EEE)\n\
+    GGGGyyddEEEE\tGGyy'年' dd'日'EEEE\n\
+    GGGGyyMdE\tGGyy'年'M'月'd'日'EEE\n\
+    GGGGyyMdEEEEE\tGGyy'年'M'月'd'日'EEEEE\n\
+    GGGGyyMddE\tGGyy'年'M'月'dd'日'EEE\n\
+    GGGGyyMddEEEEE\tGGyy'年'M'月'dd'日'EEEEE\n\
+    GGGGyyMMdE\tGGyy'年'MM'月'd'日'EEE\n\
+    GGGGyyMMdEEEEE\tGGyy'年'MM'月'd'日'EEEEE\n\
+    GGGGyyMMdd\tGGyy/MM/dd\n\
+    GGGGyyMMddE\tGGyy'年'MM'月'dd'日'EEE\n\
+    GGGGyyMMddEEEEE\tGGyy'年'MM'月'dd'日'EEEEE\n\
+    GGGGGd\tGGGGG d'日'\n\
+    GGGGGdd\tGGGGG dd'日'\n\
+    GGGGGM\tGGGGG M'月'\n\
+    GGGGGME\tM'月' EEE\n\
+    GGGGGMEEEE\tM'月' EEEE\n\
+    GGGGGMEEEEE\tGGGGG M'月'\n\
+    GGGGGMM\tGGGGG MM'月'\n\
+    GGGGGMME\tEEE ('月': MM'月')\n\
+    GGGGGMMEEEE\tMM'月' EEEE\n\
+    GGGGGMMEEEEE\tGGGGG MM'月'\n\
+    GGGGGMMM\tGGGGG M'月'\n\
+    GGGGGMMME\tM'月' EEE\n\
+    GGGGGMMMEEEE\tM'月' EEEE\n\
+    GGGGGMMMEEEEE\tGGGGG M'月'\n\
+    GGGGGMMMM\tGGGGG M'月'\n\
+    GGGGGMMMME\tEEE ('月': M'月')\n\
+    GGGGGMMMMEEEE\tM'月' EEEE\n\
+    GGGGGMMMMEEEEE\tGGGGG M'月'\n\
+    GGGGGydE\tGGGGGy'年' d'日'(EEE)\n\
+    GGGGGydEEEE\tGGGGGy'年' d'日'EEEE\n\
+    GGGGGyddE\tGGGGGy'年' dd'日'(EEE)\n\
+    GGGGGyddEEEE\tGGGGGy'年' dd'日'EEEE\n\
+    GGGGGyMdd\tGGGGGy/M/dd\n\
+    GGGGGyMMd\tGGGGGy/MM/d\n\
+    GGGGGyMMdd\tGGGGGy/MM/dd\n\
+    GGGGGyydE\tGGGGGyy'年' d'日'(EEE)\n\
+    GGGGGyydEEEE\tGGGGGyy'年' d'日'EEEE\n\
+    GGGGGyydEEEEE\tGGGGGyy'年' d'日'(EEEEE)\n\
+    GGGGGyyddE\tGGGGGyy'年' dd'日'(EEE)\n\
+    GGGGGyyddEEEE\tGGGGGyy'年' dd'日'EEEE\n\
+    GGGGGyyMdd\tGGGGGyy/M/dd\n\
+    GGGGGyyMMd\tGGGGGyy/MM/d\n\
+    GGGGGyyMMdd\tGGGGGyy/MM/dd\n\
+    Ej\tEEE H'時'\n\
+    Ejs\tEEE H'時 (秒': s)\n\
+    Ejm\tH:mm (EEE)\n\
+    Ejms\tH:mm:ss (EEE)\n\
+    Eh\tah'時' (EEE)\n\
+    Ehs\tEEE ah'時 (秒': s)\n\
+    Ehm\tah:mm (EEE)\n\
+    Ehms\tah:mm:ss (EEE)\n\
+    EH\tEEE H'時'\n\
+    EHs\tEEE H'時 (秒': s)\n\
+    EHm\tH:mm (EEE)\n\
+    EHms\tH:mm:ss (EEE)\n\
+    EK\tah'時' (EEE)\n\
+    EKs\tEEE ah'時 (秒': s)\n\
+    EKm\tah:mm (EEE)\n\
+    EKms\tah:mm:ss (EEE)\n\
+    Ek\tEEE H'時'\n\
+    Eks\tEEE s ('時': H'時')\n\
+    Ekm\tH:mm (EEE)\n\
+    Ekms\tH:mm:ss (EEE)\n\
+    EEEEj\tEEEE H'時'\n\
+    EEEEjs\tEEEE H'時 (秒': s)\n\
+    EEEEjm\tH:mm (EEEE)\n\
+    EEEEjms\tH:mm:ss (EEEE)\n\
+    EEEEh\tah'時' (EEEE)\n\
+    EEEEhs\tEEEE ah'時 (秒': s)\n\
+    EEEEhm\tah:mm (EEEE)\n\
+    EEEEhms\tah:mm:ss (EEEE)\n\
+    EEEEH\tEEEE H'時'\n\
+    EEEEHs\tEEEE H'時 (秒': s)\n\
+    EEEEHm\tH:mm (EEEE)\n\
+    EEEEHms\tH:mm:ss (EEEE)\n\
+    EEEEK\tah'時' (EEEE)\n\
+    EEEEKs\tEEEE ah'時 (秒': s)\n\
+    EEEEKm\tah:mm (EEEE)\n\
+    EEEEKms\tah:mm:ss (EEEE)\n\
+    EEEEk\tEEEE H'時'\n\
+    EEEEks\tEEEE s ('時': H'時')\n\
+    EEEEkm\tH:mm (EEEE)\n\
+    EEEEkms\tH:mm:ss (EEEE)\n\
+    EEEEEj\tEEEEE H'時'\n\
+    EEEEEjs\tEEEEE H'時 (秒': s)\n\
+    EEEEEjm\tH:mm (EEEEE)\n\
+    EEEEEjms\tH:mm:ss (EEEEE)\n\
+    EEEEEh\tah'時' (EEEEE)\n\
+    EEEEEhs\tEEEEE ah'時 (秒': s)\n\
+    EEEEEhm\tah:mm (EEEEE)\n\
+    EEEEEhms\tah:mm:ss (EEEEE)\n\
+    EEEEEH\tEEEEE H'時'\n\
+    EEEEEHs\tEEEEE H'時 (秒': s)\n\
+    EEEEEHm\tH:mm (EEEEE)\n\
+    EEEEEHms\tH:mm:ss (EEEEE)\n\
+    EEEEEK\tah'時' (EEEEE)\n\
+    EEEEEKs\tEEEEE ah'時 (秒': s)\n\
+    EEEEEKm\tah:mm (EEEEE)\n\
+    EEEEEKms\tah:mm:ss (EEEEE)\n\
+    EEEEEk\tEEEEE H'時'\n\
+    EEEEEks\tEEEEE s ('時': H'時')\n\
+    EEEEEkm\tH:mm (EEEEE)\n\
+    EEEEEkms\tH:mm:ss (EEEEE)\n\
+    Ejss\tEEE H'時 (秒': s)\n\
+    Ejjs\tEEE s ('時': HH'時')\n\
+    Ejjss\tEEE HH'時 (秒': s)\n\
+    Ehss\tEEE ah'時 (秒': s)\n\
+    Ehhss\tEEE ahh'時 (秒': s)\n\
+    EHss\tEEE H'時 (秒': s)\n\
+    EHHs\tEEE s ('時': HH'時')\n\
+    EHHss\tEEE HH'時 (秒': s)\n\
+    EKss\tEEE ah'時 (秒': s)\n\
+    EKKss\tEEE ahh'時 (秒': s)\n\
+    Ekss\tEEE s ('時': H'時')\n\
+    Ekkss\tEEE s ('時': HH'時')\n\
+    EEEEjss\tEEEE H'時 (秒': s)\n\
+    EEEEjjs\tEEEE s ('時': HH'時')\n\
+    EEEEjjss\tEEEE HH'時 (秒': s)\n\
+    EEEEhss\tEEEE ah'時 (秒': s)\n\
+    EEEEhhss\tEEEE ahh'時 (秒': s)\n\
+    EEEEHss\tEEEE H'時 (秒': s)\n\
+    EEEEHHs\tEEEE s ('時': HH'時')\n\
+    EEEEHHss\tEEEE HH'時 (秒': s)\n\
+    EEEEKss\tEEEE ah'時 (秒': s)\n\
+    EEEEKKss\tEEEE ahh'時 (秒': s)\n\
+    EEEEkss\tEEEE s ('時': H'時')\n\
+    EEEEkkss\tEEEE s ('時': HH'時')\n\
+    EEEEEjss\tEEEEE H'時 (秒': s)\n\
+    EEEEEjjs\tEEEEE s ('時': HH'時')\n\
+    EEEEEjjss\tEEEEE HH'時 (秒': s)\n\
+    EEEEEhss\tEEEEE ah'時 (秒': s)\n\
+    EEEEEhhss\tEEEEE ahh'時 (秒': s)\n\
+    EEEEEHss\tEEEEE H'時 (秒': s)\n\
+    EEEEEHHs\tEEEEE s ('時': HH'時')\n\
+    EEEEEHHss\tEEEEE HH'時 (秒': s)\n\
+    EEEEEKss\tEEEEE ah'時 (秒': s)\n\
+    EEEEEKKss\tEEEEE ahh'時 (秒': s)\n\
+    EEEEEkss\tEEEEE s ('時': H'時')\n\
+    EEEEEkkss\tEEEEE s ('時': HH'時')\n\
+";
+
+static JA_BUDDHIST_RANGES: &str = "\
+    yMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMd/M\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMd/d\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMd/M\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMd/d\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMdE/y\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    yMMMdE/M\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    yMMMdE/d\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    yMMMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMMd/M\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMMd/d\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    yMMMMdEEEE/y\tGy/MM/dd(EEEE)'～'\ty/MM/dd(EEEE\t)\n\
+    yMMMMdEEEE/M\tGy/MM/dd(EEEE)'～'\ty/MM/dd(EEEE\t)\n\
+    yMMMMdEEEE/d\tGy/MM/dd(EEEE)'～'\ty/MM/dd(EEEE\t)\n\
+    jm/y\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    jm/M\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    jm/d\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    jm/a\tH'時'mm'分～'\tHH'時'mm\t'分'\n\
+    jm/h\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    jm/m\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    jms/y\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    jms/M\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    jms/d\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    jms/a\tH:mm:ss'～'\tHH:mm:ss\t\n\
+    jms/h\tH:mm:ss'～'\tH:mm:ss\t\n\
+    jms/m\tH:mm:ss'～'\tH:mm:ss\t\n\
+    jms/s\tH:mm:ss'～'\tH:mm:ss\t\n\
+    jmsz/y\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    jmsz/M\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    jmsz/d\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    jmsz/a\tH:mm:ss ZZZZ'～'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/h\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    jmsz/m\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    jmsz/s\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    jmszzzz/y\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/M\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/d\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/a\tH'時'mm'分'ss'秒' ZZZZZ'～'\tHH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/h\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/m\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    jmszzzz/s\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hm/y\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    Hm/M\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    Hm/d\tGy/M/d H:mm'～'\tGy/M/d H:mm\t\n\
+    Hm/a\tH'時'mm'分～'\tHH'時'mm\t'分'\n\
+    Hm/h\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    Hm/m\tH'時'mm'分～'\tH'時'mm\t'分'\n\
+    Hms/y\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    Hms/M\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    Hms/d\tGy/M/d H:mm:ss'～'\tGy/M/d H:mm:ss\t\n\
+    Hms/a\tH:mm:ss'～'\tHH:mm:ss\t\n\
+    Hms/h\tH:mm:ss'～'\tH:mm:ss\t\n\
+    Hms/m\tH:mm:ss'～'\tH:mm:ss\t\n\
+    Hms/s\tH:mm:ss'～'\tH:mm:ss\t\n\
+    Hmsz/y\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    Hmsz/M\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    Hmsz/d\tGy/M/d H:mm:ss ZZZZ'～'\tGy/M/d H:mm:ss ZZZZ\t\n\
+    Hmsz/a\tH:mm:ss ZZZZ'～'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/h\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    Hmsz/m\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    Hmsz/s\tH:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    Hmszzzz/y\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/M\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/d\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ'～'\tGy/M/d H'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/a\tH'時'mm'分'ss'秒' ZZZZZ'～'\tHH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/h\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/m\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    Hmszzzz/s\tH'時'mm'分'ss'秒' ZZZZZ'～'\tH'時'mm'分'ss'秒' ZZZZZ\t\n\
+    yMdjm/y\tGGy'年'M'月'd'日' H:mm'～'\tGGy'年'M'月'd'日' H:mm\t\n\
+    yMdjm/M\tGGy'年'M'月'd'日' H:mm'～'\tGGy'年'M'月'd'日' H:mm\t\n\
+    yMdjm/d\tGGy'年'M'月'd'日' H:mm'～'\tGGy'年'M'月'd'日' H:mm\t\n\
+    yMdjm/a\tGGy'年'M'月'd'日' H'時'mm'分～'\tHH'時'mm\t'分'\n\
+    yMdjm/h\tGGy'年'M'月'd'日' H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMdjm/m\tGGy'年'M'月'd'日' H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMdjms/y\tGGy'年'M'月'd'日' H:mm:ss'～'\tGGy'年'M'月'd'日' H:mm:ss\t\n\
+    yMdjms/M\tGGy'年'M'月'd'日' H:mm:ss'～'\tGGy'年'M'月'd'日' H:mm:ss\t\n\
+    yMdjms/d\tGGy'年'M'月'd'日' H:mm:ss'～'\tGGy'年'M'月'd'日' H:mm:ss\t\n\
+    yMdjms/a\tGGy'年'M'月'd'日' H:mm:ss'～'\tHH:mm:ss\t\n\
+    yMdjms/h\tGGy'年'M'月'd'日' H:mm:ss'～'\tH:mm:ss\t\n\
+    yMdjms/m\tGGy'年'M'月'd'日' H:mm:ss'～'\tH:mm:ss\t\n\
+    yMdjms/s\tGGy'年'M'月'd'日' H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdjm/a\tGGy'年'M'月'd'日' H'時'mm'分～'\tHH'時'mm\t'分'\n\
+    yMMMdjm/h\tGGy'年'M'月'd'日' H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMdjm/m\tGGy'年'M'月'd'日' H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMdjms/a\tGGy'年'M'月'd'日' H:mm:ss'～'\tHH:mm:ss\t\n\
+    yMMMdjms/h\tGGy'年'M'月'd'日' H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdjms/m\tGGy'年'M'月'd'日' H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdjms/s\tGGy'年'M'月'd'日' H:mm:ss'～'\tH:mm:ss\t\n\
+    yMMMdEjm/y\tGGy'年'M'月'd'日'EEE H:mm'～'\tGGy'年'M'月'd'日'EEE H:mm\t\n\
+    yMMMdEjm/M\tGGy'年'M'月'd'日'EEE H:mm'～'\tGGy'年'M'月'd'日'EEE H:mm\t\n\
+    yMMMdEjm/d\tGGy'年'M'月'd'日'EEE H:mm'～'\tGGy'年'M'月'd'日'EEE H:mm\t\n\
+    yMMMdEjm/a\tGGy'年'M'月'd'日'EEE H'時'mm'分～'\tHH'時'mm\t'分'\n\
+    yMMMdEjm/h\tGGy'年'M'月'd'日'EEE H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMdEjm/m\tGGy'年'M'月'd'日'EEE H'時'mm'分～'\tH'時'mm\t'分'\n\
+    yMMMMdjmz/a\tGGy'年'M'月'd'日' H'時'mm'分～'\tHH'時'mm\t'分'(ZZZZ)\n\
+    yMMMMdjmz/h\tGGy'年'M'月'd'日' H'時'mm'分～'\tH'時'mm\t'分'(ZZZZ)\n\
+    yMMMMdjmz/m\tGGy'年'M'月'd'日' H'時'mm'分～'\tH'時'mm\t'分'(ZZZZ)\n\
+    yMMMMdjmsz/a\tGGy'年'M'月'd'日' H:mm:ss ZZZZ'～'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/h\tGGy'年'M'月'd'日' H:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/m\tGGy'年'M'月'd'日' H:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/s\tGGy'年'M'月'd'日' H:mm:ss ZZZZ'～'\tH:mm:ss ZZZZ\t\n\
+    yMMMMdEEEEjmzzzz/a\tGGy'年'M'月'd'日'EEEE H'時'mm'分～'\tHH'時'mm\t'分'(ZZZZZ)\n\
+    yMMMMdEEEEjmzzzz/h\tGGy'年'M'月'd'日'EEEE H'時'mm'分～'\tH'時'mm\t'分'(ZZZZZ)\n\
+    yMMMMdEEEEjmzzzz/m\tGGy'年'M'月'd'日'EEEE H'時'mm'分～'\tH'時'mm\t'分'(ZZZZZ)\n\
+    yMMMMdEEEEjmszzzz/a\tGGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/h\tGGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/m\tGGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/s\tGGy'年'M'月'd'日'EEEE H:mm:ss ZZZZZ'～'\tH:mm:ss ZZZZZ\t\n\
+    y/y\tGGy'年～'\ty\t'年'\n\
+    yM/y\tGy/MM'～'\ty/MM\t\n\
+    yM/M\tGy/MM'～'\ty/MM\t\n\
+    yMMM/y\tGy/MM'～'\ty/MM\t\n\
+    yMMM/M\tGy/MM'～'\ty/MM\t\n\
+    yMMMM/y\tGy/MM'～'\ty/MM\t\n\
+    yMMMM/M\tGy/MM'～'\ty/MM\t\n\
+    Md/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    Md/M\tMM/dd'～'\tMM/dd\t\n\
+    Md/d\tMM/dd'～'\tMM/dd\t\n\
+    MMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    MMMd/M\tMM/dd'～'\tMM/dd\t\n\
+    MMMd/d\tMM/dd'～'\tMM/dd\t\n\
+    MMMMd/y\tGy/MM/dd'～'\ty/MM/dd\t\n\
+    MMMMd/M\tMM/dd'～'\tMM/dd\t\n\
+    MMMMd/d\tMM/dd'～'\tMM/dd\t\n\
+    MMMdE/y\tGy/MM/dd(EEE)'～'\ty/MM/dd(EEE\t)\n\
+    MMMdE/M\tMM/dd(EEE)'～'\tMM/dd(EEE\t)\n\
+    MMMdE/d\tMM/dd(EEE)'～'\tMM/dd(EEE\t)\n\
+    j/y\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    j/M\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    j/d\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    j/a\tH'時～'\tHH\t'時'\n\
+    j/h\tH'時～'\tH\t'時'\n\
+    H/y\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    H/M\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    H/d\tGy/M/d H'時～'\tGy/M/d H\t'時'\n\
+    H/a\tH'時～'\tHH\t'時'\n\
+    H/h\tH'時～'\tH\t'時'\n\
+";
+
+/// `ja` in the Islamic calendars (`ja-u-ca-islamic-civil`).
+static JA_ISLAMIC: CalendarData = CalendarData {
+    months: NameForms {
+        format: Widths {
+            long: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            short: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            narrow: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            short: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            narrow: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+        },
+    },
+    weekdays: NameForms {
+        format: Widths {
+            long: [
+                s("月曜日"),
+                s("火曜日"),
+                s("水曜日"),
+                s("木曜日"),
+                s("金曜日"),
+                s("土曜日"),
+                s("日曜日"),
+            ],
+            short: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+            narrow: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("月曜日"),
+                s("火曜日"),
+                s("水曜日"),
+                s("木曜日"),
+                s("金曜日"),
+                s("土曜日"),
+                s("日曜日"),
+            ],
+            short: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+            narrow: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+        },
+    },
+    eras: [[s("AH"), s("AH")], [s("AH"), s("AH")], [s("AH"), s("AH")]],
+    patterns: PresetPatterns {
+        date_short: s("Gy/M/d"),
+        date_med: s("Gy'年'M'月'd'日'"),
+        date_med_with_weekday: s("Gy'年'M'月'd'日'(EEE)"),
+        date_full: s("Gy'年'M'月'd'日'"),
+        date_huge: s("Gy'年'M'月'd'日'(EEEE)"),
+        time_simple: s("H:mm"),
+        time_with_seconds: s("H:mm:ss"),
+        time_24_simple: s("H:mm"),
+        time_24_with_seconds: s("H:mm:ss"),
+        time_12_simple: s("ah:mm"),
+        time_12_with_seconds: s("ah:mm:ss"),
+        time_with_seconds_zoned: s("H:mm:ss"),
+        time_24_with_seconds_zoned: s("H:mm:ss"),
+        zone_join: s("{0} {1}"),
+        datetime_join_short: s("{1} {0}"),
+        datetime_join_med: s("{1} {0}"),
+        datetime_join_full: s("{1} {0}"),
+        datetime_join_huge: s("{1} {0}"),
+        datetime_med_with_weekday: s("Gy'年'M'月'd'日'(EEE)"),
+        range_separator: s("～"),
+    },
+    date_skeletons: Cow::Borrowed(JA_ISLAMIC_DATES),
+    time_skeletons: Cow::Borrowed(JA_ISLAMIC_TIMES),
+    range_patterns: Cow::Borrowed(JA_ISLAMIC_RANGES),
+};
+
+/// `ja` in the Buddhist calendar (`ja-u-ca-buddhist`).
+static JA_BUDDHIST: CalendarData = CalendarData {
+    months: NameForms {
+        format: Widths {
+            long: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            short: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            narrow: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            short: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            narrow: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+        },
+    },
+    weekdays: NameForms {
+        format: Widths {
+            long: [
+                s("月曜日"),
+                s("火曜日"),
+                s("水曜日"),
+                s("木曜日"),
+                s("金曜日"),
+                s("土曜日"),
+                s("日曜日"),
+            ],
+            short: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+            narrow: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("月曜日"),
+                s("火曜日"),
+                s("水曜日"),
+                s("木曜日"),
+                s("金曜日"),
+                s("土曜日"),
+                s("日曜日"),
+            ],
+            short: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+            narrow: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+        },
+    },
+    eras: [
+        [s("BE"), s("BE")],
+        [s("仏暦"), s("仏暦")],
+        [s("BE"), s("BE")],
+    ],
+    patterns: PresetPatterns {
+        date_short: s("Gy/M/d"),
+        date_med: s("GGy'年'M'月'd'日'"),
+        date_med_with_weekday: s("GGy'年'M'月'd'日'(EEE)"),
+        date_full: s("GGy'年'M'月'd'日'"),
+        date_huge: s("GGy'年'M'月'd'日'EEEE"),
+        time_simple: s("H:mm"),
+        time_with_seconds: s("H:mm:ss"),
+        time_24_simple: s("H:mm"),
+        time_24_with_seconds: s("H:mm:ss"),
+        time_12_simple: s("ah:mm"),
+        time_12_with_seconds: s("ah:mm:ss"),
+        time_with_seconds_zoned: s("H:mm:ss"),
+        time_24_with_seconds_zoned: s("H:mm:ss"),
+        zone_join: s("{0} {1}"),
+        datetime_join_short: s("{1} {0}"),
+        datetime_join_med: s("{1} {0}"),
+        datetime_join_full: s("{1} {0}"),
+        datetime_join_huge: s("{1} {0}"),
+        datetime_med_with_weekday: s("GGy'年'M'月'd'日'(EEE)"),
+        range_separator: s("～"),
+    },
+    date_skeletons: Cow::Borrowed(JA_BUDDHIST_DATES),
+    time_skeletons: Cow::Borrowed(JA_ISLAMIC_TIMES),
+    range_patterns: Cow::Borrowed(JA_BUDDHIST_RANGES),
+};
+
+/// `ja` in the Minguo calendar (`ja-u-ca-roc`).
+static JA_ROC: CalendarData = CalendarData {
+    months: NameForms {
+        format: Widths {
+            long: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            short: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            narrow: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            short: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+            narrow: [
+                s("1月"),
+                s("2月"),
+                s("3月"),
+                s("4月"),
+                s("5月"),
+                s("6月"),
+                s("7月"),
+                s("8月"),
+                s("9月"),
+                s("10月"),
+                s("11月"),
+                s("12月"),
+            ],
+        },
+    },
+    weekdays: NameForms {
+        format: Widths {
+            long: [
+                s("月曜日"),
+                s("火曜日"),
+                s("水曜日"),
+                s("木曜日"),
+                s("金曜日"),
+                s("土曜日"),
+                s("日曜日"),
+            ],
+            short: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+            narrow: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("月曜日"),
+                s("火曜日"),
+                s("水曜日"),
+                s("木曜日"),
+                s("金曜日"),
+                s("土曜日"),
+                s("日曜日"),
+            ],
+            short: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+            narrow: [
+                s("月"),
+                s("火"),
+                s("水"),
+                s("木"),
+                s("金"),
+                s("土"),
+                s("日"),
+            ],
+        },
+    },
+    eras: [
+        [s("民国前"), s("民国")],
+        [s("民国前"), s("民国")],
+        [s("民国前"), s("民国")],
+    ],
+    patterns: PresetPatterns {
+        date_short: s("Gy/M/d"),
+        date_med: s("Gy'年'M'月'd'日'"),
+        date_med_with_weekday: s("Gy'年'M'月'd'日'(EEE)"),
+        date_full: s("Gy'年'M'月'd'日'"),
+        date_huge: s("Gy'年'M'月'd'日'(EEEE)"),
+        time_simple: s("H:mm"),
+        time_with_seconds: s("H:mm:ss"),
+        time_24_simple: s("H:mm"),
+        time_24_with_seconds: s("H:mm:ss"),
+        time_12_simple: s("ah:mm"),
+        time_12_with_seconds: s("ah:mm:ss"),
+        time_with_seconds_zoned: s("H:mm:ss"),
+        time_24_with_seconds_zoned: s("H:mm:ss"),
+        zone_join: s("{0} {1}"),
+        datetime_join_short: s("{1} {0}"),
+        datetime_join_med: s("{1} {0}"),
+        datetime_join_full: s("{1} {0}"),
+        datetime_join_huge: s("{1} {0}"),
+        datetime_med_with_weekday: s("Gy'年'M'月'd'日'(EEE)"),
+        range_separator: s("～"),
+    },
+    date_skeletons: Cow::Borrowed(JA_ISLAMIC_DATES),
+    time_skeletons: Cow::Borrowed(JA_ISLAMIC_TIMES),
+    range_patterns: Cow::Borrowed(JA_ISLAMIC_RANGES),
+};
+
 /// Japanese (`ja`).
 ///
 /// Presets that `patterns` alone composes differently from
@@ -1279,6 +2952,46 @@ pub(crate) static JA: LocaleData = LocaleData {
             end: s("{0}、{1}"),
         },
     ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0}または{1}"),
+            start: s("{0}、{1}"),
+            middle: s("{0}、{1}"),
+            end: s("{0}、または{1}"),
+        },
+        ListPattern {
+            pair: s("{0}または{1}"),
+            start: s("{0}、{1}"),
+            middle: s("{0}、{1}"),
+            end: s("{0}、または{1}"),
+        },
+        ListPattern {
+            pair: s("{0}または{1}"),
+            start: s("{0}、{1}"),
+            middle: s("{0}、{1}"),
+            end: s("{0}、または{1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+        ListPattern {
+            pair: s("{0}{1}"),
+            start: s("{0}{1}"),
+            middle: s("{0}{1}"),
+            end: s("{0}{1}"),
+        },
+    ],
     plural: PluralRule::NoPlural,
     date_skeletons: Cow::Borrowed(&JA_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&JA_TIME_TABLE),
@@ -1289,4 +3002,9 @@ pub(crate) static JA: LocaleData = LocaleData {
         [Some(s("一昨日")), Some(s("明後日"))],
     ],
     arab_signs: [s("\u{61c}-"), s("\u{61c}+")],
+    calendars: CalendarTables {
+        islamic: Some(Cow::Borrowed(&JA_ISLAMIC)),
+        buddhist: Some(Cow::Borrowed(&JA_BUDDHIST)),
+        roc: Some(Cow::Borrowed(&JA_ROC)),
+    },
 };

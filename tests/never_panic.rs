@@ -1007,11 +1007,16 @@ const NUMBERINGS: [NumberingSystem; 21] = [
     NumberingSystem::Tibt,
 ];
 
-const CALENDARS: [Calendar; 4] = [
+const CALENDARS: [Calendar; 9] = [
     Calendar::Gregory,
     Calendar::Iso8601,
     Calendar::Buddhist,
     Calendar::Roc,
+    Calendar::Islamic,
+    Calendar::IslamicCivil,
+    Calendar::IslamicTbla,
+    Calendar::IslamicUmalqura,
+    Calendar::IslamicRgsa,
 ];
 
 const LOCALES: &[&str] = &[
@@ -1025,6 +1030,10 @@ const LOCALES: &[&str] = &[
     "nl",
     "ru",
     "ja",
+    "id",
+    "in",
+    "id-u-ca-islamic-umalqura",
+    "en-u-ca-islamic-nu-arab",
     "ar-EG",
     "he-IL",
     "th-TH-u-ca-buddhist",
@@ -1494,8 +1503,22 @@ fn exercise_duration(rng: &mut Rng, d: &Duration) {
     let _ = (format!("{d}"), format!("{d:?}"), d.to_human());
     let human = HumanOptions::new()
         .list_style(*rng.pick(&[ListStyle::Long, ListStyle::Short, ListStyle::Narrow]))
+        .list_type(*rng.pick(&[
+            xtime::ListType::Conjunction,
+            xtime::ListType::Disjunction,
+            xtime::ListType::Unit,
+        ]))
         .unit_display(*rng.pick(&[UnitDisplay::Long, UnitDisplay::Short, UnitDisplay::Narrow]))
         .show_zeros(rng.coin())
+        .use_grouping(rng.coin())
+        .minimum_fraction_digits(rng.below(256) as u8)
+        .sign_display(*rng.pick(&[
+            xtime::SignDisplay::Auto,
+            xtime::SignDisplay::Always,
+            xtime::SignDisplay::Never,
+            xtime::SignDisplay::ExceptZero,
+            xtime::SignDisplay::Negative,
+        ]))
         .maximum_fraction_digits(rng.below(256) as u8);
     let _ = d.to_human_with(&human);
     let fmt = *rng.pick(FORMATS);
@@ -1997,9 +2020,18 @@ fn datetime_math_at_the_limits() {
         }
 
         let units = any_unit_set(&mut rng);
-        let diff_options = DiffOptions::new().conversion_accuracy(
+        let mut diff_options = DiffOptions::new().conversion_accuracy(
             *rng.pick(&[ConversionAccuracy::Casual, ConversionAccuracy::Longterm]),
         );
+        if rng.coin() {
+            diff_options = diff_options.locale(rng.pick(LOCALES));
+        }
+        if rng.coin() {
+            diff_options = diff_options.numbering_system(*rng.pick(&NUMBERINGS));
+        }
+        if let Some(matrix) = any_matrix(&mut rng).filter(|_| rng.coin()) {
+            diff_options = diff_options.matrix(matrix);
+        }
         for (a, b) in [(&dt, &other), (&other, &dt), (&dt, &dt)] {
             match run("diff", seed, i, &(a, b, units), || a.diff(b, units)) {
                 Ok(d) => check_duration(&d),
@@ -2030,6 +2062,20 @@ fn datetime_math_at_the_limits() {
         match run("diff_now", seed, i, &(&dt, units), || dt.diff_now(units)) {
             Ok(d) => check_duration(&d),
             Err(e) => check_error(&e),
+        }
+        match run("diff_now_with", seed, i, &(&dt, units), || {
+            dt.diff_now_with(units, &diff_options)
+        }) {
+            Ok(d) => check_duration(&d),
+            Err(e) => check_error(&e),
+        }
+        if let Ok(interval) = dt.until(&other) {
+            match run("to_duration_with", seed, i, &(&interval, units), || {
+                interval.to_duration_with(units, &diff_options)
+            }) {
+                Ok(d) => check_duration(&d),
+                Err(e) => check_error(&e),
+            }
         }
         let both = [dt.clone(), other.clone()];
         assert!(DateTime::min(&both).is_some() && DateTime::max(&both).is_some());
@@ -3463,7 +3509,7 @@ fn hostile_locale_data() {
                 let _ = DateTime::from_format_explain(&written, fmt, &opts);
                 let loc = LocaleOptions::new().locale(tag);
                 let _ = DateTime::expand_format(fmt, &loc);
-                let _ = TokenParser::new(fmt, &loc).map(|p| p.pattern());
+                let _ = TokenParser::new(fmt, &loc).map(|p| (p.pattern(), p.units().len()));
             }
             for _ in 0..4 {
                 let options = any_format_options(&mut r);

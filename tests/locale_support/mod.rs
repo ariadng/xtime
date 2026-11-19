@@ -245,7 +245,7 @@ pub fn preset(data: &LocaleData, name: &str, t: Sample) -> String {
 pub fn category(rule: PluralRule, n: f64) -> PluralCategory {
     let n = n.abs();
     match rule {
-        PluralRule::OneOther if n == 1.0 => PluralCategory::One,
+        PluralRule::OneOther | PluralRule::OneIsOne if n == 1.0 => PluralCategory::One,
         PluralRule::ZeroOneIsOne if n < 2.0 => PluralCategory::One,
         PluralRule::Slavic if n.fract() != 0.0 => PluralCategory::Other,
         PluralRule::Slavic => {

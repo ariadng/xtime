@@ -51,6 +51,9 @@ fn value_types_are_clone_send_sync() {
     value::<RelativeData>();
     value::<UnitData>();
     value::<ListPattern>();
+    value::<CalendarData>();
+    value::<CalendarTables>();
+    value::<ParserUnit<'static>>();
 }
 
 #[test]
@@ -76,6 +79,9 @@ fn small_types_are_copy() {
     copyable::<DurationFormatOptions>();
     copyable::<SignMode>();
     copyable::<ListStyle>();
+    copyable::<ListType>();
+    copyable::<SignDisplay>();
+    copyable::<ParserUnit<'static>>();
     copyable::<UnitDisplay>();
     copyable::<IsoOptions>();
     copyable::<IsoFormat>();

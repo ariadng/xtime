@@ -212,6 +212,7 @@ fn any_options(rng: &mut Rng) -> DateTimeOptions {
             "de",
             "es",
             "ja",
+            "id",
             "ru",
             "pt-BR",
             "tlh",

@@ -500,7 +500,28 @@ fn run(id: &str) -> Outcome {
                 num(zone.offset(-2_717_650_800_000)), // 1883-11-18T17:00Z
             ]))
         }
-        "E163" => Skip("the system zone of the audit's host"),
+        "E163" => {
+            // Whatever zone this host has: its offset in 1800 is the exact
+            // one of that zone, not a whole number of minutes, so a value
+            // of 1800 is the same instant in "system" and in the zone the
+            // system names.
+            let zone = xtime::SystemZone::instance();
+            let ts = -5_364_662_400_000; // 1800-01-01T00:00Z
+            let exact = zone.offset(ts) == f64::from(zone.offset_seconds(ts)) / 60.0;
+            let year = dobj().year(1800);
+            let at = |name: &str| {
+                DateTime::from_object_with(year, &DateTimeOptions::new().zone(name))
+                    .map(|dt| dt.to_millis())
+            };
+            let apart = match (at("system"), at(&zone.name())) {
+                (Ok(a), Ok(b)) => (a - b).to_string(),
+                _ => "error".to_string(),
+            };
+            Deviation(
+                list(&[exact.to_string(), apart]),
+                "the system zone has the exact offset of its zone, also before standard time (New York in 1800: -4:56:02); Luxon reads `Date#getTimezoneOffset`, which is whole minutes, and is 2 s off there",
+            )
+        }
         "E164" => Deviation(
             list(
                 &["utc", "etc/gmt", "Asia/Kolkata", "US/Eastern", "CET"].map(|name| {
@@ -1425,6 +1446,7 @@ fn audit_core_deviations_are_pinned() {
             "E215",
             r#"[2020-07-15T18:04:56.789+05:30, 2020-07-15T12:34:04.500Z, 2020-07-15T12:34:04.500Z]"#,
         ),
+        ("E163", r#"[true, 0]"#),
         ("E216", r#"["unsupported zone", "unsupported zone", null]"#),
         ("E251", r#"{"milliseconds":5097600000}"#),
         (

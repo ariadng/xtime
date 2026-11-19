@@ -282,6 +282,10 @@ impl DateTime {
     /// calendar fields are ignored, as in Luxon.
     /// [`DateTime::set_checked`] refuses that mix.
     ///
+    /// The fields of [`DateObject`](crate::DateObject) are whole numbers.
+    /// Luxon truncates a fractional value (`set({day: 1.5})` is the 1st);
+    /// here the caller rounds before the call.
+    ///
     /// Inside a DST overlap the current offset is kept when it is still
     /// valid; when it is not, the result is the instant Luxon's `fixOffset`
     /// lands on. A local time that does not exist moves forward by the
@@ -537,6 +541,12 @@ impl DateTime {
     /// time. The fraction of a calendar unit is converted with the casual
     /// matrix (30-day months, 365-day years) and added as elapsed time. A
     /// result outside the representable range is `InvalidInput`.
+    ///
+    /// The result is a whole number of milliseconds: a fraction of a
+    /// millisecond in the sum is cut off toward the earlier instant (half
+    /// a millisecond adds nothing, minus half a millisecond subtracts
+    /// one). Luxon keeps the fraction in its timestamp
+    /// (`docs/plan/deviations.md`, row M-1).
     ///
     /// The calendar step can land on a wall-clock time that occurs twice
     /// or not at all. As in Luxon, the current offset is kept when it is

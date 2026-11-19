@@ -26,7 +26,7 @@
 // base pattern to get the other widths; only the requests for which that
 // rule gives something else than Intl are stored under their own key.
 
-import { CHECK_DATES, TZ, notes, tok, toSyntax, tokenize } from "./extract.mjs";
+import { CHECK_DATES, TZ, calFields, calOf, eraToken, notes, tok, toSyntax, tokenize, yearToken } from "./extract.mjs";
 
 const n = "numeric";
 const ERA = [
@@ -174,26 +174,9 @@ function derive(canon, opts) {
 
 // ---------------------------------------------------------------- fields
 
-const FIELDS = new Intl.DateTimeFormat("en-US", {
-  timeZone: TZ,
-  hourCycle: "h23",
-  year: n,
-  month: n,
-  day: n,
-  hour: n,
-  minute: n,
-  second: n,
-});
-
-/** The wall-clock fields of a date in the sample zone; weekday 0 = Monday. */
-function fieldsOf(date) {
-  const f = Object.fromEntries(
-    FIELDS.formatToParts(date)
-      .filter((x) => x.type !== "literal")
-      .map((x) => [x.type, Number(x.value)]),
-  );
-  f.weekday = (new Date(Date.UTC(f.year, f.month - 1, f.day)).getUTCDay() + 6) % 7;
-  return f;
+/** The wall-clock fields of a date in the sample zone, in the calendar of the tag; weekday 0 = Monday. */
+function fieldsOf(date, tag) {
+  return calFields(date, calOf(tag), TZ);
 }
 
 const formCache = new Map();
@@ -212,6 +195,7 @@ function nameForm(tag, nm, opts, type) {
   let standalone = true;
   for (let i = 0; i < count; i++) {
     const date = type === "month" ? new Date(Date.UTC(2009, i, 5, 12)) : new Date(Date.UTC(2016, 10, 14 + i, 12));
+    if (type === "month" && calFields(date, calOf(tag), "UTC").month !== i + 1) throw new Error(`${tag}: 2009-${i + 1}-05 is in another month`);
     const value = fmt.formatToParts(date).find((p) => p.type === type)?.value;
     if (table.format[width][i] !== value) format = false;
     if (table.standalone[width][i] !== value) standalone = false;
@@ -251,10 +235,11 @@ function partToken(tag, nm, opts, hc, p, f, inRange = false) {
     return token;
   }
   switch (p.type) {
-    case "year":
-      if (p.value === String(f.year)) return tok("y");
-      if (p.value === String(f.year % 100).padStart(2, "0")) return tok("yy");
-      throw new Error(`${tag}: year ${p.value}`);
+    case "year": {
+      const token = yearToken(p.value, f.year, opts.year);
+      if (!token) throw new Error(`${tag}: year ${p.value}`);
+      return tok(token);
+    }
     case "month": {
       if (/^\d+$/.test(p.value)) return numberToken(tag, "M", p.value, "month");
       const form = nameForm(tag, nm, opts, "month");
@@ -269,9 +254,9 @@ function partToken(tag, nm, opts, hc, p, f, inRange = false) {
       return tok((form === "format" ? "E" : "c").repeat(count(opts.weekday)));
     }
     case "era": {
-      const w = ["short", "long", "narrow"].indexOf(opts.era);
-      if (nm.eras[w][1] !== p.value) throw new Error(`${tag}: era ${p.value} is not in the era table`);
-      return tok(["G", "GG", "GGGGG"][w]);
+      const token = eraToken(nm, p.value, f.era, opts.era, tag, opts);
+      if (!token) throw new Error(`${tag}: era ${p.value} is not in the era table`);
+      return tok(token);
     }
     case "hour":
       if (hc === "h12" || hc === "h11") return numberToken(tag, "h", p.value, "hour");
@@ -303,7 +288,7 @@ function patternFor(tag, nm, opts) {
   const hc = fmt.resolvedOptions().hourCycle;
   // Literals are read from `format`, as in extract.mjs.
   const formatted = fmt.format(START);
-  const f = fieldsOf(START);
+  const f = fieldsOf(START, tag);
   let at = 0;
   let out = "";
   for (const p of fmt.formatToParts(START)) {
@@ -317,7 +302,7 @@ function patternFor(tag, nm, opts) {
 
 /** Formats a pattern in token syntax the way xtime will. */
 function renderAt(data, pattern, date, zoneName, hc) {
-  const f = fieldsOf(date);
+  const f = fieldsOf(date, data.tag);
   const nm = data.names;
   const pad = (v, len) => String(v).padStart(len, "0");
   // The hour cycles h11 and h24 change the number, not the token.
@@ -344,9 +329,9 @@ function renderAt(data, pattern, date, zoneName, hc) {
     ccc: nm.weekdays.standalone.short[f.weekday],
     cccc: nm.weekdays.standalone.long[f.weekday],
     ccccc: nm.weekdays.standalone.narrow[f.weekday],
-    G: nm.eras[0][1],
-    GG: nm.eras[1][1],
-    GGGGG: nm.eras[2][1],
+    G: nm.eras[0][f.era],
+    GG: nm.eras[1][f.era],
+    GGGGG: nm.eras[2][f.era],
     h: h12,
     hh: pad(h12, 2),
     H: h24,
@@ -369,6 +354,8 @@ function renderAt(data, pattern, date, zoneName, hc) {
   return out;
 }
 
+const isJa = (tag) => tag === "ja" || tag.startsWith("ja-");
+
 const plain = (text) => text.replace(/[   ]/g, " ");
 
 function zoneNameOf(fmt, date) {
@@ -379,7 +366,7 @@ function zoneNameOf(fmt, date) {
 function verifySingle(data, opts, pattern) {
   const fmt = new Intl.DateTimeFormat(data.tag, { ...opts, timeZone: TZ });
   const hc = fmt.resolvedOptions().hourCycle;
-  const ja = data.tag === "ja";
+  const ja = isJa(data.tag);
   for (const date of [...CHECK_DATES, MIDNIGHT]) {
     let got;
     try {
@@ -433,7 +420,7 @@ const zoned = (p, time, zone) => p.zone_join.replace("{0}", time).replace("{1}",
 function singles(data, requests, presetOf, kind) {
   const tag = data.tag;
   const nm = data.names;
-  const ja = tag === "ja";
+  const ja = isJa(tag);
   const base = new Map();
   // Base skeletons that are left to the preset patterns: their other
   // widths are stored one by one, so that xtime never has to derive a
@@ -554,6 +541,35 @@ function pairOf(start, cls) {
   return [new Date(Date.UTC(y, mo, d, h, mi, s)), new Date(Date.UTC(y + dy, mo + dmo, d + dd, h + dh, mi + dmi, s + ds))];
 }
 
+const samplePairs = new Map();
+
+// The pair a range pattern is read from: the first start whose two ends
+// have one-digit months and days in the calendar of the tag (the digits
+// show the padding of the pattern) and differ in exactly the fields the
+// class says. For the Gregorian calendar that is the first of RANGE_STARTS
+// itself; the Islamic calendars need a start some days later.
+function samplePair(tag, cls) {
+  const key = `${calOf(tag)}|${cls}`;
+  if (!samplePairs.has(key)) {
+    const [y, mo, d, h, mi, s] = RANGE_STARTS[0];
+    let found = null;
+    for (let shift = 0; shift < 60 && !found; shift++) {
+      const [a, b] = pairOf([y, mo, d + shift, h, mi, s], cls);
+      const fa = fieldsOf(a, tag);
+      const fb = fieldsOf(b, tag);
+      const oneDigit = [fa, fb].every((f) => f.month < 10 && f.day < 10);
+      const sameYear = fa.year === fb.year && fa.era === fb.era;
+      const sameMonth = sameYear && fa.month === fb.month;
+      const sameDay = sameMonth && fa.day === fb.day;
+      const fits = cls === "y" ? !sameYear : cls === "M" ? sameYear && !sameMonth : cls === "d" ? sameMonth && !sameDay : sameDay;
+      if (oneDigit && fits) found = [a, b];
+    }
+    if (!found) throw new Error(`${tag}: no sample pair for the range class ${cls}`);
+    samplePairs.set(key, found);
+  }
+  return samplePairs.get(key);
+}
+
 function rangeParts(fmt, a, b) {
   const text = fmt.formatRange(a, b);
   const parts = fmt.formatRangeToParts(a, b);
@@ -565,8 +581,8 @@ function rangeParts(fmt, a, b) {
 function rangeCanon(tag, nm, opts, a, b) {
   const fmt = new Intl.DateTimeFormat(tag, { ...opts, timeZone: TZ });
   const hc = fmt.resolvedOptions().hourCycle;
-  const fa = fieldsOf(a);
-  const fb = fieldsOf(b);
+  const fa = fieldsOf(a, tag);
+  const fb = fieldsOf(b, tag);
   const out = ["", "", ""];
   let at = 0;
   for (const p of rangeParts(fmt, a, b)) {
@@ -581,7 +597,7 @@ function rangeCanon(tag, nm, opts, a, b) {
 
 function verifyRange(data, opts, pattern, cls) {
   const fmt = new Intl.DateTimeFormat(data.tag, { ...opts, timeZone: TZ });
-  const d = data.tag === "ja" ? jaData(data) : data;
+  const d = isJa(data.tag) ? jaData(data) : data;
   for (const start of RANGE_STARTS) {
     const [a, b] = pairOf(start, cls);
     if (zoneNameOf(fmt, a) !== zoneNameOf(fmt, b)) continue;
@@ -608,7 +624,7 @@ function verifyRange(data, opts, pattern, cls) {
  */
 export function rangePatterns(data) {
   const tag = data.tag;
-  const nm = tag === "ja" ? jaData(data).names : data.names;
+  const nm = isJa(tag) ? jaData(data).names : data.names;
   const out = [];
   let failed = 0;
   for (const [dateKey, timeKey] of RANGE_SKELETONS) {
@@ -616,7 +632,7 @@ export function rangePatterns(data) {
     const fmt = new Intl.DateTimeFormat(tag, { ...opts, timeZone: TZ });
     for (const cls of Object.keys(CLASSES)) {
       const dateClass = "yMd".includes(cls);
-      const [a, b] = pairOf(RANGE_STARTS[0], cls);
+      const [a, b] = samplePair(tag, cls);
       // Nothing that is shown differs: Intl prints one value.
       if (fmt.format(a) === fmt.format(b)) continue;
       let canon;

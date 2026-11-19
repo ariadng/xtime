@@ -5,13 +5,18 @@
 use crate::locale::en::{p1, p2, s};
 use crate::locale::numbering::NumberingSystem;
 use crate::locale::{
-    ListPattern, LocaleData, NameForms, PluralRule, PresetPatterns, RelativeData, S, UnitData,
-    WeekSettings, Widths,
+    CalendarData, CalendarTables, ListPattern, LocaleData, NameForms, PluralRule, PresetPatterns,
+    RelativeData, S, UnitData, WeekSettings, Widths,
 };
 use crate::options::HourCycle;
 use std::borrow::Cow;
 
-/// Date skeleton patterns of `pt-BR`: `(skeleton, pattern)`.
+// Skeleton tables of `pt-BR`: `(skeleton, pattern)` for dates and times,
+// `(skeleton/field, [before, end, after])` for ranges; first the Gregorian
+// ones, then those of the other calendars, packed: one line per entry, the
+// cells separated by tabs. A table that equals an earlier one is not
+// written again.
+
 static PT_BR_DATE_TABLE: [(S, S); 321] = [
     (s("E"), s("EEE")),
     (s("EEEE"), s("EEEE")),
@@ -336,7 +341,6 @@ static PT_BR_DATE_TABLE: [(S, S); 321] = [
     (s("EEEEEkkss"), s("EEEEE, s ('hora': HH)")),
 ];
 
-/// Time skeleton patterns of `pt-BR`.
 static PT_BR_TIME_TABLE: [(S, S); 162] = [
     (s("s"), s("s")),
     (s("sz"), s("s ZZZZ")),
@@ -502,7 +506,6 @@ static PT_BR_TIME_TABLE: [(S, S); 162] = [
     (s("kksszzzz"), s("HH ZZZZZ ('segundo': s)")),
 ];
 
-/// Range patterns of `pt-BR`: `(skeleton/field, [before, end, after])`.
 static PT_BR_RANGES: [(S, [S; 3]); 117] = [
     (
         s("yMMMd/M"),
@@ -1294,6 +1297,1906 @@ static PT_BR_RANGES: [(S, [S; 3]); 117] = [
     (s("H/h"), [s("HH'h' - "), s("HH"), s("'h'")]),
 ];
 
+static PT_BR_ISLAMIC_DATES: &str = "\
+    E\tEEE\n\
+    EEEE\tEEEE\n\
+    EEEEE\tEEEEE\n\
+    d\td\n\
+    dE\tEEE, d\n\
+    dEEEE\tEEEE, d\n\
+    dEEEEE\tEEEEE, d\n\
+    M\tM\n\
+    ME\tM EEE\n\
+    MEEEE\tM EEEE\n\
+    MEEEEE\tM EEEEE\n\
+    Md\td/M\n\
+    MdE\tEEE, dd/MM\n\
+    MdEEEE\tEEEE, dd/MM\n\
+    MdEEEEE\tEEEEE, dd/MM\n\
+    MMM\tMMM\n\
+    MMME\tMMM EEE\n\
+    MMMEEEE\tMMM EEEE\n\
+    MMMEEEEE\tMMM EEEEE\n\
+    MMMd\td 'de' MMM\n\
+    MMMdE\tEEE, d 'de' MMM\n\
+    MMMdEEEE\tEEEE, d 'de' MMM\n\
+    MMMdEEEEE\tEEEEE, d 'de' MMM\n\
+    MMMM\tMMMM\n\
+    MMMME\tEEE ('mês': MMMM)\n\
+    MMMMEEEE\tMMMM EEEE\n\
+    MMMMEEEEE\tMMMM EEEEE\n\
+    MMMMd\td 'de' MMMM\n\
+    MMMMdE\tEEE, d 'de' MMMM\n\
+    MMMMdEEEE\tEEEE, d 'de' MMMM\n\
+    MMMMdEEEEE\tEEEEE, d 'de' MMMM\n\
+    MMMMM\tM\n\
+    MMMMME\tEEE ('mês': M)\n\
+    MMMMMEEEE\tEEEE ('mês': M)\n\
+    MMMMMEEEEE\tM EEEEE\n\
+    MMMMMd\td 'de' M\n\
+    MMMMMdE\tEEE, d 'de' M\n\
+    MMMMMdEEEE\tEEEE, d 'de' M\n\
+    MMMMMdEEEEE\tEEEEE, d 'de' M\n\
+    y\ty G\n\
+    yE\ty G EEE\n\
+    yEEEE\ty G EEEE\n\
+    yEEEEE\ty G EEEEE\n\
+    yd\ty G ('dia': d)\n\
+    ydE\ty G EEE, d\n\
+    ydEEEE\ty G EEEE, d\n\
+    ydEEEEE\ty G EEEEE, d\n\
+    yM\tMM/y G\n\
+    yME\tMM/y G EEE\n\
+    yMEEEE\tMM/y G EEEE\n\
+    yMEEEEE\tMM/y G EEEEE\n\
+    yMdE\tEEE, dd/MM/y G\n\
+    yMdEEEE\tEEEE, dd/MM/y G\n\
+    yMdEEEEE\tEEEEE, dd/MM/y G\n\
+    yMMM\tMMM 'de' y G\n\
+    yMMME\tMMM 'de' y G EEE\n\
+    yMMMEEEE\tMMM 'de' y G EEEE\n\
+    yMMMEEEEE\tMMM 'de' y G EEEEE\n\
+    yMMMdEEEE\tEEEE, d 'de' MMM 'de' y G\n\
+    yMMMdEEEEE\tEEEEE, d 'de' MMM 'de' y G\n\
+    yMMMM\tMMMM 'de' y G\n\
+    yMMMME\tMMMM 'de' y G EEE\n\
+    yMMMMEEEE\tMMMM 'de' y G EEEE\n\
+    yMMMMEEEEE\tMMMM 'de' y G EEEEE\n\
+    yMMMMdE\tEEE, d 'de' MMMM 'de' y G\n\
+    yMMMMdEEEEE\tEEEEE, d 'de' MMMM 'de' y G\n\
+    yMMMMM\tM 'de' y G\n\
+    yMMMMME\tM 'de' y G EEE\n\
+    yMMMMMEEEE\tM 'de' y G EEEE\n\
+    yMMMMMEEEEE\tM 'de' y G EEEEE\n\
+    yMMMMMd\td 'de' M 'de' y G\n\
+    yMMMMMdE\tEEE, d 'de' M 'de' y G\n\
+    yMMMMMdEEEE\tEEEE, d 'de' M 'de' y G\n\
+    yMMMMMdEEEEE\tEEEEE, d 'de' M 'de' y G\n\
+    G\tdd/MM/y G\n\
+    GE\tG EEE\n\
+    GEEEE\tG EEEE\n\
+    GEEEEE\tG EEEEE\n\
+    Gd\tG ('dia': d)\n\
+    GdE\tG EEE, d\n\
+    GdEEEE\tG EEEE, d\n\
+    GdEEEEE\tG EEEEE, d\n\
+    GM\tG ('mês': M)\n\
+    GME\tG ('mês': M)\n\
+    GMEEEE\tG ('mês': M)\n\
+    GMEEEEE\tG ('mês': M)\n\
+    GMd\tG d/M\n\
+    GMdE\tG EEE, dd/MM\n\
+    GMdEEEE\tG EEEE, dd/MM\n\
+    GMdEEEEE\tG EEEEE, dd/MM\n\
+    GMMM\tG ('mês': MMM)\n\
+    GMMME\tG ('mês': MMM)\n\
+    GMMMEEEE\tG ('mês': MMM)\n\
+    GMMMEEEEE\tG ('mês': MMM)\n\
+    GMMMd\tG d 'de' MMM\n\
+    GMMMdE\tG EEE, d 'de' MMM\n\
+    GMMMdEEEE\tG EEEE, d 'de' MMM\n\
+    GMMMdEEEEE\tG EEEEE, d 'de' MMM\n\
+    GMMMM\tG ('mês': MMMM)\n\
+    GMMMME\tG EEE\n\
+    GMMMMEEEE\tG ('mês': MMMM)\n\
+    GMMMMEEEEE\tG ('mês': MMMM)\n\
+    GMMMMd\tG d 'de' MMMM\n\
+    GMMMMdE\tG EEE, d 'de' MMMM\n\
+    GMMMMdEEEE\tG EEEE, d 'de' MMMM\n\
+    GMMMMdEEEEE\tG EEEEE, d 'de' MMMM\n\
+    GMMMMM\tG ('mês': M)\n\
+    GMMMMME\tG EEE\n\
+    GMMMMMEEEE\tG EEEE\n\
+    GMMMMMEEEEE\tG ('mês': M)\n\
+    GMMMMMd\tG d 'de' M\n\
+    GMMMMMdE\tG EEE, d 'de' M\n\
+    GMMMMMdEEEE\tG EEEE, d 'de' M\n\
+    GMMMMMdEEEEE\tG EEEEE, d 'de' M\n\
+    Gy\ty G\n\
+    GyE\ty G EEE\n\
+    GyEEEE\ty G EEEE\n\
+    GyEEEEE\ty G EEEEE\n\
+    Gyd\ty G ('dia': d)\n\
+    GydE\ty G ('dia': EEE, d)\n\
+    GydEEEE\ty G ('dia': EEEE, d)\n\
+    GydEEEEE\ty G ('dia': EEEEE, d)\n\
+    GyM\tM/y G\n\
+    GyME\tM/y G EEE\n\
+    GyMEEEE\tM/y G EEEE\n\
+    GyMEEEEE\tM/y G EEEEE\n\
+    GyMd\tdd/MM/y G\n\
+    GyMdE\tEEE, M/d/y G\n\
+    GyMdEEEE\tEEEE, M/d/y G\n\
+    GyMdEEEEE\tEEEEE, M/d/y G\n\
+    GyMMM\tMMM 'de' y G\n\
+    GyMMME\tMMM 'de' y G EEE\n\
+    GyMMMEEEE\tMMM 'de' y G EEEE\n\
+    GyMMMEEEEE\tMMM 'de' y G EEEEE\n\
+    GyMMMd\td 'de' MMM 'de' y G\n\
+    GyMMMdE\tEEE, d 'de' MMM 'de' y G\n\
+    GyMMMdEEEE\tEEEE, d 'de' MMM 'de' y G\n\
+    GyMMMdEEEEE\tEEEEE, d 'de' MMM 'de' y G\n\
+    GyMMMM\tMMMM 'de' y G\n\
+    GyMMMME\tMMMM 'de' y G EEE\n\
+    GyMMMMEEEE\tMMMM 'de' y G EEEE\n\
+    GyMMMMEEEEE\tMMMM 'de' y G EEEEE\n\
+    GyMMMMd\td 'de' MMMM 'de' y G\n\
+    GyMMMMdE\tEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMdEEEE\tEEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMdEEEEE\tEEEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMM\tM 'de' y G\n\
+    GyMMMMME\tM 'de' y G EEE\n\
+    GyMMMMMEEEE\tM 'de' y G EEEE\n\
+    GyMMMMMEEEEE\tM 'de' y G EEEEE\n\
+    GyMMMMMd\td 'de' M 'de' y G\n\
+    GyMMMMMdE\tEEE, d 'de' M 'de' y G\n\
+    GyMMMMMdEEEE\tEEEE, d 'de' M 'de' y G\n\
+    GyMMMMMdEEEEE\tEEEEE, d 'de' M 'de' y G\n\
+    MME\tEEE ('mês': MM)\n\
+    yMdd\tdd/MM/y G\n\
+    yMMd\tdd/MM/y G\n\
+    yMMdd\tdd/MM/y G\n\
+    yMMMdd\tdd 'de' MMM 'de' y G\n\
+    yMMMddE\tEEE, dd 'de' MMM 'de' y G\n\
+    yMMMMdd\tdd 'de' MMMM 'de' y G\n\
+    yMMMMddEEEE\tEEEE, dd 'de' MMMM 'de' y G\n\
+    yyd\tyy G d\n\
+    yyMd\tdd/MM/yy G\n\
+    yyMdd\tdd/MM/yy G\n\
+    yyMMd\tdd/MM/yy G\n\
+    yyMMdd\tdd/MM/yy G\n\
+    yyMMMd\td 'de' MMM 'de' yy G\n\
+    yyMMMdE\tEEE, d 'de' MMM 'de' yy G\n\
+    yyMMMdd\tdd 'de' MMM 'de' yy G\n\
+    yyMMMddE\tEEE, dd 'de' MMM 'de' yy G\n\
+    yyMMMMd\td 'de' MMMM 'de' yy G\n\
+    yyMMMMdEEEE\tEEEE, d 'de' MMMM 'de' yy G\n\
+    yyMMMMdd\tdd 'de' MMMM 'de' yy G\n\
+    yyMMMMddEEEE\tEEEE, dd 'de' MMMM 'de' yy G\n\
+    GMME\tG EEE\n\
+    GyydE\tyy G EEE, d\n\
+    GGGGd\tGG d\n\
+    GGGGM\tGG M\n\
+    GGGGME\tM EEE\n\
+    GGGGMEEEE\tGG M\n\
+    GGGGMEEEEE\tGG M\n\
+    GGGGMME\tGG EEE\n\
+    GGGGMMM\tGG MMM\n\
+    GGGGMMME\tMMM EEE\n\
+    GGGGMMMEEEE\tGG MMM\n\
+    GGGGMMMEEEEE\tGG MMM\n\
+    GGGGydE\ty GG EEE, d\n\
+    GGGGyydE\tyy GG EEE, d\n\
+    GGGGyydEEEE\tyy GG EEEE, d\n\
+    GGGGyyddE\tyy GG EEE, dd\n\
+    GGGGG\td/M/y GGGGG\n\
+    GGGGGd\tGGGGG d\n\
+    GGGGGdd\tGGGGG dd\n\
+    GGGGGM\tGGGGG M\n\
+    GGGGGME\tM EEE\n\
+    GGGGGMEEEE\tM EEEE\n\
+    GGGGGMEEEEE\tGGGGG M\n\
+    GGGGGMM\tGGGGG MM\n\
+    GGGGGMME\tEEE ('mês': MM)\n\
+    GGGGGMMEEEE\tMM EEEE\n\
+    GGGGGMMEEEEE\tGGGGG MM\n\
+    GGGGGMMM\tGGGGG MMM\n\
+    GGGGGMMME\tMMM EEE\n\
+    GGGGGMMMEEEE\tMMM EEEE\n\
+    GGGGGMMMEEEEE\tGGGGG MMM\n\
+    GGGGGMMMM\tGGGGG MMMM\n\
+    GGGGGMMMME\tEEE ('mês': MMMM)\n\
+    GGGGGMMMMEEEE\tMMMM EEEE\n\
+    GGGGGMMMMEEEEE\tGGGGG MMMM\n\
+    GGGGGydE\ty GGGGG EEE, d\n\
+    GGGGGydEEEE\ty GGGGG EEEE, d\n\
+    GGGGGyddE\ty GGGGG EEE, dd\n\
+    GGGGGyMd\td/M/y GGGGG\n\
+    GGGGGyMdd\tdd/M/y GGGGG\n\
+    GGGGGyMMd\td/MM/y GGGGG\n\
+    GGGGGyydE\tyy GGGGG EEE, d\n\
+    GGGGGyydEEEE\tyy GGGGG EEEE, d\n\
+    GGGGGyydEEEEE\tyy GGGGG EEEEE, d\n\
+    GGGGGyyddE\tyy GGGGG EEE, dd\n\
+    GGGGGyyddEEEE\tyy GGGGG EEEE, dd\n\
+    GGGGGyyMd\td/M/yy GGGGG\n\
+    GGGGGyyMdd\tdd/M/yy GGGGG\n\
+    GGGGGyyMMd\td/MM/yy GGGGG\n\
+    Ej\tEEE, HH\n\
+    Ejs\tEEE, HH ('segundo': s)\n\
+    Ejm\tEEE HH:mm\n\
+    Ejms\tEEE HH:mm:ss\n\
+    Eh\tEEE, h a\n\
+    Ehs\tEEE, h a ('segundo': s)\n\
+    Ehm\tEEE h:mm a\n\
+    Ehms\tEEE h:mm:ss a\n\
+    EH\tEEE, HH\n\
+    EHs\tEEE, HH ('segundo': s)\n\
+    EHm\tEEE HH:mm\n\
+    EHms\tEEE HH:mm:ss\n\
+    EK\tEEE, h a\n\
+    EKs\tEEE, h a ('segundo': s)\n\
+    EKm\tEEE h:mm a\n\
+    EKms\tEEE h:mm:ss a\n\
+    Ek\tEEE, HH\n\
+    Eks\tEEE, s ('hora': HH)\n\
+    Ekm\tEEE HH:mm\n\
+    Ekms\tEEE HH:mm:ss\n\
+    EEEEj\tEEEE, HH\n\
+    EEEEjs\tEEEE, HH ('segundo': s)\n\
+    EEEEjm\tEEEE HH:mm\n\
+    EEEEjms\tEEEE HH:mm:ss\n\
+    EEEEh\tEEEE, h a\n\
+    EEEEhs\tEEEE, h a ('segundo': s)\n\
+    EEEEhm\tEEEE h:mm a\n\
+    EEEEhms\tEEEE h:mm:ss a\n\
+    EEEEH\tEEEE, HH\n\
+    EEEEHs\tEEEE, HH ('segundo': s)\n\
+    EEEEHm\tEEEE HH:mm\n\
+    EEEEHms\tEEEE HH:mm:ss\n\
+    EEEEK\tEEEE, h a\n\
+    EEEEKs\tEEEE, h a ('segundo': s)\n\
+    EEEEKm\tEEEE h:mm a\n\
+    EEEEKms\tEEEE h:mm:ss a\n\
+    EEEEk\tEEEE, HH\n\
+    EEEEks\tEEEE, s ('hora': HH)\n\
+    EEEEkm\tEEEE HH:mm\n\
+    EEEEkms\tEEEE HH:mm:ss\n\
+    EEEEEj\tEEEEE, HH\n\
+    EEEEEjs\tEEEEE, HH ('segundo': s)\n\
+    EEEEEjm\tEEEEE HH:mm\n\
+    EEEEEjms\tEEEEE HH:mm:ss\n\
+    EEEEEh\tEEEEE, h a\n\
+    EEEEEhs\tEEEEE, h a ('segundo': s)\n\
+    EEEEEhm\tEEEEE h:mm a\n\
+    EEEEEhms\tEEEEE h:mm:ss a\n\
+    EEEEEH\tEEEEE, HH\n\
+    EEEEEHs\tEEEEE, HH ('segundo': s)\n\
+    EEEEEHm\tEEEEE HH:mm\n\
+    EEEEEHms\tEEEEE HH:mm:ss\n\
+    EEEEEK\tEEEEE, h a\n\
+    EEEEEKs\tEEEEE, h a ('segundo': s)\n\
+    EEEEEKm\tEEEEE h:mm a\n\
+    EEEEEKms\tEEEEE h:mm:ss a\n\
+    EEEEEk\tEEEEE, HH\n\
+    EEEEEks\tEEEEE, s ('hora': HH)\n\
+    EEEEEkm\tEEEEE HH:mm\n\
+    EEEEEkms\tEEEEE HH:mm:ss\n\
+    Ejss\tEEE, HH ('segundo': s)\n\
+    Ejjs\tEEE, s ('hora': HH)\n\
+    Ejjss\tEEE, HH ('segundo': s)\n\
+    Ehss\tEEE, h a ('segundo': s)\n\
+    Ehhss\tEEE, hh a ('segundo': s)\n\
+    EHss\tEEE, HH ('segundo': s)\n\
+    EHHs\tEEE, s ('hora': HH)\n\
+    EHHss\tEEE, HH ('segundo': s)\n\
+    EKss\tEEE, h a ('segundo': s)\n\
+    EKKss\tEEE, hh a ('segundo': s)\n\
+    Ekss\tEEE, s ('hora': HH)\n\
+    Ekkss\tEEE, s ('hora': HH)\n\
+    EEEEjss\tEEEE, HH ('segundo': s)\n\
+    EEEEjjs\tEEEE, s ('hora': HH)\n\
+    EEEEjjss\tEEEE, HH ('segundo': s)\n\
+    EEEEhss\tEEEE, h a ('segundo': s)\n\
+    EEEEhhss\tEEEE, hh a ('segundo': s)\n\
+    EEEEHss\tEEEE, HH ('segundo': s)\n\
+    EEEEHHs\tEEEE, s ('hora': HH)\n\
+    EEEEHHss\tEEEE, HH ('segundo': s)\n\
+    EEEEKss\tEEEE, h a ('segundo': s)\n\
+    EEEEKKss\tEEEE, hh a ('segundo': s)\n\
+    EEEEkss\tEEEE, s ('hora': HH)\n\
+    EEEEkkss\tEEEE, s ('hora': HH)\n\
+    EEEEEjss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEjjs\tEEEEE, s ('hora': HH)\n\
+    EEEEEjjss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEhss\tEEEEE, h a ('segundo': s)\n\
+    EEEEEhhss\tEEEEE, hh a ('segundo': s)\n\
+    EEEEEHss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEHHs\tEEEEE, s ('hora': HH)\n\
+    EEEEEHHss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEKss\tEEEEE, h a ('segundo': s)\n\
+    EEEEEKKss\tEEEEE, hh a ('segundo': s)\n\
+    EEEEEkss\tEEEEE, s ('hora': HH)\n\
+    EEEEEkkss\tEEEEE, s ('hora': HH)\n\
+";
+
+static PT_BR_ISLAMIC_TIMES: &str = "\
+    s\ts\n\
+    sz\ts ZZZZ\n\
+    szzzz\ts ZZZZZ\n\
+    m\tm\n\
+    mz\tm ZZZZ\n\
+    mzzzz\tm ZZZZZ\n\
+    ms\tmm:ss\n\
+    msz\tmm:ss ZZZZ\n\
+    mszzzz\tmm:ss ZZZZZ\n\
+    j\tHH\n\
+    jz\tHH ZZZZ\n\
+    jzzzz\tHH ZZZZZ\n\
+    js\tHH ('segundo': s)\n\
+    jsz\tHH ZZZZ ('segundo': s)\n\
+    jszzzz\tHH ZZZZZ ('segundo': s)\n\
+    h\th a\n\
+    hz\th a, ZZZZ\n\
+    hzzzz\th a, ZZZZZ\n\
+    hs\th a ('segundo': s)\n\
+    hsz\th a, ZZZZ ('segundo': s)\n\
+    hszzzz\th a, ZZZZZ ('segundo': s)\n\
+    hmz\th:mm a ZZZZ\n\
+    hmzzzz\th:mm a ZZZZZ\n\
+    hmsz\th:mm:ss a ZZZZ\n\
+    hmszzzz\th:mm:ss a ZZZZZ\n\
+    H\tHH\n\
+    Hz\tHH ZZZZ\n\
+    Hzzzz\tHH ZZZZZ\n\
+    Hs\tHH ('segundo': s)\n\
+    Hsz\tHH ZZZZ ('segundo': s)\n\
+    Hszzzz\tHH ZZZZZ ('segundo': s)\n\
+    Hmz\tHH:mm ZZZZ\n\
+    Hmzzzz\tHH:mm ZZZZZ\n\
+    K\th a\n\
+    Kz\th a, ZZZZ\n\
+    Kzzzz\th a, ZZZZZ\n\
+    Ks\th a ('segundo': s)\n\
+    Ksz\th a, ZZZZ ('segundo': s)\n\
+    Kszzzz\th a, ZZZZZ ('segundo': s)\n\
+    Km\th:mm a\n\
+    Kmz\th:mm a ZZZZ\n\
+    Kmzzzz\th:mm a ZZZZZ\n\
+    Kms\th:mm:ss a\n\
+    Kmsz\th:mm:ss a ZZZZ\n\
+    Kmszzzz\th:mm:ss a ZZZZZ\n\
+    k\tHH\n\
+    kz\tHH ZZZZ\n\
+    kzzzz\tHH ZZZZZ\n\
+    ks\ts ('hora': HH)\n\
+    ksz\tHH ZZZZ ('segundo': s)\n\
+    kszzzz\tHH ZZZZZ ('segundo': s)\n\
+    km\tH:mm\n\
+    kmz\tH:mm ZZZZ\n\
+    kmzzzz\tH:mm ZZZZZ\n\
+    kms\tHH:mm:ss\n\
+    kmsz\tH:mm:ss ZZZZ\n\
+    kmszzzz\tH:mm:ss ZZZZZ\n\
+    ss\ts\n\
+    ssz\ts ZZZZ\n\
+    sszzzz\ts ZZZZZ\n\
+    mm\tm\n\
+    mmz\tm ZZZZ\n\
+    mmzzzz\tm ZZZZZ\n\
+    jss\tHH ('segundo': s)\n\
+    jssz\tHH ZZZZ ('segundo': s)\n\
+    jsszzzz\tHH ZZZZZ ('segundo': s)\n\
+    jmss\tHH:mm:ss\n\
+    jmssz\tH:mm:ss ZZZZ\n\
+    jmsszzzz\tH:mm:ss ZZZZZ\n\
+    jmm\tH:mm\n\
+    jmmz\tH:mm ZZZZ\n\
+    jmmzzzz\tH:mm ZZZZZ\n\
+    jmms\tHH:mm:ss\n\
+    jmmsz\tH:mm:ss ZZZZ\n\
+    jmmszzzz\tH:mm:ss ZZZZZ\n\
+    jmmss\tH:mm:ss\n\
+    jmmssz\tH:mm:ss ZZZZ\n\
+    jmmsszzzz\tH:mm:ss ZZZZZ\n\
+    jjs\ts ('hora': HH)\n\
+    jjss\tHH ('segundo': s)\n\
+    jjssz\tHH ZZZZ ('segundo': s)\n\
+    jjsszzzz\tHH ZZZZZ ('segundo': s)\n\
+    jjm\tHH:mm\n\
+    jjmz\tHH:mm ZZZZ\n\
+    jjmzzzz\tHH:mm ZZZZZ\n\
+    jjms\tHH:mm:ss\n\
+    jjmsz\tHH:mm:ss ZZZZ\n\
+    jjmszzzz\tHH:mm:ss ZZZZZ\n\
+    jjmss\tHH:mm:ss\n\
+    jjmssz\tHH:mm:ss ZZZZ\n\
+    jjmsszzzz\tHH:mm:ss ZZZZZ\n\
+    jjmm\tHH:mm\n\
+    jjmmz\tHH:mm ZZZZ\n\
+    jjmmzzzz\tHH:mm ZZZZZ\n\
+    jjmms\tHH:mm:ss\n\
+    jjmmsz\tHH:mm:ss ZZZZ\n\
+    jjmmszzzz\tHH:mm:ss ZZZZZ\n\
+    jjmmss\tHH:mm:ss\n\
+    jjmmssz\tHH:mm:ss ZZZZ\n\
+    jjmmsszzzz\tHH:mm:ss ZZZZZ\n\
+    hss\th a ('segundo': s)\n\
+    hssz\th a, ZZZZ ('segundo': s)\n\
+    hsszzzz\th a, ZZZZZ ('segundo': s)\n\
+    hmss\th:mm:ss a\n\
+    hmm\th:mm a\n\
+    hmms\th:mm:ss a\n\
+    hmmss\th:mm:ss a\n\
+    hhss\thh a ('segundo': s)\n\
+    hhssz\thh a, ZZZZ ('segundo': s)\n\
+    hhsszzzz\thh a, ZZZZZ ('segundo': s)\n\
+    hhm\thh:mm a\n\
+    hhms\thh:mm:ss a\n\
+    hhmss\thh:mm:ss a\n\
+    hhmm\thh:mm a\n\
+    hhmms\thh:mm:ss a\n\
+    hhmmss\thh:mm:ss a\n\
+    Hss\tHH ('segundo': s)\n\
+    Hssz\tHH ZZZZ ('segundo': s)\n\
+    Hsszzzz\tHH ZZZZZ ('segundo': s)\n\
+    Hmss\tHH:mm:ss\n\
+    Hmssz\tH:mm:ss ZZZZ\n\
+    Hmsszzzz\tH:mm:ss ZZZZZ\n\
+    Hmm\tH:mm\n\
+    Hmmz\tH:mm ZZZZ\n\
+    Hmmzzzz\tH:mm ZZZZZ\n\
+    Hmms\tHH:mm:ss\n\
+    Hmmsz\tH:mm:ss ZZZZ\n\
+    Hmmszzzz\tH:mm:ss ZZZZZ\n\
+    Hmmss\tH:mm:ss\n\
+    Hmmssz\tH:mm:ss ZZZZ\n\
+    Hmmsszzzz\tH:mm:ss ZZZZZ\n\
+    HHs\ts ('hora': HH)\n\
+    HHss\tHH ('segundo': s)\n\
+    HHssz\tHH ZZZZ ('segundo': s)\n\
+    HHsszzzz\tHH ZZZZZ ('segundo': s)\n\
+    HHm\tHH:mm\n\
+    HHms\tHH:mm:ss\n\
+    HHmsz\tHH:mm:ss ZZZZ\n\
+    HHmszzzz\tHH:mm:ss ZZZZZ\n\
+    HHmss\tHH:mm:ss\n\
+    HHmssz\tHH:mm:ss ZZZZ\n\
+    HHmsszzzz\tHH:mm:ss ZZZZZ\n\
+    HHmm\tHH:mm\n\
+    HHmms\tHH:mm:ss\n\
+    HHmmsz\tHH:mm:ss ZZZZ\n\
+    HHmmszzzz\tHH:mm:ss ZZZZZ\n\
+    HHmmss\tHH:mm:ss\n\
+    HHmmssz\tHH:mm:ss ZZZZ\n\
+    HHmmsszzzz\tHH:mm:ss ZZZZZ\n\
+    Kss\th a ('segundo': s)\n\
+    Kssz\th a, ZZZZ ('segundo': s)\n\
+    Ksszzzz\th a, ZZZZZ ('segundo': s)\n\
+    KKss\thh a ('segundo': s)\n\
+    KKssz\thh a, ZZZZ ('segundo': s)\n\
+    KKsszzzz\thh a, ZZZZZ ('segundo': s)\n\
+    kss\ts ('hora': HH)\n\
+    kssz\tHH ZZZZ ('segundo': s)\n\
+    ksszzzz\tHH ZZZZZ ('segundo': s)\n\
+    kmss\tH:mm:ss\n\
+    kmms\tH:mm:ss\n\
+    kmmss\tH:mm:ss\n\
+    kkss\ts ('hora': HH)\n\
+    kkssz\tHH ZZZZ ('segundo': s)\n\
+    kksszzzz\tHH ZZZZZ ('segundo': s)\n\
+";
+
+static PT_BR_ISLAMIC_RANGES: &str = "\
+    yMd/y\tG y-MM-dd'\u{2009}–\u{2009}'\ty-MM-dd\t\n\
+    yMd/M\tG y-MM-dd'\u{2009}–\u{2009}'\ty-MM-dd\t\n\
+    yMd/d\tG y-MM-dd'\u{2009}–\u{2009}'\ty-MM-dd\t\n\
+    yMMMd/y\tG y MMM d'\u{2009}–\u{2009}'\ty MMM d\t\n\
+    yMMMd/M\tG y MMM d'\u{2009}–\u{2009}'\tMMM d\t\n\
+    yMMMd/d\tG y MMM d'–'\td\t\n\
+    yMMMdE/y\tG y MMM d, EEE'\u{2009}–\u{2009}'\ty MMM d, EEE\t\n\
+    yMMMdE/M\tG y MMM d, EEE'\u{2009}–\u{2009}'\tMMM d, EEE\t\n\
+    yMMMdE/d\tG y MMM d, EEE'\u{2009}–\u{2009}'\tMMM d, EEE\t\n\
+    yMMMMd/y\tG y MMMM d'\u{2009}–\u{2009}'\ty MMMM d\t\n\
+    yMMMMd/M\tG y MMMM d'\u{2009}–\u{2009}'\tMMMM d\t\n\
+    yMMMMd/d\tG y MMMM d'–'\td\t\n\
+    yMMMMdEEEE/y\tG y MMMM d, EEEE'\u{2009}–\u{2009}'\ty MMMM d, EEEE\t\n\
+    yMMMMdEEEE/M\tG y MMMM d, EEEE'\u{2009}–\u{2009}'\tMMMM d, EEEE\t\n\
+    yMMMMdEEEE/d\tG y MMMM d, EEEE'\u{2009}–\u{2009}'\tMMMM d, EEEE\t\n\
+    jm/y\tdd/MM/y G, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm\t\n\
+    jm/M\tdd/MM/y G, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm\t\n\
+    jm/d\tdd/MM/y G, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm\t\n\
+    jm/a\tHH:mm'–'\tHH:mm\t\n\
+    jm/h\tHH:mm'–'\tHH:mm\t\n\
+    jm/m\tHH:mm'–'\tHH:mm\t\n\
+    jms/y\tdd/MM/y G, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss\t\n\
+    jms/M\tdd/MM/y G, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss\t\n\
+    jms/d\tdd/MM/y G, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss\t\n\
+    jms/a\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jms/h\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jms/m\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jms/s\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jmsz/y\tdd/MM/y G, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZ\t\n\
+    jmsz/M\tdd/MM/y G, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZ\t\n\
+    jmsz/d\tdd/MM/y G, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZ\t\n\
+    jmsz/a\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/h\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/m\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/s\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmszzzz/y\tdd/MM/y G, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZZ\t\n\
+    jmszzzz/M\tdd/MM/y G, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZZ\t\n\
+    jmszzzz/d\tdd/MM/y G, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZZ\t\n\
+    jmszzzz/a\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    jmszzzz/h\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    jmszzzz/m\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    jmszzzz/s\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hm/y\tdd/MM/y G, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm\t\n\
+    Hm/M\tdd/MM/y G, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm\t\n\
+    Hm/d\tdd/MM/y G, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm\t\n\
+    Hm/a\tHH:mm'–'\tHH:mm\t\n\
+    Hm/h\tHH:mm'–'\tHH:mm\t\n\
+    Hm/m\tHH:mm'–'\tHH:mm\t\n\
+    Hms/y\tdd/MM/y G, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss\t\n\
+    Hms/M\tdd/MM/y G, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss\t\n\
+    Hms/d\tdd/MM/y G, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss\t\n\
+    Hms/a\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hms/h\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hms/m\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hms/s\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hmsz/y\tdd/MM/y G, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZ\t\n\
+    Hmsz/M\tdd/MM/y G, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZ\t\n\
+    Hmsz/d\tdd/MM/y G, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZ\t\n\
+    Hmsz/a\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/h\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/m\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/s\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmszzzz/y\tdd/MM/y G, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/M\tdd/MM/y G, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/d\tdd/MM/y G, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y G, HH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/a\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/h\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/m\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/s\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMdjm/a\tdd/MM/y G HH:mm'–'\tHH:mm\t\n\
+    yMdjm/h\tdd/MM/y G HH:mm'–'\tHH:mm\t\n\
+    yMdjm/m\tdd/MM/y G HH:mm'–'\tHH:mm\t\n\
+    yMdjms/a\td/M/y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMdjms/h\td/M/y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMdjms/m\td/M/y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMdjms/s\td/M/y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjm/a\td 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdjm/h\td 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdjm/m\td 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdjms/a\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjms/h\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjms/m\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjms/s\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdEjm/a\tEEE, d 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdEjm/h\tEEE, d 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdEjm/m\tEEE, d 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMMdjmz/a\td 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZ\n\
+    yMMMMdjmz/h\td 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZ\n\
+    yMMMMdjmz/m\td 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZ\n\
+    yMMMMdjmsz/y\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/M\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/d\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/a\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/h\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/m\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/s\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdEEEEjmzzzz/a\tEEEE, d 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZZ\n\
+    yMMMMdEEEEjmzzzz/h\tEEEE, d 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZZ\n\
+    yMMMMdEEEEjmzzzz/m\tEEEE, d 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZZ\n\
+    yMMMMdEEEEjmszzzz/y\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/M\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/d\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/a\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/h\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/m\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/s\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    y/y\tG y'–'\ty\t\n\
+    yM/y\tG y-MM'\u{2009}–\u{2009}'\ty-MM\t\n\
+    yM/M\tG y-MM'\u{2009}–\u{2009}'\ty-MM\t\n\
+    yMMM/y\tG y MMM'\u{2009}–\u{2009}'\ty MMM\t\n\
+    yMMM/M\tG y MMM'–'\tMMM\t\n\
+    yMMMM/y\tG y MMMM'\u{2009}–\u{2009}'\ty MMMM\t\n\
+    yMMMM/M\tG y MMMM'–'\tMMMM\t\n\
+    Md/y\tdd/MM/y'\u{2009}–\u{2009}'\tdd/MM/y\t G\n\
+    Md/M\tdd/MM'\u{2009}–\u{2009}'\tdd/MM\t\n\
+    Md/d\tdd/MM'\u{2009}–\u{2009}'\tdd/MM\t\n\
+    MMMd/y\td 'de' MMM 'de' y'\u{2009}–\u{2009}'\td 'de' MMM 'de' y\t G\n\
+    MMMd/d\td'–'\td\t 'de' MMM\n\
+    MMMMd/y\td 'de' MMMM 'de' y'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y\t G\n\
+    MMMMd/d\td'–'\td\t 'de' MMMM\n\
+    MMMdE/y\tEEE, d 'de' MMM 'de' y'\u{2009}–\u{2009}'\tEEE, d 'de' MMM 'de' y\t G\n\
+    j/y\tdd/MM/y G, HH'\u{2009}–\u{2009}'\tdd/MM/y G, HH\t\n\
+    j/M\tdd/MM/y G, HH'\u{2009}–\u{2009}'\tdd/MM/y G, HH\t\n\
+    j/d\tdd/MM/y G, HH'\u{2009}–\u{2009}'\tdd/MM/y G, HH\t\n\
+    j/a\tHH'h' - \tHH\t'h'\n\
+    j/h\tHH'h' - \tHH\t'h'\n\
+    H/y\tdd/MM/y G, HH'\u{2009}–\u{2009}'\tdd/MM/y G, HH\t\n\
+    H/M\tdd/MM/y G, HH'\u{2009}–\u{2009}'\tdd/MM/y G, HH\t\n\
+    H/d\tdd/MM/y G, HH'\u{2009}–\u{2009}'\tdd/MM/y G, HH\t\n\
+    H/a\tHH'h' - \tHH\t'h'\n\
+    H/h\tHH'h' - \tHH\t'h'\n\
+";
+
+static PT_BR_BUDDHIST_DATES: &str = "\
+    E\tEEE\n\
+    EEEE\tEEEE\n\
+    EEEEE\tEEEEE\n\
+    d\td\n\
+    dE\tEEE, d\n\
+    dEEEE\tEEEE, d\n\
+    dEEEEE\tEEEEE, d\n\
+    M\tM\n\
+    ME\tM EEE\n\
+    MEEEE\tM EEEE\n\
+    MEEEEE\tM EEEEE\n\
+    Md\td/M\n\
+    MdE\tEEE, dd/MM\n\
+    MdEEEE\tEEEE, dd/MM\n\
+    MdEEEEE\tEEEEE, dd/MM\n\
+    MMM\tMMM\n\
+    MMME\tMMM EEE\n\
+    MMMEEEE\tMMM EEEE\n\
+    MMMEEEEE\tMMM EEEEE\n\
+    MMMd\td 'de' MMM\n\
+    MMMdE\tEEE, d 'de' MMM\n\
+    MMMdEEEE\tEEEE, d 'de' MMM\n\
+    MMMdEEEEE\tEEEEE, d 'de' MMM\n\
+    MMMM\tMMMM\n\
+    MMMME\tEEE ('mês': MMMM)\n\
+    MMMMEEEE\tMMMM EEEE\n\
+    MMMMEEEEE\tMMMM EEEEE\n\
+    MMMMd\td 'de' MMMM\n\
+    MMMMdE\tEEE, d 'de' MMMM\n\
+    MMMMdEEEE\tEEEE, d 'de' MMMM\n\
+    MMMMdEEEEE\tEEEEE, d 'de' MMMM\n\
+    MMMMM\tMMMMM\n\
+    MMMMME\tEEE ('mês': MMMMM)\n\
+    MMMMMEEEE\tEEEE ('mês': MMMMM)\n\
+    MMMMMEEEEE\tMMMMM EEEEE\n\
+    MMMMMd\td 'de' MMMMM\n\
+    MMMMMdE\tEEE, d 'de' MMMMM\n\
+    MMMMMdEEEE\tEEEE, d 'de' MMMMM\n\
+    MMMMMdEEEEE\tEEEEE, d 'de' MMMMM\n\
+    y\ty G\n\
+    yE\ty G EEE\n\
+    yEEEE\ty G EEEE\n\
+    yEEEEE\ty G EEEEE\n\
+    yd\ty G ('dia': d)\n\
+    ydE\ty G EEE, d\n\
+    ydEEEE\ty G EEEE, d\n\
+    ydEEEEE\ty G EEEEE, d\n\
+    yM\tMM/y GG\n\
+    yME\tMM/y GG EEE\n\
+    yMEEEE\tMM/y GG EEEE\n\
+    yMEEEEE\tMM/y GG EEEEE\n\
+    yMdE\tEEE, dd/MM/y GG\n\
+    yMdEEEE\tEEEE, dd/MM/y GG\n\
+    yMdEEEEE\tEEEEE, dd/MM/y GG\n\
+    yMMM\tMMM 'de' y G\n\
+    yMMME\tMMM 'de' y G EEE\n\
+    yMMMEEEE\tMMM 'de' y G EEEE\n\
+    yMMMEEEEE\tMMM 'de' y G EEEEE\n\
+    yMMMdEEEE\tEEEE, d 'de' MMM 'de' y G\n\
+    yMMMdEEEEE\tEEEEE, d 'de' MMM 'de' y G\n\
+    yMMMM\tMMMM 'de' y G\n\
+    yMMMME\tMMMM 'de' y G EEE\n\
+    yMMMMEEEE\tMMMM 'de' y G EEEE\n\
+    yMMMMEEEEE\tMMMM 'de' y G EEEEE\n\
+    yMMMMdE\tEEE, d 'de' MMMM 'de' y G\n\
+    yMMMMdEEEEE\tEEEEE, d 'de' MMMM 'de' y G\n\
+    yMMMMM\tMMMMM 'de' y G\n\
+    yMMMMME\tMMMMM 'de' y G EEE\n\
+    yMMMMMEEEE\tMMMMM 'de' y G EEEE\n\
+    yMMMMMEEEEE\tMMMMM 'de' y G EEEEE\n\
+    yMMMMMd\td 'de' MMMMM 'de' y G\n\
+    yMMMMMdE\tEEE, d 'de' MMMMM 'de' y G\n\
+    yMMMMMdEEEE\tEEEE, d 'de' MMMMM 'de' y G\n\
+    yMMMMMdEEEEE\tEEEEE, d 'de' MMMMM 'de' y G\n\
+    G\tdd/MM/y G\n\
+    GE\tG EEE\n\
+    GEEEE\tG EEEE\n\
+    GEEEEE\tG EEEEE\n\
+    Gd\tG ('dia': d)\n\
+    GdE\tG EEE, d\n\
+    GdEEEE\tG EEEE, d\n\
+    GdEEEEE\tG EEEEE, d\n\
+    GM\tG ('mês': M)\n\
+    GME\tG ('mês': M)\n\
+    GMEEEE\tG ('mês': M)\n\
+    GMEEEEE\tG ('mês': M)\n\
+    GMd\tG d/M\n\
+    GMdE\tG EEE, dd/MM\n\
+    GMdEEEE\tG EEEE, dd/MM\n\
+    GMdEEEEE\tG EEEEE, dd/MM\n\
+    GMMM\tG ('mês': MMM)\n\
+    GMMME\tG ('mês': MMM)\n\
+    GMMMEEEE\tG ('mês': MMM)\n\
+    GMMMEEEEE\tG ('mês': MMM)\n\
+    GMMMd\tG d 'de' MMM\n\
+    GMMMdE\tG EEE, d 'de' MMM\n\
+    GMMMdEEEE\tG EEEE, d 'de' MMM\n\
+    GMMMdEEEEE\tG EEEEE, d 'de' MMM\n\
+    GMMMM\tG ('mês': MMMM)\n\
+    GMMMME\tG EEE\n\
+    GMMMMEEEE\tG ('mês': MMMM)\n\
+    GMMMMEEEEE\tG ('mês': MMMM)\n\
+    GMMMMd\tG d 'de' MMMM\n\
+    GMMMMdE\tG EEE, d 'de' MMMM\n\
+    GMMMMdEEEE\tG EEEE, d 'de' MMMM\n\
+    GMMMMdEEEEE\tG EEEEE, d 'de' MMMM\n\
+    GMMMMM\tG ('mês': MMMMM)\n\
+    GMMMMME\tG EEE\n\
+    GMMMMMEEEE\tG EEEE\n\
+    GMMMMMEEEEE\tG ('mês': MMMMM)\n\
+    GMMMMMd\tG d 'de' MMMMM\n\
+    GMMMMMdE\tG EEE, d 'de' MMMMM\n\
+    GMMMMMdEEEE\tG EEEE, d 'de' MMMMM\n\
+    GMMMMMdEEEEE\tG EEEEE, d 'de' MMMMM\n\
+    Gy\ty G\n\
+    GyE\ty G EEE\n\
+    GyEEEE\ty G EEEE\n\
+    GyEEEEE\ty G EEEEE\n\
+    Gyd\ty G ('dia': d)\n\
+    GydE\ty G ('dia': EEE, d)\n\
+    GydEEEE\ty G ('dia': EEEE, d)\n\
+    GydEEEEE\ty G ('dia': EEEEE, d)\n\
+    GyM\tM/y G\n\
+    GyME\tM/y G EEE\n\
+    GyMEEEE\tM/y G EEEE\n\
+    GyMEEEEE\tM/y G EEEEE\n\
+    GyMd\tdd/MM/y G\n\
+    GyMdE\tEEE, M/d/y G\n\
+    GyMdEEEE\tEEEE, M/d/y G\n\
+    GyMdEEEEE\tEEEEE, M/d/y G\n\
+    GyMMM\tMMM 'de' y G\n\
+    GyMMME\tMMM 'de' y G EEE\n\
+    GyMMMEEEE\tMMM 'de' y G EEEE\n\
+    GyMMMEEEEE\tMMM 'de' y G EEEEE\n\
+    GyMMMd\td 'de' MMM 'de' y G\n\
+    GyMMMdE\tEEE, d 'de' MMM 'de' y G\n\
+    GyMMMdEEEE\tEEEE, d 'de' MMM 'de' y G\n\
+    GyMMMdEEEEE\tEEEEE, d 'de' MMM 'de' y G\n\
+    GyMMMM\tMMMM 'de' y G\n\
+    GyMMMME\tMMMM 'de' y G EEE\n\
+    GyMMMMEEEE\tMMMM 'de' y G EEEE\n\
+    GyMMMMEEEEE\tMMMM 'de' y G EEEEE\n\
+    GyMMMMd\td 'de' MMMM 'de' y G\n\
+    GyMMMMdE\tEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMdEEEE\tEEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMdEEEEE\tEEEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMM\tMMMMM 'de' y G\n\
+    GyMMMMME\tMMMMM 'de' y G EEE\n\
+    GyMMMMMEEEE\tMMMMM 'de' y G EEEE\n\
+    GyMMMMMEEEEE\tMMMMM 'de' y G EEEEE\n\
+    GyMMMMMd\td 'de' MMMMM 'de' y G\n\
+    GyMMMMMdE\tEEE, d 'de' MMMMM 'de' y G\n\
+    GyMMMMMdEEEE\tEEEE, d 'de' MMMMM 'de' y G\n\
+    GyMMMMMdEEEEE\tEEEEE, d 'de' MMMMM 'de' y G\n\
+    MME\tEEE ('mês': MM)\n\
+    yMdd\tdd/MM/y GG\n\
+    yMMd\tdd/MM/y GG\n\
+    yMMdd\tdd/MM/y GG\n\
+    yMMMdd\tdd 'de' MMM 'de' y G\n\
+    yMMMddE\tEEE, dd 'de' MMM 'de' y G\n\
+    yMMMMdd\tdd 'de' MMMM 'de' y G\n\
+    yMMMMddEEEE\tEEEE, dd 'de' MMMM 'de' y G\n\
+    yyd\tyy G d\n\
+    yyMd\tdd/MM/yy GG\n\
+    yyMdd\tdd/MM/yy GG\n\
+    yyMMd\tdd/MM/yy GG\n\
+    yyMMdd\tdd/MM/yy GG\n\
+    yyMMMd\td 'de' MMM 'de' yy G\n\
+    yyMMMdE\tEEE, d 'de' MMM 'de' yy G\n\
+    yyMMMdd\tdd 'de' MMM 'de' yy G\n\
+    yyMMMddE\tEEE, dd 'de' MMM 'de' yy G\n\
+    yyMMMMd\td 'de' MMMM 'de' yy G\n\
+    yyMMMMdEEEE\tEEEE, d 'de' MMMM 'de' yy G\n\
+    yyMMMMdd\tdd 'de' MMMM 'de' yy G\n\
+    yyMMMMddEEEE\tEEEE, dd 'de' MMMM 'de' yy G\n\
+    GMME\tG EEE\n\
+    GyydE\tyy G EEE, d\n\
+    GGGGd\tGG d\n\
+    GGGGM\tGG M\n\
+    GGGGME\tM EEE\n\
+    GGGGMEEEE\tGG M\n\
+    GGGGMEEEEE\tGG M\n\
+    GGGGMME\tGG EEE\n\
+    GGGGMMM\tGG MMM\n\
+    GGGGMMME\tMMM EEE\n\
+    GGGGMMMEEEE\tGG MMM\n\
+    GGGGMMMEEEEE\tGG MMM\n\
+    GGGGydE\ty GG EEE, d\n\
+    GGGGyydE\tyy GG EEE, d\n\
+    GGGGyydEEEE\tyy GG EEEE, d\n\
+    GGGGyyddE\tyy GG EEE, dd\n\
+    GGGGG\td/M/y GGGGG\n\
+    GGGGGd\tGGGGG d\n\
+    GGGGGdd\tGGGGG dd\n\
+    GGGGGM\tGGGGG M\n\
+    GGGGGME\tM EEE\n\
+    GGGGGMEEEE\tM EEEE\n\
+    GGGGGMEEEEE\tGGGGG M\n\
+    GGGGGMM\tGGGGG MM\n\
+    GGGGGMME\tEEE ('mês': MM)\n\
+    GGGGGMMEEEE\tMM EEEE\n\
+    GGGGGMMEEEEE\tGGGGG MM\n\
+    GGGGGMMM\tGGGGG MMM\n\
+    GGGGGMMME\tMMM EEE\n\
+    GGGGGMMMEEEE\tMMM EEEE\n\
+    GGGGGMMMEEEEE\tGGGGG MMM\n\
+    GGGGGMMMM\tGGGGG MMMM\n\
+    GGGGGMMMME\tEEE ('mês': MMMM)\n\
+    GGGGGMMMMEEEE\tMMMM EEEE\n\
+    GGGGGMMMMEEEEE\tGGGGG MMMM\n\
+    GGGGGydE\ty GGGGG EEE, d\n\
+    GGGGGydEEEE\ty GGGGG EEEE, d\n\
+    GGGGGyddE\ty GGGGG EEE, dd\n\
+    GGGGGyMd\td/M/y GGGGG\n\
+    GGGGGyMdd\tdd/M/y GGGGG\n\
+    GGGGGyMMd\td/MM/y GGGGG\n\
+    GGGGGyydE\tyy GGGGG EEE, d\n\
+    GGGGGyydEEEE\tyy GGGGG EEEE, d\n\
+    GGGGGyydEEEEE\tyy GGGGG EEEEE, d\n\
+    GGGGGyyddE\tyy GGGGG EEE, dd\n\
+    GGGGGyyddEEEE\tyy GGGGG EEEE, dd\n\
+    GGGGGyyMd\td/M/yy GGGGG\n\
+    GGGGGyyMdd\tdd/M/yy GGGGG\n\
+    GGGGGyyMMd\td/MM/yy GGGGG\n\
+    Ej\tEEE, HH\n\
+    Ejs\tEEE, HH ('segundo': s)\n\
+    Ejm\tEEE HH:mm\n\
+    Ejms\tEEE HH:mm:ss\n\
+    Eh\tEEE, h a\n\
+    Ehs\tEEE, h a ('segundo': s)\n\
+    Ehm\tEEE h:mm a\n\
+    Ehms\tEEE h:mm:ss a\n\
+    EH\tEEE, HH\n\
+    EHs\tEEE, HH ('segundo': s)\n\
+    EHm\tEEE HH:mm\n\
+    EHms\tEEE HH:mm:ss\n\
+    EK\tEEE, h a\n\
+    EKs\tEEE, h a ('segundo': s)\n\
+    EKm\tEEE h:mm a\n\
+    EKms\tEEE h:mm:ss a\n\
+    Ek\tEEE, HH\n\
+    Eks\tEEE, s ('hora': HH)\n\
+    Ekm\tEEE HH:mm\n\
+    Ekms\tEEE HH:mm:ss\n\
+    EEEEj\tEEEE, HH\n\
+    EEEEjs\tEEEE, HH ('segundo': s)\n\
+    EEEEjm\tEEEE HH:mm\n\
+    EEEEjms\tEEEE HH:mm:ss\n\
+    EEEEh\tEEEE, h a\n\
+    EEEEhs\tEEEE, h a ('segundo': s)\n\
+    EEEEhm\tEEEE h:mm a\n\
+    EEEEhms\tEEEE h:mm:ss a\n\
+    EEEEH\tEEEE, HH\n\
+    EEEEHs\tEEEE, HH ('segundo': s)\n\
+    EEEEHm\tEEEE HH:mm\n\
+    EEEEHms\tEEEE HH:mm:ss\n\
+    EEEEK\tEEEE, h a\n\
+    EEEEKs\tEEEE, h a ('segundo': s)\n\
+    EEEEKm\tEEEE h:mm a\n\
+    EEEEKms\tEEEE h:mm:ss a\n\
+    EEEEk\tEEEE, HH\n\
+    EEEEks\tEEEE, s ('hora': HH)\n\
+    EEEEkm\tEEEE HH:mm\n\
+    EEEEkms\tEEEE HH:mm:ss\n\
+    EEEEEj\tEEEEE, HH\n\
+    EEEEEjs\tEEEEE, HH ('segundo': s)\n\
+    EEEEEjm\tEEEEE HH:mm\n\
+    EEEEEjms\tEEEEE HH:mm:ss\n\
+    EEEEEh\tEEEEE, h a\n\
+    EEEEEhs\tEEEEE, h a ('segundo': s)\n\
+    EEEEEhm\tEEEEE h:mm a\n\
+    EEEEEhms\tEEEEE h:mm:ss a\n\
+    EEEEEH\tEEEEE, HH\n\
+    EEEEEHs\tEEEEE, HH ('segundo': s)\n\
+    EEEEEHm\tEEEEE HH:mm\n\
+    EEEEEHms\tEEEEE HH:mm:ss\n\
+    EEEEEK\tEEEEE, h a\n\
+    EEEEEKs\tEEEEE, h a ('segundo': s)\n\
+    EEEEEKm\tEEEEE h:mm a\n\
+    EEEEEKms\tEEEEE h:mm:ss a\n\
+    EEEEEk\tEEEEE, HH\n\
+    EEEEEks\tEEEEE, s ('hora': HH)\n\
+    EEEEEkm\tEEEEE HH:mm\n\
+    EEEEEkms\tEEEEE HH:mm:ss\n\
+    Ejss\tEEE, HH ('segundo': s)\n\
+    Ejjs\tEEE, s ('hora': HH)\n\
+    Ejjss\tEEE, HH ('segundo': s)\n\
+    Ehss\tEEE, h a ('segundo': s)\n\
+    Ehhss\tEEE, hh a ('segundo': s)\n\
+    EHss\tEEE, HH ('segundo': s)\n\
+    EHHs\tEEE, s ('hora': HH)\n\
+    EHHss\tEEE, HH ('segundo': s)\n\
+    EKss\tEEE, h a ('segundo': s)\n\
+    EKKss\tEEE, hh a ('segundo': s)\n\
+    Ekss\tEEE, s ('hora': HH)\n\
+    Ekkss\tEEE, s ('hora': HH)\n\
+    EEEEjss\tEEEE, HH ('segundo': s)\n\
+    EEEEjjs\tEEEE, s ('hora': HH)\n\
+    EEEEjjss\tEEEE, HH ('segundo': s)\n\
+    EEEEhss\tEEEE, h a ('segundo': s)\n\
+    EEEEhhss\tEEEE, hh a ('segundo': s)\n\
+    EEEEHss\tEEEE, HH ('segundo': s)\n\
+    EEEEHHs\tEEEE, s ('hora': HH)\n\
+    EEEEHHss\tEEEE, HH ('segundo': s)\n\
+    EEEEKss\tEEEE, h a ('segundo': s)\n\
+    EEEEKKss\tEEEE, hh a ('segundo': s)\n\
+    EEEEkss\tEEEE, s ('hora': HH)\n\
+    EEEEkkss\tEEEE, s ('hora': HH)\n\
+    EEEEEjss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEjjs\tEEEEE, s ('hora': HH)\n\
+    EEEEEjjss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEhss\tEEEEE, h a ('segundo': s)\n\
+    EEEEEhhss\tEEEEE, hh a ('segundo': s)\n\
+    EEEEEHss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEHHs\tEEEEE, s ('hora': HH)\n\
+    EEEEEHHss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEKss\tEEEEE, h a ('segundo': s)\n\
+    EEEEEKKss\tEEEEE, hh a ('segundo': s)\n\
+    EEEEEkss\tEEEEE, s ('hora': HH)\n\
+    EEEEEkkss\tEEEEE, s ('hora': HH)\n\
+";
+
+static PT_BR_BUDDHIST_RANGES: &str = "\
+    yMd/y\tGG y-MM-dd'\u{2009}–\u{2009}'\ty-MM-dd\t\n\
+    yMd/M\tGG y-MM-dd'\u{2009}–\u{2009}'\ty-MM-dd\t\n\
+    yMd/d\tGG y-MM-dd'\u{2009}–\u{2009}'\ty-MM-dd\t\n\
+    yMMMd/y\tG y MMM d'\u{2009}–\u{2009}'\ty MMM d\t\n\
+    yMMMd/M\tG y MMM d'\u{2009}–\u{2009}'\tMMM d\t\n\
+    yMMMd/d\tG y MMM d'–'\td\t\n\
+    yMMMdE/y\tG y MMM d, EEE'\u{2009}–\u{2009}'\ty MMM d, EEE\t\n\
+    yMMMdE/M\tG y MMM d, EEE'\u{2009}–\u{2009}'\tMMM d, EEE\t\n\
+    yMMMdE/d\tG y MMM d, EEE'\u{2009}–\u{2009}'\tMMM d, EEE\t\n\
+    yMMMMd/y\tG y MMMM d'\u{2009}–\u{2009}'\ty MMMM d\t\n\
+    yMMMMd/M\tG y MMMM d'\u{2009}–\u{2009}'\tMMMM d\t\n\
+    yMMMMd/d\tG y MMMM d'–'\td\t\n\
+    yMMMMdEEEE/y\tG y MMMM d, EEEE'\u{2009}–\u{2009}'\ty MMMM d, EEEE\t\n\
+    yMMMMdEEEE/M\tG y MMMM d, EEEE'\u{2009}–\u{2009}'\tMMMM d, EEEE\t\n\
+    yMMMMdEEEE/d\tG y MMMM d, EEEE'\u{2009}–\u{2009}'\tMMMM d, EEEE\t\n\
+    jm/y\tdd/MM/y GG, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm\t\n\
+    jm/M\tdd/MM/y GG, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm\t\n\
+    jm/d\tdd/MM/y GG, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm\t\n\
+    jm/a\tHH:mm'–'\tHH:mm\t\n\
+    jm/h\tHH:mm'–'\tHH:mm\t\n\
+    jm/m\tHH:mm'–'\tHH:mm\t\n\
+    jms/y\tdd/MM/y GG, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss\t\n\
+    jms/M\tdd/MM/y GG, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss\t\n\
+    jms/d\tdd/MM/y GG, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss\t\n\
+    jms/a\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jms/h\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jms/m\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jms/s\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    jmsz/y\tdd/MM/y GG, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZ\t\n\
+    jmsz/M\tdd/MM/y GG, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZ\t\n\
+    jmsz/d\tdd/MM/y GG, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZ\t\n\
+    jmsz/a\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/h\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/m\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmsz/s\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    jmszzzz/y\tdd/MM/y GG, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZZ\t\n\
+    jmszzzz/M\tdd/MM/y GG, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZZ\t\n\
+    jmszzzz/d\tdd/MM/y GG, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZZ\t\n\
+    jmszzzz/a\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    jmszzzz/h\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    jmszzzz/m\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    jmszzzz/s\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hm/y\tdd/MM/y GG, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm\t\n\
+    Hm/M\tdd/MM/y GG, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm\t\n\
+    Hm/d\tdd/MM/y GG, HH:mm'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm\t\n\
+    Hm/a\tHH:mm'–'\tHH:mm\t\n\
+    Hm/h\tHH:mm'–'\tHH:mm\t\n\
+    Hm/m\tHH:mm'–'\tHH:mm\t\n\
+    Hms/y\tdd/MM/y GG, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss\t\n\
+    Hms/M\tdd/MM/y GG, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss\t\n\
+    Hms/d\tdd/MM/y GG, HH:mm:ss'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss\t\n\
+    Hms/a\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hms/h\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hms/m\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hms/s\tHH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    Hmsz/y\tdd/MM/y GG, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZ\t\n\
+    Hmsz/M\tdd/MM/y GG, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZ\t\n\
+    Hmsz/d\tdd/MM/y GG, HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZ\t\n\
+    Hmsz/a\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/h\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/m\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmsz/s\tHH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    Hmszzzz/y\tdd/MM/y GG, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/M\tdd/MM/y GG, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/d\tdd/MM/y GG, HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tdd/MM/y GG, HH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/a\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/h\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/m\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    Hmszzzz/s\tHH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMdjm/a\tdd/MM/y GG HH:mm'–'\tHH:mm\t\n\
+    yMdjm/h\tdd/MM/y GG HH:mm'–'\tHH:mm\t\n\
+    yMdjm/m\tdd/MM/y GG HH:mm'–'\tHH:mm\t\n\
+    yMdjms/a\td/M/y GG HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMdjms/h\td/M/y GG HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMdjms/m\td/M/y GG HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMdjms/s\td/M/y GG HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjm/a\td 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdjm/h\td 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdjm/m\td 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdjms/a\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjms/h\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjms/m\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdjms/s\td 'de' MMM 'de' y G HH:mm:ss'\u{2009}–\u{2009}'\tHH:mm:ss\t\n\
+    yMMMdEjm/a\tEEE, d 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdEjm/h\tEEE, d 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMdEjm/m\tEEE, d 'de' MMM 'de' y G HH:mm'–'\tHH:mm\t\n\
+    yMMMMdjmz/a\td 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZ\n\
+    yMMMMdjmz/h\td 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZ\n\
+    yMMMMdjmz/m\td 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZ\n\
+    yMMMMdjmsz/y\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/M\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/d\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/a\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/h\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/m\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdjmsz/s\td 'de' MMMM 'de' y G HH:mm:ss ZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZ\t\n\
+    yMMMMdEEEEjmzzzz/a\tEEEE, d 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZZ\n\
+    yMMMMdEEEEjmzzzz/h\tEEEE, d 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZZ\n\
+    yMMMMdEEEEjmzzzz/m\tEEEE, d 'de' MMMM 'de' y G HH:mm'–'\tHH:mm\t ZZZZZ\n\
+    yMMMMdEEEEjmszzzz/y\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/M\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/d\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tEEEE, d 'de' MMMM 'de' y G 'às' HH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/a\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/h\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/m\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    yMMMMdEEEEjmszzzz/s\tEEEE, d 'de' MMMM 'de' y G HH:mm:ss ZZZZZ'\u{2009}–\u{2009}'\tHH:mm:ss ZZZZZ\t\n\
+    y/y\tG y'–'\ty\t\n\
+    yM/y\tGG y-MM'\u{2009}–\u{2009}'\ty-MM\t\n\
+    yM/M\tGG y-MM'\u{2009}–\u{2009}'\ty-MM\t\n\
+    yMMM/y\tG y MMM'\u{2009}–\u{2009}'\ty MMM\t\n\
+    yMMM/M\tG y MMM'–'\tMMM\t\n\
+    yMMMM/y\tG y MMMM'\u{2009}–\u{2009}'\ty MMMM\t\n\
+    yMMMM/M\tG y MMMM'–'\tMMMM\t\n\
+    Md/y\tdd/MM/y'\u{2009}–\u{2009}'\tdd/MM/y\t G\n\
+    Md/M\tdd/MM'\u{2009}–\u{2009}'\tdd/MM\t\n\
+    Md/d\tdd/MM'\u{2009}–\u{2009}'\tdd/MM\t\n\
+    MMMd/y\td 'de' MMM 'de' y'\u{2009}–\u{2009}'\td 'de' MMM 'de' y\t G\n\
+    MMMd/d\td'–'\td\t 'de' MMM\n\
+    MMMMd/y\td 'de' MMMM 'de' y'\u{2009}–\u{2009}'\td 'de' MMMM 'de' y\t G\n\
+    MMMMd/d\td'–'\td\t 'de' MMMM\n\
+    MMMdE/y\tEEE, d 'de' MMM 'de' y'\u{2009}–\u{2009}'\tEEE, d 'de' MMM 'de' y\t G\n\
+    j/y\tdd/MM/y GG, HH'\u{2009}–\u{2009}'\tdd/MM/y GG, HH\t\n\
+    j/M\tdd/MM/y GG, HH'\u{2009}–\u{2009}'\tdd/MM/y GG, HH\t\n\
+    j/d\tdd/MM/y GG, HH'\u{2009}–\u{2009}'\tdd/MM/y GG, HH\t\n\
+    j/a\tHH'h' - \tHH\t'h'\n\
+    j/h\tHH'h' - \tHH\t'h'\n\
+    H/y\tdd/MM/y GG, HH'\u{2009}–\u{2009}'\tdd/MM/y GG, HH\t\n\
+    H/M\tdd/MM/y GG, HH'\u{2009}–\u{2009}'\tdd/MM/y GG, HH\t\n\
+    H/d\tdd/MM/y GG, HH'\u{2009}–\u{2009}'\tdd/MM/y GG, HH\t\n\
+    H/a\tHH'h' - \tHH\t'h'\n\
+    H/h\tHH'h' - \tHH\t'h'\n\
+";
+
+static PT_BR_ROC_DATES: &str = "\
+    E\tEEE\n\
+    EEEE\tEEEE\n\
+    EEEEE\tEEEEE\n\
+    d\td\n\
+    dE\tEEE, d\n\
+    dEEEE\tEEEE, d\n\
+    dEEEEE\tEEEEE, d\n\
+    M\tM\n\
+    ME\tM EEE\n\
+    MEEEE\tM EEEE\n\
+    MEEEEE\tM EEEEE\n\
+    Md\td/M\n\
+    MdE\tEEE, dd/MM\n\
+    MdEEEE\tEEEE, dd/MM\n\
+    MdEEEEE\tEEEEE, dd/MM\n\
+    MMM\tMMM\n\
+    MMME\tMMM EEE\n\
+    MMMEEEE\tMMM EEEE\n\
+    MMMEEEEE\tMMM EEEEE\n\
+    MMMd\td 'de' MMM\n\
+    MMMdE\tEEE, d 'de' MMM\n\
+    MMMdEEEE\tEEEE, d 'de' MMM\n\
+    MMMdEEEEE\tEEEEE, d 'de' MMM\n\
+    MMMM\tMMMM\n\
+    MMMME\tEEE ('mês': MMMM)\n\
+    MMMMEEEE\tMMMM EEEE\n\
+    MMMMEEEEE\tMMMM EEEEE\n\
+    MMMMd\td 'de' MMMM\n\
+    MMMMdE\tEEE, d 'de' MMMM\n\
+    MMMMdEEEE\tEEEE, d 'de' MMMM\n\
+    MMMMdEEEEE\tEEEEE, d 'de' MMMM\n\
+    MMMMM\tMMMMM\n\
+    MMMMME\tEEE ('mês': MMMMM)\n\
+    MMMMMEEEE\tEEEE ('mês': MMMMM)\n\
+    MMMMMEEEEE\tMMMMM EEEEE\n\
+    MMMMMd\td 'de' MMMMM\n\
+    MMMMMdE\tEEE, d 'de' MMMMM\n\
+    MMMMMdEEEE\tEEEE, d 'de' MMMMM\n\
+    MMMMMdEEEEE\tEEEEE, d 'de' MMMMM\n\
+    y\ty G\n\
+    yE\ty G EEE\n\
+    yEEEE\ty G EEEE\n\
+    yEEEEE\ty G EEEEE\n\
+    yd\ty G ('dia': d)\n\
+    ydE\ty G EEE, d\n\
+    ydEEEE\ty G EEEE, d\n\
+    ydEEEEE\ty G EEEEE, d\n\
+    yM\tMM/y G\n\
+    yME\tMM/y G EEE\n\
+    yMEEEE\tMM/y G EEEE\n\
+    yMEEEEE\tMM/y G EEEEE\n\
+    yMdE\tEEE, dd/MM/y G\n\
+    yMdEEEE\tEEEE, dd/MM/y G\n\
+    yMdEEEEE\tEEEEE, dd/MM/y G\n\
+    yMMM\tMMM 'de' y G\n\
+    yMMME\tMMM 'de' y G EEE\n\
+    yMMMEEEE\tMMM 'de' y G EEEE\n\
+    yMMMEEEEE\tMMM 'de' y G EEEEE\n\
+    yMMMdEEEE\tEEEE, d 'de' MMM 'de' y G\n\
+    yMMMdEEEEE\tEEEEE, d 'de' MMM 'de' y G\n\
+    yMMMM\tMMMM 'de' y G\n\
+    yMMMME\tMMMM 'de' y G EEE\n\
+    yMMMMEEEE\tMMMM 'de' y G EEEE\n\
+    yMMMMEEEEE\tMMMM 'de' y G EEEEE\n\
+    yMMMMdE\tEEE, d 'de' MMMM 'de' y G\n\
+    yMMMMdEEEEE\tEEEEE, d 'de' MMMM 'de' y G\n\
+    yMMMMM\tMMMMM 'de' y G\n\
+    yMMMMME\tMMMMM 'de' y G EEE\n\
+    yMMMMMEEEE\tMMMMM 'de' y G EEEE\n\
+    yMMMMMEEEEE\tMMMMM 'de' y G EEEEE\n\
+    yMMMMMd\td 'de' MMMMM 'de' y G\n\
+    yMMMMMdE\tEEE, d 'de' MMMMM 'de' y G\n\
+    yMMMMMdEEEE\tEEEE, d 'de' MMMMM 'de' y G\n\
+    yMMMMMdEEEEE\tEEEEE, d 'de' MMMMM 'de' y G\n\
+    G\tdd/MM/y G\n\
+    GE\tG EEE\n\
+    GEEEE\tG EEEE\n\
+    GEEEEE\tG EEEEE\n\
+    Gd\tG ('dia': d)\n\
+    GdE\tG EEE, d\n\
+    GdEEEE\tG EEEE, d\n\
+    GdEEEEE\tG EEEEE, d\n\
+    GM\tG ('mês': M)\n\
+    GME\tG ('mês': M)\n\
+    GMEEEE\tG ('mês': M)\n\
+    GMEEEEE\tG ('mês': M)\n\
+    GMd\tG d/M\n\
+    GMdE\tG EEE, dd/MM\n\
+    GMdEEEE\tG EEEE, dd/MM\n\
+    GMdEEEEE\tG EEEEE, dd/MM\n\
+    GMMM\tG ('mês': MMM)\n\
+    GMMME\tG ('mês': MMM)\n\
+    GMMMEEEE\tG ('mês': MMM)\n\
+    GMMMEEEEE\tG ('mês': MMM)\n\
+    GMMMd\tG d 'de' MMM\n\
+    GMMMdE\tG EEE, d 'de' MMM\n\
+    GMMMdEEEE\tG EEEE, d 'de' MMM\n\
+    GMMMdEEEEE\tG EEEEE, d 'de' MMM\n\
+    GMMMM\tG ('mês': MMMM)\n\
+    GMMMME\tG EEE\n\
+    GMMMMEEEE\tG ('mês': MMMM)\n\
+    GMMMMEEEEE\tG ('mês': MMMM)\n\
+    GMMMMd\tG d 'de' MMMM\n\
+    GMMMMdE\tG EEE, d 'de' MMMM\n\
+    GMMMMdEEEE\tG EEEE, d 'de' MMMM\n\
+    GMMMMdEEEEE\tG EEEEE, d 'de' MMMM\n\
+    GMMMMM\tG ('mês': MMMMM)\n\
+    GMMMMME\tG EEE\n\
+    GMMMMMEEEE\tG EEEE\n\
+    GMMMMMEEEEE\tG ('mês': MMMMM)\n\
+    GMMMMMd\tG d 'de' MMMMM\n\
+    GMMMMMdE\tG EEE, d 'de' MMMMM\n\
+    GMMMMMdEEEE\tG EEEE, d 'de' MMMMM\n\
+    GMMMMMdEEEEE\tG EEEEE, d 'de' MMMMM\n\
+    Gy\ty G\n\
+    GyE\ty G EEE\n\
+    GyEEEE\ty G EEEE\n\
+    GyEEEEE\ty G EEEEE\n\
+    Gyd\ty G ('dia': d)\n\
+    GydE\ty G ('dia': EEE, d)\n\
+    GydEEEE\ty G ('dia': EEEE, d)\n\
+    GydEEEEE\ty G ('dia': EEEEE, d)\n\
+    GyM\tM/y G\n\
+    GyME\tM/y G EEE\n\
+    GyMEEEE\tM/y G EEEE\n\
+    GyMEEEEE\tM/y G EEEEE\n\
+    GyMd\tdd/MM/y G\n\
+    GyMdE\tEEE, M/d/y G\n\
+    GyMdEEEE\tEEEE, M/d/y G\n\
+    GyMdEEEEE\tEEEEE, M/d/y G\n\
+    GyMMM\tMMM 'de' y G\n\
+    GyMMME\tMMM 'de' y G EEE\n\
+    GyMMMEEEE\tMMM 'de' y G EEEE\n\
+    GyMMMEEEEE\tMMM 'de' y G EEEEE\n\
+    GyMMMd\td 'de' MMM 'de' y G\n\
+    GyMMMdE\tEEE, d 'de' MMM 'de' y G\n\
+    GyMMMdEEEE\tEEEE, d 'de' MMM 'de' y G\n\
+    GyMMMdEEEEE\tEEEEE, d 'de' MMM 'de' y G\n\
+    GyMMMM\tMMMM 'de' y G\n\
+    GyMMMME\tMMMM 'de' y G EEE\n\
+    GyMMMMEEEE\tMMMM 'de' y G EEEE\n\
+    GyMMMMEEEEE\tMMMM 'de' y G EEEEE\n\
+    GyMMMMd\td 'de' MMMM 'de' y G\n\
+    GyMMMMdE\tEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMdEEEE\tEEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMdEEEEE\tEEEEE, d 'de' MMMM 'de' y G\n\
+    GyMMMMM\tMMMMM 'de' y G\n\
+    GyMMMMME\tMMMMM 'de' y G EEE\n\
+    GyMMMMMEEEE\tMMMMM 'de' y G EEEE\n\
+    GyMMMMMEEEEE\tMMMMM 'de' y G EEEEE\n\
+    GyMMMMMd\td 'de' MMMMM 'de' y G\n\
+    GyMMMMMdE\tEEE, d 'de' MMMMM 'de' y G\n\
+    GyMMMMMdEEEE\tEEEE, d 'de' MMMMM 'de' y G\n\
+    GyMMMMMdEEEEE\tEEEEE, d 'de' MMMMM 'de' y G\n\
+    MME\tEEE ('mês': MM)\n\
+    yMdd\tdd/MM/y G\n\
+    yMMd\tdd/MM/y G\n\
+    yMMdd\tdd/MM/y G\n\
+    yMMMdd\tdd 'de' MMM 'de' y G\n\
+    yMMMddE\tEEE, dd 'de' MMM 'de' y G\n\
+    yMMMMdd\tdd 'de' MMMM 'de' y G\n\
+    yMMMMddEEEE\tEEEE, dd 'de' MMMM 'de' y G\n\
+    yyd\tyy G d\n\
+    yyMd\tdd/MM/yy G\n\
+    yyMdd\tdd/MM/yy G\n\
+    yyMMd\tdd/MM/yy G\n\
+    yyMMdd\tdd/MM/yy G\n\
+    yyMMMd\td 'de' MMM 'de' yy G\n\
+    yyMMMdE\tEEE, d 'de' MMM 'de' yy G\n\
+    yyMMMdd\tdd 'de' MMM 'de' yy G\n\
+    yyMMMddE\tEEE, dd 'de' MMM 'de' yy G\n\
+    yyMMMMd\td 'de' MMMM 'de' yy G\n\
+    yyMMMMdEEEE\tEEEE, d 'de' MMMM 'de' yy G\n\
+    yyMMMMdd\tdd 'de' MMMM 'de' yy G\n\
+    yyMMMMddEEEE\tEEEE, dd 'de' MMMM 'de' yy G\n\
+    GMME\tG EEE\n\
+    GyydE\tyy G EEE, d\n\
+    GGGGd\tGG d\n\
+    GGGGM\tGG M\n\
+    GGGGME\tM EEE\n\
+    GGGGMEEEE\tGG M\n\
+    GGGGMEEEEE\tGG M\n\
+    GGGGMME\tGG EEE\n\
+    GGGGMMM\tGG MMM\n\
+    GGGGMMME\tMMM EEE\n\
+    GGGGMMMEEEE\tGG MMM\n\
+    GGGGMMMEEEEE\tGG MMM\n\
+    GGGGydE\ty GG EEE, d\n\
+    GGGGyydE\tyy GG EEE, d\n\
+    GGGGyydEEEE\tyy GG EEEE, d\n\
+    GGGGyyddE\tyy GG EEE, dd\n\
+    GGGGG\td/M/y GGGGG\n\
+    GGGGGd\tGGGGG d\n\
+    GGGGGdd\tGGGGG dd\n\
+    GGGGGM\tGGGGG M\n\
+    GGGGGME\tM EEE\n\
+    GGGGGMEEEE\tM EEEE\n\
+    GGGGGMEEEEE\tGGGGG M\n\
+    GGGGGMM\tGGGGG MM\n\
+    GGGGGMME\tEEE ('mês': MM)\n\
+    GGGGGMMEEEE\tMM EEEE\n\
+    GGGGGMMEEEEE\tGGGGG MM\n\
+    GGGGGMMM\tGGGGG MMM\n\
+    GGGGGMMME\tMMM EEE\n\
+    GGGGGMMMEEEE\tMMM EEEE\n\
+    GGGGGMMMEEEEE\tGGGGG MMM\n\
+    GGGGGMMMM\tGGGGG MMMM\n\
+    GGGGGMMMME\tEEE ('mês': MMMM)\n\
+    GGGGGMMMMEEEE\tMMMM EEEE\n\
+    GGGGGMMMMEEEEE\tGGGGG MMMM\n\
+    GGGGGydE\ty GGGGG EEE, d\n\
+    GGGGGydEEEE\ty GGGGG EEEE, d\n\
+    GGGGGyddE\ty GGGGG EEE, dd\n\
+    GGGGGyMd\td/M/y GGGGG\n\
+    GGGGGyMdd\tdd/M/y GGGGG\n\
+    GGGGGyMMd\td/MM/y GGGGG\n\
+    GGGGGyydE\tyy GGGGG EEE, d\n\
+    GGGGGyydEEEE\tyy GGGGG EEEE, d\n\
+    GGGGGyydEEEEE\tyy GGGGG EEEEE, d\n\
+    GGGGGyyddE\tyy GGGGG EEE, dd\n\
+    GGGGGyyddEEEE\tyy GGGGG EEEE, dd\n\
+    GGGGGyyMd\td/M/yy GGGGG\n\
+    GGGGGyyMdd\tdd/M/yy GGGGG\n\
+    GGGGGyyMMd\td/MM/yy GGGGG\n\
+    Ej\tEEE, HH\n\
+    Ejs\tEEE, HH ('segundo': s)\n\
+    Ejm\tEEE HH:mm\n\
+    Ejms\tEEE HH:mm:ss\n\
+    Eh\tEEE, h a\n\
+    Ehs\tEEE, h a ('segundo': s)\n\
+    Ehm\tEEE h:mm a\n\
+    Ehms\tEEE h:mm:ss a\n\
+    EH\tEEE, HH\n\
+    EHs\tEEE, HH ('segundo': s)\n\
+    EHm\tEEE HH:mm\n\
+    EHms\tEEE HH:mm:ss\n\
+    EK\tEEE, h a\n\
+    EKs\tEEE, h a ('segundo': s)\n\
+    EKm\tEEE h:mm a\n\
+    EKms\tEEE h:mm:ss a\n\
+    Ek\tEEE, HH\n\
+    Eks\tEEE, s ('hora': HH)\n\
+    Ekm\tEEE HH:mm\n\
+    Ekms\tEEE HH:mm:ss\n\
+    EEEEj\tEEEE, HH\n\
+    EEEEjs\tEEEE, HH ('segundo': s)\n\
+    EEEEjm\tEEEE HH:mm\n\
+    EEEEjms\tEEEE HH:mm:ss\n\
+    EEEEh\tEEEE, h a\n\
+    EEEEhs\tEEEE, h a ('segundo': s)\n\
+    EEEEhm\tEEEE h:mm a\n\
+    EEEEhms\tEEEE h:mm:ss a\n\
+    EEEEH\tEEEE, HH\n\
+    EEEEHs\tEEEE, HH ('segundo': s)\n\
+    EEEEHm\tEEEE HH:mm\n\
+    EEEEHms\tEEEE HH:mm:ss\n\
+    EEEEK\tEEEE, h a\n\
+    EEEEKs\tEEEE, h a ('segundo': s)\n\
+    EEEEKm\tEEEE h:mm a\n\
+    EEEEKms\tEEEE h:mm:ss a\n\
+    EEEEk\tEEEE, HH\n\
+    EEEEks\tEEEE, s ('hora': HH)\n\
+    EEEEkm\tEEEE HH:mm\n\
+    EEEEkms\tEEEE HH:mm:ss\n\
+    EEEEEj\tEEEEE, HH\n\
+    EEEEEjs\tEEEEE, HH ('segundo': s)\n\
+    EEEEEjm\tEEEEE HH:mm\n\
+    EEEEEjms\tEEEEE HH:mm:ss\n\
+    EEEEEh\tEEEEE, h a\n\
+    EEEEEhs\tEEEEE, h a ('segundo': s)\n\
+    EEEEEhm\tEEEEE h:mm a\n\
+    EEEEEhms\tEEEEE h:mm:ss a\n\
+    EEEEEH\tEEEEE, HH\n\
+    EEEEEHs\tEEEEE, HH ('segundo': s)\n\
+    EEEEEHm\tEEEEE HH:mm\n\
+    EEEEEHms\tEEEEE HH:mm:ss\n\
+    EEEEEK\tEEEEE, h a\n\
+    EEEEEKs\tEEEEE, h a ('segundo': s)\n\
+    EEEEEKm\tEEEEE h:mm a\n\
+    EEEEEKms\tEEEEE h:mm:ss a\n\
+    EEEEEk\tEEEEE, HH\n\
+    EEEEEks\tEEEEE, s ('hora': HH)\n\
+    EEEEEkm\tEEEEE HH:mm\n\
+    EEEEEkms\tEEEEE HH:mm:ss\n\
+    Ejss\tEEE, HH ('segundo': s)\n\
+    Ejjs\tEEE, s ('hora': HH)\n\
+    Ejjss\tEEE, HH ('segundo': s)\n\
+    Ehss\tEEE, h a ('segundo': s)\n\
+    Ehhss\tEEE, hh a ('segundo': s)\n\
+    EHss\tEEE, HH ('segundo': s)\n\
+    EHHs\tEEE, s ('hora': HH)\n\
+    EHHss\tEEE, HH ('segundo': s)\n\
+    EKss\tEEE, h a ('segundo': s)\n\
+    EKKss\tEEE, hh a ('segundo': s)\n\
+    Ekss\tEEE, s ('hora': HH)\n\
+    Ekkss\tEEE, s ('hora': HH)\n\
+    EEEEjss\tEEEE, HH ('segundo': s)\n\
+    EEEEjjs\tEEEE, s ('hora': HH)\n\
+    EEEEjjss\tEEEE, HH ('segundo': s)\n\
+    EEEEhss\tEEEE, h a ('segundo': s)\n\
+    EEEEhhss\tEEEE, hh a ('segundo': s)\n\
+    EEEEHss\tEEEE, HH ('segundo': s)\n\
+    EEEEHHs\tEEEE, s ('hora': HH)\n\
+    EEEEHHss\tEEEE, HH ('segundo': s)\n\
+    EEEEKss\tEEEE, h a ('segundo': s)\n\
+    EEEEKKss\tEEEE, hh a ('segundo': s)\n\
+    EEEEkss\tEEEE, s ('hora': HH)\n\
+    EEEEkkss\tEEEE, s ('hora': HH)\n\
+    EEEEEjss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEjjs\tEEEEE, s ('hora': HH)\n\
+    EEEEEjjss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEhss\tEEEEE, h a ('segundo': s)\n\
+    EEEEEhhss\tEEEEE, hh a ('segundo': s)\n\
+    EEEEEHss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEHHs\tEEEEE, s ('hora': HH)\n\
+    EEEEEHHss\tEEEEE, HH ('segundo': s)\n\
+    EEEEEKss\tEEEEE, h a ('segundo': s)\n\
+    EEEEEKKss\tEEEEE, hh a ('segundo': s)\n\
+    EEEEEkss\tEEEEE, s ('hora': HH)\n\
+    EEEEEkkss\tEEEEE, s ('hora': HH)\n\
+";
+
+/// `pt-BR` in the Islamic calendars (`pt-BR-u-ca-islamic-civil`).
+static PT_BR_ISLAMIC: CalendarData = CalendarData {
+    months: NameForms {
+        format: Widths {
+            long: [
+                s("Muharram"),
+                s("Safar"),
+                s("Rabiʻ I"),
+                s("Rabiʻ II"),
+                s("Jumada I"),
+                s("Jumada II"),
+                s("Rajab"),
+                s("Shaʻban"),
+                s("Ramadan"),
+                s("Shawwal"),
+                s("Dhuʻl-Qiʻdah"),
+                s("Dhuʻl-Hijjah"),
+            ],
+            short: [
+                s("Muh."),
+                s("Saf."),
+                s("Rab. I"),
+                s("Rab. II"),
+                s("Jum. I"),
+                s("Jum. II"),
+                s("Raj."),
+                s("Sha."),
+                s("Ram."),
+                s("Shaw."),
+                s("Dhuʻl-Q."),
+                s("Dhuʻl-H."),
+            ],
+            narrow: [
+                s("1"),
+                s("2"),
+                s("3"),
+                s("4"),
+                s("5"),
+                s("6"),
+                s("7"),
+                s("8"),
+                s("9"),
+                s("10"),
+                s("11"),
+                s("12"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("Muharram"),
+                s("Safar"),
+                s("Rabiʻ I"),
+                s("Rabiʻ II"),
+                s("Jumada I"),
+                s("Jumada II"),
+                s("Rajab"),
+                s("Shaʻban"),
+                s("Ramadan"),
+                s("Shawwal"),
+                s("Dhuʻl-Qiʻdah"),
+                s("Dhuʻl-Hijjah"),
+            ],
+            short: [
+                s("Muh."),
+                s("Saf."),
+                s("Rab. I"),
+                s("Rab. II"),
+                s("Jum. I"),
+                s("Jum. II"),
+                s("Raj."),
+                s("Sha."),
+                s("Ram."),
+                s("Shaw."),
+                s("Dhuʻl-Q."),
+                s("Dhuʻl-H."),
+            ],
+            narrow: [
+                s("1"),
+                s("2"),
+                s("3"),
+                s("4"),
+                s("5"),
+                s("6"),
+                s("7"),
+                s("8"),
+                s("9"),
+                s("10"),
+                s("11"),
+                s("12"),
+            ],
+        },
+    },
+    weekdays: NameForms {
+        format: Widths {
+            long: [
+                s("segunda-feira"),
+                s("terça-feira"),
+                s("quarta-feira"),
+                s("quinta-feira"),
+                s("sexta-feira"),
+                s("sábado"),
+                s("domingo"),
+            ],
+            short: [
+                s("seg."),
+                s("ter."),
+                s("qua."),
+                s("qui."),
+                s("sex."),
+                s("sáb."),
+                s("dom."),
+            ],
+            narrow: [s("S"), s("T"), s("Q"), s("Q"), s("S"), s("S"), s("D")],
+        },
+        standalone: Widths {
+            long: [
+                s("segunda-feira"),
+                s("terça-feira"),
+                s("quarta-feira"),
+                s("quinta-feira"),
+                s("sexta-feira"),
+                s("sábado"),
+                s("domingo"),
+            ],
+            short: [
+                s("seg."),
+                s("ter."),
+                s("qua."),
+                s("qui."),
+                s("sex."),
+                s("sáb."),
+                s("dom."),
+            ],
+            narrow: [s("S"), s("T"), s("Q"), s("Q"), s("S"), s("S"), s("D")],
+        },
+    },
+    eras: [[s("AH"), s("AH")], [s("AH"), s("AH")], [s("AH"), s("AH")]],
+    patterns: PresetPatterns {
+        date_short: s("dd/MM/y G"),
+        date_med: s("d 'de' MMM 'de' y G"),
+        date_med_with_weekday: s("EEE, d 'de' MMM 'de' y G"),
+        date_full: s("d 'de' MMMM 'de' y G"),
+        date_huge: s("EEEE, d 'de' MMMM 'de' y G"),
+        time_simple: s("HH:mm"),
+        time_with_seconds: s("HH:mm:ss"),
+        time_24_simple: s("HH:mm"),
+        time_24_with_seconds: s("HH:mm:ss"),
+        time_12_simple: s("h:mm a"),
+        time_12_with_seconds: s("h:mm:ss a"),
+        time_with_seconds_zoned: s("H:mm:ss"),
+        time_24_with_seconds_zoned: s("H:mm:ss"),
+        zone_join: s("{0} {1}"),
+        datetime_join_short: s("{1}, {0}"),
+        datetime_join_med: s("{1}, {0}"),
+        datetime_join_full: s("{1} 'às' {0}"),
+        datetime_join_huge: s("{1} 'às' {0}"),
+        datetime_med_with_weekday: s("EEE, d 'de' MMM 'de' y G"),
+        range_separator: s("\u{2009}–\u{2009}"),
+    },
+    date_skeletons: Cow::Borrowed(PT_BR_ISLAMIC_DATES),
+    time_skeletons: Cow::Borrowed(PT_BR_ISLAMIC_TIMES),
+    range_patterns: Cow::Borrowed(PT_BR_ISLAMIC_RANGES),
+};
+
+/// `pt-BR` in the Buddhist calendar (`pt-BR-u-ca-buddhist`).
+static PT_BR_BUDDHIST: CalendarData = CalendarData {
+    months: NameForms {
+        format: Widths {
+            long: [
+                s("janeiro"),
+                s("fevereiro"),
+                s("março"),
+                s("abril"),
+                s("maio"),
+                s("junho"),
+                s("julho"),
+                s("agosto"),
+                s("setembro"),
+                s("outubro"),
+                s("novembro"),
+                s("dezembro"),
+            ],
+            short: [
+                s("jan."),
+                s("fev."),
+                s("mar."),
+                s("abr."),
+                s("mai."),
+                s("jun."),
+                s("jul."),
+                s("ago."),
+                s("set."),
+                s("out."),
+                s("nov."),
+                s("dez."),
+            ],
+            narrow: [
+                s("J"),
+                s("F"),
+                s("M"),
+                s("A"),
+                s("M"),
+                s("J"),
+                s("J"),
+                s("A"),
+                s("S"),
+                s("O"),
+                s("N"),
+                s("D"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("janeiro"),
+                s("fevereiro"),
+                s("março"),
+                s("abril"),
+                s("maio"),
+                s("junho"),
+                s("julho"),
+                s("agosto"),
+                s("setembro"),
+                s("outubro"),
+                s("novembro"),
+                s("dezembro"),
+            ],
+            short: [
+                s("jan."),
+                s("fev."),
+                s("mar."),
+                s("abr."),
+                s("mai."),
+                s("jun."),
+                s("jul."),
+                s("ago."),
+                s("set."),
+                s("out."),
+                s("nov."),
+                s("dez."),
+            ],
+            narrow: [
+                s("J"),
+                s("F"),
+                s("M"),
+                s("A"),
+                s("M"),
+                s("J"),
+                s("J"),
+                s("A"),
+                s("S"),
+                s("O"),
+                s("N"),
+                s("D"),
+            ],
+        },
+    },
+    weekdays: NameForms {
+        format: Widths {
+            long: [
+                s("segunda-feira"),
+                s("terça-feira"),
+                s("quarta-feira"),
+                s("quinta-feira"),
+                s("sexta-feira"),
+                s("sábado"),
+                s("domingo"),
+            ],
+            short: [
+                s("seg."),
+                s("ter."),
+                s("qua."),
+                s("qui."),
+                s("sex."),
+                s("sáb."),
+                s("dom."),
+            ],
+            narrow: [s("S"), s("T"), s("Q"), s("Q"), s("S"), s("S"), s("D")],
+        },
+        standalone: Widths {
+            long: [
+                s("segunda-feira"),
+                s("terça-feira"),
+                s("quarta-feira"),
+                s("quinta-feira"),
+                s("sexta-feira"),
+                s("sábado"),
+                s("domingo"),
+            ],
+            short: [
+                s("seg."),
+                s("ter."),
+                s("qua."),
+                s("qui."),
+                s("sex."),
+                s("sáb."),
+                s("dom."),
+            ],
+            narrow: [s("S"), s("T"), s("Q"), s("Q"), s("S"), s("S"), s("D")],
+        },
+    },
+    eras: [[s("BE"), s("BE")], [s("EB"), s("EB")], [s("EB"), s("EB")]],
+    patterns: PresetPatterns {
+        date_short: s("dd/MM/y GG"),
+        date_med: s("d 'de' MMM 'de' y G"),
+        date_med_with_weekday: s("EEE, d 'de' MMM 'de' y G"),
+        date_full: s("d 'de' MMMM 'de' y G"),
+        date_huge: s("EEEE, d 'de' MMMM 'de' y G"),
+        time_simple: s("HH:mm"),
+        time_with_seconds: s("HH:mm:ss"),
+        time_24_simple: s("HH:mm"),
+        time_24_with_seconds: s("HH:mm:ss"),
+        time_12_simple: s("h:mm a"),
+        time_12_with_seconds: s("h:mm:ss a"),
+        time_with_seconds_zoned: s("H:mm:ss"),
+        time_24_with_seconds_zoned: s("H:mm:ss"),
+        zone_join: s("{0} {1}"),
+        datetime_join_short: s("{1}, {0}"),
+        datetime_join_med: s("{1}, {0}"),
+        datetime_join_full: s("{1} 'às' {0}"),
+        datetime_join_huge: s("{1} 'às' {0}"),
+        datetime_med_with_weekday: s("EEE, d 'de' MMM 'de' y G"),
+        range_separator: s("\u{2009}–\u{2009}"),
+    },
+    date_skeletons: Cow::Borrowed(PT_BR_BUDDHIST_DATES),
+    time_skeletons: Cow::Borrowed(PT_BR_ISLAMIC_TIMES),
+    range_patterns: Cow::Borrowed(PT_BR_BUDDHIST_RANGES),
+};
+
+/// `pt-BR` in the Minguo calendar (`pt-BR-u-ca-roc`).
+static PT_BR_ROC: CalendarData = CalendarData {
+    months: NameForms {
+        format: Widths {
+            long: [
+                s("janeiro"),
+                s("fevereiro"),
+                s("março"),
+                s("abril"),
+                s("maio"),
+                s("junho"),
+                s("julho"),
+                s("agosto"),
+                s("setembro"),
+                s("outubro"),
+                s("novembro"),
+                s("dezembro"),
+            ],
+            short: [
+                s("jan."),
+                s("fev."),
+                s("mar."),
+                s("abr."),
+                s("mai."),
+                s("jun."),
+                s("jul."),
+                s("ago."),
+                s("set."),
+                s("out."),
+                s("nov."),
+                s("dez."),
+            ],
+            narrow: [
+                s("J"),
+                s("F"),
+                s("M"),
+                s("A"),
+                s("M"),
+                s("J"),
+                s("J"),
+                s("A"),
+                s("S"),
+                s("O"),
+                s("N"),
+                s("D"),
+            ],
+        },
+        standalone: Widths {
+            long: [
+                s("janeiro"),
+                s("fevereiro"),
+                s("março"),
+                s("abril"),
+                s("maio"),
+                s("junho"),
+                s("julho"),
+                s("agosto"),
+                s("setembro"),
+                s("outubro"),
+                s("novembro"),
+                s("dezembro"),
+            ],
+            short: [
+                s("jan."),
+                s("fev."),
+                s("mar."),
+                s("abr."),
+                s("mai."),
+                s("jun."),
+                s("jul."),
+                s("ago."),
+                s("set."),
+                s("out."),
+                s("nov."),
+                s("dez."),
+            ],
+            narrow: [
+                s("J"),
+                s("F"),
+                s("M"),
+                s("A"),
+                s("M"),
+                s("J"),
+                s("J"),
+                s("A"),
+                s("S"),
+                s("O"),
+                s("N"),
+                s("D"),
+            ],
+        },
+    },
+    weekdays: NameForms {
+        format: Widths {
+            long: [
+                s("segunda-feira"),
+                s("terça-feira"),
+                s("quarta-feira"),
+                s("quinta-feira"),
+                s("sexta-feira"),
+                s("sábado"),
+                s("domingo"),
+            ],
+            short: [
+                s("seg."),
+                s("ter."),
+                s("qua."),
+                s("qui."),
+                s("sex."),
+                s("sáb."),
+                s("dom."),
+            ],
+            narrow: [s("S"), s("T"), s("Q"), s("Q"), s("S"), s("S"), s("D")],
+        },
+        standalone: Widths {
+            long: [
+                s("segunda-feira"),
+                s("terça-feira"),
+                s("quarta-feira"),
+                s("quinta-feira"),
+                s("sexta-feira"),
+                s("sábado"),
+                s("domingo"),
+            ],
+            short: [
+                s("seg."),
+                s("ter."),
+                s("qua."),
+                s("qui."),
+                s("sex."),
+                s("sáb."),
+                s("dom."),
+            ],
+            narrow: [s("S"), s("T"), s("Q"), s("Q"), s("S"), s("S"), s("D")],
+        },
+    },
+    eras: [
+        [s("Antes da R.C."), s("Minguo")],
+        [s("Antes da R.C."), s("Minguo")],
+        [s("Antes da R.C."), s("Minguo")],
+    ],
+    patterns: PresetPatterns {
+        date_short: s("dd/MM/y G"),
+        date_med: s("d 'de' MMM 'de' y G"),
+        date_med_with_weekday: s("EEE, d 'de' MMM 'de' y G"),
+        date_full: s("d 'de' MMMM 'de' y G"),
+        date_huge: s("EEEE, d 'de' MMMM 'de' y G"),
+        time_simple: s("HH:mm"),
+        time_with_seconds: s("HH:mm:ss"),
+        time_24_simple: s("HH:mm"),
+        time_24_with_seconds: s("HH:mm:ss"),
+        time_12_simple: s("h:mm a"),
+        time_12_with_seconds: s("h:mm:ss a"),
+        time_with_seconds_zoned: s("H:mm:ss"),
+        time_24_with_seconds_zoned: s("H:mm:ss"),
+        zone_join: s("{0} {1}"),
+        datetime_join_short: s("{1}, {0}"),
+        datetime_join_med: s("{1}, {0}"),
+        datetime_join_full: s("{1} 'às' {0}"),
+        datetime_join_huge: s("{1} 'às' {0}"),
+        datetime_med_with_weekday: s("EEE, d 'de' MMM 'de' y G"),
+        range_separator: s("\u{2009}–\u{2009}"),
+    },
+    date_skeletons: Cow::Borrowed(PT_BR_ROC_DATES),
+    time_skeletons: Cow::Borrowed(PT_BR_ISLAMIC_TIMES),
+    range_patterns: Cow::Borrowed(PT_BR_ISLAMIC_RANGES),
+};
+
 /// Portuguese (Brazil) (`pt-BR`).
 ///
 /// Every one of the 22 presets, composed from `patterns`, prints what
@@ -1686,6 +3589,46 @@ pub(crate) static PT_BR: LocaleData = LocaleData {
             end: s("{0}, {1}"),
         },
     ],
+    lists_or: [
+        ListPattern {
+            pair: s("{0} ou {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} ou {1}"),
+        },
+        ListPattern {
+            pair: s("{0} ou {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} ou {1}"),
+        },
+        ListPattern {
+            pair: s("{0} ou {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} ou {1}"),
+        },
+    ],
+    lists_unit: [
+        ListPattern {
+            pair: s("{0} e {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} e {1}"),
+        },
+        ListPattern {
+            pair: s("{0} e {1}"),
+            start: s("{0}, {1}"),
+            middle: s("{0}, {1}"),
+            end: s("{0} e {1}"),
+        },
+        ListPattern {
+            pair: s("{0} {1}"),
+            start: s("{0} {1}"),
+            middle: s("{0} {1}"),
+            end: s("{0} {1}"),
+        },
+    ],
     plural: PluralRule::ZeroOneIsOne,
     date_skeletons: Cow::Borrowed(&PT_BR_DATE_TABLE),
     time_skeletons: Cow::Borrowed(&PT_BR_TIME_TABLE),
@@ -1696,4 +3639,9 @@ pub(crate) static PT_BR: LocaleData = LocaleData {
         [Some(s("anteontem")), Some(s("depois de amanhã"))],
     ],
     arab_signs: [s("\u{61c}-"), s("\u{61c}+")],
+    calendars: CalendarTables {
+        islamic: Some(Cow::Borrowed(&PT_BR_ISLAMIC)),
+        buddhist: Some(Cow::Borrowed(&PT_BR_BUDDHIST)),
+        roc: Some(Cow::Borrowed(&PT_BR_ROC)),
+    },
 };

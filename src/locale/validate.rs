@@ -7,7 +7,7 @@
 //! a placeholder is how a small locale file turns into a huge output.
 #![deny(clippy::arithmetic_side_effects)]
 
-use super::{ListPattern, LocaleData, PluralForms, Widths};
+use super::{CalendarData, ListPattern, LocaleData, PluralForms, PresetPatterns, S, Widths};
 use crate::error::{Error, Result};
 use crate::limits::{MAX_LOCALE_DATA, MAX_LOCALE_STRING};
 
@@ -64,7 +64,10 @@ impl Checker {
         }
         self.total = self.total.saturating_add(text.len());
         if self.total > MAX_LOCALE_DATA {
-            return Err(invalid("the locale", "holds more than 65536 bytes of text"));
+            return Err(invalid(
+                "the locale",
+                "holds more than 65536 bytes of text (counted for the Gregorian tables and for each calendar)",
+            ));
         }
         if text.chars().any(char::is_control) {
             return Err(invalid(what, "contains a control character"));
@@ -136,35 +139,7 @@ pub(super) fn validate(data: &LocaleData) -> Result<()> {
     }
     c.text("the group separator", &data.group_separator, Shape::Text)?;
 
-    let p = &data.patterns;
-    for pattern in [
-        &p.date_short,
-        &p.date_med,
-        &p.date_med_with_weekday,
-        &p.date_full,
-        &p.date_huge,
-        &p.time_simple,
-        &p.time_with_seconds,
-        &p.time_24_simple,
-        &p.time_24_with_seconds,
-        &p.time_12_simple,
-        &p.time_12_with_seconds,
-        &p.time_with_seconds_zoned,
-        &p.time_24_with_seconds_zoned,
-        &p.datetime_med_with_weekday,
-        &p.range_separator,
-    ] {
-        c.text("a preset pattern", pattern, Shape::Text)?;
-    }
-    for pattern in [
-        &p.zone_join,
-        &p.datetime_join_short,
-        &p.datetime_join_med,
-        &p.datetime_join_full,
-        &p.datetime_join_huge,
-    ] {
-        c.text("a join pattern", pattern, Shape::Join)?;
-    }
+    c.patterns(&data.patterns)?;
 
     for table in [&data.relative.future, &data.relative.past] {
         for forms in table.iter().flatten() {
@@ -177,35 +152,135 @@ pub(super) fn validate(data: &LocaleData) -> Result<()> {
     for forms in data.units.units.iter().flatten() {
         c.forms("a unit pattern", forms)?;
     }
-    for list in &data.lists {
+    for list in data
+        .lists
+        .iter()
+        .chain(&data.lists_or)
+        .chain(&data.lists_unit)
+    {
         c.list(list)?;
     }
 
-    for table in [&data.date_skeletons, &data.time_skeletons] {
-        if table.len() > MAX_TABLE_ENTRIES {
-            return Err(invalid("a skeleton table", "holds more than 4096 entries"));
-        }
-        for (skeleton, pattern) in table.iter() {
-            c.text("a skeleton", skeleton, Shape::Text)?;
-            c.text("a skeleton pattern", pattern, Shape::Text)?;
-        }
-    }
-    if data.range_patterns.len() > MAX_TABLE_ENTRIES {
-        return Err(invalid("the range table", "holds more than 4096 entries"));
-    }
-    for (key, pieces) in data.range_patterns.iter() {
-        c.text("a range key", key, Shape::Text)?;
-        for piece in pieces {
-            c.text("a range pattern", piece, Shape::Text)?;
-        }
-    }
+    c.skeletons(&data.date_skeletons)?;
+    c.skeletons(&data.time_skeletons)?;
+    c.ranges(&data.range_patterns)?;
     for word in data.two_day_words.iter().flatten().flatten() {
         c.text("a relative-time word", word, Shape::Text)?;
     }
     for sign in &data.arab_signs {
         c.text("a sign", sign, Shape::Text)?;
     }
+    let calendars = &data.calendars;
+    for calendar in [&calendars.islamic, &calendars.buddhist, &calendars.roc]
+        .into_iter()
+        .flatten()
+    {
+        // Each calendar has the text budget of the Gregorian tables.
+        Checker { total: 0 }.calendar(calendar)?;
+    }
     Ok(())
+}
+
+impl Checker {
+    fn patterns(&mut self, p: &PresetPatterns) -> Result<()> {
+        let c = self;
+        for pattern in [
+            &p.date_short,
+            &p.date_med,
+            &p.date_med_with_weekday,
+            &p.date_full,
+            &p.date_huge,
+            &p.time_simple,
+            &p.time_with_seconds,
+            &p.time_24_simple,
+            &p.time_24_with_seconds,
+            &p.time_12_simple,
+            &p.time_12_with_seconds,
+            &p.time_with_seconds_zoned,
+            &p.time_24_with_seconds_zoned,
+            &p.datetime_med_with_weekday,
+            &p.range_separator,
+        ] {
+            c.text("a preset pattern", pattern, Shape::Text)?;
+        }
+        for pattern in [
+            &p.zone_join,
+            &p.datetime_join_short,
+            &p.datetime_join_med,
+            &p.datetime_join_full,
+            &p.datetime_join_huge,
+        ] {
+            c.text("a join pattern", pattern, Shape::Join)?;
+        }
+        Ok(())
+    }
+
+    fn skeletons(&mut self, table: &[(S, S)]) -> Result<()> {
+        if table.len() > MAX_TABLE_ENTRIES {
+            return Err(invalid("a skeleton table", "holds more than 4096 entries"));
+        }
+        for (skeleton, pattern) in table {
+            self.text("a skeleton", skeleton, Shape::Text)?;
+            self.text("a skeleton pattern", pattern, Shape::Text)?;
+        }
+        Ok(())
+    }
+
+    fn ranges(&mut self, table: &[(S, [S; 3])]) -> Result<()> {
+        if table.len() > MAX_TABLE_ENTRIES {
+            return Err(invalid("the range table", "holds more than 4096 entries"));
+        }
+        for (key, pieces) in table {
+            self.text("a range key", key, Shape::Text)?;
+            for piece in pieces {
+                self.text("a range pattern", piece, Shape::Text)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The tables of one output calendar: the same checks as for the
+    /// Gregorian tables.
+    fn calendar(&mut self, data: &CalendarData) -> Result<()> {
+        self.widths("a month name", &data.months.format)?;
+        self.widths("a month name", &data.months.standalone)?;
+        self.widths("a weekday name", &data.weekdays.format)?;
+        self.widths("a weekday name", &data.weekdays.standalone)?;
+        for name in data.eras.iter().flatten() {
+            self.text("an era name", name, Shape::Text)?;
+        }
+        self.patterns(&data.patterns)?;
+        self.packed(&data.date_skeletons, 2, "a skeleton table")?;
+        self.packed(&data.time_skeletons, 2, "a skeleton table")?;
+        self.packed(&data.range_patterns, 4, "the range table")
+    }
+
+    /// A packed table: at most 4096 lines, each of exactly `cells` cells
+    /// separated by tabs, every cell checked like any other string (so no
+    /// control character is left in one).
+    fn packed(&mut self, table: &str, cells: usize, what: &str) -> Result<()> {
+        if !table.is_empty() && !table.ends_with('\n') {
+            return Err(invalid(what, "must end every line with a line feed"));
+        }
+        // Bounded by the entry cap.
+        for (index, line) in table.split_terminator('\n').enumerate() {
+            if index >= MAX_TABLE_ENTRIES {
+                return Err(invalid(what, "holds more than 4096 entries"));
+            }
+            let mut count = 0usize;
+            for cell in line.split('\t') {
+                count = count.saturating_add(1);
+                if count > cells {
+                    break;
+                }
+                self.text("a table entry", cell, Shape::Text)?;
+            }
+            if count != cells {
+                return Err(invalid(what, "has a line with the wrong number of cells"));
+            }
+        }
+        Ok(())
+    }
 }
 
 #[cfg(test)]
@@ -330,5 +405,116 @@ mod tests {
         let mut data = base();
         data.patterns.date_short = "d\u{200f}/M\u{200f}/y".into();
         assert!(validate(&data).is_ok());
+    }
+
+    /// A copy of the English data whose Islamic tables are changed by `f`.
+    fn with_islamic(f: impl FnOnce(&mut CalendarData)) -> LocaleData {
+        let mut data = base();
+        let mut islamic = data.calendars.islamic.clone().unwrap().into_owned();
+        f(&mut islamic);
+        data.calendars.islamic = Some(std::borrow::Cow::Owned(islamic));
+        data
+    }
+
+    #[test]
+    fn calendar_tables_are_checked_like_the_gregorian_ones() {
+        assert!(validate(&with_islamic(|_| {})).is_ok());
+        // Names and patterns.
+        let bad = with_islamic(|c| c.months.format.long[0] = "a\0b".into());
+        assert!(validate(&bad).is_err());
+        let bad = with_islamic(|c| c.weekdays.standalone.short[6] = "x".repeat(257).into());
+        assert!(validate(&bad).is_err());
+        let bad = with_islamic(|c| c.eras[2][0] = "\u{1b}".into());
+        assert!(validate(&bad).is_err());
+        let bad = with_islamic(|c| c.patterns.datetime_join_med = "{1}{1}, {0}".into());
+        assert!(validate(&bad).is_err());
+        // Packed tables: every line ends with a line feed and has the
+        // right number of cells, and no cell holds a control character.
+        for (table, ok) in [
+            ("", true),
+            ("yMd\tM/d/y G\n", true),
+            ("yMd\tM/d/y G\nyM\tM/y G\n", true),
+            ("yMd\tM/d/y G", false),
+            ("yMd\n", false),
+            ("yMd\tM/d/y\tG\n", false),
+            ("yMd\tM/d/y G\r\n", false),
+            ("yMd\tM/d/y\u{0} G\n", false),
+            ("\n", false),
+        ] {
+            let data = with_islamic(|c| c.date_skeletons = table.to_string().into());
+            assert_eq!(validate(&data).is_ok(), ok, "dates {table:?}");
+            let data = with_islamic(|c| c.time_skeletons = table.to_string().into());
+            assert_eq!(validate(&data).is_ok(), ok, "times {table:?}");
+        }
+        for (table, ok) in [
+            ("", true),
+            ("yMd/d\tM/d' – '\td/y\t G\n", true),
+            ("yMd/d\tM/d' – '\td/y\t\n", true),
+            ("yMd/d\tM/d' – '\td/y\n", false),
+            ("yMd/d\ta\tb\tc\td\n", false),
+            ("yMd/d\ta\tb\tc", false),
+        ] {
+            let data = with_islamic(|c| c.range_patterns = table.to_string().into());
+            assert_eq!(validate(&data).is_ok(), ok, "ranges {table:?}");
+        }
+        // The caps: one cell, the number of lines, the text of a calendar.
+        let long = format!("yMd\t{}\n", "y".repeat(MAX_LOCALE_STRING + 1));
+        assert!(validate(&with_islamic(|c| c.date_skeletons = long.into())).is_err());
+        let many = "j\th a\n".repeat(MAX_TABLE_ENTRIES + 1);
+        assert!(validate(&with_islamic(|c| c.time_skeletons = many.into())).is_err());
+        let fits = "j\th a\n".repeat(MAX_TABLE_ENTRIES);
+        assert!(validate(&with_islamic(|c| c.time_skeletons = fits.into())).is_ok());
+        let line = format!("{}\t{}\n", "k".repeat(200), "v".repeat(200));
+        let big = line.repeat(400);
+        assert!(big.len() > MAX_LOCALE_DATA);
+        let err = validate(&with_islamic(|c| c.date_skeletons = big.into())).unwrap_err();
+        assert!(err.to_string().contains("65536"), "{err}");
+        // Each calendar has a budget of its own, next to the Gregorian one.
+        let mut data = base();
+        let filler = format!("{}\t{}\n", "k".repeat(200), "v".repeat(200)).repeat(120);
+        for slot in [
+            &mut data.calendars.islamic,
+            &mut data.calendars.buddhist,
+            &mut data.calendars.roc,
+        ] {
+            let mut calendar = slot.clone().unwrap().into_owned();
+            calendar.date_skeletons = filler.clone().into();
+            *slot = Some(std::borrow::Cow::Owned(calendar));
+        }
+        assert!(validate(&data).is_ok());
+    }
+
+    #[test]
+    fn packed_tables_are_read_by_key() {
+        use crate::locale::{RangeTable, SkeletonTable};
+        let table = SkeletonTable::Packed("yMd\tM/d/y G\nyM\tM/y G\ny\t\n");
+        assert!(!table.is_empty());
+        assert_eq!(table.find("yMd"), Some("M/d/y G"));
+        assert_eq!(table.find("yM"), Some("M/y G"));
+        assert_eq!(table.find("y"), Some(""));
+        assert_eq!(table.find("M"), None);
+        assert_eq!(table.find(""), None);
+        assert_eq!(table.find("yMd\tM/d/y G"), None);
+        assert!(SkeletonTable::Packed("").is_empty());
+        assert_eq!(SkeletonTable::Packed("").find("y"), None);
+        // A line without a tab is never an entry.
+        assert_eq!(SkeletonTable::Packed("yMd\n").find("yMd"), None);
+        let pairs = [("yMd".into(), "M/d/y".into())];
+        assert_eq!(SkeletonTable::Pairs(&pairs).find("yMd"), Some("M/d/y"));
+        assert_eq!(SkeletonTable::Pairs(&pairs).find("y"), None);
+        assert!(SkeletonTable::Pairs(&[]).is_empty());
+
+        let ranges = RangeTable::Packed("yMd/d\tM/d' – '\td/y\t G\nyM/M\tM' – '\tM/y\t\n");
+        assert_eq!(ranges.find("yMd/d"), Some(["M/d' – '", "d/y", " G"]));
+        assert_eq!(ranges.find("yM/M"), Some(["M' – '", "M/y", ""]));
+        assert_eq!(ranges.find("yM/y"), None);
+        // A line with too few cells is never an entry.
+        assert_eq!(RangeTable::Packed("yM/M\ta\tb\n").find("yM/M"), None);
+        let entries = [("y/y".into(), ["y' – '".into(), "y".into(), "".into()])];
+        assert_eq!(
+            RangeTable::Entries(&entries).find("y/y"),
+            Some(["y' – '", "y", ""])
+        );
+        assert!(RangeTable::Entries(&[]).is_empty() && RangeTable::Packed("").is_empty());
     }
 }

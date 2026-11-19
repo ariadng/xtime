@@ -48,7 +48,7 @@ pub fn tz() -> bool {
     available
 }
 
-/// `true` when the optional locales (de, es, fr, it, ja, nl, pt-BR, ru) are
+/// `true` when the optional locales (de, es, fr, id, it, ja, nl, pt-BR, ru) are
 /// built in. Otherwise records that the running case is skipped.
 pub fn locales() -> bool {
     let available = xtime::Locale::is_available("fr");

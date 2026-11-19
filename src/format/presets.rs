@@ -20,11 +20,11 @@
 //! 3. the best fit: the closest preset pattern with the fields that were
 //!    not asked for removed ([`drop_unwanted`]).
 
-use super::datetime::{capped, year_calendar};
+use super::datetime::capped;
 use super::tokens::{FormatToken, tokenize};
 use crate::datetime::DateTime;
 use crate::locale::en::EN_US;
-use crate::locale::{LocaleConfig, PresetPatterns, S};
+use crate::locale::{LocaleConfig, PresetPatterns, S, SkeletonTable};
 use crate::options::{
     FormatOptions, HourCycle, LocaleOptions, MonthWidth, NumWidth, PartKind, TextWidth,
     ZoneNameWidth,
@@ -736,14 +736,6 @@ pub(crate) fn time_skeleton(f: &FormatOptions, exact: bool, zone: bool) -> Strin
     key
 }
 
-/// The pattern stored under a key.
-fn find<'a>(table: &'a [(S, S)], key: &str) -> Option<&'a str> {
-    table
-        .iter()
-        .find(|(skeleton, _)| skeleton == key)
-        .map(|(_, pattern)| pattern.as_ref())
-}
-
 /// Widens the tokens of a pattern that answers a request at numeric widths
 /// to the widths that were asked for: two digits where `2-digit` was
 /// requested, and the era in its long or narrow form. This is the rule the
@@ -780,7 +772,7 @@ fn raise_widths(items: &mut [Item], f: &FormatOptions) {
 /// The items of a skeleton table entry for a request: the exact key, then
 /// the key at numeric widths with the tokens widened.
 fn skeleton_items(
-    table: &[(S, S)],
+    table: SkeletonTable<'_>,
     f: &FormatOptions,
     exact: &str,
     base: &str,
@@ -788,10 +780,10 @@ fn skeleton_items(
     if table.is_empty() {
         return None;
     }
-    if let Some(pattern) = find(table, exact) {
+    if let Some(pattern) = table.find(exact) {
         return Some(items_of(pattern));
     }
-    let mut items = items_of(find(table, base)?);
+    let mut items = items_of(table.find(base)?);
     raise_widths(&mut items, f);
     Some(items)
 }
@@ -816,10 +808,10 @@ fn weekday_separator(p: &PresetPatterns) -> String {
 /// has one, else the closest stored date pattern, cut down to the
 /// requested fields and widths.
 fn date_items(f: &FormatOptions, loc: &LocaleConfig) -> Vec<Item> {
-    let p = &loc.data().patterns;
+    let p = loc.patterns();
     let exact = date_skeleton(f, true);
     let base = date_skeleton(f, false);
-    if let Some(items) = skeleton_items(&loc.data().date_skeletons, f, &exact, &base) {
+    if let Some(items) = skeleton_items(loc.date_skeletons(), f, &exact, &base) {
         return items;
     }
     // A narrow month sits in the medium pattern, as a short one does.
@@ -841,6 +833,9 @@ fn date_items(f: &FormatOptions, loc: &LocaleConfig) -> Vec<Item> {
         PartKind::Year => f.year.is_some(),
         PartKind::Month => f.month.is_some(),
         PartKind::Day => f.day.is_some(),
+        // The patterns of a calendar with eras write the era next to the
+        // year.
+        PartKind::Era => f.year.is_some() || f.era.is_some(),
         _ => true,
     });
     let cut = items.len() != before;
@@ -880,7 +875,7 @@ fn date_items(f: &FormatOptions, loc: &LocaleConfig) -> Vec<Item> {
             _ => {}
         }
     }
-    if let Some(width) = f.era {
+    if let Some(width) = f.era.filter(|_| !has_kind(&items, PartKind::Era)) {
         let era = Item::Field {
             kind: PartKind::Era,
             token: match width {
@@ -924,8 +919,8 @@ fn forced_twelve(f: &FormatOptions) -> Option<bool> {
 /// name. The locale's skeleton pattern when it has one (with the zone name
 /// first, then without), else the closest stored time pattern.
 fn time_items(f: &FormatOptions, loc: &LocaleConfig) -> (Vec<Item>, bool) {
-    let p = &loc.data().patterns;
-    let table = &loc.data().time_skeletons;
+    let p = loc.patterns();
+    let table = loc.time_skeletons();
     if f.time_zone_name.is_some() {
         let exact = time_skeleton(f, true, true);
         let base = time_skeleton(f, false, true);
@@ -969,7 +964,7 @@ fn time_items(f: &FormatOptions, loc: &LocaleConfig) -> (Vec<Item>, bool) {
 /// empty: a bag without any date or time field is a numeric date, as in
 /// `Intl.DateTimeFormat`.
 pub(crate) fn pattern_items(fmt: &FormatOptions, loc: &LocaleConfig) -> Vec<Item> {
-    let p = &loc.data().patterns;
+    let p = loc.patterns();
     let mut f = *fmt;
     let mut has_date =
         f.weekday.is_some() || f.year.is_some() || f.month.is_some() || f.day.is_some();
@@ -980,8 +975,11 @@ pub(crate) fn pattern_items(fmt: &FormatOptions, loc: &LocaleConfig) -> Vec<Item
         f.day = N;
         has_date = true;
     }
-    // A calendar with its own eras always names the era, as ICU does.
-    if f.year.is_some() && f.era.is_none() && year_calendar(loc).is_some() {
+    // A calendar with its own eras always names the era, as ICU does. The
+    // locale's patterns for the calendar say where; a locale without them
+    // gets the era after the year.
+    let bare_calendar = loc.other_calendar().is_some() && loc.calendar_data().is_none();
+    if f.year.is_some() && f.era.is_none() && bare_calendar {
         f.era = Some(TextWidth::Short);
     }
     // A weekday on its own next to a time has patterns of its own
@@ -996,7 +994,7 @@ pub(crate) fn pattern_items(fmt: &FormatOptions, loc: &LocaleConfig) -> Vec<Item
         exact.push_str(&time_skeleton(&f, true, false));
         let mut base = date_skeleton(&f, false);
         base.push_str(&time_skeleton(&f, false, false));
-        if let Some(items) = skeleton_items(&loc.data().date_skeletons, &f, &exact, &base) {
+        if let Some(items) = skeleton_items(loc.date_skeletons(), &f, &exact, &base) {
             return items;
         }
     }

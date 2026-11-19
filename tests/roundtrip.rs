@@ -539,7 +539,7 @@ fn format_round_trip_in_every_locale_and_numbering_system() {
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     let locales = [
-        "en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja",
+        "en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja", "id",
     ];
     let numberings = [
         NumberingSystem::Latn,

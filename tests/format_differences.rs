@@ -167,20 +167,6 @@ fn iso8601_output_calendar_is_gregorian() {
     done();
 }
 
-/// Era names of the Buddhist and Minguo calendars are ICU's English names
-/// in every locale. Luxon: French `6 août 2557 E. B.`.
-#[test]
-#[cfg(feature = "locales")]
-#[rustfmt::skip]
-fn calendar_eras_are_not_translated() {
-    let _guard = common::zoned_ctx();
-    let o = FormatOverrides::new().locale("fr").output_calendar(Calendar::Buddhist);
-    let dt = utc(2014, 8, 6, 13, 7, 4, 0);
-    eq(dt.to_format_with("d MMMM y G", &o).unwrap(), "6 août 2557 BE");
-    eq(dt.to_locale_string_with(FormatOptions::DATE_FULL, &o).unwrap(), "6 août 2557 BE");
-    done();
-}
-
 /// A precision that is not one of year … millisecond is an error. Luxon
 /// prints a broken string (`2014-08-0613:07:04.000-04:00`).
 #[test]
@@ -376,21 +362,25 @@ fn hour_cycles() {
 // ---------------------------------------------------------------------
 // Option bags that are not presets (review finding 3 and 6)
 
-/// The differing bags, by class.
+/// The sampled bags, by class.
 ///
-/// `tests/format_vectors/bags.tsv` samples 4 000 calls of
+/// `tests/format_vectors/bags.tsv` samples 5 020 calls of
 /// `to_locale_string` with option bags that are not presets (the common
-/// single fields, pairs and triples in every locale, the Buddhist and
-/// Minguo calendars, and 1 500 random bags; made by
-/// `tests/format_vectors/gen.mjs`). Every row where xtime does not print
-/// what Luxon prints carries xtime's output and is asserted by
+/// single fields, pairs and triples in every locale, the bags with a year
+/// in each of the Buddhist, Minguo and five Islamic calendars, and 1 500
+/// random bags, a third of them in one of those calendars; made by
+/// `tests/format_vectors/gen.mjs`). A row where xtime does not print what
+/// Luxon prints would carry xtime's output and be asserted by
 /// `bags_that_differ_are_pinned` in `tests/format_luxon_bags.rs`.
 ///
-/// This test pins what kind of rows those are: all of them have a
-/// Buddhist or Minguo output calendar. With the Gregorian calendar (or
-/// none) the sample has no difference at all, in any locale.
+/// This test pins that there is no such row: with the locale's own names
+/// and patterns for each calendar (era names such as French `E. B.`,
+/// ICU's patterns for the calendars, and the Julian dates ICU's Buddhist
+/// and Minguo calendars have before 15 October 1582), the sample has no
+/// difference in any locale or calendar. Until 2026.11.0 the Buddhist and
+/// Minguo rows differed in 127 of 280 cases.
 #[test]
-fn every_differing_bag_has_a_non_gregorian_calendar() {
+fn no_sampled_bag_differs() {
     let vectors = include_str!("format_vectors/bags.tsv");
     let (mut gregorian, mut other, mut differing) = (0usize, 0usize, 0usize);
     for line in vectors.lines().filter(|l| !l.is_empty()) {
@@ -398,63 +388,45 @@ fn every_differing_bag_has_a_non_gregorian_calendar() {
         let (calendar, pinned) = (cols[1], cols.get(5).copied().unwrap_or(""));
         if calendar.is_empty() {
             gregorian += 1;
-            assert!(pinned.is_empty(), "a Gregorian bag differs: {line}");
         } else {
             other += 1;
-            if !pinned.is_empty() {
-                differing += 1;
-            }
+        }
+        if !pinned.is_empty() {
+            differing += 1;
         }
     }
-    assert_eq!((gregorian, other), (3720, 280));
-    // 127 of the 280 calendar rows differ: the era names (below), and the
-    // patterns of ICU's generic calendar where they are not the Gregorian
-    // ones with an era added.
-    assert_eq!(differing, 127);
+    assert_eq!((gregorian, other), (3442, 1578));
+    assert_eq!(differing, 0);
 }
 
-/// Review finding 6, what is left after the era was put where the locale
-/// puts it.
-///
-/// - Era names are English in every locale (`BE`, `Minguo`, `B.R.O.C.`).
-///   Luxon: French `E. B.` and `RdC`, Japanese `仏暦` and `民国`, German
-///   `BROC`, Dutch `voor R.O.C.`.
-/// - ICU has separate patterns for the non-Gregorian calendars. xtime uses
-///   the locale's Gregorian pattern with an era, which is the same in most
-///   cases and not in these: German and Italian numeric dates are not
-///   padded there (`6.8.2557 BE`, here `06.08.2557 BE`), Dutch uses `-`
-///   (`6-8-2557 BE`, here `6/8/2557 BE`), and `en-GB` pads the hour of a
-///   time next to such a date and the month number of the token `L`.
-/// - Before 1582-10-15 ICU's Buddhist and Minguo calendars follow the
-///   Julian calendar, so Luxon's day, month and year differ from the
-///   Gregorian ones. xtime is proleptic Gregorian in every calendar: only
-///   the year number and the era change.
+/// A range in another calendar whose two ends are printed in full (the
+/// generic range, used where the locale has no pattern for the pair of
+/// fields) is the two single dates around the range separator. ICU builds
+/// it from its own date pattern, which in Russian has a narrow no-break
+/// space before `г.`; a single date printed through `Intl` has a plain
+/// space there, and that is what xtime joins. Five of the 770 range rows
+/// of `tests/calendar_vectors/format.tsv` differ in this way, all Russian.
 #[test]
 #[cfg(feature = "locales")]
-#[rustfmt::skip]
-fn calendar_patterns_and_names_beyond_the_era_position() {
+fn calendar_ranges_in_full_keep_plain_spaces() {
     let _guard = common::zoned_ctx();
-    let dt = utc(2014, 8, 6, 13, 7, 4, 0);
-    let buddhist = |tag: &str| FormatOverrides::new().locale(tag).output_calendar(Calendar::Buddhist);
-    let roc = |tag: &str| FormatOverrides::new().locale(tag).output_calendar(Calendar::Roc);
-    // The era is where the locale puts an era (this was `2557 BE年8月6日`).
-    // Luxon: "仏暦2557年8月6日"
-    eq(dt.to_locale_string_with(FormatOptions::DATE_FULL, &buddhist("ja")).unwrap(), "BE2557年8月6日");
-    // Luxon: "BE2557/8/6"
-    eq(dt.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("ja")).unwrap(), "BE2557/8/6");
-    // Luxon: "6 августа 2557 г. BE" (this was "6 августа 2557 BE г.")
-    eq(dt.to_locale_string_with(FormatOptions::DATE_FULL, &buddhist("ru")).unwrap(), "6 августа 2557 г. BE");
-    // Luxon: "6.8.2557 BE"
-    eq(dt.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("de")).unwrap(), "06.08.2557 BE");
-    // Luxon: "6-8-2557 BE"
-    eq(dt.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("nl")).unwrap(), "6/8/2557 BE");
-    // Luxon: "6 août 103 RdC"
-    eq(dt.to_locale_string_with(FormatOptions::DATE_FULL, &roc("fr")).unwrap(), "6 août 103 Minguo");
-    // Julian before 1582-10-15 in ICU: Luxon prints the 4th of October
-    // 2125 BE as "24/09/2125 BE" (ten days earlier).
-    let old = utc(1582, 10, 4, 12, 0, 0, 0);
-    eq(old.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("en-GB")).unwrap(), "04/10/2125 BE");
-    eq(old.to_format_with("d L y G", &buddhist("en-GB")).unwrap(), "4 10 2125 BE");
+    let o = xtime::LocaleOptions::new()
+        .locale("ru")
+        .output_calendar(Calendar::Roc);
+    let start = DateTime::from_millis(749_045_923_868)
+        .unwrap()
+        .to_utc()
+        .reconfigure(&o)
+        .unwrap();
+    let end = DateTime::from_millis(785_852_323_868).unwrap().to_utc();
+    let range = xtime::Interval::from_date_times(&start, &end)
+        .unwrap()
+        .to_locale_string(FormatOptions::DATETIME_MED);
+    // Luxon: "26 сент. 82\u{202f}г. Minguo, 12:18\u{202f}—\u{2009}26 нояб. 83\u{202f}г. Minguo, 12:18"
+    eq(
+        range,
+        "26 сент. 82 г. Minguo, 12:18\u{202f}—\u{2009}26 нояб. 83 г. Minguo, 12:18",
+    );
     done();
 }
 

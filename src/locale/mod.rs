@@ -6,8 +6,10 @@ pub(crate) mod calendar;
 #[cfg(feature = "locales")]
 pub(crate) mod data;
 pub(crate) mod en;
+pub(crate) mod islamic;
 pub(crate) mod numbering;
 pub(crate) mod plural;
+mod umalqura;
 mod validate;
 pub(crate) mod week;
 
@@ -78,8 +80,14 @@ pub struct LocaleData {
     pub relative: RelativeData,
     /// Unit patterns (`to_human`).
     pub units: UnitData,
-    /// List patterns: long, short, narrow.
+    /// List patterns: long, short, narrow (`Intl.ListFormat` type
+    /// `conjunction`: `A, B, and C`).
     pub lists: [ListPattern; 3],
+    /// List patterns of the type `disjunction` (`A, B, or C`): long, short,
+    /// narrow.
+    pub lists_or: [ListPattern; 3],
+    /// List patterns of the type `unit` (`A, B, C`): long, short, narrow.
+    pub lists_unit: [ListPattern; 3],
     /// Plural rule.
     pub plural: PluralRule,
     /// Patterns for date requests that are not one of the presets:
@@ -130,6 +138,154 @@ pub struct LocaleData {
     /// on the locale). An empty string means the default,
     /// `"\u{61c}-"` and `"\u{61c}+"`.
     pub arab_signs: [S; 2],
+    /// Names and patterns for the output calendars other than the
+    /// Gregorian one. A calendar without an entry is formatted with the
+    /// English names of its months and eras and this locale's Gregorian
+    /// patterns, with the era added after the year.
+    pub calendars: CalendarTables,
+}
+
+/// What a locale writes differently in another calendar: the month and
+/// era names and every pattern, in the layout of the fields of the same
+/// name in [`LocaleData`].
+///
+/// ```
+/// let data = xtime::Locale::resolve("en").data().clone();
+/// let islamic: &xtime::CalendarData = data.calendars.islamic.as_deref().unwrap();
+/// assert_eq!(islamic.months.format.long[8], "Ramadan");
+/// assert_eq!(islamic.eras[0][1], "AH");
+/// assert_eq!(islamic.patterns.date_med, "MMM d, y G");
+/// ```
+#[derive(Debug, Clone)]
+pub struct CalendarData {
+    /// Month names, first month first (Muharram for the Islamic
+    /// calendars; the Gregorian names for the Buddhist and Minguo ones).
+    pub months: NameForms<12>,
+    /// Weekday names, Monday first. Mostly those of [`LocaleData`]; a few
+    /// locales name a day differently next to another calendar
+    /// (Indonesian `Ahad` for `Minggu` with the Islamic calendars).
+    pub weekdays: NameForms<7>,
+    /// Era names: `[short, long, narrow]` × `[before the epoch, current]`.
+    /// A calendar with one era (Islamic, Buddhist) has it in both places.
+    pub eras: [[S; 2]; 3],
+    /// Patterns of the 22 format presets, with the era token where the
+    /// locale writes the era.
+    pub patterns: PresetPatterns,
+    /// The entries of a table like [`LocaleData::date_skeletons`], packed
+    /// into one string: one entry per line (each line ends with `\n`),
+    /// the skeleton, a tab, the pattern. A skeleton without era letters
+    /// maps to a pattern that has the era wherever the locale writes it.
+    /// (Packed, because a locale has a table for each calendar: the text
+    /// is all a packed entry costs.)
+    ///
+    /// ```
+    /// let mut data = xtime::Locale::resolve("en").data().clone();
+    /// let mut buddhist = data.calendars.buddhist.clone().unwrap().into_owned();
+    /// buddhist.date_skeletons = "yMd\td.M.y G\nyM\tM.y G\n".into();
+    /// data.calendars.buddhist = Some(std::borrow::Cow::Owned(buddhist));
+    /// ```
+    pub date_skeletons: Cow<'static, str>,
+    /// Like [`LocaleData::time_skeletons`], packed like
+    /// [`CalendarData::date_skeletons`].
+    pub time_skeletons: Cow<'static, str>,
+    /// Like [`LocaleData::range_patterns`], packed: one entry per line,
+    /// the key, a tab, and the three pieces `before`, `end` and `after`
+    /// separated by tabs (`yMMMd/d\tMMM d' – '\td\t', 'y G\n`). The greatest
+    /// differing field of a key is taken from the dates of this calendar.
+    pub range_patterns: Cow<'static, str>,
+}
+
+/// A skeleton table of a locale: the pairs of the Gregorian tables, or the
+/// packed text of a calendar's.
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum SkeletonTable<'a> {
+    /// `(skeleton, pattern)` pairs.
+    Pairs(&'a [(S, S)]),
+    /// Lines of `skeleton`, tab, `pattern`.
+    Packed(&'a str),
+}
+
+impl<'a> SkeletonTable<'a> {
+    /// `true` when the table has no entry.
+    pub(crate) fn is_empty(self) -> bool {
+        match self {
+            SkeletonTable::Pairs(pairs) => pairs.is_empty(),
+            SkeletonTable::Packed(text) => text.is_empty(),
+        }
+    }
+
+    /// The pattern stored under a skeleton.
+    pub(crate) fn find(self, key: &str) -> Option<&'a str> {
+        match self {
+            SkeletonTable::Pairs(pairs) => pairs
+                .iter()
+                .find(|(skeleton, _)| skeleton == key)
+                .map(|(_, pattern)| pattern.as_ref()),
+            // Bounded by the length of the table.
+            SkeletonTable::Packed(text) => text.lines().find_map(|line| {
+                let (skeleton, pattern) = line.split_once('\t')?;
+                (skeleton == key).then_some(pattern)
+            }),
+        }
+    }
+}
+
+/// A range pattern table of a locale: the entries of the Gregorian table,
+/// or the packed text of a calendar's.
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum RangeTable<'a> {
+    /// `(key, [before, end, after])` entries.
+    Entries(&'a [(S, [S; 3])]),
+    /// Lines of `key`, `before`, `end`, `after`, separated by tabs.
+    Packed(&'a str),
+}
+
+impl<'a> RangeTable<'a> {
+    /// `true` when the table has no entry.
+    pub(crate) fn is_empty(self) -> bool {
+        match self {
+            RangeTable::Entries(entries) => entries.is_empty(),
+            RangeTable::Packed(text) => text.is_empty(),
+        }
+    }
+
+    /// The three pieces stored under a key.
+    pub(crate) fn find(self, key: &str) -> Option<[&'a str; 3]> {
+        match self {
+            RangeTable::Entries(entries) => entries
+                .iter()
+                .find(|(k, _)| k == key)
+                .map(|(_, [before, end, after])| [&**before, &**end, &**after]),
+            // Bounded by the length of the table.
+            RangeTable::Packed(text) => text.lines().find_map(|line| {
+                let mut cells = line.split('\t');
+                if cells.next()? != key {
+                    return None;
+                }
+                Some([cells.next()?, cells.next()?, cells.next()?])
+            }),
+        }
+    }
+}
+
+/// The calendar-specific tables of a locale, one optional entry per
+/// calendar family.
+///
+/// ```
+/// let mut data = xtime::Locale::resolve("en").data().clone();
+/// assert!(data.calendars.buddhist.is_some());
+/// data.calendars.roc = None; // Minguo dates then use the fallback
+/// ```
+#[derive(Debug, Clone, Default)]
+#[non_exhaustive]
+pub struct CalendarTables {
+    /// The five Islamic calendars (ICU has one set of names and patterns
+    /// for all of them).
+    pub islamic: Option<Cow<'static, CalendarData>>,
+    /// The Thai Buddhist calendar.
+    pub buddhist: Option<Cow<'static, CalendarData>>,
+    /// The Minguo (Republic of China) calendar.
+    pub roc: Option<Cow<'static, CalendarData>>,
 }
 
 /// Names in their two grammatical forms.
@@ -244,8 +400,12 @@ pub enum PluralCategory {
 /// ```
 #[derive(Debug, Clone, Copy)]
 pub enum PluralRule {
-    /// `one` for exactly 1, else `other` (English, German, …).
+    /// `one` for exactly 1, else `other` (English, German, …). A 1 that
+    /// is written with fraction digits is `other`: `1.0 hours`.
     OneOther,
+    /// `one` for the value 1 however it is written, else `other`:
+    /// `1,0 hora` (Spanish).
+    OneIsOne,
     /// `one` for 0 and 1 (French, Brazilian Portuguese).
     ZeroOneIsOne,
     /// `one`, `few`, `many`, `other` (Russian).
@@ -336,10 +496,25 @@ pub struct ListPattern {
 
 /// A calendar for locale-aware output.
 ///
+/// The names are the BCP-47 calendar identifiers (`-u-ca-` values), which
+/// [`std::str::FromStr`] reads and [`std::fmt::Display`] writes.
+///
+/// The Islamic calendars are the five ICU has, each computed as ICU 78
+/// computes it (it is `Intl` that Luxon prints):
+///
+/// | Identifier | Rule |
+/// |---|---|
+/// | `islamic-civil` (alias `islamicc`) | tabular, 30-year cycle, epoch Friday 16 July 622 (Julian) |
+/// | `islamic-tbla` | the same table, epoch Thursday 15 July 622 (Julian) |
+/// | `islamic-umalqura` | the Umm al-Qura table of Saudi Arabia for 1300 to 1600 AH, `islamic-civil` outside it |
+/// | `islamic`, `islamic-rgsa` | ICU's astronomical calendar (a simulated moon; ICU 78 uses the same rule for both) |
+///
 /// ```
 /// use xtime::Calendar;
 /// assert_eq!("gregory".parse::<Calendar>().unwrap(), Calendar::Gregory);
-/// assert!("islamic".parse::<Calendar>().is_err());
+/// assert_eq!("islamic-umalqura".parse::<Calendar>().unwrap(), Calendar::IslamicUmalqura);
+/// assert_eq!(Calendar::IslamicCivil.to_string(), "islamic-civil");
+/// assert!("hebrew".parse::<Calendar>().is_err());
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[non_exhaustive]
@@ -352,6 +527,20 @@ pub enum Calendar {
     Buddhist,
     /// Republic of China (Minguo) calendar (Gregorian year − 1911).
     Roc,
+    /// `islamic`: ICU's astronomical Islamic calendar.
+    Islamic,
+    /// `islamic-civil`: the tabular Islamic calendar with the Friday
+    /// epoch (16 July 622 Julian).
+    IslamicCivil,
+    /// `islamic-tbla`: the tabular Islamic calendar with the Thursday
+    /// epoch (15 July 622 Julian).
+    IslamicTbla,
+    /// `islamic-umalqura`: the Umm al-Qura calendar of Saudi Arabia
+    /// (table-driven for 1300 to 1600 AH, `islamic-civil` outside).
+    IslamicUmalqura,
+    /// `islamic-rgsa`: in ICU 78 the same astronomical calendar as
+    /// `islamic`.
+    IslamicRgsa,
 }
 
 impl Calendar {
@@ -362,7 +551,19 @@ impl Calendar {
             Calendar::Iso8601 => "iso8601",
             Calendar::Buddhist => "buddhist",
             Calendar::Roc => "roc",
+            Calendar::Islamic => "islamic",
+            Calendar::IslamicCivil => "islamic-civil",
+            Calendar::IslamicTbla => "islamic-tbla",
+            Calendar::IslamicUmalqura => "islamic-umalqura",
+            Calendar::IslamicRgsa => "islamic-rgsa",
         }
+    }
+}
+
+impl std::fmt::Display for Calendar {
+    /// Writes the BCP-47 identifier, such as `islamic-civil`.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.name())
     }
 }
 
@@ -372,12 +573,19 @@ impl FromStr for Calendar {
     /// Parses a CLDR calendar identifier, ignoring ASCII case. Calendars
     /// that are not built in give [`Error::UnsupportedCalendar`].
     fn from_str(s: &str) -> Result<Calendar> {
-        const NAMES: [(&str, Calendar); 5] = [
+        const NAMES: [(&str, Calendar); 11] = [
             ("gregory", Calendar::Gregory),
             ("gregorian", Calendar::Gregory),
             ("iso8601", Calendar::Iso8601),
             ("buddhist", Calendar::Buddhist),
             ("roc", Calendar::Roc),
+            ("islamic", Calendar::Islamic),
+            ("islamic-civil", Calendar::IslamicCivil),
+            // The old identifier, which `Intl` still reads.
+            ("islamicc", Calendar::IslamicCivil),
+            ("islamic-tbla", Calendar::IslamicTbla),
+            ("islamic-umalqura", Calendar::IslamicUmalqura),
+            ("islamic-rgsa", Calendar::IslamicRgsa),
         ];
         NAMES
             .into_iter()
@@ -650,8 +858,9 @@ impl Locale {
     ///   be changed for the rest of the process, so register your data
     ///   under a tag of your own, such as `en-AU` or `tlh`;
     /// - a string is longer than 256 bytes, all strings together are
-    ///   longer than 65 536 bytes, or a string contains a control
-    ///   character;
+    ///   longer than 65 536 bytes (counted once for the Gregorian tables
+    ///   and once for each entry of [`LocaleData::calendars`]), or a
+    ///   string contains a control character;
     /// - the tag carries an extension (`tlh-u-nu-arab`, `en-t-ja`): a
     ///   locale is registered under its language, script, region and
     ///   variants only, and a numbering system belongs in
@@ -790,8 +999,11 @@ pub(crate) struct ParsedTag {
     pub region: Option<String>,
     /// `-u-nu-` value when it names a known numbering system.
     pub numbering: Option<NumberingSystem>,
-    /// `-u-ca-` value in lower case.
+    /// `-u-ca-` value in lower case, with all its subtags
+    /// (`islamic-umalqura`).
     pub calendar: Option<String>,
+    /// `-u-fw-` value in lower case (`mon` … `sun`).
+    pub first_day: Option<String>,
 }
 
 fn is_alpha(s: &str) -> bool {
@@ -862,7 +1074,8 @@ pub(crate) fn parse_locale_tag(tag: &str) -> Result<ParsedTag> {
     }
     let mut kept = base.clone();
     let mut numbering = None;
-    let mut calendar = None;
+    let mut calendar: Option<String> = None;
+    let mut first_day: Option<String> = None;
     while let Some(singleton) = subtags.next() {
         if singleton.len() != 1 {
             return Err(bad());
@@ -879,6 +1092,20 @@ pub(crate) fn parse_locale_tag(tag: &str) -> Result<ParsedTag> {
         let is_unicode_ext = singleton.eq_ignore_ascii_case("u");
         let mut count = 0usize;
         let mut key: Option<String> = None;
+        // The value subtags of the current keyword, joined with `-`.
+        let mut value = String::new();
+        let mut finish = |key: &Option<String>, value: &str| {
+            if value.is_empty() {
+                return;
+            }
+            match key.as_deref() {
+                // Only the first value subtag names the numbering system.
+                Some("nu") => numbering = value.split('-').next().and_then(|v| v.parse().ok()),
+                Some("ca") => calendar = Some(value.to_string()),
+                Some("fw") => first_day = Some(value.to_string()),
+                _ => {}
+            }
+        };
         while let Some(part) = subtags.next_if(|s| s.len() >= 2) {
             kept.push('-');
             kept.push_str(part);
@@ -887,16 +1114,17 @@ pub(crate) fn parse_locale_tag(tag: &str) -> Result<ParsedTag> {
                 continue;
             }
             if part.len() == 2 {
+                finish(&key, &value);
                 key = Some(part.to_ascii_lowercase());
-            } else if let Some(k) = key.take() {
-                // Only the first value subtag of a keyword is used.
-                match k.as_str() {
-                    "nu" => numbering = part.parse().ok(),
-                    "ca" => calendar = Some(part.to_ascii_lowercase()),
-                    _ => {}
+                value.clear();
+            } else if key.is_some() {
+                if !value.is_empty() {
+                    value.push('-');
                 }
+                value.push_str(&part.to_ascii_lowercase());
             }
         }
+        finish(&key, &value);
         if count == 0 {
             return Err(bad());
         }
@@ -909,6 +1137,7 @@ pub(crate) fn parse_locale_tag(tag: &str) -> Result<ParsedTag> {
         region,
         numbering,
         calendar,
+        first_day,
     })
 }
 
@@ -950,6 +1179,25 @@ pub(crate) fn without_unsupported_calendar(tag: &str) -> String {
         kept.pop();
     }
     kept.join("-")
+}
+
+/// The language subtag `Intl` uses for one of the three withdrawn ISO 639
+/// codes it still reads (`in` is Indonesian, `id`); any other subtag
+/// comes back unchanged.
+pub(crate) fn canonical_language(language: &str) -> &str {
+    match language {
+        "in" => "id",
+        "iw" => "he",
+        "ji" => "yi",
+        other => other,
+    }
+}
+
+/// The ISO weekday (1 = Monday … 7 = Sunday) a `-u-fw-` value names.
+fn first_day_of_keyword(value: &str) -> Option<u8> {
+    const DAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    let at = DAYS.iter().position(|day| *day == value)?;
+    u8::try_from(at).ok()?.checked_add(1)
 }
 
 /// Per-value locale configuration carried by `DateTime` and `Duration`
@@ -1089,16 +1337,32 @@ impl LocaleConfig {
     /// registered locale whose tag is exactly the one asked for (its
     /// `week` is the author's statement about that very tag); else those
     /// of the tag's region; else those of the data found for its language;
-    /// else those of the language's likely region.
+    /// else those of the language's likely region. A `-u-fw-` keyword in
+    /// the tag (`en-US-u-fw-mon`) then sets the first day of the week, as
+    /// `Intl.Locale#getWeekInfo` does; explicit settings are not changed
+    /// by it.
     pub(crate) fn week_settings(&self) -> WeekSettings {
         if let Some(week) = self.week {
             return week;
         }
+        let parsed = parse_locale_tag(self.locale.tag()).ok();
+        let base = self.week_settings_of_tag(parsed.as_ref());
+        let first_day = parsed
+            .and_then(|p| p.first_day)
+            .and_then(|name| first_day_of_keyword(&name));
+        match first_day {
+            Some(first_day) => WeekSettings { first_day, ..base },
+            None => base,
+        }
+    }
+
+    /// The week settings of the tag without its `fw` keyword.
+    fn week_settings_of_tag(&self, parsed: Option<&ParsedTag>) -> WeekSettings {
         if let DataRef::Shared(data) = &self.locale.data {
-            let asked = parse_locale_tag(self.locale.tag())
-                .map(|parsed| parsed.base)
+            let asked = parsed
+                .map(|parsed| parsed.base.as_str())
                 .unwrap_or_default();
-            if data.tag.eq_ignore_ascii_case(&asked) {
+            if data.tag.eq_ignore_ascii_case(asked) {
                 return data.week;
             }
         }
@@ -1107,7 +1371,10 @@ impl LocaleConfig {
         }
         // No region: the data found for this language knows its week; a
         // language served by fallback data uses its likely region instead.
-        let language = |tag: &str| tag.split('-').next().unwrap_or("").to_ascii_lowercase();
+        let language = |tag: &str| {
+            let subtag = tag.split('-').next().unwrap_or("").to_ascii_lowercase();
+            canonical_language(&subtag).to_string()
+        };
         let asked = language(self.locale.tag());
         if asked == language(&self.data().tag) {
             self.data().week
@@ -1119,6 +1386,89 @@ impl LocaleConfig {
     /// The locale data.
     pub(crate) fn data(&self) -> &LocaleData {
         self.locale.data()
+    }
+
+    /// The output calendar when it is not the Gregorian one.
+    pub(crate) fn other_calendar(&self) -> Option<Calendar> {
+        match self.calendar {
+            None | Some(Calendar::Gregory | Calendar::Iso8601) => None,
+            Some(cal) => Some(cal),
+        }
+    }
+
+    /// The tables of `data` for the output calendar.
+    fn calendar_tables_of(cal: Calendar, data: &LocaleData) -> Option<&CalendarData> {
+        let tables = &data.calendars;
+        match cal {
+            Calendar::Gregory | Calendar::Iso8601 => None,
+            Calendar::Buddhist => tables.buddhist.as_deref(),
+            Calendar::Roc => tables.roc.as_deref(),
+            Calendar::Islamic
+            | Calendar::IslamicCivil
+            | Calendar::IslamicTbla
+            | Calendar::IslamicUmalqura
+            | Calendar::IslamicRgsa => tables.islamic.as_deref(),
+        }
+    }
+
+    /// The locale's own tables for the output calendar, when the calendar
+    /// is not Gregorian and the locale has them.
+    pub(crate) fn calendar_data(&self) -> Option<&CalendarData> {
+        LocaleConfig::calendar_tables_of(self.other_calendar()?, self.data())
+    }
+
+    /// The tables the names of the output calendar are read from: the
+    /// locale's own, else the English ones. `None` for the Gregorian
+    /// calendar.
+    pub(crate) fn calendar_names(&self) -> Option<&CalendarData> {
+        let cal = self.other_calendar()?;
+        LocaleConfig::calendar_tables_of(cal, self.data())
+            .or_else(|| LocaleConfig::calendar_tables_of(cal, &en::EN_US))
+    }
+
+    /// The preset patterns in effect: those of the output calendar when
+    /// the locale has them, else the Gregorian ones.
+    pub(crate) fn patterns(&self) -> &PresetPatterns {
+        self.calendar_data()
+            .map_or(&self.data().patterns, |c| &c.patterns)
+    }
+
+    /// The date skeleton table in effect.
+    pub(crate) fn date_skeletons(&self) -> SkeletonTable<'_> {
+        match self.calendar_data() {
+            Some(calendar) => SkeletonTable::Packed(&calendar.date_skeletons),
+            None => SkeletonTable::Pairs(&self.data().date_skeletons),
+        }
+    }
+
+    /// The time skeleton table in effect.
+    pub(crate) fn time_skeletons(&self) -> SkeletonTable<'_> {
+        match self.calendar_data() {
+            Some(calendar) => SkeletonTable::Packed(&calendar.time_skeletons),
+            None => SkeletonTable::Pairs(&self.data().time_skeletons),
+        }
+    }
+
+    /// The range pattern table in effect.
+    pub(crate) fn range_patterns(&self) -> RangeTable<'_> {
+        match self.calendar_data() {
+            Some(calendar) => RangeTable::Packed(&calendar.range_patterns),
+            None => RangeTable::Entries(&self.data().range_patterns),
+        }
+    }
+
+    /// The weekday names in effect: those the locale uses with the output
+    /// calendar, else its usual ones.
+    pub(crate) fn weekdays(&self) -> &NameForms<7> {
+        self.calendar_data()
+            .map_or(&self.data().weekdays, |c| &c.weekdays)
+    }
+
+    /// The month names in effect: those of the output calendar (the
+    /// English ones when the locale has none), else the Gregorian ones.
+    pub(crate) fn months(&self) -> &NameForms<12> {
+        self.calendar_names()
+            .map_or(&self.data().months, |c| &c.months)
     }
 }
 
@@ -1235,9 +1585,35 @@ mod tests {
         assert_eq!("iso8601".parse::<Calendar>().unwrap(), Calendar::Iso8601);
         assert_eq!("buddhist".parse::<Calendar>().unwrap(), Calendar::Buddhist);
         assert_eq!("roc".parse::<Calendar>().unwrap(), Calendar::Roc);
-        let e = "islamic".parse::<Calendar>().unwrap_err();
-        assert_eq!(e, Error::UnsupportedCalendar("islamic".to_string()));
+        let e = "hebrew".parse::<Calendar>().unwrap_err();
+        assert_eq!(e, Error::UnsupportedCalendar("hebrew".to_string()));
         assert_eq!(Calendar::Roc.name(), "roc");
+        for cal in [
+            Calendar::Gregory,
+            Calendar::Iso8601,
+            Calendar::Buddhist,
+            Calendar::Roc,
+            Calendar::Islamic,
+            Calendar::IslamicCivil,
+            Calendar::IslamicTbla,
+            Calendar::IslamicUmalqura,
+            Calendar::IslamicRgsa,
+        ] {
+            assert_eq!(cal.to_string().parse::<Calendar>().unwrap(), cal);
+            assert_eq!(
+                cal.to_string()
+                    .to_ascii_uppercase()
+                    .parse::<Calendar>()
+                    .unwrap(),
+                cal
+            );
+        }
+        assert_eq!(
+            "islamicc".parse::<Calendar>().unwrap(),
+            Calendar::IslamicCivil
+        );
+        assert!("islamic-".parse::<Calendar>().is_err());
+        assert!("islamic-civil-x".parse::<Calendar>().is_err());
 
         assert_eq!(WeekSettings::new(1, 4, &[6, 7]).unwrap(), WeekSettings::ISO);
         assert_eq!(
@@ -1301,8 +1677,17 @@ mod tests {
 
         let o = LocaleOptions::new().locale("en-u-ca-islamic");
         assert_eq!(
+            LocaleConfig::from_options(&o, &ctx).unwrap().calendar,
+            Some(Calendar::Islamic)
+        );
+        let o = LocaleOptions::new().locale("en-u-ca-islamic-umalqura-nu-arab");
+        let u = LocaleConfig::from_options(&o, &ctx).unwrap();
+        assert_eq!(u.calendar, Some(Calendar::IslamicUmalqura));
+        assert_eq!(u.numbering, Some(NumberingSystem::Arab));
+        let o = LocaleOptions::new().locale("en-u-ca-hebrew");
+        assert_eq!(
             LocaleConfig::from_options(&o, &ctx).unwrap_err(),
-            Error::UnsupportedCalendar("islamic".to_string())
+            Error::UnsupportedCalendar("hebrew".to_string())
         );
         let o = o.output_calendar(Calendar::Gregory);
         assert!(LocaleConfig::from_options(&o, &ctx).is_ok());

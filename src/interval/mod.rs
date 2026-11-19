@@ -526,6 +526,29 @@ impl Interval {
         self.e.diff(&self.s, units)
     }
 
+    /// [`Interval::to_duration`] with the options of
+    /// [`DateTime::diff_with`] (Luxon `toDuration(unit, opts)`): the
+    /// locale, numbering system, conversion accuracy and conversion matrix
+    /// of the resulting duration. Without a locale the duration has the
+    /// locale of the end of the interval.
+    ///
+    /// ```
+    /// use xtime::{DateTimeOptions, DiffOptions, Interval, NumberingSystem, Unit};
+    /// let utc = DateTimeOptions::new().zone("utc");
+    /// let i = Interval::from_iso_with("2017-01-01T00:00Z/2017-01-01T05:30Z", &utc).unwrap();
+    /// let opts = DiffOptions::new().locale("de").numbering_system(NumberingSystem::Arab);
+    /// let d = i.to_duration_with(Unit::Hour, &opts).unwrap();
+    /// assert_eq!(d.hours(), 5.5);
+    /// assert_eq!((d.locale(), d.numbering_system()), ("de", Some(NumberingSystem::Arab)));
+    /// ```
+    pub fn to_duration_with(
+        &self,
+        units: impl Into<UnitSet>,
+        o: &crate::options::DiffOptions,
+    ) -> Result<Duration> {
+        self.e.diff_with(&self.s, units, o)
+    }
+
     /// Luxon `mapEndpoints`: applies `f` to both endpoints and builds the
     /// interval of the results.
     ///

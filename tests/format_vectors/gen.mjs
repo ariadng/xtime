@@ -23,7 +23,8 @@
 //   XTIME_BAGS_IN=cases.tsv XTIME_BAGS_OUT=tests/format_vectors/bags.tsv \
 //     cargo test --test format_luxon_bags regenerate -- --ignored
 
-const LOCALES = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja"];
+const LOCALES = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja", "id"];
+const CALENDARS = ["buddhist", "roc", "islamic", "islamic-civil", "islamic-tbla", "islamic-umalqura", "islamic-rgsa"];
 const count = Number(process.argv[2] ?? 2000);
 let seed = Number(process.argv[3] ?? 20261119);
 function rnd() {
@@ -160,7 +161,7 @@ if (!process.argv.includes("--random-only")) {
   for (const locale of LOCALES) for (const bag of COMMON) for (const ms of SAMPLES) line(locale, "", ms, bag);
   // Output calendars with the bags that carry a year.
   for (const locale of LOCALES) {
-    for (const cal of ["buddhist", "roc"]) {
+    for (const cal of CALENDARS) {
       for (const bag of CALENDAR_BAGS) {
         line(locale, cal, SAMPLES[0], bag);
         line(locale, cal, Date.UTC(1900, 1, 23, 9, 5, 0), bag);
@@ -185,5 +186,6 @@ for (let i = 0; i < count; i++) {
   if (rnd() < 0.15) bag.hc = pick(["h11", "h12", "h23", "h24"]);
   else if (rnd() < 0.15) bag.h12 = pick(["t", "f"]);
   const ms = Date.UTC(1900, 0, 1) + Math.floor(rnd() * (Date.UTC(2100, 0, 1) - Date.UTC(1900, 0, 1)));
-  line(pick(LOCALES), "", ms, bag);
+  // Every third random bag is formatted in another calendar.
+  line(pick(LOCALES), i % 3 === 2 ? pick(CALENDARS) : "", ms, bag);
 }

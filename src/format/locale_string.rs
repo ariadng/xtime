@@ -166,14 +166,21 @@ impl DateTime {
     ///   set to the requested width. That is an approximation of ICU's
     ///   skeleton matching, not a copy of it.
     /// - `tests/format_vectors/bags.tsv` lists, for a sample of several
-    ///   thousand bags, what `Intl` prints and where xtime prints
-    ///   something else (mostly zone names, and the era names and
-    ///   patterns of the Buddhist and Minguo calendars).
+    ///   thousand bags in every built-in locale and output calendar, what
+    ///   `Intl` prints; xtime prints the same for every one of them.
     /// - An option bag without any date or time field prints a numeric
     ///   date.
     /// - Digits follow the numbering system, also inside a zone name such
-    ///   as `GMT+5:30`; the Buddhist and Minguo output calendars change the
-    ///   year and add their era (named in English in every locale).
+    ///   as `GMT+5:30`.
+    /// - An output calendar ([`crate::Calendar`]: Buddhist, Minguo and the
+    ///   five Islamic ones) prints its own year, month and day, with the
+    ///   month and era names and the patterns the locale has for that
+    ///   calendar ([`crate::LocaleData::calendars`]): `Shaw. 10, 1435 AH`,
+    ///   `9 Syawal 1435 H`, `6 août 2557 E. B.`. The dates are ICU's: its
+    ///   five Islamic rules, and for the Buddhist and Minguo calendars the
+    ///   Julian calendar before 15 October 1582. A registered locale
+    ///   without tables for the calendar prints the English names with
+    ///   its Gregorian pattern and the era after the year.
     /// - Zone names are those of [`DateTime::offset_name_short`] and
     ///   [`DateTime::offset_name_long`], except that a fixed offset of
     ///   whole hours prints as `GMT+3`, as in Luxon.
@@ -213,6 +220,11 @@ impl DateTime {
     /// assert_eq!(
     ///     dt.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist).unwrap(),
     ///     "8/6/2557 BE"
+    /// );
+    /// let islamic = FormatOverrides::new().output_calendar(Calendar::IslamicUmalqura);
+    /// assert_eq!(
+    ///     dt.to_locale_string_with(FormatOptions::DATE_MED, &islamic).unwrap(),
+    ///     "Shaw. 10, 1435 AH"
     /// );
     /// ```
     pub fn to_locale_string_with(&self, fmt: FormatOptions, o: &FormatOverrides) -> Result<String> {

@@ -36,9 +36,17 @@
 ## Other functions
 - `plural_category(rule, n)`.
 - `week_settings_for_region(Some("US"))`. Unknown region returns the world default (Monday, 1 minimal day, Sat/Sun); `None` returns ISO.
-- `calendar_year(cal, gregorian_year)`, `calendar_era_name(cal, year, width, data)`.
+- `calendar_date(cal, year, month, day, utc_ms)` (the date in an output calendar), `calendar_year(cal, gregorian_year)`, `calendar_era_name(cal, year, width, data, names, zero_is_bc)`.
+- `locale::islamic::{hijri_from_day_number, hijri_to_day_number}` for the five Islamic calendars.
 - `zone::names::offset_name(zone_name, &OffsetInfo, format, &locale)`: short = tz abbreviation when alphabetic and not `LMT`, else `GMT+3` / `GMT+5:30` / `GMT`; long = English table name when known, else `GMT+03:00` / `GMT`.
+
+## Other calendars (`data.calendars`)
+- `calendars.islamic`, `.buddhist`, `.roc`: optional `CalendarData` with `months`, `weekdays`, `eras` (`[short, long, narrow] x [before, current]`) and `patterns` in the layout of the fields of the same name above, and `date_skeletons`, `time_skeletons`, `range_patterns` as packed strings: one entry per line, the cells separated by tabs (`skeleton`, `pattern`; for ranges `key`, `before`, `end`, `after`).
+- In code use `LocaleConfig::{patterns, date_skeletons, time_skeletons, range_patterns, months, weekdays}`: they return the tables of the output calendar when the locale has them and the Gregorian ones otherwise (`SkeletonTable` and `RangeTable` hide the two layouts behind `find`). `calendar_names()` falls back to the English tables for names.
+- Patterns of a calendar carry the era token (`G`, `GG`, `GGGGG`) where the locale writes the era; a skeleton without era letters maps to such a pattern.
+- One set of tables serves the five Islamic calendars (ICU has one; the generator checks it).
 
 ## Known gaps
 - es and ja long zone-name presets differ slightly from ICU. Offset names are English only.
-- Relative `auto` words exist only for -1, 0, +1 and only for year through day.
+- Relative `auto` words exist only for -1, 0, +1 and only for year through day (`two_day_words` holds -2 and +2 days).
+- `from_format` does not read the month names or years of another calendar.
