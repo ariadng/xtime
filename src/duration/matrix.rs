@@ -2,7 +2,8 @@
 //! Conversion matrices between duration units (R§4.2).
 //!
 //! The casual and longterm tables are written with Luxon's operations in
-//! Luxon's order, so every entry is bit-identical to Luxon 3.7.2 (checked
+//! Luxon's order, so every entry is bit-identical to Luxon (the tables are
+//! the same in the published 3.7.2 and on master `f427515`; checked
 //! against the real library, including `months → weeks` =
 //! `4.3481250000000005` and `years → milliseconds` = `31556951999.999996`).
 
@@ -197,6 +198,20 @@ impl ConversionMatrix {
     /// smallest one is used (months to hours go through days, as in Luxon's
     /// own tables). List a pair explicitly to pin it.
     ///
+    /// That rule has consequences that are easy to miss:
+    ///
+    /// - Overriding years to months does not change years to days: with
+    ///   `(Year, Month, 13.0)` a year is still 52 weeks × 7 days = 364
+    ///   days, not 13 × 30, because years to days goes through weeks (the
+    ///   smallest unit between the two), and neither years to weeks nor
+    ///   weeks to days was changed.
+    /// - Overriding weeks to days changes everything above it: with
+    ///   `(Week, Day, 5.0)` a month is 4 weeks × 5 = 20 days and a year is
+    ///   52 × 5 = 260 days.
+    ///
+    /// When you change one ratio and want the others to follow a
+    /// particular route, list those pairs too.
+    ///
     /// ```
     /// use xtime::{ConversionAccuracy, ConversionMatrix, Duration, DurationObject, DurationOptions, Unit};
     /// let m = ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Day, Unit::Hour, 10.0)]).unwrap();
@@ -207,6 +222,11 @@ impl ConversionMatrix {
     /// assert_eq!(d.as_unit(Unit::Hour), 10.0);
     /// assert!(ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Hour, Unit::Day, 24.0)]).is_err());
     /// assert!(ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Day, Unit::Hour, 0.0)]).is_err());
+    /// let m = ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Year, Unit::Month, 13.0)]).unwrap();
+    /// assert_eq!(m.ratio(Unit::Year, Unit::Day), Some(364.0));
+    /// let m = ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Week, Unit::Day, 5.0)]).unwrap();
+    /// assert_eq!(m.ratio(Unit::Month, Unit::Day), Some(20.0));
+    /// assert_eq!(m.ratio(Unit::Year, Unit::Day), Some(260.0));
     /// ```
     pub fn custom(
         base: ConversionAccuracy,
@@ -386,7 +406,7 @@ mod tests {
     #[test]
     fn longterm_table_matches_luxon_bit_for_bit() {
         // JSON.stringify(Duration.fromObject({}, {conversionAccuracy: "longterm"}).matrix)
-        // from Luxon 3.7.2.
+        // from Luxon (the same in 3.7.2 and on master f427515).
         let m = &ConversionMatrix::LONGTERM;
         let rows: [(Unit, [f64; 8]); 3] = [
             (

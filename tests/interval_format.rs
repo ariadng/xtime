@@ -1,6 +1,10 @@
 //! `Interval` text output: `Display`, `Debug`, `to_iso*`, `to_format` and
-//! `to_locale_string`. Expected values are what real Luxon 3.7.2 (ICU 78)
+//! `to_locale_string`. Expected values are what real Luxon master f427515 (ICU 78)
 //! prints, except where a comment says otherwise.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -26,7 +30,7 @@ const NN: &str = "\u{202f}";
 
 #[test]
 fn iso_and_std_traits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let big = big();
     assert_eq!(
         big.to_string(),
@@ -65,7 +69,7 @@ fn iso_and_std_traits() {
 
 #[test]
 fn to_format() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let big = big();
     assert_eq!(big.to_format("yyyy-MM-dd"), "2017-01-01 – 2017-03-15");
     assert_eq!(
@@ -112,7 +116,7 @@ fn check(name: &str, interval: &Interval, expected: [&str; 13]) {
 
 #[test]
 fn locale_string_en_us_matches_intl() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Two times of one afternoon: the date once, AM/PM and zone once.
     check(
         "evening",
@@ -215,21 +219,18 @@ fn locale_string_en_us_matches_intl() {
     );
 }
 
-/// Consecutive days of one month. `Intl` shortens the date-only forms with
-/// CLDR interval patterns (`Nov 7 – 8, 2022`); xtime prints both dates in
-/// full. Every other format matches.
+/// Consecutive days of one month. The date-only forms are shortened with
+/// the locale's range patterns (`Nov 7 – 8, 2022`), as `Intl` does.
 #[test]
 fn locale_string_days_of_one_month() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     check(
         "days",
         &iv(&utc(2022, 11, 7, 9, 0, 0), &utc(2022, 11, 8, 9, 0, 0)),
         [
             "11/7/2022~11/8/2022",
-            // Luxon: "Nov 7~8, 2022".
-            "Nov 7, 2022~Nov 8, 2022",
-            // Luxon: "November 7~8, 2022".
-            "November 7, 2022~November 8, 2022",
+            "Nov 7~8, 2022",
+            "November 7~8, 2022",
             "11/7/2022, 9:00_AM~11/8/2022, 9:00_AM",
             "11/7/2022, 9:00:00_AM~11/8/2022, 9:00:00_AM",
             "11/7/2022, 09:00~11/8/2022, 09:00",
@@ -247,8 +248,8 @@ fn locale_string_days_of_one_month() {
 /// The start's zone and locale are used for both endpoints.
 #[test]
 fn locale_string_uses_the_zone_of_the_start() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx_utc();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx_utc();
     let start = utc(2022, 11, 7, 17, 0, 0)
         .set_zone("America/New_York")
         .unwrap();
@@ -288,7 +289,7 @@ fn locale_string_uses_the_zone_of_the_start() {
 
 #[test]
 fn locale_string_other_locales() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let days = |tag: &str| {
         iv(
             &utc(2022, 11, 7, 9, 0, 0).set_locale(tag),
@@ -325,10 +326,19 @@ fn locale_string_other_locales() {
         gb_evening.to_locale_string(FormatOptions::TIME_WITH_SECONDS),
         format!("17:00:00{SEP}19:00:00")
     );
-    // Luxon prints "17:00–19:00" here (no spaces in the en-GB pattern).
+    // No spaces in the en-GB hour-minute range pattern (finding 4 of the
+    // review: this printed "17:00 – 19:00" before).
     assert_eq!(
         gb_evening.to_locale_string(FormatOptions::TIME_SIMPLE),
-        format!("17:00{SEP}19:00")
+        "17:00–19:00"
+    );
+    assert_eq!(
+        gb_evening.to_locale_string(FormatOptions::TIME_24_SIMPLE),
+        "17:00–19:00"
+    );
+    assert_eq!(
+        gb_evening.to_locale_string(FormatOptions::DATETIME_MED),
+        "7 Nov 2022, 17:00–19:00"
     );
 
     if xtime::Locale::is_available("de") {
@@ -346,10 +356,17 @@ fn locale_string_other_locales() {
             de.to_locale_string(FormatOptions::TIME_24_WITH_SECONDS),
             format!("7.11.2022, 09:00:00{SEP}8.11.2022, 09:00:00")
         );
-        // Luxon: "07.–08.11.2022".
         assert_eq!(
             de.to_locale_string(FormatOptions::DATE_SHORT),
-            format!("7.11.2022{SEP}8.11.2022")
+            "07.–08.11.2022"
+        );
+        let de_evening = iv(
+            &utc(2022, 11, 7, 17, 0, 0).set_locale("de"),
+            &utc(2022, 11, 7, 19, 0, 0),
+        );
+        assert_eq!(
+            de_evening.to_locale_string(FormatOptions::TIME_24_SIMPLE),
+            "17:00–19:00 Uhr"
         );
     }
     if xtime::Locale::is_available("ja") {
@@ -364,4 +381,180 @@ fn locale_string_other_locales() {
             "2022/11/7 9:00:00\u{ff5e}2022/11/8 9:00:00"
         );
     }
+}
+
+// ---------------------------------------------------------------------
+// Data-driven ranges: tests/interval_vectors/ranges.tsv (see range_gen.mjs)
+
+const RANGES: &str = include_str!("interval_vectors/ranges.tsv");
+
+fn preset(name: &str) -> FormatOptions {
+    match name {
+        "DATE_SHORT" => FormatOptions::DATE_SHORT,
+        "DATE_MED" => FormatOptions::DATE_MED,
+        "DATE_MED_WITH_WEEKDAY" => FormatOptions::DATE_MED_WITH_WEEKDAY,
+        "DATE_FULL" => FormatOptions::DATE_FULL,
+        "DATE_HUGE" => FormatOptions::DATE_HUGE,
+        "TIME_SIMPLE" => FormatOptions::TIME_SIMPLE,
+        "TIME_WITH_SECONDS" => FormatOptions::TIME_WITH_SECONDS,
+        "TIME_24_SIMPLE" => FormatOptions::TIME_24_SIMPLE,
+        "TIME_24_WITH_SECONDS" => FormatOptions::TIME_24_WITH_SECONDS,
+        "DATETIME_SHORT" => FormatOptions::DATETIME_SHORT,
+        "DATETIME_SHORT_WITH_SECONDS" => FormatOptions::DATETIME_SHORT_WITH_SECONDS,
+        "DATETIME_MED" => FormatOptions::DATETIME_MED,
+        "DATETIME_MED_WITH_SECONDS" => FormatOptions::DATETIME_MED_WITH_SECONDS,
+        "DATETIME_MED_WITH_WEEKDAY" => FormatOptions::DATETIME_MED_WITH_WEEKDAY,
+        "DATETIME_FULL" => FormatOptions::DATETIME_FULL,
+        "DATETIME_HUGE" => FormatOptions::DATETIME_HUGE,
+        other => panic!("unknown preset {other}"),
+    }
+}
+
+/// Reads the `\u{…}` escapes of the vector files.
+fn unescape(text: &str) -> String {
+    let mut out = String::new();
+    let mut rest = text;
+    while let Some(at) = rest.find("\\u{") {
+        out.push_str(&rest[..at]);
+        let tail = &rest[at + 3..];
+        let end = tail.find('}').expect("closing brace");
+        let cp = u32::from_str_radix(&tail[..end], 16).expect("hex");
+        out.push(char::from_u32(cp).expect("scalar"));
+        rest = &tail[end + 1..];
+    }
+    out.push_str(rest);
+    out
+}
+
+fn escape(text: &str) -> String {
+    let mut out = String::new();
+    for ch in text.chars() {
+        if matches!(ch, '\u{2009}' | '\u{202f}' | '\u{a0}' | '\\') {
+            out.push_str(&format!("\\u{{{:x}}}", ch as u32));
+        } else {
+            out.push(ch);
+        }
+    }
+    out
+}
+
+struct RangeRow {
+    locale: String,
+    preset: String,
+    start: i64,
+    end: i64,
+    intl: String,
+    xtime: Option<String>,
+}
+
+fn range_rows(text: &str) -> Vec<RangeRow> {
+    text.lines()
+        .filter(|line| !line.is_empty())
+        .map(|line| {
+            let cols: Vec<&str> = line.split('\t').collect();
+            RangeRow {
+                locale: cols[0].to_string(),
+                preset: cols[1].to_string(),
+                start: cols[2].parse().unwrap(),
+                end: cols[3].parse().unwrap(),
+                intl: unescape(cols[4]),
+                xtime: cols.get(5).filter(|x| !x.is_empty()).map(|x| unescape(x)),
+            }
+        })
+        .collect()
+}
+
+fn render_range(row: &RangeRow) -> String {
+    let a = DateTime::from_millis(row.start)
+        .unwrap()
+        .to_utc()
+        .set_locale(&row.locale);
+    let b = DateTime::from_millis(row.end).unwrap().to_utc();
+    iv(&a, &b).to_locale_string(preset(&row.preset))
+}
+
+fn range_available(row: &RangeRow) -> bool {
+    cfg!(feature = "locales") || row.locale.starts_with("en")
+}
+
+#[test]
+fn ranges_that_match_intl() {
+    let _guard = common::zoned_ctx_utc();
+    let mut bad = Vec::new();
+    let mut checked = 0usize;
+    for row in range_rows(RANGES).iter().filter(|r| range_available(r)) {
+        if row.xtime.is_some() {
+            continue;
+        }
+        checked += 1;
+        let got = render_range(row);
+        if got != row.intl {
+            bad.push(format!(
+                "{} {} {} {}: got {got:?}, Intl prints {:?}",
+                row.locale, row.preset, row.start, row.end, row.intl
+            ));
+        }
+    }
+    assert!(checked > 100, "only {checked} rows");
+    assert!(
+        bad.is_empty(),
+        "{} mismatch(es):\n{}",
+        bad.len(),
+        bad.join("\n")
+    );
+}
+
+#[test]
+fn ranges_that_differ_are_pinned() {
+    let _guard = common::zoned_ctx_utc();
+    let mut bad = Vec::new();
+    for row in range_rows(RANGES).iter().filter(|r| range_available(r)) {
+        let Some(pinned) = &row.xtime else { continue };
+        assert_ne!(pinned, &row.intl);
+        let got = render_range(row);
+        if &got != pinned {
+            bad.push(format!(
+                "{} {} {} {}: got {got:?}, pinned {pinned:?} (Intl prints {:?})",
+                row.locale, row.preset, row.start, row.end, row.intl
+            ));
+        }
+    }
+    assert!(
+        bad.is_empty(),
+        "{} change(s):\n{}",
+        bad.len(),
+        bad.join("\n")
+    );
+}
+
+/// Development tool: adds the difference column to the output of
+/// `range_gen.mjs` and prints the match rate.
+#[test]
+#[ignore = "development tool; needs XTIME_RANGES_IN and XTIME_RANGES_OUT"]
+fn regenerate_ranges() {
+    let _guard = common::zoned_ctx_utc();
+    let input = std::fs::read_to_string(std::env::var("XTIME_RANGES_IN").unwrap()).unwrap();
+    let mut out = String::new();
+    let (mut total, mut exact) = (0usize, 0usize);
+    for row in range_rows(&input) {
+        let got = render_range(&row);
+        total += 1;
+        let diff = if got == row.intl {
+            exact += 1;
+            String::new()
+        } else {
+            escape(&got)
+        };
+        out.push_str(&format!(
+            "{}\t{}\t{}\t{}\t{}\t{}\n",
+            row.locale,
+            row.preset,
+            row.start,
+            row.end,
+            escape(&row.intl),
+            diff
+        ));
+    }
+    std::fs::write(std::env::var("XTIME_RANGES_OUT").unwrap(), out).unwrap();
+    println!("MATCH {exact} of {total}");
 }

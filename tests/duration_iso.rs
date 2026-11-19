@@ -2,7 +2,11 @@
 //! `from_iso_time` (R§4.7, R§4.8, R§5.10).
 //!
 //! Every expected value in the tables at the end of this file is the output
-//! of Luxon 3.7.2 for the same input.
+//! of Luxon master f427515 for the same input.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -45,7 +49,7 @@ fn assert_values(actual: &Duration, expected: &[(&str, f64)], context: &str) {
 
 #[test]
 fn to_iso_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, expected) in TO_ISO {
         let d = dur(input);
         assert_eq!(d.to_iso(), *expected, "{input:?}");
@@ -56,7 +60,7 @@ fn to_iso_matches_luxon() {
 
 #[test]
 fn to_iso_never_prints_an_exponent_quirk_8_fixed() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Luxon: "PT1e+21S", "P1e+21D", "P1.5e+22D".
     assert_eq!(
         dur(&[("seconds", 1e21)]).to_iso(),
@@ -89,7 +93,7 @@ fn to_iso_never_prints_an_exponent_quirk_8_fixed() {
 
 #[test]
 fn to_iso_weeks_and_signs() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Weeks next to other units, as Luxon prints them (quirk 8, copied).
     assert_eq!(dur(&[("weeks", 2.0), ("days", 3.0)]).to_iso(), "P2W3D");
     assert_eq!(
@@ -118,7 +122,7 @@ fn to_iso_weeks_and_signs() {
 
 #[test]
 fn to_iso_time_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let eleven = Duration::from_hours(11);
     // R§4.8
     assert_eq!(eleven.to_iso_time().as_deref(), Some("11:00:00.000"));
@@ -204,7 +208,7 @@ fn to_iso_time_matches_luxon() {
 
 #[test]
 fn to_iso_time_precision() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = dur(&[
         ("hours", 1.0),
         ("minutes", 2.0),
@@ -238,7 +242,7 @@ fn to_iso_time_precision() {
 
 #[test]
 fn from_iso_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (text, expected) in FROM_ISO {
         match expected {
             Some(values) => {
@@ -259,7 +263,7 @@ fn from_iso_matches_luxon() {
 
 #[test]
 fn from_iso_failure_text() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_invalid(
         Duration::from_iso("pt1m"),
         "unparsable",
@@ -279,7 +283,7 @@ fn from_iso_failure_text() {
 
 #[test]
 fn from_iso_sign_rules() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§5.10
     let d = Duration::from_iso("-P1Y2M").unwrap();
     assert_eq!(d.to_object(), DurationObject::new().years(-1).months(-2));
@@ -324,7 +328,7 @@ fn from_iso_sign_rules() {
 
 #[test]
 fn from_iso_options_and_caps() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let o = DurationOptions::new()
         .locale("en-GB")
         .numbering_system(NumberingSystem::Deva)
@@ -357,7 +361,7 @@ fn from_iso_options_and_caps() {
 
 #[test]
 fn from_iso_time_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (text, expected) in FROM_ISO_TIME {
         match expected {
             Some(values) => {
@@ -375,7 +379,7 @@ fn from_iso_time_matches_luxon() {
 
 #[test]
 fn from_iso_time_has_no_range_checks_quirk_9() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = Duration::from_iso_time("25:00").unwrap();
     assert_eq!(
         d.to_object(),
@@ -401,7 +405,7 @@ fn from_iso_time_has_no_range_checks_quirk_9() {
 
 #[test]
 fn iso_round_trip() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     let units = [
@@ -457,7 +461,7 @@ fn iso_round_trip() {
 
 #[test]
 fn parsers_never_panic() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut rng = Rng::from_env();
     let alphabet: Vec<char> = "PTYMWDHS0123456789.,-+: \u{0}\u{e9}\u{661}\u{1f600}ptZ"
         .chars()

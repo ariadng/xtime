@@ -41,8 +41,10 @@ pub(crate) fn calendar_year(cal: Calendar, gregorian_year: i32) -> i32 {
 /// The era name of a Gregorian year in `cal`.
 ///
 /// - `Gregory`, `Iso8601`: the locale's era names (`data.eras`) in the
-///   requested width; years below 0 are the first era and every other year,
-///   year 0 included, the second (Luxon's rule, R§5.2 token `G`).
+///   requested width. Years below 0 are the first era. Year 0 (1 BC) is
+///   the first era too when `zero_is_bc` is set, which is what `Intl`
+///   prints; without it year 0 is the second era, which is what Luxon's
+///   own English tables give (`year < 0 ? BC : AD`, R§5.2 token `G`).
 /// - `Buddhist`: `BE` in every width.
 /// - `Roc`: `Minguo` from 1912 on, `B.R.O.C.` before, in every width.
 ///
@@ -53,6 +55,7 @@ pub(crate) fn calendar_era_name(
     gregorian_year: i32,
     width: TextWidth,
     data: &LocaleData,
+    zero_is_bc: bool,
 ) -> String {
     match cal {
         Calendar::Gregory | Calendar::Iso8601 => {
@@ -62,7 +65,8 @@ pub(crate) fn calendar_era_name(
                 TextWidth::Long => long,
                 TextWidth::Narrow => narrow,
             };
-            if gregorian_year < 0 { before } else { after }.to_string()
+            let bc = gregorian_year < 0 || (zero_is_bc && gregorian_year == 0);
+            if bc { before } else { after }.to_string()
         }
         Calendar::Buddhist => "BE".to_string(),
         Calendar::Roc if gregorian_year >= MINGUO_EPOCH => "Minguo".to_string(),
@@ -104,7 +108,8 @@ mod tests {
             for year in [i32::MIN, i32::MIN + 1, -1, 0, 1, i32::MAX - 1, i32::MAX] {
                 let _ = calendar_year(cal, year);
                 for width in WIDTHS {
-                    assert!(!calendar_era_name(cal, year, width, &EN_US).is_empty());
+                    assert!(!calendar_era_name(cal, year, width, &EN_US, false).is_empty());
+                    assert!(!calendar_era_name(cal, year, width, &EN_US, true).is_empty());
                 }
             }
         }
@@ -115,7 +120,7 @@ mod tests {
 
     #[test]
     fn era_names() {
-        let name = |cal, year, width| calendar_era_name(cal, year, width, &EN_US);
+        let name = |cal, year, width| calendar_era_name(cal, year, width, &EN_US, false);
         assert_eq!(name(Calendar::Gregory, 2014, TextWidth::Short), "AD");
         assert_eq!(
             name(Calendar::Gregory, 2014, TextWidth::Long),
@@ -128,8 +133,20 @@ mod tests {
             "Before Christ"
         );
         assert_eq!(name(Calendar::Gregory, -1, TextWidth::Narrow), "B");
-        // Luxon: year 0 is AD.
+        // Luxon's English tables: year 0 is AD. Intl: year 0 is 1 BC.
         assert_eq!(name(Calendar::Gregory, 0, TextWidth::Short), "AD");
+        assert_eq!(
+            calendar_era_name(Calendar::Gregory, 0, TextWidth::Short, &EN_US, true),
+            "BC"
+        );
+        assert_eq!(
+            calendar_era_name(Calendar::Gregory, 1, TextWidth::Short, &EN_GB, true),
+            "AD"
+        );
+        assert_eq!(
+            calendar_era_name(Calendar::Gregory, -1, TextWidth::Long, &EN_GB, true),
+            "Before Christ"
+        );
         for width in WIDTHS {
             assert_eq!(name(Calendar::Buddhist, 2000, width), "BE");
             assert_eq!(name(Calendar::Buddhist, -600, width), "BE");
@@ -137,7 +154,7 @@ mod tests {
             assert_eq!(name(Calendar::Roc, 1912, width), "Minguo");
             assert_eq!(name(Calendar::Roc, 1911, width), "B.R.O.C.");
             assert_eq!(
-                calendar_era_name(Calendar::Gregory, 1, width, &EN_GB),
+                calendar_era_name(Calendar::Gregory, 1, width, &EN_GB, false),
                 name(Calendar::Gregory, 1, width)
             );
         }
@@ -148,11 +165,11 @@ mod tests {
     fn era_names_follow_the_locale() {
         let fr = crate::locale::Locale::resolve("fr");
         assert_eq!(
-            calendar_era_name(Calendar::Gregory, 2017, TextWidth::Long, fr.data()),
+            calendar_era_name(Calendar::Gregory, 2017, TextWidth::Long, fr.data(), true),
             "après Jésus-Christ"
         );
         assert_eq!(
-            calendar_era_name(Calendar::Gregory, -40, TextWidth::Short, fr.data()),
+            calendar_era_name(Calendar::Gregory, -40, TextWidth::Short, fr.data(), true),
             "av. J.-C."
         );
     }

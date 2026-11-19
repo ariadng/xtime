@@ -56,7 +56,14 @@ pub struct LocaleData {
     pub week: WeekSettings,
     /// Default numbering system.
     pub numbering: NumberingSystem,
-    /// Default hour cycle (`H12` or `H23`).
+    /// The hour cycle of the locale's default clock (`H12` or `H23`).
+    ///
+    /// Informational: nothing in xtime reads it. The clock a format uses
+    /// is the one its pattern is written in (`h` and `a`, or `H`), so a
+    /// registered locale changes its clock by changing
+    /// [`PresetPatterns::time_simple`] and
+    /// [`PresetPatterns::time_with_seconds`], not this field. Keep it in
+    /// step with those patterns for readers of the data.
     pub hour_cycle: HourCycle,
     /// Decimal separator.
     pub decimal_separator: char,
@@ -75,6 +82,54 @@ pub struct LocaleData {
     pub lists: [ListPattern; 3],
     /// Plural rule.
     pub plural: PluralRule,
+    /// Patterns for date requests that are not one of the presets:
+    /// `(skeleton, pattern)`. The skeleton names the requested fields in
+    /// the order era, year, month, day, weekday:
+    ///
+    /// | Field | Letters |
+    /// |---|---|
+    /// | era | `G` short, `GGGG` long, `GGGGG` narrow |
+    /// | year | `y` numeric, `yy` two digits |
+    /// | month | `M` numeric, `MM` two digits, `MMM` short, `MMMM` long, `MMMMM` narrow |
+    /// | day | `d` numeric, `dd` two digits |
+    /// | weekday | `E` short, `EEEE` long, `EEEEE` narrow |
+    ///
+    /// So `{year: numeric, month: short}` is `yMMM`. A request is looked
+    /// up as it is and then with every number at its numeric width and the
+    /// era at its short width (`GGGGyyMMdd` → `GyMd`); in the second case
+    /// the tokens of the pattern are widened to what was asked for.
+    /// A skeleton that is listed wins over [`LocaleData::patterns`]; one
+    /// that is not listed is fitted to the closest preset pattern. May be
+    /// empty.
+    pub date_skeletons: Cow<'static, [(S, S)]>,
+    /// Patterns for time requests, like
+    /// [`LocaleData::date_skeletons`]. The skeleton letters, in order:
+    ///
+    /// | Field | Letters |
+    /// |---|---|
+    /// | hour | `j` / `jj` in the locale's clock, `h` / `hh` 12-hour clock forced, `H` / `HH` 24-hour clock forced (one letter numeric, two letters two digits) |
+    /// | minute | `m`, `mm` |
+    /// | second | `s`, `ss` |
+    /// | zone name | `z` short, `zzzz` long |
+    pub time_skeletons: Cow<'static, [(S, S)]>,
+    /// Patterns of formatted ranges ([`crate::Interval::to_locale_string`]):
+    /// `(key, [before, end, after])`. The key is the date skeleton, the
+    /// time skeleton, `/`, and the greatest field in which the two ends
+    /// differ (`y`, `M`, `d`, `a` for AM/PM, `h`, `m`, `s`), such as
+    /// `yMMMd/d` or `jm/h`. `before` and `after` are formatted with the
+    /// start of the range and `end` with its end: `["MMM d' – '", "d",
+    /// "', 'y"]` prints `Nov 7 – 9, 2022`. A range without a pattern
+    /// prints both ends in full. May be empty.
+    pub range_patterns: Cow<'static, [(S, [S; 3])]>,
+    /// Words for "two days ago" and "in two days" (`vorgestern`,
+    /// `übermorgen`): `[long, short, narrow]` × `[-2, +2]`.
+    /// [`RelativeData::auto`] holds −1, 0 and +1.
+    pub two_day_words: [[Option<S>; 2]; 3],
+    /// The minus and plus signs written before a number in the `arab`
+    /// numbering system (ICU wraps them in a direction mark that depends
+    /// on the locale). An empty string means the default,
+    /// `"\u{61c}-"` and `"\u{61c}+"`.
+    pub arab_signs: [S; 2],
 }
 
 /// Names in their two grammatical forms.
@@ -593,14 +648,25 @@ impl Locale {
     /// - the tag is one of the built-in locales (`en`, `en-US`, `en-GB`
     ///   and the shipped locale files): what a built-in tag means cannot
     ///   be changed for the rest of the process, so register your data
-    ///   under a tag of your own, such as `en-x-mine` or `en-AU`;
+    ///   under a tag of your own, such as `en-AU` or `tlh`;
     /// - a string is longer than 256 bytes, all strings together are
     ///   longer than 65 536 bytes, or a string contains a control
     ///   character;
+    /// - the tag carries an extension (`tlh-u-nu-arab`, `en-t-ja`): a
+    ///   locale is registered under its language, script, region and
+    ///   variants only, and a numbering system belongs in
+    ///   [`LocaleData::numbering`];
     /// - a list pattern does not hold `{0}` and `{1}` exactly once each, a
-    ///   unit or relative-time pattern holds anything but one `{0}`, or a
-    ///   date-time join pattern repeats a placeholder;
+    ///   unit or relative-time pattern holds `{0}` more than once or any
+    ///   other brace (no `{0}` at all is allowed: the number is then not
+    ///   printed), or a date-time join pattern repeats a placeholder;
+    /// - a skeleton or range table holds more than 4 096 entries;
     /// - the registry already holds 1 024 locales.
+    ///
+    /// A preset pattern that is left empty is not an error: that slot
+    /// then uses the `en-US` pattern (an empty `date_med` prints
+    /// `MMM d, y` with the locale's own month names). Empty relative-time,
+    /// unit and list patterns fall back to English text in the same way.
     ///
     /// The data is otherwise trusted: its text is written to output as it
     /// is. Register locales from your own code, not from user input.
@@ -621,6 +687,13 @@ impl Locale {
     /// ```
     pub fn register(data: LocaleData) -> Result<()> {
         let parsed = parse_locale_tag(&data.tag)?;
+        if parsed.tag != parsed.base {
+            return Err(Error::InvalidArgument(format!(
+                "the locale tag {} carries an extension; register the data under {}",
+                echo(&data.tag),
+                echo(&parsed.base)
+            )));
+        }
         let key = parsed.base.to_ascii_lowercase();
         if builtin(&key).is_some() {
             return Err(Error::InvalidArgument(format!(
@@ -729,7 +802,8 @@ fn is_digit(s: &str) -> bool {
     !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit())
 }
 
-/// Strict BCP-47 tag grammar: language, optional script, optional region,
+/// Strict BCP-47 tag grammar: language, up to three extended-language
+/// subtags (`zh-yue`, `zh-cmn-Hans`), optional script, optional region,
 /// variants, extensions. A `-x-` private-use suffix is stripped; `-u-nu-`
 /// and `-u-ca-` keywords are extracted.
 ///
@@ -756,6 +830,18 @@ pub(crate) fn parse_locale_tag(tag: &str) -> Result<ParsedTag> {
     let mut base = language.to_string();
     let mut script = None;
     let mut region = None;
+    // RFC 5646: a two- or three-letter language may be followed by up to
+    // three extended-language subtags of exactly three letters. A region
+    // is two letters or three digits, so the two cannot be confused.
+    if language.len() <= 3 {
+        for _ in 0..3 {
+            let Some(extlang) = subtags.next_if(|s| s.len() == 3 && is_alpha(s)) else {
+                break;
+            };
+            base.push('-');
+            base.push_str(extlang);
+        }
+    }
     if let Some(next) = subtags.next_if(|s| s.len() == 4 && is_alpha(s)) {
         base.push('-');
         base.push_str(next);
@@ -964,9 +1050,12 @@ impl LocaleConfig {
             return Ok(self.clone());
         }
         let combined = LocaleOptions {
+            // The stored tag was accepted when the value was made (a
+            // calendar keyword xtime does not have was ignored then), so
+            // it is not validated again: only a tag given in `o` can fail.
             locale: o.locale.clone().or_else(|| {
                 if self.specified {
-                    Some(self.locale.tag().to_string())
+                    Some(without_unsupported_calendar(self.locale.tag()))
                 } else {
                     None
                 }
@@ -996,12 +1085,22 @@ impl LocaleConfig {
         self.numbering_system().digits()
     }
 
-    /// The week settings in effect: the explicit ones, else those of the
-    /// tag's region, else those of the data found for its language, else
-    /// those of the language's likely region.
+    /// The week settings in effect: the explicit ones; else those of a
+    /// registered locale whose tag is exactly the one asked for (its
+    /// `week` is the author's statement about that very tag); else those
+    /// of the tag's region; else those of the data found for its language;
+    /// else those of the language's likely region.
     pub(crate) fn week_settings(&self) -> WeekSettings {
         if let Some(week) = self.week {
             return week;
+        }
+        if let DataRef::Shared(data) = &self.locale.data {
+            let asked = parse_locale_tag(self.locale.tag())
+                .map(|parsed| parsed.base)
+                .unwrap_or_default();
+            if data.tag.eq_ignore_ascii_case(&asked) {
+                return data.week;
+            }
         }
         if let Some(region) = self.locale.region() {
             return week::week_settings_for_region(Some(region));

@@ -1,9 +1,13 @@
 //! `to_locale_string`, `to_locale_parts`, `expand_format` and `parse_format_for_opts`.
 //!
 //! Generated at development time: every expected value is the output of
-//! Luxon 3.7.2 (Node 22, ICU 78) for the same call. See
+//! Luxon master f427515 (Node 22, ICU 78) for the same call. See
 //! `tests/format_support/mod.rs`. Cases where xtime differs on purpose are
 //! not here; they are in `tests/format_differences.rs`.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 #![allow(unused_imports)]
 
 #[macro_use]
@@ -20,8 +24,8 @@ use xtime::{
 #[test]
 #[rustfmt::skip]
 fn presets_en_us_new_york() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(ny(1983, 10, 14, 13, 30, 23, 0).to_locale_string(FormatOptions::DATE_SHORT), "10/14/1983");
     eq(ny(1983, 10, 14, 13, 30, 23, 0).to_locale_string(FormatOptions::DATE_MED), "Oct 14, 1983");
     eq(ny(1983, 10, 14, 13, 30, 23, 0).to_locale_string(FormatOptions::DATE_MED_WITH_WEEKDAY), "Fri, Oct 14, 1983");
@@ -50,8 +54,8 @@ fn presets_en_us_new_york() {
 #[test]
 #[rustfmt::skip]
 fn presets_en_us_new_york_winter_morning() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(ny(2009, 1, 5, 3, 4, 5, 0).to_locale_string(FormatOptions::DATE_SHORT), "1/5/2009");
     eq(ny(2009, 1, 5, 3, 4, 5, 0).to_locale_string(FormatOptions::DATE_MED), "Jan 5, 2009");
     eq(ny(2009, 1, 5, 3, 4, 5, 0).to_locale_string(FormatOptions::DATE_MED_WITH_WEEKDAY), "Mon, Jan 5, 2009");
@@ -80,7 +84,7 @@ fn presets_en_us_new_york_winter_morning() {
 #[test]
 #[rustfmt::skip]
 fn presets_en_us_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).to_locale_string(FormatOptions::DATE_SHORT), "10/14/1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).to_locale_string(FormatOptions::DATE_SHORT), "1/5/2009");
     eq(utc(1983, 10, 14, 13, 30, 23, 0).to_locale_string(FormatOptions::DATE_MED), "Oct 14, 1983");
@@ -131,7 +135,7 @@ fn presets_en_us_utc() {
 #[test]
 #[rustfmt::skip]
 fn presets_en_gb_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("en-GB").to_locale_string(FormatOptions::DATE_SHORT), "14/10/1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("en-GB").to_locale_string(FormatOptions::DATE_SHORT), "05/01/2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("en-GB")).unwrap(), "26/12/2021");
@@ -205,7 +209,7 @@ fn presets_en_gb_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_de_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("de").to_locale_string(FormatOptions::DATE_SHORT), "14.10.1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("de").to_locale_string(FormatOptions::DATE_SHORT), "5.1.2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("de")).unwrap(), "26.12.2021");
@@ -279,7 +283,7 @@ fn presets_de_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_fr_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("fr").to_locale_string(FormatOptions::DATE_SHORT), "14/10/1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("fr").to_locale_string(FormatOptions::DATE_SHORT), "05/01/2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("fr")).unwrap(), "26/12/2021");
@@ -353,7 +357,7 @@ fn presets_fr_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_es_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("es").to_locale_string(FormatOptions::DATE_SHORT), "14/10/1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("es").to_locale_string(FormatOptions::DATE_SHORT), "5/1/2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("es")).unwrap(), "26/12/2021");
@@ -427,7 +431,7 @@ fn presets_es_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_it_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("it").to_locale_string(FormatOptions::DATE_SHORT), "14/10/1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("it").to_locale_string(FormatOptions::DATE_SHORT), "05/01/2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("it")).unwrap(), "26/12/2021");
@@ -501,7 +505,7 @@ fn presets_it_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_pt_br_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("pt-BR").to_locale_string(FormatOptions::DATE_SHORT), "14/10/1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("pt-BR").to_locale_string(FormatOptions::DATE_SHORT), "05/01/2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("pt-BR")).unwrap(), "26/12/2021");
@@ -575,7 +579,7 @@ fn presets_pt_br_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_nl_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("nl").to_locale_string(FormatOptions::DATE_SHORT), "14-10-1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("nl").to_locale_string(FormatOptions::DATE_SHORT), "5-1-2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("nl")).unwrap(), "26-12-2021");
@@ -649,7 +653,7 @@ fn presets_nl_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_ru_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("ru").to_locale_string(FormatOptions::DATE_SHORT), "14.10.1983");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("ru").to_locale_string(FormatOptions::DATE_SHORT), "05.01.2009");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("ru")).unwrap(), "26.12.2021");
@@ -723,7 +727,7 @@ fn presets_ru_utc() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn presets_ja_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(1983, 10, 14, 13, 30, 23, 0).set_locale("ja").to_locale_string(FormatOptions::DATE_SHORT), "1983/10/14");
     eq(utc(2009, 1, 5, 3, 4, 5, 0).set_locale("ja").to_locale_string(FormatOptions::DATE_SHORT), "2009/1/5");
     eq(utc(2021, 12, 26, 0, 0, 0, 0).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().locale("ja")).unwrap(), "2021/12/26");
@@ -796,7 +800,7 @@ fn presets_ja_utc() {
 #[test]
 #[rustfmt::skip]
 fn presets_fixed_zones() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(in_zone("UTC+3", 2014, 8, 6, 13, 7, 4, 0).to_locale_string(FormatOptions::DATETIME_FULL), "August 6, 2014 at 1:07 PM GMT+3");
     eq(in_zone("UTC+3", 2014, 8, 6, 13, 7, 4, 0).to_locale_string(FormatOptions::DATETIME_HUGE), "Wednesday, August 6, 2014 at 1:07 PM GMT+03:00");
     eq(in_zone("UTC+3", 2014, 8, 6, 13, 7, 4, 0).to_locale_string(FormatOptions::TIME_WITH_SHORT_OFFSET), "1:07:04 PM GMT+3");
@@ -839,7 +843,7 @@ fn presets_fixed_zones() {
 #[test]
 #[rustfmt::skip]
 fn presets_years() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(-44, 3, 15, 0, 0, 0, 0).to_locale_string(FormatOptions::DATE_SHORT), "3/15/45");
     eq(utc(-44, 3, 15, 0, 0, 0, 0).to_locale_string(FormatOptions::DATE_FULL), "March 15, 45");
     eq(utc(0, 3, 15, 0, 0, 0, 0).to_locale_string(FormatOptions::DATE_SHORT), "3/15/1");
@@ -858,7 +862,7 @@ fn presets_years() {
 #[test]
 #[rustfmt::skip]
 fn presets_numbering_and_calendars() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_locale_string_with(FormatOptions::DATETIME_FULL, &FormatOverrides::new().numbering_system(NumberingSystem::Arab)).unwrap(), "August ٦, ٢٠١٤ at ١:٠٧ PM UTC");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_locale_string_with(FormatOptions::DATE_SHORT, &FormatOverrides::new().numbering_system(NumberingSystem::Beng)).unwrap(), "৮/৬/২০১৪");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_locale_string_with(FormatOptions::DATETIME_SHORT_WITH_SECONDS, &FormatOverrides::new().numbering_system(NumberingSystem::Thai)).unwrap(), "๘/๖/๒๐๑๔, ๑:๐๗:๐๔ PM");
@@ -880,7 +884,7 @@ fn presets_numbering_and_calendars() {
 #[test]
 #[rustfmt::skip]
 fn locale_parts_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     parts(&utc(2014, 8, 6, 13, 7, 4, 54).to_locale_parts(FormatOptions::DATE_SHORT), &[(PartKind::Month, "8"), (PartKind::Literal, "/"), (PartKind::Day, "6"), (PartKind::Literal, "/"), (PartKind::Year, "2014")]);
     parts(&utc(2014, 8, 6, 13, 7, 4, 54).to_locale_parts(FormatOptions::DATE_HUGE), &[(PartKind::Weekday, "Wednesday"), (PartKind::Literal, ", "), (PartKind::Month, "August"), (PartKind::Literal, " "), (PartKind::Day, "6"), (PartKind::Literal, ", "), (PartKind::Year, "2014")]);
     parts(&utc(2014, 8, 6, 13, 7, 4, 54).to_locale_parts(FormatOptions::TIME_SIMPLE), &[(PartKind::Hour, "1"), (PartKind::Literal, ":"), (PartKind::Minute, "07"), (PartKind::Literal, " "), (PartKind::DayPeriod, "PM")]);
@@ -894,8 +898,8 @@ fn locale_parts_utc() {
 #[test]
 #[rustfmt::skip]
 fn locale_parts_new_york() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     parts(&ny(2014, 8, 6, 13, 7, 4, 54).to_locale_parts(FormatOptions::DATE_SHORT), &[(PartKind::Month, "8"), (PartKind::Literal, "/"), (PartKind::Day, "6"), (PartKind::Literal, "/"), (PartKind::Year, "2014")]);
     parts(&ny(2014, 8, 6, 13, 7, 4, 54).to_locale_parts(FormatOptions::DATETIME_FULL), &[(PartKind::Month, "August"), (PartKind::Literal, " "), (PartKind::Day, "6"), (PartKind::Literal, ", "), (PartKind::Year, "2014"), (PartKind::Literal, " at "), (PartKind::Hour, "1"), (PartKind::Literal, ":"), (PartKind::Minute, "07"), (PartKind::Literal, " "), (PartKind::DayPeriod, "PM"), (PartKind::Literal, " "), (PartKind::TimeZoneName, "EDT")]);
     parts(&ny(2014, 8, 6, 13, 7, 4, 54).to_locale_parts(FormatOptions::DATETIME_HUGE_WITH_SECONDS), &[(PartKind::Weekday, "Wednesday"), (PartKind::Literal, ", "), (PartKind::Month, "August"), (PartKind::Literal, " "), (PartKind::Day, "6"), (PartKind::Literal, ", "), (PartKind::Year, "2014"), (PartKind::Literal, " at "), (PartKind::Hour, "1"), (PartKind::Literal, ":"), (PartKind::Minute, "07"), (PartKind::Literal, ":"), (PartKind::Second, "04"), (PartKind::Literal, " "), (PartKind::DayPeriod, "PM"), (PartKind::Literal, " "), (PartKind::TimeZoneName, "Eastern Daylight Time")]);
@@ -907,7 +911,7 @@ fn locale_parts_new_york() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn locale_parts_other_locales() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     parts(&utc(2014, 8, 6, 13, 7, 4, 54).set_locale("de").to_locale_parts(FormatOptions::DATE_SHORT), &[(PartKind::Day, "6"), (PartKind::Literal, "."), (PartKind::Month, "8"), (PartKind::Literal, "."), (PartKind::Year, "2014")]);
     parts(&utc(2014, 8, 6, 13, 7, 4, 54).set_locale("de").to_locale_parts(FormatOptions::DATE_HUGE), &[(PartKind::Weekday, "Mittwoch"), (PartKind::Literal, ", "), (PartKind::Day, "6"), (PartKind::Literal, ". "), (PartKind::Month, "August"), (PartKind::Literal, " "), (PartKind::Year, "2014")]);
     parts(&utc(2014, 8, 6, 13, 7, 4, 54).set_locale("de").to_locale_parts(FormatOptions::DATETIME_FULL), &[(PartKind::Day, "6"), (PartKind::Literal, ". "), (PartKind::Month, "August"), (PartKind::Literal, " "), (PartKind::Year, "2014"), (PartKind::Literal, " um "), (PartKind::Hour, "13"), (PartKind::Literal, ":"), (PartKind::Minute, "07"), (PartKind::Literal, " "), (PartKind::TimeZoneName, "UTC")]);
@@ -934,7 +938,7 @@ fn locale_parts_other_locales() {
 #[test]
 #[rustfmt::skip]
 fn expand_format_en() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(DateTime::expand_format("D", &LocaleOptions::new()), "M/d/yyyyy");
     eq(DateTime::expand_format("DD", &LocaleOptions::new()), "MMM d, yyyyy");
     eq(DateTime::expand_format("DDD", &LocaleOptions::new()), "MMMM d, yyyyy");
@@ -990,7 +994,7 @@ fn expand_format_en() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn expand_format_locales() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(DateTime::expand_format("D", &LocaleOptions::new().locale("de")), "d.M.yyyyy");
     eq(DateTime::expand_format("DD", &LocaleOptions::new().locale("de")), "d. MMM yyyyy");
     eq(DateTime::expand_format("DDD", &LocaleOptions::new().locale("de")), "d. MMMM yyyyy");
@@ -1137,7 +1141,7 @@ fn expand_format_locales() {
 #[test]
 #[rustfmt::skip]
 fn parse_format_for_opts_en() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(DateTime::parse_format_for_opts(FormatOptions::DATE_SHORT, &LocaleOptions::new()).unwrap(), "M/d/yyyyy");
     eq(DateTime::parse_format_for_opts(FormatOptions::DATE_SHORT, &LocaleOptions::new().locale("en-GB")).unwrap(), "d/M/yyyyy");
     eq(DateTime::parse_format_for_opts(FormatOptions::DATE_MED, &LocaleOptions::new()).unwrap(), "MMM d, yyyyy");
@@ -1189,7 +1193,7 @@ fn parse_format_for_opts_en() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn parse_format_for_opts_locales() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(DateTime::parse_format_for_opts(FormatOptions::DATE_SHORT, &LocaleOptions::new().locale("de")).unwrap(), "d.M.yyyyy");
     eq(DateTime::parse_format_for_opts(FormatOptions::DATE_MED, &LocaleOptions::new().locale("de")).unwrap(), "d. MMM yyyyy");
     eq(DateTime::parse_format_for_opts(FormatOptions::DATE_MED_WITH_WEEKDAY, &LocaleOptions::new().locale("de")).unwrap(), "EEE, d. MMM yyyyy");

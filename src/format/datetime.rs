@@ -174,10 +174,35 @@ fn write_offset_name(
     out.push_str(&text);
 }
 
+/// `true` when Luxon answers a name token from its own English tables
+/// instead of `Intl`: an `en` or `en-US` locale with Latin digits and the
+/// Gregorian calendar.
+fn uses_english_tables(loc: &LocaleConfig) -> bool {
+    let tag = loc.locale.tag();
+    let english = tag.eq_ignore_ascii_case("en")
+        || tag.eq_ignore_ascii_case("en-US")
+        || loc.data().tag.eq_ignore_ascii_case("en-US");
+    english
+        && loc.numbering_system() == NumberingSystem::Latn
+        && matches!(loc.calendar, None | Some(Calendar::Gregory))
+}
+
 /// Writes the era name in a width.
-fn write_era(out: &mut String, dt: &DateTime, width: TextWidth, loc: &LocaleConfig) {
+///
+/// Year 0 is 1 BC. `Intl` says so, and so does Luxon in every locale it
+/// formats through `Intl`. Luxon's English fast path (`to_format` in
+/// `en-US`) tests `year < 0` and prints `AD` for year 0; xtime keeps that
+/// for the same case only.
+fn write_era(out: &mut String, dt: &DateTime, width: TextWidth, loc: &LocaleConfig, mode: Mode) {
     let cal = loc.calendar.unwrap_or(Calendar::Gregory);
-    out.push_str(&calendar_era_name(cal, dt.year(), width, loc.data()));
+    let zero_is_bc = mode.intl || !uses_english_tables(loc);
+    out.push_str(&calendar_era_name(
+        cal,
+        dt.year(),
+        width,
+        loc.data(),
+        zero_is_bc,
+    ));
 }
 
 /// Writes the text of one plain token of the table of R§5.2. Returns
@@ -247,9 +272,9 @@ pub(crate) fn write_token(
         "yy" => write_year(out, dt, 2, loc, mode),
         "yyyy" => write_year(out, dt, 4, loc, mode),
         "yyyyyy" => write_year(out, dt, 6, loc, mode),
-        "G" => write_era(out, dt, TextWidth::Short, loc),
-        "GG" => write_era(out, dt, TextWidth::Long, loc),
-        "GGGGG" => write_era(out, dt, TextWidth::Narrow, loc),
+        "G" => write_era(out, dt, TextWidth::Short, loc, mode),
+        "GG" => write_era(out, dt, TextWidth::Long, loc, mode),
+        "GGGGG" => write_era(out, dt, TextWidth::Narrow, loc, mode),
         "kk" => num(out, last_two(i64::from(dt.week_year())), 2, loc),
         "kkkk" => num(out, i64::from(dt.week_year()), 4, loc),
         "W" => num(out, i64::from(dt.week_number()), 0, loc),
@@ -280,9 +305,9 @@ fn format_tokens(dt: &DateTime, tokens: &[FormatToken], loc: &LocaleConfig, mode
         } else if write_token(&mut out, dt, &token.val, loc, mode) {
             // A plain token.
         } else if let Some(opts) = presets::macro_options(&token.val) {
-            for part in locale_string::format_parts(dt, &opts, loc) {
-                out.push_str(&part.value);
-            }
+            out.push_str(&locale_string::join(&locale_string::format_parts(
+                dt, &opts, loc,
+            )));
         } else {
             out.push_str(&token.val);
         }
@@ -291,7 +316,9 @@ fn format_tokens(dt: &DateTime, tokens: &[FormatToken], loc: &LocaleConfig, mode
 }
 
 /// Formats `dt` with already tokenized input under a locale configuration.
-/// `allow_z` enables the `Z`-family and zone-name tokens.
+/// With `allow_z`, the offset tokens `Z`, `ZZ` and `ZZZ` print `Z` for a
+/// fixed zone at offset zero (the technical formats); every token is
+/// available either way.
 pub(crate) fn format_with_tokens(
     dt: &DateTime,
     tokens: &[FormatToken],

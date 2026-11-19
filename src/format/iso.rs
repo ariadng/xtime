@@ -74,7 +74,7 @@ fn write_iso_time(out: &mut String, dt: &DateTime, o: &IsoOptions, precision: Pr
     }
     if o.extended_zone {
         out.push('[');
-        out.push_str(&dt.zone().iana_name());
+        out.push_str(&dt.zone().iana_name_at(dt.ts()));
         out.push(']');
     }
 }

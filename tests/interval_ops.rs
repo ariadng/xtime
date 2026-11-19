@@ -1,6 +1,10 @@
 //! `Interval`: constructors, measures, predicates, set operations and
-//! splitting. Expected values are what real Luxon 3.7.2 returns (R 4B,
+//! splitting. Expected values are what real Luxon master f427515 returns (R 4B,
 //! R 7.8 and runs of the same expressions).
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -57,7 +61,7 @@ const END_BEFORE_START: &str = "The end of an interval must be after its start, 
 
 #[test]
 fn constructors() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let i = iv(&jan(1), &jan(10));
     assert_eq!(i.start(), &jan(1));
     assert_eq!(i.end(), &jan(10));
@@ -126,8 +130,8 @@ fn constructors() {
 
 #[test]
 fn endpoints_keep_their_zones() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx_utc();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx_utc();
     let ny = jan(1).set_zone("America/New_York").unwrap();
     assert_invalid(
         Interval::from_date_times(&ny, &utc(2016, 12, 31, 23, 0, 0, 0)),
@@ -167,7 +171,7 @@ fn endpoints_keep_their_zones() {
 
 #[test]
 fn length_count_has_same() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // name, interval, length per unit, count per unit, has_same per unit,
     // last_date_time.
     type Row = (
@@ -386,7 +390,7 @@ fn length_count_has_same() {
 
 #[test]
 fn count_with_locale_weeks() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let locale_weeks = StartOfOptions {
         use_locale_weeks: true,
     };
@@ -413,8 +417,8 @@ fn count_with_locale_weeks() {
 
 #[test]
 fn across_a_dst_change() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     let noon = |day: u8| DateTime::local(2017, 3, day, 12, 0, 0, 0).unwrap();
     let dst = iv(&noon(11), &noon(13));
     assert_eq!(
@@ -463,7 +467,7 @@ fn across_a_dst_change() {
 
 #[test]
 fn predicates() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = iv(&jan(1), &jan(10));
     let b = iv(&jan(5), &jan(15));
     let c = iv(&jan(10), &jan(12));
@@ -515,8 +519,8 @@ fn predicates() {
 
 #[test]
 fn equals_sees_the_zone() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx_utc();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx_utc();
     let a = iv(&jan(1), &jan(10));
     let other_zone = iv(&jan(1).set_zone("America/New_York").unwrap(), &jan(10));
     assert!(!a.equals(&other_zone));
@@ -525,7 +529,7 @@ fn equals_sees_the_zone() {
 
 #[test]
 fn set_and_map_endpoints() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = iv(&jan(1), &jan(10));
     assert_eq!(
         a.set(Some(&jan(5)), None).unwrap().to_iso_date(),
@@ -588,7 +592,7 @@ fn set_and_map_endpoints() {
 
 #[test]
 fn to_duration() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let big = big();
     let d = big.to_duration(Unit::Millisecond).unwrap();
     assert_eq!(d.milliseconds(), 6350400000.0);
@@ -620,7 +624,7 @@ fn to_duration() {
 
 #[test]
 fn intersection_union() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = iv(&jan(1), &jan(10));
     let b = iv(&jan(5), &jan(15));
     let c = iv(&jan(10), &jan(12));
@@ -654,7 +658,7 @@ fn intersection_union() {
 
 #[test]
 fn merge_xor_difference() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = iv(&jan(1), &jan(10));
     let b = iv(&jan(5), &jan(15));
     let c = iv(&jan(10), &jan(12));
@@ -758,7 +762,7 @@ fn merge_xor_difference() {
 /// unit cell.
 #[test]
 fn set_operations_match_a_model() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     const SPAN: i64 = 24;
     let origin = ymd(2020, 1, 1);
     let at = |t: i64| origin.plus(t).unwrap();
@@ -897,7 +901,7 @@ fn set_operations_match_a_model() {
 
 #[test]
 fn split_at() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let big = big();
     // R 4B: an instant outside is ignored, the order does not matter.
     assert_eq!(
@@ -938,7 +942,7 @@ fn split_at() {
 
 #[test]
 fn split_by() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let split = |i: &Interval, d: DurationObject| isos(i.split_by(d).unwrap());
     // R 4B: multiples are taken from the original start.
     assert_eq!(
@@ -1042,7 +1046,7 @@ fn split_by() {
 /// Luxon loops forever on these; xtime refuses or ends.
 #[test]
 fn split_by_always_ends() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let day = iv(&jan(1), &jan(2));
     // Backwards from the first step.
     for d in [
@@ -1125,7 +1129,7 @@ fn split_by_always_ends() {
 
 #[test]
 fn split_is_lazy_and_safe_at_the_limits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // The whole supported range in one-millisecond pieces: 1.7e16 of them.
     // Taking a few costs nothing.
     let min = DateTime::from_millis(-8_640_000_000_000_000).unwrap();
@@ -1196,7 +1200,7 @@ fn split_is_lazy_and_safe_at_the_limits() {
 
 #[test]
 fn divide_equally() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let ten = iv(&jan(1), &utc(2017, 1, 1, 0, 0, 0, 10));
     let ends = |i: &Interval, parts: u32| -> Vec<i64> {
         i.divide_equally(parts)
@@ -1253,4 +1257,98 @@ fn divide_equally() {
         ErrorKind::InvalidArgument,
     );
     assert_eq!(e.reason(), "Invalid unit value NaN");
+}
+
+// ---------------------------------------------------------------------
+// Review findings (docs/review/duration-interval-info.md)
+
+/// Finding 8: `SplitBy` reports a size hint.
+#[test]
+fn split_by_size_hint() {
+    let day = iv(&jan(1), &jan(2));
+    let mut hours = day.split_by(Duration::from_hours(1)).unwrap();
+    // At least one piece; at most one per millisecond of the interval.
+    assert_eq!(hours.size_hint(), (1, Some(86_400_000)));
+    hours.next();
+    assert_eq!(hours.size_hint(), (1, Some(82_800_000)));
+    assert_eq!(hours.by_ref().count(), 23);
+    assert_eq!(hours.size_hint(), (0, Some(0)));
+
+    let mut parts = day.divide_equally(4).unwrap();
+    assert_eq!(parts.size_hint(), (1, Some(4)));
+    parts.next();
+    assert_eq!(parts.size_hint(), (1, Some(3)));
+    assert_eq!(parts.by_ref().count(), 3);
+    assert_eq!(parts.size_hint(), (0, Some(0)));
+
+    let empty = iv(&jan(1), &jan(1));
+    assert_eq!(
+        empty.split_by(Duration::from_hours(1)).unwrap().size_hint(),
+        (0, Some(0))
+    );
+    assert_eq!(
+        day.split_by(Duration::from_hours(0)).unwrap().size_hint(),
+        (0, Some(0))
+    );
+    // The hint is honest for a split that would have 1.7e13 pieces.
+    let long = iv(&ymd(1500, 1, 1), &ymd(2040, 1, 1));
+    let (low, high) = long.split_by(1i64).unwrap().size_hint();
+    assert_eq!(low, 1);
+    assert!(high.unwrap() > 10_000_000_000_000);
+}
+
+/// Finding 5: piece boundaries are whole milliseconds. Luxon keeps the
+/// fraction (`0:0.5, 0.5:1, 1:1.5, 1.5:2` for the first case, four pieces
+/// for the second, ends at 3.33 and 6.67 for the third).
+#[test]
+fn fractional_millisecond_pieces_are_cut() {
+    let start = jan(1);
+    let two = Interval::after(&start, 2i64).unwrap();
+    let ends: Vec<(i64, i64)> = two
+        .divide_equally(4)
+        .unwrap()
+        .map(|p| {
+            (
+                p.start().to_millis() - start.to_millis(),
+                p.end().to_millis() - start.to_millis(),
+            )
+        })
+        .collect();
+    assert_eq!(ends, [(0, 0), (0, 1), (1, 1), (1, 2)]);
+    let e = two
+        .split_by(DurationObject::new().milliseconds(0.6))
+        .map(|it| it.count())
+        .unwrap_err();
+    assert_eq!(e.kind(), ErrorKind::InvalidArgument);
+    assert_eq!(e.reason(), "the duration does not advance the interval");
+    let ten = Interval::after(&start, 10i64).unwrap();
+    let ends: Vec<i64> = ten
+        .divide_equally(3)
+        .unwrap()
+        .map(|p| p.end().to_millis() - start.to_millis())
+        .collect();
+    assert_eq!(ends, [3, 6, 10]);
+    // A step with a fraction above one millisecond is cut at each boundary.
+    let ends: Vec<i64> = ten
+        .split_by(DurationObject::new().milliseconds(2.5))
+        .unwrap()
+        .map(|p| p.end().to_millis() - start.to_millis())
+        .collect();
+    assert_eq!(ends, [2, 5, 7, 10]);
+}
+
+/// Finding 1: values of Luxon master (f427515); the published 3.7.2
+/// release answers `true` for an empty interval whatever its endpoints.
+#[test]
+fn has_same_on_an_empty_interval_compares_the_endpoints() {
+    let a = DateTime::from_iso_with(
+        "2023-01-01T10:15:00.000+00:00",
+        &xtime::DateTimeOptions::new().zone("UTC+2"),
+    )
+    .unwrap();
+    let b = a.set_zone("UTC+1").unwrap();
+    let empty = iv(&a, &b);
+    assert!(empty.is_empty());
+    assert!(!empty.has_same(Unit::Hour));
+    assert!(empty.has_same(Unit::Day));
 }

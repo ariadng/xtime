@@ -1,8 +1,15 @@
 //! Duration values, arithmetic and unit conversion (R§4.1 to R§4.6, R§7.7).
 //!
 //! Every expected value in the tables at the end of this file is the output
-//! of Luxon 3.7.2 for the same input, and results are compared bit for bit
-//! (including the sign of zero).
+//! of Luxon master f427515 for the same input, with the units given in
+//! canonical order (years first), and results are compared bit for bit
+//! (including the sign of zero). Luxon sums in the caller's key order, so
+//! for another order the last digit can differ (`{days: -68, weeks: -68}`
+//! as years is `-1.4939936775553215` there and `…213` here).
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -69,7 +76,7 @@ fn assert_values(actual: &Duration, expected: &[(&str, f64)], context: &str) {
 
 #[test]
 fn shift_to_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, units, expected) in SHIFT {
         let got = dur(input).shift_to(unit_set(units));
         assert_values(&got, expected, &format!("{input:?} -> {units:?}"));
@@ -78,7 +85,7 @@ fn shift_to_matches_luxon() {
 
 #[test]
 fn shift_to_longterm_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, units, expected) in SHIFT_LONGTERM {
         let got = longterm(input).shift_to(unit_set(units));
         assert_values(&got, expected, &format!("longterm {input:?} -> {units:?}"));
@@ -87,7 +94,7 @@ fn shift_to_longterm_matches_luxon() {
 
 #[test]
 fn shift_to_random_cases_match_luxon_bit_for_bit() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, units, expected) in SHIFT_RANDOM {
         let got = dur(input).shift_to(unit_set(units));
         assert_values(&got, expected, &format!("{input:?} -> {units:?}"));
@@ -100,7 +107,7 @@ fn shift_to_random_cases_match_luxon_bit_for_bit() {
 
 #[test]
 fn shift_to_verified_list_of_the_research_report() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.4 "Verified", written out so that a reader sees the behaviour.
     let d = dur(&[("hours", 1.0), ("seconds", 30.0)]).shift_to(Unit::Minute | Unit::Millisecond);
     assert_eq!(
@@ -130,7 +137,7 @@ fn shift_to_verified_list_of_the_research_report() {
 
 #[test]
 fn shift_to_only_has_the_target_units() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = dur(&[("years", 1.0), ("hours", 5.0)]);
     let s = d.shift_to(Unit::Day | Unit::Minute);
     for unit in Unit::ALL {
@@ -163,7 +170,7 @@ fn shift_to_only_has_the_target_units() {
 
 #[test]
 fn mixed_sign_fraction_survives_quirk_10() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.5: pass 2 borrows trunc((-0.5 - 59) / 60) = 0, so nothing moves.
     let d = dur(&[("minutes", 1.0), ("seconds", -0.5)]).normalize();
     assert_eq!(
@@ -176,7 +183,7 @@ fn mixed_sign_fraction_survives_quirk_10() {
 
 #[test]
 fn as_unit_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, unit, casual, long) in AS {
         let unit: Unit = unit.parse().unwrap();
         let got = dur(input).as_unit(unit);
@@ -196,7 +203,7 @@ fn as_unit_matches_luxon() {
 
 #[test]
 fn casual_matrix_is_inconsistent_like_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.7 row 2 (Luxon's own documentation example).
     let v = Duration::from_years(1)
         .shift_to(Unit::Month)
@@ -214,7 +221,7 @@ fn casual_matrix_is_inconsistent_like_luxon() {
 
 #[test]
 fn normalize_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, expected) in NORMALIZE {
         let got = dur(input).normalize();
         assert_values(&got, expected, &format!("normalize {input:?}"));
@@ -223,7 +230,7 @@ fn normalize_matches_luxon() {
 
 #[test]
 fn shift_to_all_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, expected) in SHIFT_TO_ALL {
         let got = dur(input).shift_to_all();
         assert_values(&got, expected, &format!("shift_to_all {input:?}"));
@@ -233,7 +240,7 @@ fn shift_to_all_matches_luxon() {
 
 #[test]
 fn rescale_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, expected) in RESCALE {
         let got = dur(input).rescale();
         assert_values(&got, expected, &format!("rescale {input:?}"));
@@ -242,7 +249,7 @@ fn rescale_matches_luxon() {
 
 #[test]
 fn remove_zeros_drops_both_zeros() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = dur(&[("years", 2.0), ("days", 0.0), ("hours", -0.0)]).remove_zeros();
     assert_eq!(d.to_object(), DurationObject::new().years(2));
     assert!(!d.has(Unit::Day) && !d.has(Unit::Hour));
@@ -255,7 +262,7 @@ fn remove_zeros_drops_both_zeros() {
 
 #[test]
 fn to_millis_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, casual, long) in TO_MILLIS {
         let got = dur(input).to_millis();
         assert_eq!(got.to_bits(), casual.to_bits(), "{input:?}: {got}");
@@ -268,7 +275,7 @@ fn to_millis_matches_luxon() {
 
 #[test]
 fn empty_duration() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = Duration::from_object(DurationObject::new()).unwrap();
     assert_eq!(d.to_millis(), 0.0);
     assert_eq!(d.to_iso(), "PT0S");
@@ -287,7 +294,7 @@ fn empty_duration() {
 
 #[test]
 fn non_finite_values_are_rejected_everywhere() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = Duration::from_hours(1);
     for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
         // R§2.3: Luxon throws InvalidArgumentError("Invalid unit value X").
@@ -327,7 +334,7 @@ fn non_finite_values_are_rejected_everywhere() {
 
 #[test]
 fn huge_and_tiny_values_stay_finite() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for value in [
         f64::MAX,
         f64::MIN,
@@ -373,7 +380,7 @@ fn huge_and_tiny_values_stay_finite() {
 
 #[test]
 fn plus_and_minus() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.6
     let d = Duration::from_hours(1).plus(1000).unwrap();
     assert_values(&d, &[("hours", 1.0), ("milliseconds", 1000.0)], "plus ms");
@@ -416,7 +423,7 @@ fn plus_and_minus() {
 
 #[test]
 fn plus_keeps_the_configuration_of_the_receiver() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let o = DurationOptions::new()
         .locale("en-GB")
         .conversion_accuracy(ConversionAccuracy::Longterm);
@@ -432,7 +439,7 @@ fn plus_keeps_the_configuration_of_the_receiver() {
 
 #[test]
 fn negate_never_makes_negative_zero() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.7 row 8
     let d = dur(&[("hours", 0.0), ("minutes", 5.0), ("seconds", -3.5)]).negate();
     assert_values(
@@ -455,7 +462,7 @@ fn negate_never_makes_negative_zero() {
 
 #[test]
 fn map_units_and_set() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.7 row 9
     let d = dur(&[("hours", 1.0), ("minutes", 30.0)]);
     assert_values(
@@ -497,7 +504,7 @@ fn map_units_and_set() {
 
 #[test]
 fn equals_is_luxons_check() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = dur(&[("hours", 1.0)]);
     // R§7.7 row 11
     assert!(a.equals(&dur(&[("hours", 1.0), ("minutes", 0.0)])));
@@ -526,7 +533,7 @@ fn equals_is_luxons_check() {
 
 #[test]
 fn reconfigure_switches_the_matrix_quirk_6_fixed() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let year = Duration::from_years(1);
     assert_eq!(year.as_unit(Unit::Day), 365.0);
     // R§7.7 row 3: Luxon answers 365 here; xtime switches the table.
@@ -562,7 +569,7 @@ fn reconfigure_switches_the_matrix_quirk_6_fixed() {
 
 #[test]
 fn custom_matrix() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.2: a 10-hour day.
     let m = ConversionMatrix::custom(ConversionAccuracy::Casual, &[(Unit::Day, Unit::Hour, 10.0)])
         .unwrap();
@@ -596,7 +603,7 @@ fn custom_matrix() {
 
 #[test]
 fn std_duration_conversions() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = Duration::from(std::time::Duration::new(90, 250_000_000));
     assert_values(
         &d,
@@ -618,7 +625,7 @@ fn std_duration_conversions() {
 
 #[test]
 fn shifting_preserves_the_total() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     // Units from weeks down convert consistently in the casual table, so

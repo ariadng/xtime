@@ -1,0 +1,123 @@
+E048	Duration	both	-	Du.fromObject({years:1}).reconfigure({conversionAccuracy:"longterm"}).as("days")	365	
+E049	Duration	both	-	Du.fromObject({years:1},{conversionAccuracy:"longterm"}).reconfigure({conversionAccuracy:"casual"}).as("days")	365.2425	
+E050	Duration	both	-	Du.fromObject({years:1},{conversionAccuracy:"longterm"}).toMillis()	31556951999.999996	
+E051	Duration	differ	-	Du.fromObject({years:1},{conversionAccuracy:"longterm"}).as("milliseconds")	31556952000	31556951999.999996
+E052	Duration	differ	-	Du.fromObject({months:1},{conversionAccuracy:"longterm"}).as("weeks")	4.3481250000000005	4.348125000000001
+E053	Duration	differ	-	Du.fromObject({minutes:1,seconds:-0.5}).normalize()	{"minutes":1,"seconds":-0.5}	{"minutes":0,"seconds":59.5}
+E054	Duration	differ	-	Du.fromObject({hours:1,seconds:-1}).shiftTo("hours","minutes")	{"hours":1,"minutes":-0.016666666666666666}	{"hours":0,"minutes":59.983333333333334}
+E055	Duration	both	-	Du.fromObject({hours:-1,minutes:30}).normalize()	{"hours":0,"minutes":-30}	
+E056	Duration	both	-	Du.fromObject({months:1,days:-32}).normalize()	{"months":0,"days":-2}	
+E057	Duration	differ	-	Du.fromObject({weeks:5}).shiftTo("months","days")	{"months":1,"days":7}	{"months":1,"days":5}
+E058	Duration	differ	-	Du.fromObject({hours:1.17}).toFormat("h:mm:ss")	"1:10:11"	"1:10:12"
+E059	Duration	differ	-	Du.fromObject({days:400}).toFormat("y M d")	"1 1 5"	"1 1 10"
+E060	Duration	differ	-	Du.fromMillis(365*86400000).shiftTo("years","months","days")	{"years":1,"months":0,"days":0}	{"years":1,"months":0,"days":5}
+E061	Duration	differ	-	Du.fromObject({months:12,days:730}).shiftTo("years","months","days")	{"years":3,"months":0,"days":0}	{"years":3,"months":0,"days":10}
+E062	Duration	differ	-	Du.fromObject({days:396}).shiftTo("years","months","hours")	{"years":1,"months":1,"hours":24}	{"years":1,"months":1,"hours":144}
+E063	Duration	differ	-	Du.fromObject({days:1.1}).shiftTo("days","hours")	{"days":1,"hours":2.400000000000002}	{"days":1,"hours":2.4000000000000004}
+E064	Duration	differ	-	Du.fromObject({days:400}).rescale()	{"years":1,"months":1,"days":5}	{"years":1,"months":2,"weeks":1,"days":1}
+E065	Duration	differ	-	Du.fromObject({years:0,days:367}).shiftTo()	{"years":1,"days":2}	{"years":0,"days":367}
+E066	Duration	differ	-	Du.fromObject({minutes:61,hours:0}).normalize().toObject()	{"hours":1,"minutes":1}	{"minutes":1,"hours":1}
+E067	Duration	both	-	Du.fromObject({months:14}).shiftTo("years","quarters","months")	{"years":1,"quarters":0,"months":2}	
+E068	Duration	both	-	Du.fromISO("-PT-1.5S")	{"seconds":1,"milliseconds":-500}	
+E069	Duration	both	-	Du.fromISO("-P-1W1DT13H-23M34S")	{"weeks":1,"days":-1,"hours":-13,"minutes":23,"seconds":-34}	
+E070	Duration	both	-	Du.fromISO("PT1.-5S")	{"seconds":1,"milliseconds":0}	
+E071	Duration	both	-	[Du.fromISO("PT1,5H").isValid, Du.fromISO("PT1,5S").toObject()]	[false, {"seconds":1,"milliseconds":500}]	
+E072	Duration	both	-	[Du.fromISO("P1WT").toObject(), Du.fromISO("P").toObject(), Du.fromISO("PT").toObject()]	[{"weeks":1}, {}, {}]	
+E073	Duration	both	-	[Du.fromISO("PT100000000000000000000S").isValid, Du.fromISO("P1M1Y").isValid, Du.fromISO("P+1Y").isValid, Du.fromISO(" P1Y").isValid]	[false, false, false, false]	
+E074	Duration	both	-	Du.fromISO(Du.fromObject({seconds:1,milliseconds:-500}).toISO())	{"seconds":0,"milliseconds":500}	
+E075	Duration	both	-	[Du.fromObject({milliseconds:2.5}).toISO(), Du.fromObject({milliseconds:-2.5}).toISO(), Du.fromObject({seconds:-0.0005}).toISO(), Du.fromObject({seconds:59.9996}).toISO()]	["PT0.003S", "PT-0.002S", "PT0S", "PT60S"]	
+E076	Duration	both	-	[Du.fromObject({hours:1,milliseconds:-1000}).toISO(), Du.fromObject({months:3,quarters:-1}).toISO(), Du.fromObject({quarters:1.5}).toISO()]	["PT1H-1S", "P0M", "P4.5M"]	
+E077	Duration	differ	-	[Du.fromObject({years:1e-7}).toISO(), Du.fromObject({years:1e30}).toISO(), Du.fromObject({years:1e-21}).toISO()]	["P0.0000001Y", "P1e+3Y", "P0Y"]	["P1e-7Y", "P1e+30Y", "P1e-21Y"]
+E078	Duration	differ	-	Du.fromObject({milliseconds:1}).shiftTo("hours").toISO()	"PT0.00000027777777777778H"	"PT2.7777777777777776e-7H"
+E079	Duration	both	-	[Du.fromObject({milliseconds:-1500}).toFormat("s.SSS"), Du.fromObject({milliseconds:-1500}).toFormat("s.SSS",{signMode:"negativeLargestOnly"})]	["-1.-500", "-1.500"]	
+E080	Duration	both	-	[Du.fromObject({minutes:-90}).toFormat("hh:mm"), Du.fromObject({minutes:-90}).toFormat("hh:mm",{signMode:"negativeLargestOnly"})]	["-01:-30", "-01:30"]	
+E081	Duration	both	-	[Du.fromObject({seconds:-0.5}).toFormat("s"), Du.fromObject({seconds:-0.5}).toFormat("s",{floor:false})]	["-1", "-0.5"]	
+E082	Duration	differ	-	[Du.fromObject({seconds:-30}).toFormat("m:ss",{signMode:"negativeLargestOnly"}), Du.fromObject({seconds:-30}).toFormat("m:ss")]	["-0:30", "0:-30"]	["0:30", "0:-30"]
+E083	Duration	both	ICU/tzdata	Du.fromObject({milliseconds:1.2345}).toFormat("S",{floor:false})	"1.235"	
+E084	Duration	both	-	[Du.fromObject({hours:1.5}).toFormat("hh",{floor:false}), Du.fromObject({hours:1.5}).toFormat("hh",{round:false})]	["01.5", "01.5"]	
+E085	Duration	both	-	Du.fromObject({seconds:5}).toFormat("hello")	"0ello"	
+E086	Duration	both	-	[Du.fromObject({hours:-0}).toHuman(), Du.fromObject({hours:-0}).toISO()]	["-0 hours", "PT0S"]	
+E087	Duration	differ	-	Du.fromObject({quarters:1,months:-3},{locale:"en-US"}).toHuman()	"0 months"	THROWS RangeError: Invalid unit argument for Intl.NumberFormat() 'quarter'
+E088	Duration	differ	-	Du.fromObject({quarters:1},{locale:"en-US"}).toHuman()	"3 months"	THROWS RangeError: Invalid unit argument for Intl.NumberFormat() 'quarter'
+E089	Duration	both	ICU/tzdata	[Du.fromObject({hours:1,minutes:2,seconds:3},{locale:"en-US"}).toHuman({listStyle:"long"}), Du.fromObject({hours:1,minutes:2},{locale:"en-US"}).toHuman({listStyle:"long"}), Du.fromObject({hours:1,minutes:2,seconds:3},{locale:"en-US"}).toHuman({listStyle:"short"})]	["1 hour, 2 minutes, and 3 seconds", "1 hour and 2 minutes", "1 hour, 2 minutes, & 3 seconds"]	
+E090	Duration	both	ICU/tzdata	[Du.fromObject({hours:1234567},{locale:"en-US"}).toHuman(), Du.fromObject({seconds:1234.5678},{locale:"en-US"}).toHuman(), Du.fromObject({hours:1,minutes:2,seconds:3},{locale:"en-US"}).toHuman({unitDisplay:"narrow"})]	["1234567 hours", "1234.568 seconds", "1h, 2m, 3s"]	
+E091	Duration	both	ICU/tzdata	Du.fromObject({hours:5,minutes:6,seconds:7},{locale:"en-US"}).toHuman({type:"disjunction"})	"5 hours, 6 minutes, or 7 seconds"	
+E092	Duration	both	-	Du.fromObject({weeks:1.5},{matrix:{...casualMatrix, months:{weeks:4,days:22,hours:154,minutes:9240,seconds:554400,milliseconds:554400000}, weeks:{days:5,hours:35,minutes:2100,seconds:126000,milliseconds:126000000}, days:{hours:7,minutes:420,seconds:25200,milliseconds:25200000}}}).shiftTo("days","hours","minutes")	{"days":7,"hours":3,"minutes":30}	
+E093	Duration	both	-	Du.fromObject({days:1},{matrix:{days:{hours:10,minutes:600,seconds:36000,milliseconds:36000000},hours:{minutes:60,seconds:3600,milliseconds:3600000},minutes:{seconds:60,milliseconds:60000},seconds:{milliseconds:1000}}}).as("hours")	10	
+E094	Duration	both	-	Du.fromObject({hours:1},{locale:"en"}).equals(Du.fromObject({hours:1},{locale:"en-US"}))	false	
+E095	Duration	both	-	Du.fromObject({hours:"0x10",minutes:"  ",seconds:[5]})	{"hours":16,"minutes":0,"seconds":5}	
+E096	Duration	both	-	Du.fromObject({days:1},{conversionAccuracy:"Longterm"}).conversionAccuracy	"casual"	
+E097	Duration	both	-	(d=>[d.isValid, d.toISO(), d.locale])(Du.invalid("x","why").reconfigure({locale:"fr"}))	[true, "PT0S", "fr"]	
+E098	Duration	both	-	Du.fromObject({hours:1}).mapUnits(()=>null)	{"hours":0}	
+E099	Duration	both	-	Du.normalizeUnit(5)	THROWS TypeError: unit.toLowerCase is not a function	
+E100	Duration	both	-	Du.fromObject({hours:1}).plus(Du.invalid("x"))	THROWS TypeError: Cannot convert undefined or null to object	
+E101	Duration	both	-	[Du.fromISOTime("24:00:00").toObject(), Du.fromISOTime("11:22:33.05").toObject(), Du.fromISOTime("25:00").toObject()]	[{"hours":24,"minutes":0,"seconds":0}, {"hours":11,"minutes":22,"seconds":33,"milliseconds":50}, {"hours":25,"minutes":0,"seconds":0}]	
+E102	Duration	both	-	[Du.fromObject({seconds:1}).plus({hours:1}).toObject(), Du.fromObject({minutes:1}).set({hours:2}).toObject()]	[{"hours":1,"seconds":1}, {"minutes":1,"hours":2}]	
+E103	Duration	differ	-	Du.fromObject({quarters:2},{matrix:{...casualMatrix, quarters:{...casualMatrix.quarters, months:4}}, locale:"en-US"}).toHuman()	"8 months"	THROWS RangeError: Invalid unit argument for Intl.NumberFormat() 'quarter'
+E104	Interval	both	-	[Iv("2017-01-01","2017-01-10").overlaps(Iv("2017-01-05","2017-01-05")), Iv("2017-01-05","2017-01-05").overlaps(Iv("2017-01-01","2017-01-10"))]	[true, true]	
+E105	Interval	both	-	[Iv("2017-01-01","2017-01-10").overlaps(Iv("2017-01-01","2017-01-01")), Iv("2017-01-01","2017-01-10").overlaps(Iv("2017-01-10","2017-01-10")), Iv("2017-01-05","2017-01-05").overlaps(Iv("2017-01-05","2017-01-05"))]	[false, false, false]	
+E106	Interval	both	-	[Iv("2017-01-01","2017-01-10").engulfs(Iv("2017-01-10","2017-01-10")), Iv("2017-01-05","2017-01-05").engulfs(Iv("2017-01-05","2017-01-05"))]	[true, true]	
+E107	Interval	both	-	(e=>[e.contains(u("2017-01-05")), e.isBefore(u("2017-01-05")), e.isAfter(u("2017-01-05")), e.abutsStart(e), e.lastDateTime.toISO()])(Iv("2017-01-05","2017-01-05"))	[false, true, false, true, "2017-01-04T23:59:59.999Z"]	
+E108	Interval	both	-	I.fromDateTimes(ny("2017-01-02T12:00"),u("2017-01-01T16:00")).invalidExplanation	"The end of an interval must be after its start, but you had start=2017-01-02T12:00:00.000-05:00 and end=2017-01-01T16:00:00.000Z"	
+E109	Interval	both	-	I.fromDateTimes(5,10).invalidReason	"missing or invalid start"	
+E110	Interval	both	-	I.fromDateTimes(0,1)	THROWS InvalidArgumentError: Unknown datetime argument: 0, of type number	
+E111	Interval	both	-	I.fromDateTimes(new Date(0),new Date(1000))	1969-12-31T19:00:00.000-05:00/1969-12-31T19:00:01.000-05:00	
+E112	Interval	differ	-	I.fromISO("2007-11-13T09:00+05:00/11-15T12:00",{zone:"utc",setZone:true})	2007-11-13T09:00:00.000+05:00/2007-11-15T12:00:00.000+05:00	INVALID(unparsable / the input "2007-11-13T09:00+05:00/11-15T12:00" can't be parsed as ISO 8601)
+E113	Interval	differ	-	I.fromISO("1988-04-15T09/15:30-07:00")	1988-04-15T09:00:00.000-04:00/1988-04-15T18:30:00.000-04:00	1988-04-15T09:00:00.000-04:00/2020-07-15T18:30:00.000-04:00
+E114	Interval	differ	-	I.fromISO("1988-04-15T09:00:00+01:00/15T15:00",{zone:"UTC-06:00"})	1988-04-15T02:00:00.000-06:00/1988-04-15T08:00:00.000-06:00	INVALID(unparsable / the input "1988-04-15T09:00:00+01:00/15T15:00" can't be parsed as ISO 8601)
+E115	Interval	differ	-	I.fromISO("2025-W20-1T09/W21-3T15:30")	2025-05-12T09:00:00.000-04:00/2025-05-21T15:30:00.000-04:00	INVALID(unparsable / the input "2025-W20-1T09/W21-3T15:30" can't be parsed as ISO 8601)
+E116	Interval	differ	-	I.fromISO("2025-132T09/135T15:30")	2025-05-12T09:00:00.000-04:00/2025-05-15T15:30:00.000-04:00	INVALID(unparsable / the input "2025-132T09/135T15:30" can't be parsed as ISO 8601)
+E117	Interval	differ	-	[I.fromISO("2017-01-01T10:00/12",Uo), I.fromISO("2017-01-01T10:00/T12",Uo)]	[2017-01-01T10:00:00.000Z/2017-01-12T00:00:00.000Z, 2017-01-01T10:00:00.000Z/2017-01-01T12:00:00.000Z]	[2017-01-01T10:00:00.000Z/2020-07-15T12:00:00.000Z, INVALID(unparsable / the input "2017-01-01T10:00/T12" can't be parsed as ISO 8601)]
+E118	Interval	differ	-	[I.fromISO("2017-W01-1/0",Uo), I.fromISO("2017-W01-1/8",Uo).invalidReason]	[2017-01-02T00:00:00.000Z/2017-01-02T00:00:00.000Z, "unparsable"]	[INVALID(unparsable / the input "2017-W01-1/0" can't be parsed as ISO 8601), "unparsable"]
+E119	Interval	differ	-	[I.fromISO("2017-01-31T00:00/02",Uo).invalidReason, I.fromISO("2017-02-01/31",Uo).invalidReason]	["end before start", "unparsable"]	[null, "unparsable"]
+E120	Interval	both	-	[I.fromISO("-P1D/2017-01-02",Uo).invalidReason, I.fromISO("2017-01-01/P0D",Uo), I.fromISO("2017-01-01/P1.5D",Uo)]	["end before start", 2017-01-01T00:00:00.000Z/2017-01-01T00:00:00.000Z, 2017-01-01T00:00:00.000Z/2017-01-02T12:00:00.000Z]	
+E121	Interval	both	-	I.fromISO("2017-01-01/2017-01-02/2017-01-03",Uo)	2017-01-01T00:00:00.000Z/2017-01-02T00:00:00.000Z	
+E122	Interval	both	-	[I.fromISO("2007-03-01T13:00/2007-03-01T14:00[UTC]",Uo), I.fromISO("2007-03-01T13:00/2007-03-01T14:00[America/Chicago]",Uo).invalidReason]	[2007-03-01T13:00:00.000Z/2007-03-01T14:00:00.000Z, "unparsable"]	
+E123	Interval	both	-	I.fromISO("2017-03-11T17:00Z/P1D")	2017-03-11T12:00:00.000-05:00/2017-03-12T12:00:00.000-04:00	
+E124	Interval	both	-	I.fromISO("2007-03-01T13:00:00Z/2008-05-11T15:30:00Z")	2007-03-01T08:00:00.000-05:00/2008-05-11T11:30:00.000-04:00	
+E125	Interval	differ	-	I.fromISO("P1D/15")	2020-07-14T00:00:00.000-04:00/2020-07-15T00:00:00.000-04:00	2020-07-14T15:00:00.000-04:00/2020-07-15T15:00:00.000-04:00
+E126	Interval	both	-	(i=>[i.count("hours"), i.length("hours"), i.length("days")])(I.fromDateTimes(ny("2017-11-05T00:00"),ny("2017-11-06T00:00")))	[25, 25, 1]	
+E127	Interval	both	-	[I.fromDateTimes(ny("2017-01-01T05:00"),ny("2017-01-01T05:00")).count("days"), I.fromDateTimes(ny("2017-01-01T00:00"),ny("2017-01-01T00:00")).count("days"), I.fromDateTimes(ny("2017-01-01T05:00"),ny("2017-01-03T00:00:00.001")).count("days")]	[1, 0, 3]	
+E128	Interval	both	-	[I.fromDateTimes(u("2014-08-03").reconfigure({locale:"en-US"}),u("2014-08-17")).count("weeks",{useLocaleWeeks:true}), I.fromDateTimes(u("2014-08-03"),u("2014-08-17")).count("weeks")]	[2, 3]	
+E129	Interval	both	-	I.fromDateTimes(ny("2020-01-01T00:00"),u("2020-01-02T03:00")).hasSame("day")	false	
+E130	Interval	differ	-	I.fromDateTimes(D.fromISO("2023-01-01T10:15:00.000+00:00",{zone:"UTC+2"}),D.fromISO("2023-01-01T10:15:00.000+00:00",{zone:"UTC+1"})).hasSame("hour")	false	true
+E131	Interval	both	-	[Iv("2017-01-01","2017-01-10").splitAt(u("2017-01-01")), Iv("2017-01-01","2017-01-10").splitAt(u("2017-01-05"),u("2017-01-05")), Iv("2017-01-01","2017-01-01").splitAt(u("2017-01-01"))]	[[2017-01-01T00:00:00.000Z/2017-01-01T00:00:00.000Z, 2017-01-01T00:00:00.000Z/2017-01-10T00:00:00.000Z], [2017-01-01T00:00:00.000Z/2017-01-05T00:00:00.000Z, 2017-01-05T00:00:00.000Z/2017-01-05T00:00:00.000Z, 2017-01-05T00:00:00.000Z/2017-01-10T00:00:00.000Z], []]	
+E132	Interval	both	-	Iv("2017-01-01","2017-01-10").splitAt(new Date("2017-01-05T00:00:00Z"))	[2017-01-01T00:00:00.000Z/2017-01-04T19:00:00.000-05:00, 2017-01-04T19:00:00.000-05:00/2017-01-10T00:00:00.000Z]	
+E133	Interval	both	-	I.fromDateTimes(ny("2017-11-05T00:00"),ny("2017-11-05T04:00")).splitBy({hours:1})	[2017-11-05T00:00:00.000-04:00/2017-11-05T01:00:00.000-04:00, 2017-11-05T01:00:00.000-04:00/2017-11-05T01:00:00.000-05:00, 2017-11-05T01:00:00.000-05:00/2017-11-05T02:00:00.000-05:00, 2017-11-05T02:00:00.000-05:00/2017-11-05T03:00:00.000-05:00, 2017-11-05T03:00:00.000-05:00/2017-11-05T04:00:00.000-05:00]	
+E134	Interval	both	-	I.fromDateTimes(u("2017-01-31"),u("2017-04-30")).splitBy({months:1,days:1})	[2017-01-31T00:00:00.000Z/2017-03-01T00:00:00.000Z, 2017-03-01T00:00:00.000Z/2017-04-02T00:00:00.000Z, 2017-04-02T00:00:00.000Z/2017-04-30T00:00:00.000Z]	
+E135	Interval	both	-	[Iv("2017-01-01","2017-01-10").splitBy({days:1,hours:-24}), Iv("2017-01-01","2017-01-10").splitBy("P1D")]	THROWS InvalidArgumentError: Unknown duration argument P1D of type string	
+E136	Interval	both	-	(z=>I.fromDateTimes(z,z.plus(10)).divideEqually(3).map(i=>[i.s.toMillis(),i.e.toMillis()]))(D.fromMillis(0,Uo))	[[0, 3.3333333333333335], [3.3333333333333335, 6.666666666666667], [6.666666666666667, 10]]	
+E137	Interval	both	-	(z=>I.fromDateTimes(z,z.plus(10)).divideEqually(0))(D.fromMillis(0,Uo))	THROWS InvalidArgumentError: Invalid unit value Infinity	
+E138	Interval	both	-	[I.xor([Iv("2017-01-01","2017-01-05"),Iv("2017-01-01","2017-01-05"),Iv("2017-01-01","2017-01-05")]), I.xor([Iv("2017-01-05","2017-01-09"),Iv("2017-01-01","2017-01-05")]), I.xor([Iv("2017-01-01","2017-01-10"),Iv("2017-01-05","2017-01-05")])]	[[], [2017-01-01T00:00:00.000Z/2017-01-09T00:00:00.000Z], [2017-01-01T00:00:00.000Z/2017-01-10T00:00:00.000Z]]	
+E139	Interval	both	-	I.xor([Iv("2017-01-01","2017-01-10"),Iv("2017-01-03","2017-01-08"),Iv("2017-01-05","2017-01-12")])	[2017-01-01T00:00:00.000Z/2017-01-03T00:00:00.000Z, 2017-01-10T00:00:00.000Z/2017-01-12T00:00:00.000Z]	
+E140	Interval	both	-	[I.merge([Iv("2017-01-05","2017-01-05")]), I.merge([Iv("2017-01-10","2017-01-10"),Iv("2017-01-01","2017-01-10")])]	[[2017-01-05T00:00:00.000Z/2017-01-05T00:00:00.000Z], [2017-01-01T00:00:00.000Z/2017-01-10T00:00:00.000Z]]	
+E141	Interval	both	-	Iv("2017-01-01","2017-01-10").difference(Iv("2017-01-02","2017-01-06"),Iv("2017-01-04","2017-01-08"))	[2017-01-01T00:00:00.000Z/2017-01-02T00:00:00.000Z, 2017-01-08T00:00:00.000Z/2017-01-10T00:00:00.000Z]	
+E142	Interval	both	-	[Iv("2017-01-01","2017-01-10").intersection(Iv("2017-01-05","2017-01-05")), Iv("2017-01-05","2017-01-05").union(Iv("2017-01-07","2017-01-07"))]	[null, 2017-01-05T00:00:00.000Z/2017-01-07T00:00:00.000Z]	
+E143	Interval	both	-	Iv("2017-01-01","2017-01-05").union(I.invalid("x"))	THROWS InvalidArgumentError: Unknown datetime argument: undefined, of type undefined	
+E144	Interval	both	-	I.invalid("x").difference(Iv("2017-01-01","2017-01-05"))	THROWS TypeError: Cannot read properties of undefined (reading 'valueOf')	
+E145	Interval	both	-	I.merge([Iv("2017-01-01","2017-01-05"), I.invalid("x")])	[2017-01-01T00:00:00.000Z/2017-01-05T00:00:00.000Z, INVALID(x / null)]	
+E146	Interval	both	-	[I.invalid("r","e").toDuration("days").invalidReason, I.invalid("r","e").toDuration("days").invalidExplanation]	["r", null]	
+E147	Interval	differ	-	(iv=>[iv.toISO({format:"basic"}), iv.toISO({extendedZone:true}), iv.toISOTime({includePrefix:true}), iv.toFormat("HH:mm",{separator:""})])(I.fromDateTimes(ny("2017-03-11T09:05"),u("2017-03-12T13:30:15.120")))	["20170311T090500.000-0500/20170312T133015.120Z", "2017-03-11T09:05:00.000-05:00[America/New_York]/2017-03-12T13:30:15.120+00:00[Etc/UTC]", "T09:05:00.000-05:00/T13:30:15.120Z", "09:0513:30"]	["20170311T090500.000-05:00/20170312T133015.120Z", "2017-03-11T09:05:00.000-05:00[America/New_York]/2017-03-12T13:30:15.120+00:00[Etc/UTC]", "T09:05:00.000-05:00/T13:30:15.120Z", "09:0513:30"]
+E148	Interval	both	-	Iv("2017-01-01","2017-02-11").toISODate({precision:"month"})	"2017-01-01/2017-02-11"	
+E149	Interval	both	ICU/tzdata	[I.fromDateTimes(u("2022-11-07T09:00"),u("2022-11-07T09:00")).toLocaleString(D.TIME_SIMPLE), I.fromDateTimes(u("2017-01-01T09:00"),u("2017-01-03T12:00")).toLocaleString({weekday:"short"})]	["9:00 AM", "Sun<U+2009>–<U+2009>Tue"]	
+E150	Interval	both	ICU/tzdata	I.fromDateTimes(u("2017-01-01T09:00"),ny("2017-01-01T12:00")).toLocaleString(D.DATETIME_FULL)	"January 1, 2017, 9:00<U+202F>AM<U+2009>–<U+2009>5:00<U+202F>PM UTC"	
+E151	Interval	both	-	I.after(u("2017-01-01"),{days:-1}).invalidReason	"end before start"	
+E152	Interval	both	-	I.fromDateTimes(ny("2017-02-13",{locale:"fr"}),ny("2017-02-14")).toDuration("days").locale	"en-US"	
+E180	Zones/Settings/Info	both	ICU/tzdata	["en-US","de-DE","he","ar-EG","fa","en-GB","hi-IN","en-US-u-fw-mon"].map(l=>[Info.getStartOfWeek({locale:l}), Info.getMinimumDaysInFirstWeek({locale:l}), Info.getWeekendWeekdays({locale:l})])	[[7, 1, [6, 7]], [1, 4, [6, 7]], [7, 1, [5, 6]], [6, 1, [5, 6]], [6, 1, [5]], [1, 4, [6, 7]], [7, 1, [7]], [1, 1, [6, 7]]]	
+E181	Zones/Settings/Info	both	-	Info.getStartOfWeek({locale:"not a locale"})	THROWS RangeError: Incorrect locale information provided	
+E182	Zones/Settings/Info	both	ICU/tzdata	[Info.months("numeric",{locale:"ja"})[0], Info.monthsFormat("long",{locale:"ja"})[0], Info.months("short",{locale:"fr"})[6], Info.months("short",{locale:"fr-CA"})[6], Info.months("numeric",{locale:"ar-EG"})[0]]	["1月", "1月", "juil.", "juill.", "١"]	
+E183	Zones/Settings/Info	both	-	[Info.weekdays("numeric",{locale:"en"}), Info.weekdays("2-digit",{locale:"en"}), Info.months("blorp",{locale:"en"})]	[["1", "2", "3", "4", "5", "6", "7"], null, null]	
+E184	Zones/Settings/Info	both	-	Info.weekdays("numeric",{locale:"fr"})	THROWS RangeError: Value numeric out of range for Intl.DateTimeFormat options property weekday	
+E185	Zones/Settings/Info	both	ICU/tzdata	["ja","es","sv","en-GB","ar"].map(l=>Info.meridiems({locale:l}))	[["午前", "午後"], ["a.<U+202F>m.", "p.<U+202F>m."], ["fm", "em"], ["am", "pm"], ["ص", "م"]]	
+E186	Zones/Settings/Info	both	ICU/tzdata	(Settings.defaultOutputCalendar="islamic", [Info.months("long",{locale:"en"})[0], Info.months("long",{locale:"en",outputCalendar:null})[0]])	["January", "Muharram"]	
+E225	Format/Parse	both	-	D.utc(-44,3,15).toFormat("y yy yyyy yyyyyy G GG GGGGG kk kkkk")	"-44 44 -0044 -000044 BC Before Christ B 44 -0044"	
+E226	Format/Parse	both	-	D.utc(-1,3,15).toFormat("y yy yyyy yyyyyy G")	"-1 -01 -0001 -000001 BC"	
+E227	Format/Parse	both	-	D.utc(2014,8,6).toFormat("''''|'' ''|'a'''b|'it''s'|'")	"''|' '|a'b|its|"	
+E228	Format/Parse	both	ICU/tzdata	[ny("2014-08-06T13:07").toFormat("a",{locale:"en-GB"}), ny("2014-08-06T13:07").toFormat("a",{locale:"EN-us"})]	["pm", "PM"]	
+E229	Format/Parse	both	ICU/tzdata	ny("2014-08-06T13:07").reconfigure({outputCalendar:"chinese"}).toFormat("y MM dd")	"null 07 11"	
+E230	Format/Parse	both	ICU/tzdata	D.fromISO("1800-01-01",NYo).toFormat("Z ZZ ZZZ ZZZZ")	"-4:56 -04:56 -0456 GMT-4:56:02"	
+E231	Format/Parse	both	-	[D.fromISO("2014-01-06T13:07",{zone:"Europe/London"}).toSQL(), D.fromISO("2014-01-06T13:07",{zone:"Etc/UTC"}).toSQL(), D.fromISO("2014-01-06T13:07",Uo).toSQL()]	["2014-01-06 13:07:00.000 +00:00", "2014-01-06 13:07:00.000 +00:00", "2014-01-06 13:07:00.000 Z"]	
+E232	Format/Parse	both	-	D.utc(2014,8,6).toFormat("Z",{allowZ:true})	"+0"	
+E233	Format/Parse	both	ICU/tzdata	[ny("2014-08-06T13:07").setLocale("fr").toFormat("D DD t"), ny("2014-08-06T13:07").toFormat("D",{locale:"fr"})]	["06/08/2014 6 août 2014 13:07", "06/08/2014"]	
+E234	Format/Parse	both	ICU/tzdata	[D.expandFormat("D 'D' DDDDD",{locale:"de"}), D.expandFormat("fff",{locale:"en-US"}), D.parseFormatForOpts({hour:"2-digit",hour12:false}), D.parseFormatForOpts({era:"short"}), D.parseFormatForOpts(null)]	["d.M.yyyyy D DDDDD", "MMMM d, yyyyy at h:m a ZZZ", "HH", "// ", null]	
+E235	Format/Parse	both	ICU/tzdata	(Settings.defaultLocale="fr", D.utc(2014,8,6).toFormat("MMMM"))	"août"	

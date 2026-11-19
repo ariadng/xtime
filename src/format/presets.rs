@@ -7,12 +7,24 @@
 //! built from the locale's stored patterns; `to_locale_string`, the macro
 //! tokens of `to_format` and the macro expansion of `from_format` all read
 //! that list.
+//!
+//! The date part and the time part of a bag are resolved separately, as
+//! ICU's pattern generator does, each in three steps:
+//!
+//! 1. the locale's skeleton table (`LocaleData::date_skeletons`,
+//!    `time_skeletons`), generated from `Intl` for the built-in locales:
+//!    the exact request, then the request at numeric widths with the
+//!    tokens widened ([`raise_widths`]);
+//! 2. the preset patterns (`LocaleData::patterns`): the five date presets
+//!    and the time presets are exact;
+//! 3. the best fit: the closest preset pattern with the fields that were
+//!    not asked for removed ([`drop_unwanted`]).
 
 use super::datetime::{capped, year_calendar};
 use super::tokens::{FormatToken, tokenize};
 use crate::datetime::DateTime;
 use crate::locale::en::EN_US;
-use crate::locale::{LocaleConfig, PresetPatterns};
+use crate::locale::{LocaleConfig, PresetPatterns, S};
 use crate::options::{
     FormatOptions, HourCycle, LocaleOptions, MonthWidth, NumWidth, PartKind, TextWidth,
     ZoneNameWidth,
@@ -38,6 +50,153 @@ const N: Option<NumWidth> = Some(NumWidth::Numeric);
 const H23: Option<HourCycle> = Some(HourCycle::H23);
 
 impl FormatOptions {
+    /// An option bag with nothing set (the same as `default()`), as the
+    /// start of a builder chain. Works in a `const`.
+    ///
+    /// ```
+    /// use xtime::{DateTime, FormatOptions, MonthWidth, NumWidth};
+    /// const MONTH_YEAR: FormatOptions = FormatOptions::new()
+    ///     .month(MonthWidth::Long)
+    ///     .year(NumWidth::Numeric);
+    /// let dt = DateTime::utc_ymd(2014, 8, 6).unwrap();
+    /// assert_eq!(dt.to_locale_string(MONTH_YEAR), "August 2014");
+    /// const NO_AM_PM: FormatOptions = FormatOptions::TIME_SIMPLE.hour12(false);
+    /// assert_eq!(dt.to_locale_string(NO_AM_PM), "00:00");
+    /// assert_eq!(FormatOptions::new(), FormatOptions::default());
+    /// ```
+    pub const fn new() -> Self {
+        NONE
+    }
+
+    /// Sets the weekday width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, TextWidth};
+    /// assert_eq!(FormatOptions::DATE_MED.weekday(TextWidth::Short), FormatOptions::DATE_MED_WITH_WEEKDAY);
+    /// ```
+    pub const fn weekday(mut self, width: TextWidth) -> Self {
+        self.weekday = Some(width);
+        self
+    }
+
+    /// Sets the era width.
+    ///
+    /// ```
+    /// use xtime::{DateTime, FormatOptions, NumWidth, TextWidth};
+    /// let dt = DateTime::utc_ymd(2014, 8, 6).unwrap();
+    /// let bag = FormatOptions::new().year(NumWidth::Numeric).era(TextWidth::Short);
+    /// assert_eq!(dt.to_locale_string(bag), "2014 AD");
+    /// ```
+    pub const fn era(mut self, width: TextWidth) -> Self {
+        self.era = Some(width);
+        self
+    }
+
+    /// Sets the year width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, NumWidth};
+    /// assert_eq!(FormatOptions::new().year(NumWidth::TwoDigit).year, Some(NumWidth::TwoDigit));
+    /// ```
+    pub const fn year(mut self, width: NumWidth) -> Self {
+        self.year = Some(width);
+        self
+    }
+
+    /// Sets the month width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, MonthWidth};
+    /// assert_eq!(FormatOptions::DATE_SHORT.month(MonthWidth::Short), FormatOptions::DATE_MED);
+    /// ```
+    pub const fn month(mut self, width: MonthWidth) -> Self {
+        self.month = Some(width);
+        self
+    }
+
+    /// Sets the day width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, NumWidth};
+    /// assert_eq!(FormatOptions::new().day(NumWidth::Numeric).day, Some(NumWidth::Numeric));
+    /// ```
+    pub const fn day(mut self, width: NumWidth) -> Self {
+        self.day = Some(width);
+        self
+    }
+
+    /// Sets the hour width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, NumWidth};
+    /// let bag = FormatOptions::new().hour(NumWidth::Numeric).minute(NumWidth::Numeric);
+    /// assert_eq!(bag, FormatOptions::TIME_SIMPLE);
+    /// ```
+    pub const fn hour(mut self, width: NumWidth) -> Self {
+        self.hour = Some(width);
+        self
+    }
+
+    /// Sets the minute width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, NumWidth};
+    /// assert_eq!(FormatOptions::new().minute(NumWidth::TwoDigit).minute, Some(NumWidth::TwoDigit));
+    /// ```
+    pub const fn minute(mut self, width: NumWidth) -> Self {
+        self.minute = Some(width);
+        self
+    }
+
+    /// Sets the second width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, NumWidth};
+    /// assert_eq!(FormatOptions::TIME_SIMPLE.second(NumWidth::Numeric), FormatOptions::TIME_WITH_SECONDS);
+    /// ```
+    pub const fn second(mut self, width: NumWidth) -> Self {
+        self.second = Some(width);
+        self
+    }
+
+    /// Sets the zone-name width.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, ZoneNameWidth};
+    /// assert_eq!(
+    ///     FormatOptions::TIME_WITH_SECONDS.time_zone_name(ZoneNameWidth::Short),
+    ///     FormatOptions::TIME_WITH_SHORT_OFFSET
+    /// );
+    /// ```
+    pub const fn time_zone_name(mut self, width: ZoneNameWidth) -> Self {
+        self.time_zone_name = Some(width);
+        self
+    }
+
+    /// Sets the hour cycle.
+    ///
+    /// ```
+    /// use xtime::{FormatOptions, HourCycle};
+    /// assert_eq!(FormatOptions::TIME_SIMPLE.hour_cycle(HourCycle::H23), FormatOptions::TIME_24_SIMPLE);
+    /// ```
+    pub const fn hour_cycle(mut self, cycle: HourCycle) -> Self {
+        self.hour_cycle = Some(cycle);
+        self
+    }
+
+    /// Forces a 12-hour (`true`) or 24-hour (`false`) clock; wins over
+    /// the hour cycle.
+    ///
+    /// ```
+    /// use xtime::{DateTime, FormatOptions};
+    /// let dt = DateTime::utc(2014, 8, 6, 13, 7, 0, 0).unwrap();
+    /// assert_eq!(dt.to_locale_string(FormatOptions::TIME_SIMPLE.hour12(false)), "13:07");
+    /// ```
+    pub const fn hour12(mut self, twelve: bool) -> Self {
+        self.hour12 = Some(twelve);
+        self
+    }
+
     /// `10/14/1983`
     pub const DATE_SHORT: Self = FormatOptions {
         year: N,
@@ -248,7 +407,7 @@ fn append(items: &mut Vec<Item>, more: Vec<Item>) {
 }
 
 /// Splits a stored pattern into fields and literal text.
-fn items_of(pattern: &str) -> Vec<Item> {
+pub(crate) fn items_of(pattern: &str) -> Vec<Item> {
     let mut items = Vec::new();
     for token in tokenize(capped(pattern)) {
         let kind = if token.literal {
@@ -437,6 +596,14 @@ fn rewritten(kind: PartKind, token: &str, f: &FormatOptions) -> Option<String> {
             MonthWidth::Numeric | MonthWidth::Short | MonthWidth::Long => None,
         },
         PartKind::Day => (f.day == two && token != "dd").then(|| "dd".to_string()),
+        PartKind::Era => {
+            let wanted = match f.era? {
+                TextWidth::Short => "G",
+                TextWidth::Long => "GG",
+                TextWidth::Narrow => "GGGGG",
+            };
+            (token != wanted).then(|| wanted.to_string())
+        }
         PartKind::Weekday => match f.weekday? {
             TextWidth::Short if token.len() == 3 => None,
             TextWidth::Short => Some(text_token(token, 'E', 'c', 3)),
@@ -478,11 +645,6 @@ fn apply_widths(items: &mut [Item], f: &FormatOptions) {
     }
 }
 
-/// The language subtag of a locale tag.
-fn language_of(tag: &str) -> &str {
-    tag.split('-').next().unwrap_or(tag)
-}
-
 /// `primary`, or `fallback` when a locale does not define it.
 fn pick<'a>(primary: &'a str, fallback: &'a str) -> &'a str {
     if primary.is_empty() {
@@ -492,61 +654,230 @@ fn pick<'a>(primary: &'a str, fallback: &'a str) -> &'a str {
     }
 }
 
-/// The preset patterns of a locale; those of `en-US` when the locale has
-/// none (a registered locale with empty patterns).
-fn patterns_of(loc: &LocaleConfig) -> &PresetPatterns {
-    let p = &loc.data().patterns;
-    if p.date_short.is_empty() || p.time_simple.is_empty() {
-        &EN_US.patterns
+/// One preset pattern of a locale; the `en-US` pattern of the same slot
+/// when the locale leaves it empty (a registered locale may).
+fn slot<'a>(p: &'a PresetPatterns, get: fn(&PresetPatterns) -> &S) -> &'a str {
+    let own: &'a str = get(p);
+    if own.is_empty() {
+        get(&EN_US.patterns)
     } else {
-        p
+        own
     }
 }
 
-/// The date part of an option bag: the closest stored date pattern, cut
-/// down to the requested fields and widths.
-fn date_items(f: &FormatOptions, p: &PresetPatterns, with_time: bool) -> Vec<Item> {
-    let long = matches!(f.month, Some(MonthWidth::Long | MonthWidth::Narrow));
-    let short = f.month == Some(MonthWidth::Short);
-    let base: &str = match (long, short, f.weekday.is_some()) {
-        (true, _, true) => pick(&p.date_huge, &p.date_full),
-        (true, _, false) => &p.date_full,
-        (_, true, true) if with_time => pick(
-            &p.datetime_med_with_weekday,
-            pick(&p.date_med_with_weekday, &p.date_med),
-        ),
-        (_, true, true) => pick(&p.date_med_with_weekday, &p.date_med),
-        (_, true, false) => &p.date_med,
-        _ => &p.date_short,
+/// The date skeleton of an option bag (see `LocaleData::date_skeletons`).
+/// `exact` keeps the two-digit widths and the era width; otherwise every
+/// number is numeric and the era short.
+pub(crate) fn date_skeleton(f: &FormatOptions, exact: bool) -> String {
+    let mut key = String::new();
+    match f.era {
+        Some(TextWidth::Long) if exact => key.push_str("GGGG"),
+        Some(TextWidth::Narrow) if exact => key.push_str("GGGGG"),
+        Some(_) => key.push('G'),
+        None => {}
+    }
+    match f.year {
+        Some(NumWidth::TwoDigit) if exact => key.push_str("yy"),
+        Some(_) => key.push('y'),
+        None => {}
+    }
+    match f.month {
+        Some(MonthWidth::TwoDigit) if exact => key.push_str("MM"),
+        Some(MonthWidth::Numeric | MonthWidth::TwoDigit) => key.push('M'),
+        Some(MonthWidth::Short) => key.push_str("MMM"),
+        Some(MonthWidth::Long) => key.push_str("MMMM"),
+        Some(MonthWidth::Narrow) => key.push_str("MMMMM"),
+        None => {}
+    }
+    match f.day {
+        Some(NumWidth::TwoDigit) if exact => key.push_str("dd"),
+        Some(_) => key.push('d'),
+        None => {}
+    }
+    match f.weekday {
+        Some(TextWidth::Short) => key.push('E'),
+        Some(TextWidth::Long) => key.push_str("EEEE"),
+        Some(TextWidth::Narrow) => key.push_str("EEEEE"),
+        None => {}
+    }
+    key
+}
+
+/// The time skeleton of an option bag (see `LocaleData::time_skeletons`).
+/// `zone` adds the zone-name letters.
+pub(crate) fn time_skeleton(f: &FormatOptions, exact: bool, zone: bool) -> String {
+    let mut key = String::new();
+    let mut number = |width: Option<NumWidth>, letter: char| match width {
+        Some(NumWidth::TwoDigit) if exact => {
+            key.push(letter);
+            key.push(letter);
+        }
+        Some(_) => key.push(letter),
+        None => {}
     };
-    let mut items = drop_unwanted(items_of(pick(base, &p.date_short)), |kind| match kind {
+    // `hour12` wins over the hour cycle, as in `Intl`.
+    let hour_letter = match (f.hour12, f.hour_cycle) {
+        (Some(true), _) | (None, Some(HourCycle::H12)) => 'h',
+        (Some(false), _) | (None, Some(HourCycle::H23)) => 'H',
+        (None, Some(HourCycle::H11)) => 'K',
+        (None, Some(HourCycle::H24)) => 'k',
+        (None, None) => 'j',
+    };
+    number(f.hour, hour_letter);
+    number(f.minute, 'm');
+    number(f.second, 's');
+    if zone {
+        match f.time_zone_name {
+            Some(ZoneNameWidth::Short) => key.push('z'),
+            Some(ZoneNameWidth::Long) => key.push_str("zzzz"),
+            None => {}
+        }
+    }
+    key
+}
+
+/// The pattern stored under a key.
+fn find<'a>(table: &'a [(S, S)], key: &str) -> Option<&'a str> {
+    table
+        .iter()
+        .find(|(skeleton, _)| skeleton == key)
+        .map(|(_, pattern)| pattern.as_ref())
+}
+
+/// Widens the tokens of a pattern that answers a request at numeric widths
+/// to the widths that were asked for: two digits where `2-digit` was
+/// requested, and the era in its long or narrow form. This is the rule the
+/// locale generator assumes (`derive` in tools/localegen/skeletons.mjs);
+/// requests for which `Intl` does something else have their own entry.
+fn raise_widths(items: &mut [Item], f: &FormatOptions) {
+    let two = Some(NumWidth::TwoDigit);
+    for item in items.iter_mut() {
+        let Item::Field { kind, token } = item else {
+            continue;
+        };
+        let wider: Option<&str> = match (*kind, token.as_str()) {
+            (PartKind::Era, "G") => match f.era {
+                Some(TextWidth::Long) => Some("GG"),
+                Some(TextWidth::Narrow) => Some("GGGGG"),
+                _ => None,
+            },
+            (PartKind::Year, "y") if f.year == two => Some("yy"),
+            (PartKind::Month, "M") if f.month == Some(MonthWidth::TwoDigit) => Some("MM"),
+            (PartKind::Month, "L") if f.month == Some(MonthWidth::TwoDigit) => Some("LL"),
+            (PartKind::Day, "d") if f.day == two => Some("dd"),
+            (PartKind::Hour, "h") if f.hour == two => Some("hh"),
+            (PartKind::Hour, "H") if f.hour == two => Some("HH"),
+            (PartKind::Minute, "m") if f.minute == two => Some("mm"),
+            (PartKind::Second, "s") if f.second == two => Some("ss"),
+            _ => None,
+        };
+        if let Some(wider) = wider {
+            *token = wider.to_string();
+        }
+    }
+}
+
+/// The items of a skeleton table entry for a request: the exact key, then
+/// the key at numeric widths with the tokens widened.
+fn skeleton_items(
+    table: &[(S, S)],
+    f: &FormatOptions,
+    exact: &str,
+    base: &str,
+) -> Option<Vec<Item>> {
+    if table.is_empty() {
+        return None;
+    }
+    if let Some(pattern) = find(table, exact) {
+        return Some(items_of(pattern));
+    }
+    let mut items = items_of(find(table, base)?);
+    raise_widths(&mut items, f);
+    Some(items)
+}
+
+/// The literal a locale writes after a leading weekday (`", "` in
+/// `Fri, Oct 14`), from its `DATE_MED_WITH_WEEKDAY` pattern.
+fn weekday_separator(p: &PresetPatterns) -> String {
+    let items = items_of(slot(p, |p| &p.date_med_with_weekday));
+    match (items.first(), items.get(1)) {
+        (
+            Some(Item::Field {
+                kind: PartKind::Weekday,
+                ..
+            }),
+            Some(Item::Lit(text)),
+        ) => text.clone(),
+        _ => ", ".to_string(),
+    }
+}
+
+/// The date part of an option bag: the locale's skeleton pattern when it
+/// has one, else the closest stored date pattern, cut down to the
+/// requested fields and widths.
+fn date_items(f: &FormatOptions, loc: &LocaleConfig) -> Vec<Item> {
+    let p = &loc.data().patterns;
+    let exact = date_skeleton(f, true);
+    let base = date_skeleton(f, false);
+    if let Some(items) = skeleton_items(&loc.data().date_skeletons, f, &exact, &base) {
+        return items;
+    }
+    // A narrow month sits in the medium pattern, as a short one does.
+    let long = f.month == Some(MonthWidth::Long);
+    let short = matches!(f.month, Some(MonthWidth::Short | MonthWidth::Narrow));
+    let full = slot(p, |p| &p.date_full);
+    let med = slot(p, |p| &p.date_med);
+    let pattern: &str = match (long, short, f.weekday.is_some()) {
+        (true, _, true) => pick(&p.date_huge, full),
+        (true, _, false) => full,
+        (_, true, true) => pick(&p.date_med_with_weekday, med),
+        (_, true, false) => med,
+        _ => slot(p, |p| &p.date_short),
+    };
+    let all = items_of(pattern);
+    let before = all.len();
+    let mut items = drop_unwanted(all, |kind| match kind {
         PartKind::Weekday => f.weekday.is_some(),
         PartKind::Year => f.year.is_some(),
         PartKind::Month => f.month.is_some(),
         PartKind::Day => f.day.is_some(),
         _ => true,
     });
+    let cut = items.len() != before;
     if f.weekday.is_some() && !has_kind(&items, PartKind::Weekday) {
         let mut with_weekday = vec![Item::Field {
             kind: PartKind::Weekday,
             token: "EEE".to_string(),
         }];
         if !items.is_empty() {
-            push_lit(&mut with_weekday, ", ");
+            push_lit(&mut with_weekday, &weekday_separator(p));
         }
         append(&mut with_weekday, items);
         items = with_weekday;
     }
     apply_widths(&mut items, f);
-    if !has_kind(&items, PartKind::Day) {
-        // Without a day the month stands alone: Russian `август 2014`, not
-        // the genitive `августа`.
-        for item in items.iter_mut() {
-            if let Item::Field { kind, token } = item {
-                if *kind == PartKind::Month && token.len() >= 3 && token.starts_with('M') {
-                    *token = token.replace('M', "L");
-                }
+    let numeric_month = matches!(f.month, Some(MonthWidth::Numeric | MonthWidth::TwoDigit));
+    let lone_weekday = f.year.is_none() && f.month.is_none() && f.day.is_none();
+    for item in items.iter_mut() {
+        let Item::Field { kind, token } = item else {
+            continue;
+        };
+        match *kind {
+            // A numeric day keeps the padding of the pattern only next to
+            // a numeric month (`06/08` but `6 Aug`, and `6` on its own).
+            PartKind::Day if cut && token == "dd" && f.day == N && !numeric_month => {
+                *token = "d".to_string();
             }
+            // Without a day the month stands alone: Russian `август 2014`,
+            // not the genitive `августа`.
+            PartKind::Month if f.day.is_none() && token.len() >= 3 && token.starts_with('M') => {
+                *token = token.replace('M', "L");
+            }
+            // A weekday on its own is in its standalone form.
+            PartKind::Weekday if lone_weekday && token.starts_with('E') => {
+                *token = token.replace('E', "c");
+            }
+            _ => {}
         }
     }
     if let Some(width) = f.era {
@@ -575,8 +906,6 @@ fn date_items(f: &FormatOptions, p: &PresetPatterns, with_time: bool) -> Vec<Ite
         if with_era.is_empty() {
             with_era.push(era);
         }
-        // A literal that followed the year now follows the era; nothing to
-        // merge, the era is a field.
         items = with_era;
     }
     items
@@ -591,38 +920,56 @@ fn forced_twelve(f: &FormatOptions) -> Option<bool> {
     })
 }
 
-/// The time part of an option bag.
-fn time_items(f: &FormatOptions, p: &PresetPatterns) -> Vec<Item> {
+/// The time part of an option bag, and whether it already holds the zone
+/// name. The locale's skeleton pattern when it has one (with the zone name
+/// first, then without), else the closest stored time pattern.
+fn time_items(f: &FormatOptions, loc: &LocaleConfig) -> (Vec<Item>, bool) {
+    let p = &loc.data().patterns;
+    let table = &loc.data().time_skeletons;
+    if f.time_zone_name.is_some() {
+        let exact = time_skeleton(f, true, true);
+        let base = time_skeleton(f, false, true);
+        if let Some(items) = skeleton_items(table, f, &exact, &base) {
+            return (items, true);
+        }
+    }
+    let exact = time_skeleton(f, true, false);
+    let base = time_skeleton(f, false, false);
+    if let Some(items) = skeleton_items(table, f, &exact, &base) {
+        return (items, false);
+    }
     let seconds = f.second.is_some();
     let zoned = f.time_zone_name.is_some();
-    let base: &str = match (forced_twelve(f), seconds) {
-        (Some(true), false) => pick(&p.time_12_simple, &p.time_simple),
-        (Some(true), true) => pick(&p.time_12_with_seconds, &p.time_with_seconds),
-        (Some(false), false) => pick(&p.time_24_simple, &p.time_simple),
+    let simple = slot(p, |p| &p.time_simple);
+    let with_seconds = slot(p, |p| &p.time_with_seconds);
+    let pattern: &str = match (forced_twelve(f), seconds) {
+        (Some(true), false) => slot(p, |p| &p.time_12_simple),
+        (Some(true), true) => slot(p, |p| &p.time_12_with_seconds),
+        (Some(false), false) => slot(p, |p| &p.time_24_simple),
         (Some(false), true) if zoned => pick(
             &p.time_24_with_seconds_zoned,
-            pick(&p.time_24_with_seconds, &p.time_with_seconds),
+            slot(p, |p| &p.time_24_with_seconds),
         ),
-        (Some(false), true) => pick(&p.time_24_with_seconds, &p.time_with_seconds),
-        (None, false) => &p.time_simple,
-        (None, true) if zoned => pick(&p.time_with_seconds_zoned, &p.time_with_seconds),
-        (None, true) => pick(&p.time_with_seconds, &p.time_simple),
+        (Some(false), true) => slot(p, |p| &p.time_24_with_seconds),
+        (None, false) => simple,
+        (None, true) if zoned => pick(&p.time_with_seconds_zoned, with_seconds),
+        (None, true) => with_seconds,
     };
-    let mut items = drop_unwanted(items_of(base), |kind| match kind {
+    let mut items = drop_unwanted(items_of(pattern), |kind| match kind {
         PartKind::Hour | PartKind::DayPeriod => f.hour.is_some(),
         PartKind::Minute => f.minute.is_some(),
         PartKind::Second => f.second.is_some(),
         _ => true,
     });
     apply_widths(&mut items, f);
-    items
+    (items, false)
 }
 
 /// The fields and literals an option bag produces in a locale. Never
 /// empty: a bag without any date or time field is a numeric date, as in
 /// `Intl.DateTimeFormat`.
 pub(crate) fn pattern_items(fmt: &FormatOptions, loc: &LocaleConfig) -> Vec<Item> {
-    let p = patterns_of(loc);
+    let p = &loc.data().patterns;
     let mut f = *fmt;
     let mut has_date =
         f.weekday.is_some() || f.year.is_some() || f.month.is_some() || f.day.is_some();
@@ -637,9 +984,46 @@ pub(crate) fn pattern_items(fmt: &FormatOptions, loc: &LocaleConfig) -> Vec<Item
     if f.year.is_some() && f.era.is_none() && year_calendar(loc).is_some() {
         f.era = Some(TextWidth::Short);
     }
-    let date = has_date.then(|| date_items(&f, p, has_time));
-    let mut time = has_time.then(|| time_items(&f, p));
-    if let Some(width) = f.time_zone_name {
+    // A weekday on its own next to a time has patterns of its own
+    // (`Wed 1:07 PM`, without the comma of the date-time glue).
+    let weekday_only = f.weekday.is_some()
+        && f.era.is_none()
+        && f.year.is_none()
+        && f.month.is_none()
+        && f.day.is_none();
+    if weekday_only && has_time && f.time_zone_name.is_none() {
+        let mut exact = date_skeleton(&f, true);
+        exact.push_str(&time_skeleton(&f, true, false));
+        let mut base = date_skeleton(&f, false);
+        base.push_str(&time_skeleton(&f, false, false));
+        if let Some(items) = skeleton_items(&loc.data().date_skeletons, &f, &exact, &base) {
+            return items;
+        }
+    }
+    let date = if has_date {
+        Some(date_items(&f, loc))
+    } else {
+        // An era next to a time, without a date, is the era alone.
+        f.era.map(|width| {
+            vec![Item::Field {
+                kind: PartKind::Era,
+                token: match width {
+                    TextWidth::Short => "G",
+                    TextWidth::Long => "GG",
+                    TextWidth::Narrow => "GGGGG",
+                }
+                .to_string(),
+            }]
+        })
+    };
+    let mut time = None;
+    let mut zone_done = false;
+    if has_time {
+        let (items, with_zone) = time_items(&f, loc);
+        time = Some(items);
+        zone_done = with_zone;
+    }
+    if let Some(width) = f.time_zone_name.filter(|_| !zone_done) {
         let zone = vec![Item::Field {
             kind: PartKind::TimeZoneName,
             token: match width {
@@ -648,33 +1032,19 @@ pub(crate) fn pattern_items(fmt: &FormatOptions, loc: &LocaleConfig) -> Vec<Item
             }
             .to_string(),
         }];
-        // ICU's "full" time format (hour, minute, second and a long zone
-        // name) is its own pattern in two built-in locales, and
-        // `PresetPatterns` has no slot for it.
-        let full_time = width == ZoneNameWidth::Long
-            && f.hour.is_some()
-            && f.minute.is_some()
-            && f.second.is_some()
-            && std::ptr::eq(p, &loc.data().patterns);
-        let language = language_of(&loc.data().tag);
-        let mut zone_join = pick(&p.zone_join, "{0} {1}");
-        if full_time && language.eq_ignore_ascii_case("es") {
-            zone_join = "{0} ({1})";
-        }
-        if full_time && language.eq_ignore_ascii_case("ja") && forced_twelve(&f) != Some(true) {
-            let mut items = items_of("H'時'mm'分'ss'秒'");
-            apply_widths(&mut items, &f);
-            time = Some(items);
-        }
         time = Some(match time {
-            Some(time) => join_items(zone_join, time, zone),
+            Some(time) => join_items(pick(&p.zone_join, "{0} {1}"), time, zone),
             None => zone,
         });
     }
     match (date, time) {
         (Some(date), Some(time)) => {
-            let long = matches!(f.month, Some(MonthWidth::Long | MonthWidth::Narrow));
-            let join: &str = match (long, f.month == Some(MonthWidth::Short)) {
+            // The glue follows the month: the full patterns for a long
+            // name, the medium one for a short name, the short one for a
+            // number or a narrow name.
+            let long = f.month == Some(MonthWidth::Long);
+            let med = f.month == Some(MonthWidth::Short);
+            let join: &str = match (long, med) {
                 (true, _) if f.weekday.is_some() => &p.datetime_join_huge,
                 (true, _) => &p.datetime_join_full,
                 (_, true) => &p.datetime_join_med,
@@ -808,7 +1178,8 @@ impl DateTime {
     /// the same text: a numeric year is `yyyyy` and a short offset name is
     /// `ZZZ`. A field the options print by default but do not name has no
     /// token. `None` when the locale options ask for a calendar that is not
-    /// built in.
+    /// built in ([`DateTime::expand_format`] cannot return `None` and
+    /// falls back to the default locale for such options).
     ///
     /// ```
     /// use xtime::{DateTime, FormatOptions, LocaleOptions};
@@ -1106,7 +1477,7 @@ mod tests {
                 .map(|t| t.val.as_str())
                 .collect()
         };
-        // DateTime.expandFormat(token) of Luxon 3.7.2 in en-US.
+        // DateTime.expandFormat(token) of Luxon in en-US.
         assert_eq!(expand("D"), "M/d/yyyyy");
         assert_eq!(expand("DD"), "MMM d, yyyyy");
         assert_eq!(expand("DDD"), "MMMM d, yyyyy");

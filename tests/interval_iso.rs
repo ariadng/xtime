@@ -2,16 +2,19 @@
 //! failures, and a never-panic loop.
 //!
 //! `tests/interval_vectors/from_iso.tsv` holds the answers real Luxon
-//! 3.7.2 gave (now = 2020-07-15T12:34:56.789Z); it was produced at
-//! development time with `tests/interval_vectors/gen.mjs`.
+//! master f427515 gave (now = 2020-07-15T12:34:56.789Z); it was produced
+//! at development time with `tests/interval_vectors/gen.mjs`. That commit
+//! is later than the published 3.7.2 release, which reads the end of an
+//! interval on its own (an abbreviated end such as `2007-12-14T13:30/15:30`
+//! takes its date from "now" there); `docs/plan/deviations.md` lists the
+//! differences.
 
 #[macro_use]
 mod common;
 
 use common::{Rng, assert_invalid};
 use xtime::{
-    DateTimeOptions, Disambiguation, ErrorKind, Interval, Settings, SettingsOverride, TzSource,
-    Zone,
+    DateTimeOptions, Disambiguation, ErrorKind, Interval, Settings, SettingsOverride, Zone,
 };
 
 fn utc() -> DateTimeOptions {
@@ -42,7 +45,7 @@ fn has_second_separator(input: &str) -> bool {
 
 #[test]
 fn luxon_vectors() {
-    let tz = common::tz_available();
+    let tz = common::zones_available();
     let mut ran = 0usize;
     let mut failures: Vec<String> = Vec::new();
     for line in include_str!("interval_vectors/from_iso.tsv").lines() {
@@ -57,7 +60,7 @@ fn luxon_vectors() {
         let _guard = Settings::scoped(
             SettingsOverride::builtin()
                 .now(common::FIXED_NOW)
-                .tz_source(TzSource::Embedded)
+                .tz_source(common::test_tz_source())
                 .zone(zone)
                 .expect("the default zone of the vector resolves"),
         );
@@ -98,7 +101,7 @@ fn luxon_vectors() {
 
 #[test]
 fn research_rows() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let iso = |text: &str| show(Interval::from_iso(text));
     // R 5.11, "Verified (zone utc)".
     let full = "2007-03-01T13:00:00.000Z/2008-05-11T15:30:00.000Z";
@@ -162,7 +165,7 @@ fn research_rows() {
 
 #[test]
 fn from_str_and_default_zone() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let i: Interval = "2016-05-25T09:00/PT1H".parse().unwrap();
     assert_eq!(
         i.to_iso(),
@@ -175,8 +178,8 @@ fn from_str_and_default_zone() {
 /// Luxon answers "unparsable" to every one of these.
 #[test]
 fn bracketed_zone_names() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx_utc();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx_utc();
     let keep = DateTimeOptions::new().set_zone(true);
 
     let i = Interval::from_iso_with("2007-11-13T09:00[Europe/Paris]/12:00", &keep).unwrap();
@@ -230,7 +233,7 @@ fn bracketed_zone_names() {
 
 #[test]
 fn options_and_limits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // The locale of the options reaches both endpoints.
     let fr = utc().locale("fr");
     let i = Interval::from_iso_with("2016-05-25/2016-05-26", &fr).unwrap();
@@ -268,7 +271,7 @@ fn options_and_limits() {
 /// invariant.
 #[test]
 fn never_panics() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     let alphabet: Vec<char> =

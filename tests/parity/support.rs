@@ -1,6 +1,6 @@
 //! Helpers shared by the parity cases.
 //!
-//! Every case runs inside `common::fixed_ctx()`: the clock is pinned to
+//! Every case runs inside `common::zoned_ctx()`: the clock is pinned to
 //! 2020-07-15T12:34:56.789Z, the default zone is `America/New_York` and the
 //! locale is `en-US`, which is the setup the research report used to record
 //! Luxon's output.
@@ -31,7 +31,7 @@ pub fn was_skipped() -> bool {
 /// `true` when IANA zones resolve. Otherwise records that the running case
 /// is skipped.
 pub fn tz() -> bool {
-    let available = crate::common::tz_available();
+    let available = crate::common::zones_available();
     if !available {
         SKIPPED.with(|s| s.set(true));
     }

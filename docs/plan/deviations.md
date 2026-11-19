@@ -106,6 +106,79 @@ The Luxon-differential vectors of these cases are still in `tests/parse_vectors/
 | S-16 | The clock (gap G6) | Called by every parser and constructor. | Not called when the year (or week year) is given and no `LuxonCompat` offset guess is needed. |
 | S-17 | Zone names (finding S3) | `CON`, `NUL`, `COM1`, … passed the name check. | Refused on every platform, with or without an extension. |
 
+## Review round (text, locale, duration, interval)
+
+Changes made after the package reviews `docs/review/format-locale.md`, `docs/review/duration-interval-info.md`, the parity audit in `docs/review/parsing-and-verification.md` and finding 3 of `docs/review/zones.md`. Regression tests: `tests/format_review.rs`, `tests/format_luxon_bags.rs`, `tests/format_differences.rs`, `tests/interval_format.rs`, `tests/interval_ops.rs`, `tests/duration_format.rs`, `tests/zone_names.rs`, `tests/parity_published.rs`, `tests/audit_cases.rs`.
+
+### Luxon master `f427515`, not the published 3.7.2
+
+xtime follows moment/luxon master at commit `f427515` ("Rewrite Duration#shiftTo and normalize…"). That commit is later than the published 3.7.2 release (tag commit `4262a38`, what npm installs) and is unreleased; both report `VERSION = "3.7.2"`. Every "matches Luxon" statement in the code, the tests and `docs/parity.md` means that commit. The test vectors (`tests/*_vectors/`, the tables in `tests/duration_*.rs`) are its answers, and the generators name it in their headers.
+
+The differences a user sees when comparing with `npm i luxon@3.7.2` (xtime equals master in every row):
+
+| # | Call | Published 3.7.2 | Master `f427515` and xtime |
+|---|---|---|---|
+| M-1 | `{weeks: 66}.shiftTo("years", "seconds")` | `{years: 1, seconds: 8380800}` | `{years: 1, seconds: 8467200}` |
+| M-2 | `{minutes: 1, seconds: -0.5}.normalize()` | `{minutes: 0, seconds: 59.5}` | `{minutes: 1, seconds: -0.5}` |
+| M-3 | `{days: 1.1}.shiftTo("days", "hours")` | `hours: 2.4000000000000004` | `hours: 2.400000000000002` |
+| M-4 | `{quarters: 2, months: 1}.toHuman()` | throws `RangeError` (unit `quarter`) | `"7 months"` |
+| M-5 | `{hours: 1e-7}.toISO()` | `PT1e-7H` | `PT0.0000001H` |
+| M-6 | `{hours: 0, minutes: -30}.toFormat("h:mm", {signMode: "negativeLargestOnly"})` | `0:30` | `-0:30` |
+| M-7 | `Interval.fromISO("2007-12-14T13:30/15:30")` | the end is today at 15:30 | the end is 2007-12-14T15:30 |
+| M-8 | empty interval with a Paris start and a UTC end, `hasSame("hours")` | `true` | `false` |
+
+Measured by the review on random input: `shift_to` differs from the release in 35 % of cases (half of them in more than the last digit), `normalize` in 20 %, `shift_to_all` and `rescale` in about 56 %, `as_unit` in 3.5 % (last digit), `to_format` in 12 %, `Interval::to_duration` in 1 %. The full list of nineteen differences (D1–D19: also basic-format ISO offsets, `reconfigure` with week settings, the 12-hour check of `from_format`, canonical IANA names, the `UT` zone, `wasHole`) is in `docs/research/luxon-research-audit.md`, section 1; `docs/parity.md` marks the 39 affected rows and scores them (95.0 % against the published release on the nominal weights, 89.1 % together with the strict weights), and `tests/parity_published.rs` asserts each difference.
+
+### Behaviour
+
+| # | Topic | Before | Now |
+|---|---|---|---|
+| T-1 | `Rounding::Round` in `to_relative` (finding 1) | `js_round(-0.3)` was `+0`: a small past difference with an explicit unit printed `in 0 days`. | Negative zero is kept, as in `Math.round`: `0 days ago`. |
+| T-2 | Week data of a registered locale (finding 2) | Ignored when the tag had a region; the region table decided. | Used when the tag asked for is exactly the registered tag (`tlh-QO`). A tag served by fallback (`tlh-US` by `tlh`) still takes its week data from the region. |
+| T-3 | Option bags that are not presets (finding 3) | Fitted to the closest preset pattern. 48.5 % of 20 000 random bags printed what Luxon prints. | `LocaleData::date_skeletons` and `time_skeletons`, generated from `Intl` for the built-in locales, hold the pattern of every field combination `Intl` answers plainly; the best fit is the fallback (registered locales without tables). 100 % of the same 20 000 bags match; 94.9 % of a list of common bags that includes the Buddhist and Minguo calendars (79.9 % before). |
+| T-4 | Best fit, where it still applies | `{day: numeric}` kept the padding of the pattern (`06`); a lone weekday used the format form; an added weekday was followed by `", "`; a narrow month used the long pattern and join. | A numeric day is padded only next to a numeric month; a lone weekday is standalone; the separator after an added weekday is the locale's (`date_med_with_weekday`); a narrow month uses the medium pattern and the short date-time join (what ICU does: French `6 A 2014 13:07`). |
+| T-5 | Year 0 (finding 4) | `{year, era}` printed `1 AD`; `G` printed `AD` in every locale. | `1 BC` in `to_locale_string`, and `BC` for the `G` tokens of every locale Luxon formats through `Intl`. Only Luxon's English fast path (`en`/`en-US`, Latin digits, Gregorian) keeps `AD`, as Luxon does. |
+| T-6 | A value whose locale tag names an unsupported calendar (finding 5) | `to_format_with`, `to_relative_with`, `reconfigure` with any override failed with `UnsupportedCalendar`. | The stored tag is not validated again (its calendar keyword was already ignored when the value was made). A tag passed in the call itself is still checked. |
+| T-7 | Era of the Buddhist and Minguo calendars (finding 6) | Always directly after the year: `2557 BE年8月6日`, `2473 BE г.`. | Where the locale puts an era (its Gregorian pattern with an era): `BE2557年8月6日`, `2557 г. BE`. Still different from Luxon: the era names are English, ICU's own patterns for these calendars differ in a few locales (German and Italian numeric dates are not padded there, Dutch uses `-`), and before 1582-10-15 ICU's two calendars are Julian while xtime is proleptic Gregorian. Pinned in `tests/format_differences.rs`. |
+| T-8 | Digits of a zone name in `to_locale_string` (finding 7) | ASCII (`GMT-11` with `deva`). | The numbering system (`GMT-११`). `to_format` is unchanged (Luxon's plain name). |
+| T-9 | Empty preset patterns of a registered locale (finding 8) | An empty `date_short` or `time_simple` switched the whole locale to en-US patterns; any other empty slot silently used a neighbouring slot (seconds or the short month were lost). | Each empty slot uses the en-US pattern of the same slot. Decision: fall back per slot instead of rejecting at registration, so that partial data keeps working. |
+| T-10 | `LocaleData::hour_cycle` (finding 9) | Undocumented, read by nothing. | Documented as informational: the clock is the one the patterns are written in. Not made effective, because the patterns already decide it and a second switch could contradict them. |
+| T-11 | Language-specific code (finding 10) | The words for ±2 days, the Spanish `(zone)` join and the Japanese `H時mm分ss秒` pattern were chosen by the language of the data's tag, also for registered locales. | Data: `LocaleData::two_day_words` and `time_skeletons`. A registered `de-AT` or `es-MX` has what its data has. |
+| T-12 | `to_locale_string` and U+202F | The Spanish day periods (`a.<U+202F>m.`) were printed as stored. | `to_locale_string` and the macro tokens print a plain space there, as `Intl.DateTimeFormat#format` does in V8; `to_format("a")` and `to_locale_parts` keep the stored text. |
+| T-13 | Locale tags (finding 12) | `zh-yue` and `zh-cmn-Hans` were malformed (the whole tag became `en-US`); `Locale::register` accepted `tlh-ZZ-u-nu-arab` and ignored the extension. | Up to three extended-language subtags are accepted. `Locale::register` refuses a tag with an extension. |
+| T-14 | `Interval::to_locale_string` (duration review, finding 4) | A small model of `formatRange`: 64.3 % of 6 000 random ranges over 16 presets and ten locales matched `Intl`. | `LocaleData::range_patterns`, generated from `formatRange`: 96.8 %. en-GB `17:00–19:00`, de `17:00–19:00 Uhr`, `Nov 7 – 9, 2022`, `07.–08.11.2022`. The rest are long zone names. |
+| T-15 | Long offset names (zones review, finding 3) | Table keyed on zone and offset; the docs said zone and DST flag. 91.5 % of 47 652 samples (every zone, January and July of 1970–2026) matched ICU. | Keyed on zone, offset and daylight-saving flag: 96.1 %, and 99.3 % for 2024. The rest are metazones renamed without a change of offset or flag; a table keyed on periods would be needed for those. |
+| T-16 | `Duration::reconfigure` with a locale tag that names an unsupported calendar (finding 6) | Dropped the whole option bag, a valid numbering system included. | Applies everything that is valid: the tag without the calendar keyword, the numbering system, the accuracy and the matrix. |
+| T-17 | Plus sign in the `arab` numbering system (finding 7) | `U+061C +` in every locale. | The locale's (`LocaleData::arab_signs`): French writes `U+200F +`. |
+| T-18 | `Info::months_format` numeric widths for registered locales | Padding chosen by language (`fr`, `it`, `pt`, `ru` → 2, `es` → 1). | Read from the locale's own patterns. |
+
+### Documented, not changed
+
+| # | Topic | Note |
+|---|---|---|
+| T-19 | Key order of duration units (finding 3) | Luxon sums in the caller's key order; a `Duration` starts from the canonical order. `{days: -68, weeks: -68}` as years is `-1.4939936775553215` in Luxon and `…213` here. About 1 % of random `as_unit` and `shift_to` calls with shuffled keys differ in the last digit. "Bit-identical" in the docs now says "for units given in canonical order". |
+| T-20 | Sign after `shift_to` and `normalize` (finding 2) | An opposite-sign remainder smaller than one unit is kept (`{minutes: 1, seconds: -0.5}`), as on Luxon master. The docs no longer say that every unit gets the sign of the whole. |
+| T-21 | Pieces of `split_by` and `divide_equally` (finding 5) | Boundaries are whole milliseconds; a step under 1 ms is an error. Luxon keeps fractional milliseconds: about 28 % of random `divideEqually` cases differ by the cut. |
+| T-22 | `Duration::to_iso_time_with` with a precision that is not a time or date unit | `None`; Luxon ignores the precision and prints `01:00:00.000`. |
+| T-23 | `impl Add` and `impl Sub` for `Duration` | Kept, with `Output = Result<Duration>`; a chain needs `?` between steps. Documented with a `try_fold` example. |
+| T-24 | `ConversionMatrix::custom` | The derivation through the smallest intermediate unit is documented with its consequences (years to months 13 leaves years to days at 364; weeks to days 5 makes a month 20 days). |
+| T-25 | Open: plural of huge values, last digit above 15 significant digits (finding 7) | For 1e19 and above ICU picks the plural form from an overflowed operand (French `…an`); xtime applies the rule. The review's four-in-4 000 last-digit differences for values around 1e13 to 1e16 were not reproduced with the number helper alone (800 000 comparisons against `Intl.NumberFormat` agree), so the cause is in how the value is produced; open. |
+| T-26 | Open: `zh-Hant` week data | A built-in served by fallback with a script and no region would use the language's likely region. No such locale is built in. |
+
+### Public API added (nothing removed or changed)
+
+| Item | Purpose |
+|---|---|
+| `LocaleData::date_skeletons`, `time_skeletons: Cow<'static, [(Cow<str>, Cow<str>)]>` | Patterns for option bags that are not presets (T-3). |
+| `LocaleData::range_patterns: Cow<'static, [(Cow<str>, [Cow<str>; 3])]>` | Range patterns (T-14). |
+| `LocaleData::two_day_words: [[Option<Cow<str>>; 2]; 3]` | Words for ±2 days (T-11). |
+| `LocaleData::arab_signs: [Cow<str>; 2]` | Minus and plus sign of the `arab` system (T-17). |
+| `FormatOptions::new()` and the `const fn` builders `weekday`, `era`, `year`, `month`, `day`, `hour`, `minute`, `second`, `time_zone_name`, `hour_cycle`, `hour12` | `FormatOptions` is `#[non_exhaustive]`; a bag can now be built in one expression and in a `const`. |
+| `DurationFormatOptions::new()`, `floor`, `sign_mode` (`const fn`) | The builder style of the other option types; the struct literal still works. |
+| `Iterator::size_hint` for `SplitBy` | At least one more piece, at most one per remaining millisecond (or the parts left). |
+
+`LocaleData` is `#[non_exhaustive]`, so the new fields break no caller: a registered locale is made by cloning a built-in one and inherits its tables. A clone that changes `patterns` should also clear or edit the tables, because a listed skeleton wins over `patterns` (the 22 presets themselves are not listed, except the long-zone times of Spanish and Japanese).
+
 ## Review round (core, zones, parsing)
 
 Changes made after the package reviews in `docs/review/` (`zones.md`, `datetime-core.md`, `parsing-and-verification.md`). Each row names its regression test.

@@ -1,7 +1,11 @@
 //! `Info`: zone checks, week queries, name lists and features (R 1.17,
-//! R 6.2). `tests/info_vectors/luxon.tsv` holds the lists real Luxon 3.7.2
+//! R 6.2). `tests/info_vectors/luxon.tsv` holds the lists real Luxon master f427515
 //! (ICU 78) returns for the built-in locales; it was produced at
 //! development time with `tests/info_vectors/gen.mjs`.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -37,7 +41,7 @@ fn text_width(name: &str) -> TextWidth {
 
 #[test]
 fn luxon_vectors() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut ran = 0usize;
     let mut failures: Vec<String> = Vec::new();
     for line in include_str!("info_vectors/luxon.tsv").lines() {
@@ -86,7 +90,7 @@ fn luxon_vectors() {
 
 #[test]
 fn english_lists() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let en = LocaleOptions::new();
     assert_eq!(
         Info::months(MonthWidth::Long, &en),
@@ -166,7 +170,7 @@ fn english_lists() {
 
 #[test]
 fn options() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Numbering system: numbers change, names do not.
     let arab = loc("en-US").numbering_system(NumberingSystem::Arab);
     assert_eq!(Info::months(MonthWidth::Numeric, &arab)[9], "١٠");
@@ -229,7 +233,7 @@ fn settings_defaults_apply() {
 
 #[test]
 fn localized_lists() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     if Locale::is_available("fr") {
         // R 6.2.
         assert_eq!(
@@ -265,14 +269,14 @@ fn features_and_lists() {
     assert!(locales.iter().any(|t| t == "en-US"));
     assert!(locales.iter().any(|t| t == "en-GB"));
 
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let zones = Info::available_zones();
     assert!(zones.len() <= 2048);
     assert!(
         zones.windows(2).all(|w| w[0] < w[1]),
         "sorted, no duplicates"
     );
-    if common::tz_available() {
+    if common::zones_available() {
         assert!(zones.iter().any(|z| z == "America/New_York"));
         assert!(zones.iter().any(|z| z == "Europe/Paris"));
         assert!(zones.iter().all(|z| Info::is_valid_iana_zone(z)));
@@ -283,7 +287,7 @@ fn features_and_lists() {
 
 #[test]
 fn zones_without_data() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R 6.2 and quirk 19: names are accepted on purpose.
     assert!(!Info::has_dst("utc").unwrap());
     assert!(!Info::has_dst("UTC+5").unwrap());
@@ -338,8 +342,8 @@ fn zones_without_data() {
 
 #[test]
 fn zones_with_data() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     // R 6.2: New York true, Tokyo false, UTC false.
     for (zone, dst) in [
         ("America/New_York", true),
@@ -386,12 +390,12 @@ fn zones_with_data() {
 /// `has_dst` looks at the year of "now".
 #[test]
 fn has_dst_follows_the_clock() {
-    tz_or_skip!();
+    zones_or_skip!();
     let at = |ms: i64, zone: &str| {
         let _guard = Settings::scoped(
             SettingsOverride::builtin()
                 .now(ms)
-                .tz_source(xtime::TzSource::Embedded),
+                .tz_source(common::test_tz_source()),
         );
         Info::has_dst(zone).unwrap()
     };

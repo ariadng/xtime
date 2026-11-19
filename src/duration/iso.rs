@@ -396,6 +396,8 @@ impl Duration {
     ///
     /// A precision of `Year`, `Month` or `Day` prints no time at all, as in
     /// Luxon; a field that is not a precision (`Weekday`, …) gives `None`.
+    /// Luxon ignores such a precision here and prints the full time
+    /// (`01:00:00.000`); xtime reports it, as `DateTime::to_iso_with` does.
     ///
     /// ```
     /// use xtime::{DateField, Duration, IsoFormat, IsoOptions};

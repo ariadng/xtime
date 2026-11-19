@@ -14,7 +14,8 @@
 //   src/locale/en.rs            en-US and en-GB (whole file)
 //   src/locale/data/mod.rs      index of the `locales` feature (whole file)
 //   src/locale/data/<tag>.rs    de fr es it pt-BR nl ru ja (whole files)
-//   src/locale/week.rs          the region tables between the GENERATED marks
+//   src/locale/week.rs          the region and likely-region tables between
+//                               the GENERATED marks
 //   src/zone/names.rs           the long-name tables between the GENERATED marks
 //
 // and then runs `rustfmt` on those files when it is installed (run
@@ -30,13 +31,22 @@
 //   `{0}` elsewhere; Intl has no quarter unit and `to_human` never uses it.
 // - Literal spaces are the ones `Intl.DateTimeFormat#format` prints (V8
 //   turns U+202F into a plain space there), since that is what Luxon shows.
+//   Range patterns keep the spaces of `formatRange` (U+2009, U+202F).
+// - The skeleton and range tables (skeletons.mjs) hold only what the preset
+//   patterns and xtime's width rule do not already give; a request Intl
+//   answers in a shape the tables cannot express is left out and counted in
+//   the notes.
+//
+// The zone tables need `zdump` (for the daylight-saving flag of each
+// sampled instant).
 
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOCALES, PLURAL_CHECK_VALUES, extract, notes, weekInfo } from "./extract.mjs";
-import { zoneLongNames } from "./zones.mjs";
+import { arabSigns, dateSkeletons, likelyRegions, rangePatterns, timeSkeletons, twoDayWords } from "./skeletons.mjs";
+import { missing as zonesWithoutFile, zoneLongNames } from "./zones.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SOURCE = `ICU ${process.versions.icu}, CLDR ${process.versions.cldr}`;
@@ -50,6 +60,7 @@ function invisible(cp) {
     cp === 0x7f ||
     cp === 0xa0 ||
     cp === 0xad ||
+    cp === 0x61c ||
     (cp >= 0x2000 && cp <= 0x200f) ||
     (cp >= 0x2028 && cp <= 0x202f) ||
     (cp >= 0x205f && cp <= 0x206f) ||
@@ -129,10 +140,22 @@ function localeStatic(d, used) {
   const deviations =
     d.deviations.length === 0
       ? "/// Every one of the 22 presets, composed from `patterns`, prints what\n/// `Intl.DateTimeFormat` prints.\n"
-      : `/// Presets whose composed pattern differs from \`Intl.DateTimeFormat\` (ICU\n/// writes the time differently next to a long zone name):\n${d.deviations
-          .map((x) => `/// \`${x.preset}\` (\`${x.want}\`, here \`${x.got}\`)`)
+      : `/// Presets that \`patterns\` alone composes differently from\n/// \`Intl.DateTimeFormat\` (ICU writes the time differently next to a long zone\n/// name); \`time_skeletons\` holds the pattern Intl uses, so the output matches:\n${d.deviations
+          .map((x) => `/// \`${x.preset}\` (\`${x.want}\`, from \`patterns\` alone \`${x.got}\`)`)
           .join(",\n")}.\n`;
-  return `/// ${language} (\`${d.tag}\`).
+  const pairs = (rows) => list(rows.map(([k, v]) => `(${s(k)}, ${s(v)})`));
+  const ranges = list(d.ranges.map(([k, v]) => `(${s(k)}, ${list(v.map(s))})`));
+  const words = list(d.twoDays.map((style) => list(style.map((w) => (w === null ? "None" : `Some(${s(w)})`)))));
+  return `/// Date skeleton patterns of \`${d.tag}\`: \`(skeleton, pattern)\`.
+static ${d.ident}_DATE_TABLE: [(S, S); ${d.dateSkeletons.length}] = ${pairs(d.dateSkeletons)};
+
+/// Time skeleton patterns of \`${d.tag}\`.
+static ${d.ident}_TIME_TABLE: [(S, S); ${d.timeSkeletons.length}] = ${pairs(d.timeSkeletons)};
+
+/// Range patterns of \`${d.tag}\`: \`(skeleton/field, [before, end, after])\`.
+static ${d.ident}_RANGES: [(S, [S; 3]); ${d.ranges.length}] = ${ranges};
+
+/// ${language} (\`${d.tag}\`).
 ///
 ${deviations}pub(crate) static ${d.ident}: LocaleData = LocaleData {
     tag: ${s(d.tag)},
@@ -157,6 +180,11 @@ ${PATTERN_FIELDS.map((k) => `        ${k}: ${s(d.patterns[k])},`).join("\n")}
     units: UnitData { units: ${plural(d.units)} },
     lists: ${list(d.lists.map((l) => `ListPattern { pair: ${s(l.pair)}, start: ${s(l.start)}, middle: ${s(l.middle)}, end: ${s(l.end)} }`))},
     plural: PluralRule::${d.plural},
+    date_skeletons: Cow::Borrowed(&${d.ident}_DATE_TABLE),
+    time_skeletons: Cow::Borrowed(&${d.ident}_TIME_TABLE),
+    range_patterns: Cow::Borrowed(&${d.ident}_RANGES),
+    two_day_words: ${words},
+    arab_signs: ${list(d.arabSigns.map(s))},
 };
 `;
 }
@@ -227,8 +255,9 @@ function localeFile(d) {
 
 ${pf}use crate::locale::en::{${helpers.join(", ")}};
 use crate::locale::numbering::NumberingSystem;
-use crate::locale::{${SUPER_IMPORTS}};
+use crate::locale::{${SUPER_IMPORTS}, S};
 use crate::options::HourCycle;
+use std::borrow::Cow;
 
 ${body}`,
   };
@@ -293,6 +322,7 @@ function weekTables() {
   for (const a of A) for (const b of A) regions.push(a + b);
   for (const m49 of ["001", "002", "003", "005", "009", "013", "019", "021", "029", "142", "150", "419"]) regions.push(m49);
   regions.sort();
+  const likely = likelyRegions();
   const world = weekInfo("und-001");
   if (JSON.stringify(world) !== JSON.stringify(WORLD)) throw new Error(`world week data is ${JSON.stringify(world)}`);
   const first = [];
@@ -325,6 +355,12 @@ static MINIMAL_DAYS: [(&str, u8); ${minDays.length}] = ${list(minDays)};
 /// Weekend days (bit \`n - 1\` for ISO weekday \`n\`) where they are not
 /// Saturday and Sunday.
 static WEEKEND: [(&str, u8); ${weekend.length}] = ${list(weekend)};
+
+/// The likely region of each language ${SOURCE} has locale data for
+/// (\`new Intl.Locale(language).maximize().region\`), sorted by language. A
+/// tag without a region, such as \`he\` or \`sv\`, takes its week data from
+/// this region, as \`Intl.Locale#getWeekInfo\` does.
+static LIKELY_REGION: [(&str, &str); ${likely.length}] = ${list(likely.map(([l, r]) => `(${rs(l)}, ${rs(r)})`))};
 `;
 }
 
@@ -332,7 +368,7 @@ static WEEKEND: [(&str, u8); ${weekend.length}] = ${list(weekend)};
 
 function zoneTables() {
   const zones = zoneLongNames();
-  const names = [...new Set([...zones.values()].flatMap((l) => l.map(([, name]) => name)))].sort();
+  const names = [...new Set([...zones.values()].flatMap((l) => l.map(([, , name]) => name)))].sort();
   const nameIndex = new Map(names.map((name, i) => [name, i]));
   // Offset lists, shared between the zones that have the same one.
   const lists = new Map();
@@ -344,20 +380,23 @@ function zoneTables() {
     const key = JSON.stringify(l);
     if (!lists.has(key)) {
       lists.set(key, offsets.length);
-      for (const [secs, name] of l) offsets.push(`(${secs}, ${nameIndex.get(name)})`);
+      for (const [secs, dst, name] of l) offsets.push(`(${secs}, ${dst}, ${nameIndex.get(name)})`);
     }
     rows.push(`(${rs(zone)}, ${lists.get(key)}, ${l.length})`);
   }
   if (offsets.length > 65535 || names.length > 65535) throw new Error("zone tables are too big for u16");
   return `// English long names of ${SOURCE}, as \`Intl.DateTimeFormat\` prints them
 // with \`timeZoneName: "long"\` in \`en-US\`, sampled monthly from 1970 to
-// 2027. Offsets whose long name is ICU's own \`GMT+hh:mm\` form are left out.
+// 2027. An entry is keyed on the offset and on whether tzdata marks it as
+// daylight-saving time. Offsets whose long name is ICU's own \`GMT+hh:mm\`
+// form are left out.
 
 /// The distinct long names.
 static LONG_NAMES: [&str; ${names.length}] = ${list(names.map(rs))};
 
-/// \`(offset in seconds, index into LONG_NAMES)\`; each zone owns a run.
-static OFFSET_NAMES: [(i32, u16); ${offsets.length}] = ${list(offsets)};
+/// \`(offset in seconds, daylight-saving flag, index into LONG_NAMES)\`; each
+/// zone owns a run, sorted by offset and flag.
+static OFFSET_NAMES: [(i32, bool, u16); ${offsets.length}] = ${list(offsets)};
 
 /// \`(zone name in lower case, start of its run in OFFSET_NAMES, length)\`,
 /// sorted by name.
@@ -387,7 +426,15 @@ function write(path, text) {
   return full;
 }
 
-const all = LOCALES.map((loc) => ({ loc, data: extract(loc) }));
+const all = LOCALES.map((loc) => {
+  const data = extract(loc);
+  data.dateSkeletons = dateSkeletons(data);
+  data.timeSkeletons = timeSkeletons(data);
+  data.ranges = rangePatterns(data);
+  data.twoDays = twoDayWords(loc.tag);
+  data.arabSigns = arabSigns(loc.tag);
+  return { loc, data };
+});
 const byTag = (tag) => all.find((x) => x.loc.tag === tag).data;
 const written = [write("src/locale/en.rs", enFile(byTag("en-US"), byTag("en-GB")))];
 const extra = all.filter((x) => x.loc.file);
@@ -413,3 +460,6 @@ if (process.argv.includes("--plurals")) {
 }
 console.log(`wrote ${written.length} files from ${SOURCE}`);
 for (const line of notes) console.log(`note: ${line}`);
+if (zonesWithoutFile.length > 0) {
+  console.log(`note: no system zone file for ${zonesWithoutFile.join(", ")}: every offset is taken as standard time`);
+}

@@ -15,7 +15,7 @@ export const LOCALES = [
 ];
 
 export const WIDTHS = ["long", "short", "narrow"];
-const TZ = "America/New_York";
+export const TZ = "America/New_York";
 
 /** Problems found while extracting; printed by the caller. */
 export const notes = [];
@@ -34,7 +34,7 @@ function part(tag, opts, date, type) {
 
 // Luxon's extraction (research report R 5.13): months of 2009, weekdays of
 // 2016-11-14..20, meridiems at 09:00 and 19:00, eras of the years -40 and 2017.
-function names(tag) {
+export function names(tag) {
   const ja = tag === "ja" || tag.startsWith("ja-");
   const months = (format) =>
     Object.fromEntries(
@@ -173,10 +173,10 @@ function quoteLiteral(tag, text) {
 
 // A sample with one-digit fields everywhere, to see the padding:
 // Monday 2009-01-05 03:04:05 in New York.
-const SAMPLE = new Date(Date.UTC(2009, 0, 5, 8, 4, 5));
+export const SAMPLE = new Date(Date.UTC(2009, 0, 5, 8, 4, 5));
 const SAMPLE_FIELDS = { year: 2009, month: 1, day: 5, weekday: 1 };
 
-function digits(tag, value, type) {
+export function digits(tag, value, type) {
   if (!/^\d+$/.test(value)) throw new Error(`${tag}: ${type} ${JSON.stringify(value)} is not Latin digits`);
   return value.length;
 }
@@ -184,11 +184,11 @@ function digits(tag, value, type) {
 // Patterns are built in a canonical form first: literal text as it is, each
 // token between \x01 and \x02, the placeholders {0} and {1} as \x03 and
 // \x04. `toSyntax` turns that into xtime token syntax.
-const tok = (name) => `\x01${name}\x02`;
-const P0 = "\x03";
-const P1 = "\x04";
+export const tok = (name) => `\x01${name}\x02`;
+export const P0 = "\x03";
+export const P1 = "\x04";
 
-function toSyntax(tag, canon) {
+export function toSyntax(tag, canon) {
   let out = "";
   for (const piece of canon.split(/(\x01[A-Za-z]+\x02|\x03|\x04)/)) {
     if (piece === P0) out += "{0}";
@@ -445,7 +445,7 @@ export function render(data, pattern, date, zoneName) {
   return out;
 }
 
-const CHECK_DATES = [
+export const CHECK_DATES = [
   SAMPLE,
   new Date(Date.UTC(1983, 9, 14, 17, 30, 23)),
   new Date(Date.UTC(2014, 7, 6, 17, 7, 4)),

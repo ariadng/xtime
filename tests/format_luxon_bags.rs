@@ -1,1239 +1,221 @@
 //! `to_locale_string` with option bags that are not presets.
 //!
-//! Generated at development time: every expected value is the output of
-//! Luxon 3.7.2 (Node 22, ICU 78) for the same call, see
-//! `tests/format_support/mod.rs`. Free-form option bags are fitted to the
-//! closest preset pattern of the locale, which is not everything ICU's
-//! skeleton matching does: of the 1360 sampled calls, the 1144 listed here print
-//! exactly what `Intl.DateTimeFormat` prints. The others differ in
-//! separators or word order (`13 Uhr`, `2014 (day: 6)`).
-#![allow(unused_imports)]
+//! Data-driven: `tests/format_vectors/bags.tsv` holds, for every sampled
+//! call, what `Intl.DateTimeFormat` (ICU 78.3, the formatter behind Luxon's
+//! `toLocaleString`) prints, and, where xtime prints something else, what
+//! xtime prints. The vectors are made by `tests/format_vectors/gen.mjs`
+//! (the common single fields, pairs and triples in every locale, the
+//! Buddhist and Minguo calendars, and a seeded random sample of bags).
+//!
+//! - [`bags_that_match_intl`] asserts every row without a difference
+//!   column: xtime prints exactly what `Intl` prints.
+//! - [`bags_that_differ_are_pinned`] asserts every row with one: the
+//!   difference is listed and cannot change without this file changing.
+//!   `tests/format_differences.rs` explains the classes of difference.
+//! - [`match_rate_does_not_drop`] guards the share of exact rows.
 
 #[macro_use]
 mod common;
-mod format_support;
 
-use format_support::*;
-use xtime::{DateTime, FormatOptions, HourCycle, MonthWidth, NumWidth, TextWidth, ZoneNameWidth};
+use xtime::{
+    Calendar, DateTime, FormatOptions, FormatOverrides, HourCycle, MonthWidth, NumWidth, TextWidth,
+    ZoneNameWidth,
+};
 
-#[test]
-#[rustfmt::skip]
-fn option_bags_en_us() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|_| {})), "8/6/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|_| {})), "1/5/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "August");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "January");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "Aug");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "Jan");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "8");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "1");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "Wednesday");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "Monday");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "Wed");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "Mon");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "August 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "January 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "Aug 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "Jan 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "8/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "1/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "August 6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "January 5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Aug 6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Jan 5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "8/6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "1/5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Wednesday, August 6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Monday, January 5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Wed, Aug 6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Mon, Jan 5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Wed, 8/6/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Mon, 1/5/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Wednesday, 8/6/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Monday, 1/5/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "08/06/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "01/05/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "8/6/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "1/5/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "08/06/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "01/05/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "08/06");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "01/05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "01 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "01:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "1:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "8/6/2014 AD");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "1/5/2009 AD");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "August 6, 2014 Anno Domini");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "January 5, 2009 Anno Domini");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 AD");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 AD");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "8/6/2014 AD");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "1/5/2009 AD");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "August 6, 2014 A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "January 5, 2009 A");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "8/6/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "1/5/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "8/6/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "1/5/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "1 PM UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "12 AM UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "1:07 PM UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "12:04 AM UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "1:07 PM UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "12:04 AM UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "August 6, 2014 at 1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "January 5, 2009 at 12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "Aug 6, 1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "Jan 5, 12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "8/6/2014, 01:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "1/5/2009, 12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "A 6, 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "J 5, 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "W");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "M");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "W, August 6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "M, January 5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "J");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "August 06, 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "January 05, 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Wednesday, Aug 6, 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Monday, Jan 5, 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Wed, August 6, 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-US").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Mon, January 5, 2009");
-    done();
+const VECTORS: &str = include_str!("format_vectors/bags.tsv");
+
+fn text_width(v: &str) -> TextWidth {
+    match v {
+        "s" => TextWidth::Short,
+        "l" => TextWidth::Long,
+        _ => TextWidth::Narrow,
+    }
+}
+
+fn num_width(v: &str) -> NumWidth {
+    if v == "2" {
+        NumWidth::TwoDigit
+    } else {
+        NumWidth::Numeric
+    }
+}
+
+/// The option bag of a `key=value,…` list (see `gen.mjs`).
+fn bag(spec: &str) -> FormatOptions {
+    let mut f = FormatOptions::default();
+    for pair in spec.split(',').filter(|p| !p.is_empty()) {
+        let (key, value) = pair.split_once('=').expect("key=value");
+        match key {
+            "w" => f.weekday = Some(text_width(value)),
+            "e" => f.era = Some(text_width(value)),
+            "y" => f.year = Some(num_width(value)),
+            "M" => {
+                f.month = Some(match value {
+                    "n" => MonthWidth::Numeric,
+                    "2" => MonthWidth::TwoDigit,
+                    "s" => MonthWidth::Short,
+                    "l" => MonthWidth::Long,
+                    _ => MonthWidth::Narrow,
+                });
+            }
+            "d" => f.day = Some(num_width(value)),
+            "h" => f.hour = Some(num_width(value)),
+            "m" => f.minute = Some(num_width(value)),
+            "s" => f.second = Some(num_width(value)),
+            "z" => {
+                f.time_zone_name = Some(if value == "l" {
+                    ZoneNameWidth::Long
+                } else {
+                    ZoneNameWidth::Short
+                });
+            }
+            "hc" => {
+                f.hour_cycle = Some(match value {
+                    "h11" => HourCycle::H11,
+                    "h12" => HourCycle::H12,
+                    "h23" => HourCycle::H23,
+                    _ => HourCycle::H24,
+                });
+            }
+            "h12" => f.hour12 = Some(value == "t"),
+            other => panic!("unknown bag key {other}"),
+        }
+    }
+    f
+}
+
+/// What xtime prints for one row.
+fn render(locale: &str, calendar: &str, ms: i64, spec: &str) -> String {
+    let dt = DateTime::from_millis(ms).unwrap().to_utc();
+    let mut o = FormatOverrides::new().locale(locale);
+    match calendar {
+        "buddhist" => o = o.output_calendar(Calendar::Buddhist),
+        "roc" => o = o.output_calendar(Calendar::Roc),
+        _ => {}
+    }
+    dt.to_locale_string_with(bag(spec), &o).unwrap()
+}
+
+struct Row<'a> {
+    locale: &'a str,
+    calendar: &'a str,
+    ms: i64,
+    spec: &'a str,
+    intl: &'a str,
+    xtime: Option<&'a str>,
+}
+
+fn rows(text: &str) -> Vec<Row<'_>> {
+    text.lines()
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .map(|line| {
+            let mut cols = line.split('\t');
+            let mut next = || cols.next().expect("column");
+            let (locale, calendar, ms, spec, intl) = (next(), next(), next(), next(), next());
+            Row {
+                locale,
+                calendar,
+                ms: ms.parse().expect("milliseconds"),
+                spec,
+                intl,
+                xtime: cols.next().filter(|x| !x.is_empty()),
+            }
+        })
+        .collect()
+}
+
+/// `false` for a row of a locale this build does not have.
+fn available(row: &Row<'_>) -> bool {
+    cfg!(feature = "locales") || row.locale.starts_with("en")
 }
 
 #[test]
-#[rustfmt::skip]
-fn option_bags_en_gb() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|_| {})), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|_| {})), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "August");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "January");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "Aug");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "Jan");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "Wednesday");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "Monday");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "Wed");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "Mon");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "August 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "January 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "Aug 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "Jan 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6 August");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5 January");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6 Aug");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5 Jan");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Wed, 06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Mon, 05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Wednesday, 06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Monday, 05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 pm");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 am");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 pm");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 am");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 pm");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 am");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 pm");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 am");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 pm");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 am");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 pm");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 am");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "06/08/2014 AD");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "05/01/2009 AD");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "6 August 2014 Anno Domini");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "5 January 2009 Anno Domini");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 AD");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 AD");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "06/08/2014 AD");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "05/01/2009 AD");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "6 August 2014 A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "5 January 2009 A");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "06/08/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "05/01/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "06/08/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "05/01/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "6 August 2014 at 13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "5 January 2009 at 00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6 Aug, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5 Jan, 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "06/08/2014, 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "05/01/2009, 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "6 A 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "5 J 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "W");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "M");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "J");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06 August 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05 January 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Wednesday, 6 Aug 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Monday, 5 Jan 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Wed, 6 August 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("en-GB").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Mon, 5 January 2009");
-    done();
+fn bags_that_match_intl() {
+    let _guard = common::zoned_ctx();
+    let mut bad = Vec::new();
+    let mut checked = 0usize;
+    for row in rows(VECTORS)
+        .iter()
+        .filter(|r| available(r) && r.xtime.is_none())
+    {
+        checked += 1;
+        let got = render(row.locale, row.calendar, row.ms, row.spec);
+        if got != row.intl {
+            bad.push(format!(
+                "{} {} {} [{}]: got {got:?}, Intl prints {:?}",
+                row.locale, row.calendar, row.ms, row.spec, row.intl
+            ));
+        }
+    }
+    assert!(checked > 300, "only {checked} rows");
+    assert!(
+        bad.is_empty(),
+        "{} mismatch(es):\n{}",
+        bad.len(),
+        bad.join("\n")
+    );
 }
 
 #[test]
-#[rustfmt::skip]
+fn bags_that_differ_are_pinned() {
+    let _guard = common::zoned_ctx();
+    let mut bad = Vec::new();
+    for row in rows(VECTORS).iter().filter(|r| available(r)) {
+        let Some(pinned) = row.xtime else { continue };
+        assert_ne!(pinned, row.intl, "a pinned difference equals Intl");
+        let got = render(row.locale, row.calendar, row.ms, row.spec);
+        if got != pinned {
+            bad.push(format!(
+                "{} {} {} [{}]: got {got:?}, pinned {pinned:?} (Intl prints {:?})",
+                row.locale, row.calendar, row.ms, row.spec, row.intl
+            ));
+        }
+    }
+    assert!(
+        bad.is_empty(),
+        "{} change(s):\n{}",
+        bad.len(),
+        bad.join("\n")
+    );
+}
+
 #[cfg(feature = "locales")]
-fn option_bags_de() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|_| {})), "6.8.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|_| {})), "5.1.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "August");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "Januar");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "Aug");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "Jan");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "8");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "1");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "Mittwoch");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "Montag");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "August 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "Januar 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6. August");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5. Januar");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6. Aug.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5. Jan.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Mittwoch, 6. August");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Montag, 5. Januar");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Mi., 6. Aug.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Mo., 5. Jan.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Mi., 6.8.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Mo., 5.1.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Mittwoch, 6.8.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "Montag, 5.1.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06.08.14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05.01.09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "6.8.14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "5.1.09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06.08.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05.01.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "6. August 2014 n. Chr.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "5. Januar 2009 n. Chr.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 n. Chr.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 n. Chr.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "6. August 2014 n. Chr.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "5. Januar 2009 n. Chr.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "6.8.2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "5.1.2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "6.8.2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "5.1.2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6. Aug., 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5. Jan., 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "Mittwoch, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "Montag, 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "6.8.2014, 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "5.1.2009, 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "6. A 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "5. J 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "M");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "M");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "M, 6. August");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "M, 5. Januar");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "J");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06. August 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05. Januar 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Mittwoch, 6. Aug. 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "Montag, 5. Jan. 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Mi., 6. August 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("de").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Mo., 5. Januar 2009");
-    done();
+#[test]
+fn match_rate_does_not_drop() {
+    let all = rows(VECTORS);
+    let exact = all.iter().filter(|r| r.xtime.is_none()).count();
+    println!(
+        "option bags: {exact} of {} rows print what Intl prints",
+        all.len()
+    );
+    // Measured when the vectors were made; see docs/plan/deviations.md.
+    assert!(exact * 100 >= all.len() * 90, "{exact} of {}", all.len());
 }
 
+/// Development tool: reads the five-column output of `gen.mjs` from
+/// `XTIME_BAGS_IN`, writes it to `XTIME_BAGS_OUT` with the difference
+/// column, and prints the match rate.
 #[test]
-#[rustfmt::skip]
-#[cfg(feature = "locales")]
-fn option_bags_fr() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|_| {})), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|_| {})), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "août");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "janvier");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "août");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "janv.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "mercredi");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "lundi");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "mer.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "lun.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "août 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "janvier 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "août 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "janv. 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6 août");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5 janvier");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6 août");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5 janv.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "mercredi 6 août");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "lundi 5 janvier");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "mer. 6 août");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "lun. 5 janv.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "06/08/2014 ap. J.-C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "05/01/2009 ap. J.-C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "6 août 2014 après Jésus-Christ");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "5 janvier 2009 après Jésus-Christ");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 ap. J.-C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 ap. J.-C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "06/08/2014 ap. J.-C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "05/01/2009 ap. J.-C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "6 août 2014 ap. J.-C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "5 janvier 2009 ap. J.-C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "06/08/2014 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "05/01/2009 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "06/08/2014 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "05/01/2009 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6 août, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5 janv., 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "mercredi 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "lundi 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "06/08/2014 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "05/01/2009 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "6 A 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "5 J 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "M");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "L");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "M 6 août");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "L 5 janvier");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "J");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06 août 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05 janvier 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "mercredi 6 août 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "lundi 5 janv. 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "mer. 6 août 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("fr").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "lun. 5 janvier 2009");
-    done();
-}
-
-#[test]
-#[rustfmt::skip]
-#[cfg(feature = "locales")]
-fn option_bags_es() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|_| {})), "6/8/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|_| {})), "5/1/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "enero");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "ago");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "ene");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "8");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "1");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "miércoles");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "lunes");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "mié");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "lun");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "agosto de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "enero de 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "ago 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "ene 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "8/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "1/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6 de agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5 de enero");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6 ago");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5 ene");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "6/8");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "5/1");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "miércoles, 6 de agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "lunes, 5 de enero");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "mié, 6 ago");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "lun, 5 ene");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "mié, 6/8/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "lun, 5/1/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "miércoles, 6/8/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "lunes, 5/1/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "6/8/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "5/1/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "0");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "0:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "0");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "0:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "6/8/2014 d. C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "5/1/2009 d. C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "6 de agosto de 2014 después de Cristo");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "5 de enero de 2009 después de Cristo");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 d. C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 d. C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "6/8/2014 d. C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "5/1/2009 d. C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "6 de agosto de 2014 d. C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "5 de enero de 2009 d. C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "6/8/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "5/1/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "6/8/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "5/1/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "0 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "0:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "0:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "6 de agosto de 2014 a las 13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "5 de enero de 2009 a las 0");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6 ago, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5 ene, 0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "miércoles, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "lunes, 0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "6/8/2014, 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "5/1/2009, 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "X");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "L");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "X, 6 de agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "L, 5 de enero");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "E");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06 de agosto de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05 de enero de 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "mié, 6 de agosto de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("es").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "lun, 5 de enero de 2009");
-    done();
-}
-
-#[test]
-#[rustfmt::skip]
-#[cfg(feature = "locales")]
-fn option_bags_it() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|_| {})), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|_| {})), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "gennaio");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "ago");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "gen");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "mercoledì");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "lunedì");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "mer");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "lun");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "agosto 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "gennaio 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "ago 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "gen 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6 agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5 gennaio");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6 ago");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5 gen");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "mercoledì 6 agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "lunedì 5 gennaio");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "mer 6 ago");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "lun 5 gen");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "13");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "06/08/2014 d.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "05/01/2009 d.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "6 agosto 2014 dopo Cristo");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "5 gennaio 2009 dopo Cristo");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 d.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 d.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "06/08/2014 d.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "05/01/2009 d.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "6 agosto 2014 dC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "5 gennaio 2009 dC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "06/08/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "05/01/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "06/08/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "05/01/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "6 agosto 2014 alle ore 13");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6 ago, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5 gen, 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "06/08/2014, 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "05/01/2009, 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "6 A 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "5 G 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "M");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "L");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "M 6 agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "L 5 gennaio");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "G");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06 agosto 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05 gennaio 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "mercoledì 6 ago 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "lunedì 5 gen 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "mer 6 agosto 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("it").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "lun 5 gennaio 2009");
-    done();
-}
-
-#[test]
-#[rustfmt::skip]
-#[cfg(feature = "locales")]
-fn option_bags_pt_br() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|_| {})), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|_| {})), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "janeiro");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "ago.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "jan.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "quarta-feira");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "segunda-feira");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "qua.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "seg.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "agosto de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "janeiro de 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "ago. de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "jan. de 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6 de agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5 de janeiro");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6 de ago.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5 de jan.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "quarta-feira, 6 de agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "segunda-feira, 5 de janeiro");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "qua., 6 de ago.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "seg., 5 de jan.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "qua., 06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "seg., 05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "quarta-feira, 06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "segunda-feira, 05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06/08/14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05/01/09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08/2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01/2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06/08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05/01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "06/08/2014 d.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "05/01/2009 d.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "6 de agosto de 2014 depois de Cristo");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "5 de janeiro de 2009 depois de Cristo");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 d.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 d.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "06/08/2014 d.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "05/01/2009 d.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "6 de agosto de 2014 d.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "5 de janeiro de 2009 d.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "06/08/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "05/01/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "06/08/2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "05/01/2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "6 de agosto de 2014 às 13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "5 de janeiro de 2009 às 00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6 de ago., 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5 de jan., 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "quarta-feira, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "segunda-feira, 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "06/08/2014, 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "05/01/2009, 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "6 de A de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "5 de J de 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "Q");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "S");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "Q, 6 de agosto");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "S, 5 de janeiro");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "J");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06 de agosto de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05 de janeiro de 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "quarta-feira, 6 de ago. de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "segunda-feira, 5 de jan. de 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "qua., 6 de agosto de 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("pt-BR").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "seg., 5 de janeiro de 2009");
-    done();
-}
-
-#[test]
-#[rustfmt::skip]
-#[cfg(feature = "locales")]
-fn option_bags_nl() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|_| {})), "6-8-2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|_| {})), "5-1-2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "augustus");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "januari");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "aug");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "jan");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "8");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); })), "1");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.day = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "woensdag");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "maandag");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "wo");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "ma");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "augustus 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "januari 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "aug 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "jan 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "8-2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "1-2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6 augustus");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5 januari");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6 aug");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5 jan");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "6-8");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "5-1");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "woensdag 6 augustus");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "maandag 5 januari");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "wo 6 aug");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "ma 5 jan");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06-08-14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05-01-09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "6-8-14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "5-1-09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06-08-2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05-01-2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06-08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05-01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 p.m.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 a.m.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 p.m.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 a.m.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 p.m.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 a.m.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 p.m.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 a.m.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 p.m.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 a.m.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 p.m.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 a.m.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "6 augustus 2014 na Christus");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Long); })), "5 januari 2009 na Christus");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2014 n.Chr.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "2009 n.Chr.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "6 augustus 2014 n.C.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Narrow); })), "5 januari 2009 n.C.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "6-8-2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "5-1-2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "6-8-2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "5-1-2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "6 augustus 2014 om 13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "5 januari 2009 om 00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6 aug, 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5 jan, 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "6-8-2014, 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "5-1-2009, 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "6 A 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "5 J 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "W");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "M");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "W 6 augustus");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "M 5 januari");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "A");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "J");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06 augustus 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05 januari 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "woensdag 6 aug 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "maandag 5 jan 2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "wo 6 augustus 2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("nl").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "ma 5 januari 2009");
-    done();
-}
-
-#[test]
-#[rustfmt::skip]
-#[cfg(feature = "locales")]
-fn option_bags_ru() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|_| {})), "06.08.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|_| {})), "05.01.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); })), "2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "август");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "январь");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "авг.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "янв.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "среда");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "понедельник");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "ср");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "пн");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "август 2014 г.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "январь 2009 г.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "авг. 2014 г.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "янв. 2009 г.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "08.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "01.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "6 августа");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "5 января");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "6 авг.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "5 янв.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06.08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05.01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "среда, 6 августа");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "понедельник, 5 января");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "ср, 6 авг.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "пн, 5 янв.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "ср, 06.08.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "пн, 05.01.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "среда, 06.08.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "понедельник, 05.01.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06.08.14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05.01.09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "06.08.14");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "05.01.09");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06.08.2014");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05.01.2009");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "06.08");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "05.01");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); })), "13");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "13");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); })), "00");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "1:07:04 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "12:04:05 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "0:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "1:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "01:07 PM");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "12:04 AM");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "06.08.2014 н. э.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.era = Some(TextWidth::Short); })), "05.01.2009 н. э.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "06.08.2014 н. э.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.era = Some(TextWidth::Short); })), "05.01.2009 н. э.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "06.08.2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "05.01.2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "06.08.2014, UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "05.01.2009, UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "00:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); })), "6 августа 2014 г. в 13");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "6 авг., 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "5 янв., 00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "06.08.2014, 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "05.01.2009, 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "6 А 2014 г.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "5 Я 2009 г.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "С");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "П");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "С, 6 августа");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "П, 5 января");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "А");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "Я");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "06 августа 2014 г.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "05 января 2009 г.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "среда, 6 авг. 2014 г.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "понедельник, 5 янв. 2009 г.");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "ср, 6 августа 2014 г.");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ru").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "пн, 5 января 2009 г.");
-    done();
-}
-
-#[test]
-#[rustfmt::skip]
-#[cfg(feature = "locales")]
-fn option_bags_ja() {
-    let _guard = common::fixed_ctx();
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|_| {})), "2014/8/6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|_| {})), "2009/1/5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "8月");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); })), "1月");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "8月");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); })), "1月");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "水曜日");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); })), "月曜日");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "水");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); })), "月");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "2014年8月");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); })), "2009年1月");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "2014年8月");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Short); })), "2009年1月");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "2014/8");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); })), "2009/1");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "8月6日");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "1月5日");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "8月6日");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "1月5日");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "8/6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "1/5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "8月6日水曜日");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Long); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::Numeric); })), "1月5日月曜日");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "8月6日(水)");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Short); f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); })), "1月5日(月)");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "14/08/06");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "09/01/05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "14/8/6");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::TwoDigit); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); })), "09/1/5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "2014/08/06");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "2009/01/05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "08/06");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::TwoDigit); f.day = Some(NumWidth::TwoDigit); })), "01/05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "0:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); })), "04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.minute = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.second = Some(NumWidth::Numeric); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "7");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.minute = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "4");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.second = Some(NumWidth::TwoDigit); })), "5");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "午後1:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "午前12:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "午後1:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(true); })), "午前12:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.second = Some(NumWidth::Numeric); f.hour12 = Some(false); })), "0:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "午後1:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H11); })), "午前0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "午後1:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H12); })), "午前12:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H23); })), "0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.hour_cycle = Some(HourCycle::H24); })), "24:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H23); })), "00:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "午後01:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.hour_cycle = Some(HourCycle::H12); })), "午前12:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "2014/8/6 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Short); })), "2009/1/5 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "2014/8/6 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.time_zone_name = Some(ZoneNameWidth::Long); })), "2009/1/5 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Short); })), "0:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "13:07 UTC");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); f.time_zone_name = Some(ZoneNameWidth::Long); })), "0:04 UTC");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "8月6日 13:07");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Short); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::Numeric); f.minute = Some(NumWidth::Numeric); })), "1月5日 0:04");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "2014/8/6 13:07:04");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Numeric); f.day = Some(NumWidth::Numeric); f.hour = Some(NumWidth::TwoDigit); f.minute = Some(NumWidth::TwoDigit); f.second = Some(NumWidth::TwoDigit); })), "2009/1/5 00:04:05");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "2014年8月6日");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Narrow); f.day = Some(NumWidth::Numeric); })), "2009年1月5日");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "水");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.weekday = Some(TextWidth::Narrow); })), "月");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "8月");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.month = Some(MonthWidth::Narrow); })), "1月");
-    eq(utc(2014, 8, 6, 13, 7, 4, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "2014年8月06日");
-    eq(utc(2009, 1, 5, 0, 4, 5, 0).set_locale("ja").to_locale_string(bag(|f| { f.year = Some(NumWidth::Numeric); f.month = Some(MonthWidth::Long); f.day = Some(NumWidth::TwoDigit); })), "2009年1月05日");
-    done();
+#[ignore = "development tool; needs XTIME_BAGS_IN and XTIME_BAGS_OUT"]
+fn regenerate() {
+    let _guard = common::zoned_ctx();
+    let input = std::fs::read_to_string(std::env::var("XTIME_BAGS_IN").unwrap()).unwrap();
+    let mut out = String::new();
+    let (mut total, mut exact) = (0usize, 0usize);
+    for row in rows(&input) {
+        let got = render(row.locale, row.calendar, row.ms, row.spec);
+        total += 1;
+        let diff = if got == row.intl {
+            exact += 1;
+            ""
+        } else {
+            got.as_str()
+        };
+        out.push_str(&format!(
+            "{}\t{}\t{}\t{}\t{}\t{}\n",
+            row.locale, row.calendar, row.ms, row.spec, row.intl, diff
+        ));
+    }
+    std::fs::write(std::env::var("XTIME_BAGS_OUT").unwrap(), out).unwrap();
+    println!("MATCH {exact} of {total}");
 }

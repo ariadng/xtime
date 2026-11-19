@@ -544,8 +544,14 @@ impl Duration {
     ///
     /// Unlike Luxon, changing the accuracy also switches the conversion
     /// table (quirk 6); a custom matrix is kept only when the options name
-    /// neither an accuracy nor a matrix. A locale tag that asks for an
-    /// unsupported calendar leaves the locale unchanged.
+    /// neither an accuracy nor a matrix.
+    ///
+    /// This method cannot fail, so it applies every option it can: a
+    /// locale tag that asks (through `-u-ca-`) for a calendar xtime does
+    /// not have is used without that keyword (a duration prints no
+    /// calendar field), and the numbering system, accuracy and matrix of
+    /// the same call still apply. [`Duration::from_object_with`] reports
+    /// such a tag as `UnsupportedCalendar` instead.
     ///
     /// ```
     /// use xtime::{ConversionAccuracy, Duration, DurationOptions, Unit};
@@ -555,12 +561,24 @@ impl Duration {
     /// let long = year.reconfigure(&o);
     /// assert_eq!(long.as_unit(Unit::Day), 365.2425);
     /// assert_eq!(long.locale(), "en-GB");
+    /// use xtime::NumberingSystem;
+    /// let o = DurationOptions::new().locale("fr-u-ca-hebrew").numbering_system(NumberingSystem::Arab);
+    /// let d = year.reconfigure(&o);
+    /// assert_eq!((d.locale(), d.numbering_system()), ("fr", Some(NumberingSystem::Arab)));
     /// ```
     pub fn reconfigure(&self, o: &DurationOptions) -> Duration {
-        let loc = self
-            .loc
-            .merged(&o.loc, &ctx())
-            .unwrap_or_else(|_| self.loc.clone());
+        let ctx = ctx();
+        let loc = self.loc.merged(&o.loc, &ctx).unwrap_or_else(|_| {
+            // Only an unsupported calendar keyword in the new tag can
+            // fail: drop that keyword and keep everything else.
+            let mut valid = o.loc.clone();
+            valid.locale = valid
+                .locale
+                .map(|tag| crate::locale::without_unsupported_calendar(&tag));
+            self.loc
+                .merged(&valid, &ctx)
+                .unwrap_or_else(|_| self.loc.clone())
+        });
         let accuracy = o.conversion_accuracy.unwrap_or(self.accuracy);
         let matrix = match (&o.matrix, o.conversion_accuracy) {
             (Some(custom), _) => Matrix::Custom(custom.clone()),
@@ -720,6 +738,22 @@ impl fmt::Debug for Duration {
     }
 }
 
+/// `a + b` is [`Duration::plus`] and returns a `Result`, because a sum can
+/// overflow to infinity. A chain therefore needs `?` between the steps
+/// (`((a + b)? + c)?`); for sums of several durations call
+/// [`Duration::plus`] and use `?`, or fold with `try_fold`.
+///
+/// ```
+/// use xtime::Duration;
+/// let sum = (Duration::from_hours(1) + Duration::from_minutes(30)).unwrap();
+/// assert_eq!((sum.hours(), sum.minutes()), (1.0, 30.0));
+/// let parts = [Duration::from_hours(1), Duration::from_hours(2), Duration::from_hours(3)];
+/// let total = parts
+///     .iter()
+///     .try_fold(Duration::from_hours(0), |acc, d| acc.plus(d))
+///     .unwrap();
+/// assert_eq!(total.hours(), 6.0);
+/// ```
 impl std::ops::Add for Duration {
     type Output = Result<Duration>;
     /// [`Duration::plus`].
@@ -728,6 +762,13 @@ impl std::ops::Add for Duration {
     }
 }
 
+/// `a - b` is [`Duration::minus`] and returns a `Result`, like `a + b`.
+///
+/// ```
+/// use xtime::Duration;
+/// let d = (Duration::from_hours(3) - Duration::from_hours(1)).unwrap();
+/// assert_eq!(d.hours(), 2.0);
+/// ```
 impl std::ops::Sub for Duration {
     type Output = Result<Duration>;
     /// [`Duration::minus`].

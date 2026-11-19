@@ -11,6 +11,9 @@ use super::{ListPattern, LocaleData, PluralForms, Widths};
 use crate::error::{Error, Result};
 use crate::limits::{MAX_LOCALE_DATA, MAX_LOCALE_STRING};
 
+/// Most entries of a skeleton or range table of a registered locale.
+const MAX_TABLE_ENTRIES: usize = 4096;
+
 /// What placeholders a string may hold.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Shape {
@@ -177,6 +180,31 @@ pub(super) fn validate(data: &LocaleData) -> Result<()> {
     for list in &data.lists {
         c.list(list)?;
     }
+
+    for table in [&data.date_skeletons, &data.time_skeletons] {
+        if table.len() > MAX_TABLE_ENTRIES {
+            return Err(invalid("a skeleton table", "holds more than 4096 entries"));
+        }
+        for (skeleton, pattern) in table.iter() {
+            c.text("a skeleton", skeleton, Shape::Text)?;
+            c.text("a skeleton pattern", pattern, Shape::Text)?;
+        }
+    }
+    if data.range_patterns.len() > MAX_TABLE_ENTRIES {
+        return Err(invalid("the range table", "holds more than 4096 entries"));
+    }
+    for (key, pieces) in data.range_patterns.iter() {
+        c.text("a range key", key, Shape::Text)?;
+        for piece in pieces {
+            c.text("a range pattern", piece, Shape::Text)?;
+        }
+    }
+    for word in data.two_day_words.iter().flatten().flatten() {
+        c.text("a relative-time word", word, Shape::Text)?;
+    }
+    for sign in &data.arab_signs {
+        c.text("a sign", sign, Shape::Text)?;
+    }
     Ok(())
 }
 
@@ -277,6 +305,27 @@ mod tests {
         let mut data = base();
         data.decimal_separator = '\0';
         assert!(validate(&data).is_err());
+        // The tables added to `LocaleData` later are checked the same way.
+        let mut data = base();
+        data.date_skeletons = vec![("y".into(), "y\u{1b}".into())].into();
+        assert!(validate(&data).is_err());
+        let mut data = base();
+        data.range_patterns = vec![("y/y".into(), ["y".into(), "\0".into(), "".into()])].into();
+        assert!(validate(&data).is_err());
+        let mut data = base();
+        data.two_day_words[0][0] = Some("a\nb".into());
+        assert!(validate(&data).is_err());
+        let mut data = base();
+        data.arab_signs[1] = "x".repeat(MAX_LOCALE_STRING + 1).into();
+        assert!(validate(&data).is_err());
+        let mut data = base();
+        data.time_skeletons = vec![("j".into(), "h a".into()); MAX_TABLE_ENTRIES + 1].into();
+        assert!(validate(&data).is_err());
+        let mut data = base();
+        data.time_skeletons = vec![("j".into(), "h a".into())].into();
+        data.date_skeletons = Vec::new().into();
+        data.range_patterns = Vec::new().into();
+        assert!(validate(&data).is_ok());
         // Bidirectional marks are format characters, not controls.
         let mut data = base();
         data.patterns.date_short = "d\u{200f}/M\u{200f}/y".into();

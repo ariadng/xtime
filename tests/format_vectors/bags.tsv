@@ -1,0 +1,4000 @@
+en-US		1407330424000		8/6/2014	
+en-US		1231113845000		1/5/2009	
+en-US		343819800000		11/23/1980	
+en-US		1407330424000	y=n	2014	
+en-US		1231113845000	y=n	2009	
+en-US		343819800000	y=n	1980	
+en-US		1407330424000	y=2	14	
+en-US		1231113845000	y=2	09	
+en-US		343819800000	y=2	80	
+en-US		1407330424000	M=l	August	
+en-US		1231113845000	M=l	January	
+en-US		343819800000	M=l	November	
+en-US		1407330424000	M=s	Aug	
+en-US		1231113845000	M=s	Jan	
+en-US		343819800000	M=s	Nov	
+en-US		1407330424000	M=n	8	
+en-US		1231113845000	M=n	1	
+en-US		343819800000	M=n	11	
+en-US		1407330424000	M=2	08	
+en-US		1231113845000	M=2	01	
+en-US		343819800000	M=2	11	
+en-US		1407330424000	M=a	A	
+en-US		1231113845000	M=a	J	
+en-US		343819800000	M=a	N	
+en-US		1407330424000	d=n	6	
+en-US		1231113845000	d=n	5	
+en-US		343819800000	d=n	23	
+en-US		1407330424000	d=2	06	
+en-US		1231113845000	d=2	05	
+en-US		343819800000	d=2	23	
+en-US		1407330424000	w=l	Wednesday	
+en-US		1231113845000	w=l	Monday	
+en-US		343819800000	w=l	Sunday	
+en-US		1407330424000	w=s	Wed	
+en-US		1231113845000	w=s	Mon	
+en-US		343819800000	w=s	Sun	
+en-US		1407330424000	w=a	W	
+en-US		1231113845000	w=a	M	
+en-US		343819800000	w=a	S	
+en-US		1407330424000	y=n,M=l	August 2014	
+en-US		1231113845000	y=n,M=l	January 2009	
+en-US		343819800000	y=n,M=l	November 1980	
+en-US		1407330424000	y=n,M=s	Aug 2014	
+en-US		1231113845000	y=n,M=s	Jan 2009	
+en-US		343819800000	y=n,M=s	Nov 1980	
+en-US		1407330424000	y=n,M=n	8/2014	
+en-US		1231113845000	y=n,M=n	1/2009	
+en-US		343819800000	y=n,M=n	11/1980	
+en-US		1407330424000	y=n,M=2	08/2014	
+en-US		1231113845000	y=n,M=2	01/2009	
+en-US		343819800000	y=n,M=2	11/1980	
+en-US		1407330424000	y=2,M=2	08/14	
+en-US		1231113845000	y=2,M=2	01/09	
+en-US		343819800000	y=2,M=2	11/80	
+en-US		1407330424000	M=l,d=n	August 6	
+en-US		1231113845000	M=l,d=n	January 5	
+en-US		343819800000	M=l,d=n	November 23	
+en-US		1407330424000	M=s,d=n	Aug 6	
+en-US		1231113845000	M=s,d=n	Jan 5	
+en-US		343819800000	M=s,d=n	Nov 23	
+en-US		1407330424000	M=n,d=n	8/6	
+en-US		1231113845000	M=n,d=n	1/5	
+en-US		343819800000	M=n,d=n	11/23	
+en-US		1407330424000	M=2,d=2	08/06	
+en-US		1231113845000	M=2,d=2	01/05	
+en-US		343819800000	M=2,d=2	11/23	
+en-US		1407330424000	w=l,M=l,d=n	Wednesday, August 6	
+en-US		1231113845000	w=l,M=l,d=n	Monday, January 5	
+en-US		343819800000	w=l,M=l,d=n	Sunday, November 23	
+en-US		1407330424000	w=s,M=s,d=n	Wed, Aug 6	
+en-US		1231113845000	w=s,M=s,d=n	Mon, Jan 5	
+en-US		343819800000	w=s,M=s,d=n	Sun, Nov 23	
+en-US		1407330424000	w=s,M=n,d=n	Wed, 8/6	
+en-US		1231113845000	w=s,M=n,d=n	Mon, 1/5	
+en-US		343819800000	w=s,M=n,d=n	Sun, 11/23	
+en-US		1407330424000	w=l,d=n	6 Wednesday	
+en-US		1231113845000	w=l,d=n	5 Monday	
+en-US		343819800000	w=l,d=n	23 Sunday	
+en-US		1407330424000	w=s,d=n	6 Wed	
+en-US		1231113845000	w=s,d=n	5 Mon	
+en-US		343819800000	w=s,d=n	23 Sun	
+en-US		1407330424000	w=s,y=n,M=n,d=n	Wed, 8/6/2014	
+en-US		1231113845000	w=s,y=n,M=n,d=n	Mon, 1/5/2009	
+en-US		343819800000	w=s,y=n,M=n,d=n	Sun, 11/23/1980	
+en-US		1407330424000	w=l,y=n,M=n,d=n	Wednesday, 8/6/2014	
+en-US		1231113845000	w=l,y=n,M=n,d=n	Monday, 1/5/2009	
+en-US		343819800000	w=l,y=n,M=n,d=n	Sunday, 11/23/1980	
+en-US		1407330424000	w=l,y=n,M=s,d=n	Wednesday, Aug 6, 2014	
+en-US		1231113845000	w=l,y=n,M=s,d=n	Monday, Jan 5, 2009	
+en-US		343819800000	w=l,y=n,M=s,d=n	Sunday, Nov 23, 1980	
+en-US		1407330424000	y=2,M=2,d=2	08/06/14	
+en-US		1231113845000	y=2,M=2,d=2	01/05/09	
+en-US		343819800000	y=2,M=2,d=2	11/23/80	
+en-US		1407330424000	y=2,M=n,d=n	8/6/14	
+en-US		1231113845000	y=2,M=n,d=n	1/5/09	
+en-US		343819800000	y=2,M=n,d=n	11/23/80	
+en-US		1407330424000	y=n,M=2,d=2	08/06/2014	
+en-US		1231113845000	y=n,M=2,d=2	01/05/2009	
+en-US		343819800000	y=n,M=2,d=2	11/23/1980	
+en-US		1407330424000	y=n,M=a,d=n	A 6, 2014	
+en-US		1231113845000	y=n,M=a,d=n	J 5, 2009	
+en-US		343819800000	y=n,M=a,d=n	N 23, 1980	
+en-US		1407330424000	e=s,y=n	2014 AD	
+en-US		1231113845000	e=s,y=n	2009 AD	
+en-US		343819800000	e=s,y=n	1980 AD	
+en-US		1407330424000	e=l,y=n	2014 Anno Domini	
+en-US		1231113845000	e=l,y=n	2009 Anno Domini	
+en-US		343819800000	e=l,y=n	1980 Anno Domini	
+en-US		1407330424000	e=a,y=n	2014 A	
+en-US		1231113845000	e=a,y=n	2009 A	
+en-US		343819800000	e=a,y=n	1980 A	
+en-US		1407330424000	e=s,y=n,M=l,d=n	August 6, 2014 AD	
+en-US		1231113845000	e=s,y=n,M=l,d=n	January 5, 2009 AD	
+en-US		343819800000	e=s,y=n,M=l,d=n	November 23, 1980 AD	
+en-US		1407330424000	e=s,y=n,M=n,d=n	8/6/2014 AD	
+en-US		1231113845000	e=s,y=n,M=n,d=n	1/5/2009 AD	
+en-US		343819800000	e=s,y=n,M=n,d=n	11/23/1980 AD	
+en-US		1407330424000	e=s	8/6/2014 AD	
+en-US		1231113845000	e=s	1/5/2009 AD	
+en-US		343819800000	e=s	11/23/1980 AD	
+en-US		1407330424000	h=n	1 PM	
+en-US		1231113845000	h=n	12 AM	
+en-US		343819800000	h=n	9 AM	
+en-US		1407330424000	h=2	01 PM	
+en-US		1231113845000	h=2	12 AM	
+en-US		343819800000	h=2	09 AM	
+en-US		1407330424000	h=n,m=n	1:07 PM	
+en-US		1231113845000	h=n,m=n	12:04 AM	
+en-US		343819800000	h=n,m=n	9:30 AM	
+en-US		1407330424000	h=2,m=2	01:07 PM	
+en-US		1231113845000	h=2,m=2	12:04 AM	
+en-US		343819800000	h=2,m=2	09:30 AM	
+en-US		1407330424000	h=n,m=n,s=n	1:07:04 PM	
+en-US		1231113845000	h=n,m=n,s=n	12:04:05 AM	
+en-US		343819800000	h=n,m=n,s=n	9:30:00 AM	
+en-US		1407330424000	h=2,m=2,s=2	01:07:04 PM	
+en-US		1231113845000	h=2,m=2,s=2	12:04:05 AM	
+en-US		343819800000	h=2,m=2,s=2	09:30:00 AM	
+en-US		1407330424000	m=n,s=n	07:04	
+en-US		1231113845000	m=n,s=n	04:05	
+en-US		343819800000	m=n,s=n	30:00	
+en-US		1407330424000	m=n	7	
+en-US		1231113845000	m=n	4	
+en-US		343819800000	m=n	30	
+en-US		1407330424000	s=n	4	
+en-US		1231113845000	s=n	5	
+en-US		343819800000	s=n	0	
+en-US		1407330424000	m=2	7	
+en-US		1231113845000	m=2	4	
+en-US		343819800000	m=2	30	
+en-US		1407330424000	s=2	4	
+en-US		1231113845000	s=2	5	
+en-US		343819800000	s=2	0	
+en-US		1407330424000	h=n,hc=h23	13	
+en-US		1231113845000	h=n,hc=h23	00	
+en-US		343819800000	h=n,hc=h23	09	
+en-US		1407330424000	h=n,m=n,hc=h23	13:07	
+en-US		1231113845000	h=n,m=n,hc=h23	00:04	
+en-US		343819800000	h=n,m=n,hc=h23	09:30	
+en-US		1407330424000	h=n,m=n,h12=t	1:07 PM	
+en-US		1231113845000	h=n,m=n,h12=t	12:04 AM	
+en-US		343819800000	h=n,m=n,h12=t	9:30 AM	
+en-US		1407330424000	h=n,m=n,h12=f	13:07	
+en-US		1231113845000	h=n,m=n,h12=f	00:04	
+en-US		343819800000	h=n,m=n,h12=f	09:30	
+en-US		1407330424000	h=n,h12=t	1 PM	
+en-US		1231113845000	h=n,h12=t	12 AM	
+en-US		343819800000	h=n,h12=t	9 AM	
+en-US		1407330424000	h=n,m=n,hc=h11	1:07 PM	
+en-US		1231113845000	h=n,m=n,hc=h11	0:04 AM	
+en-US		343819800000	h=n,m=n,hc=h11	9:30 AM	
+en-US		1407330424000	h=n,m=n,hc=h24	13:07	
+en-US		1231113845000	h=n,m=n,hc=h24	24:04	
+en-US		343819800000	h=n,m=n,hc=h24	09:30	
+en-US		1407330424000	h=n,m=n,hc=h12	1:07 PM	
+en-US		1231113845000	h=n,m=n,hc=h12	12:04 AM	
+en-US		343819800000	h=n,m=n,hc=h12	9:30 AM	
+en-US		1407330424000	h=n,m=n,z=s	1:07 PM UTC	
+en-US		1231113845000	h=n,m=n,z=s	12:04 AM UTC	
+en-US		343819800000	h=n,m=n,z=s	9:30 AM UTC	
+en-US		1407330424000	h=n,z=s	1 PM UTC	
+en-US		1231113845000	h=n,z=s	12 AM UTC	
+en-US		343819800000	h=n,z=s	9 AM UTC	
+en-US		1407330424000	z=s	8/6/2014, UTC	
+en-US		1231113845000	z=s	1/5/2009, UTC	
+en-US		343819800000	z=s	11/23/1980, UTC	
+en-US		1407330424000	z=l	8/6/2014, UTC	
+en-US		1231113845000	z=l	1/5/2009, UTC	
+en-US		343819800000	z=l	11/23/1980, UTC	
+en-US		1407330424000	h=n,m=n,s=n,z=l	1:07:04 PM UTC	
+en-US		1231113845000	h=n,m=n,s=n,z=l	12:04:05 AM UTC	
+en-US		343819800000	h=n,m=n,s=n,z=l	9:30:00 AM UTC	
+en-US		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	Aug 6, 2014, 1:07:04 PM	
+en-US		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	Jan 5, 2009, 12:04:05 AM	
+en-US		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	Nov 23, 1980, 9:30:00 AM	
+en-US		1407330424000	y=n,M=a,d=n,h=n,m=n	A 6, 2014, 1:07 PM	
+en-US		1231113845000	y=n,M=a,d=n,h=n,m=n	J 5, 2009, 12:04 AM	
+en-US		343819800000	y=n,M=a,d=n,h=n,m=n	N 23, 1980, 9:30 AM	
+en-US		1407330424000	M=s,d=n,h=n,m=n	Aug 6, 1:07 PM	
+en-US		1231113845000	M=s,d=n,h=n,m=n	Jan 5, 12:04 AM	
+en-US		343819800000	M=s,d=n,h=n,m=n	Nov 23, 9:30 AM	
+en-US		1407330424000	M=l,d=n,h=n,m=n	August 6 at 1:07 PM	
+en-US		1231113845000	M=l,d=n,h=n,m=n	January 5 at 12:04 AM	
+en-US		343819800000	M=l,d=n,h=n,m=n	November 23 at 9:30 AM	
+en-US		1407330424000	w=s,h=n,m=n	Wed 1:07 PM	
+en-US		1231113845000	w=s,h=n,m=n	Mon 12:04 AM	
+en-US		343819800000	w=s,h=n,m=n	Sun 9:30 AM	
+en-US		1407330424000	w=l,M=l,d=n,h=n,m=n	Wednesday, August 6 at 1:07 PM	
+en-US		1231113845000	w=l,M=l,d=n,h=n,m=n	Monday, January 5 at 12:04 AM	
+en-US		343819800000	w=l,M=l,d=n,h=n,m=n	Sunday, November 23 at 9:30 AM	
+en-US		1407330424000	y=n,M=n,d=n,h=n	8/6/2014, 1 PM	
+en-US		1231113845000	y=n,M=n,d=n,h=n	1/5/2009, 12 AM	
+en-US		343819800000	y=n,M=n,d=n,h=n	11/23/1980, 9 AM	
+en-US		1407330424000	M=n,d=n,h=n,m=n	8/6, 1:07 PM	
+en-US		1231113845000	M=n,d=n,h=n,m=n	1/5, 12:04 AM	
+en-US		343819800000	M=n,d=n,h=n,m=n	11/23, 9:30 AM	
+en-US		1407330424000	y=n,M=l,h=n,m=n	August 2014 at 1:07 PM	
+en-US		1231113845000	y=n,M=l,h=n,m=n	January 2009 at 12:04 AM	
+en-US		343819800000	y=n,M=l,h=n,m=n	November 1980 at 9:30 AM	
+en-US		1407330424000	d=n,h=n,m=n	6, 1:07 PM	
+en-US		1231113845000	d=n,h=n,m=n	5, 12:04 AM	
+en-US		343819800000	d=n,h=n,m=n	23, 9:30 AM	
+en-GB		1407330424000		06/08/2014	
+en-GB		1231113845000		05/01/2009	
+en-GB		343819800000		23/11/1980	
+en-GB		1407330424000	y=n	2014	
+en-GB		1231113845000	y=n	2009	
+en-GB		343819800000	y=n	1980	
+en-GB		1407330424000	y=2	14	
+en-GB		1231113845000	y=2	09	
+en-GB		343819800000	y=2	80	
+en-GB		1407330424000	M=l	August	
+en-GB		1231113845000	M=l	January	
+en-GB		343819800000	M=l	November	
+en-GB		1407330424000	M=s	Aug	
+en-GB		1231113845000	M=s	Jan	
+en-GB		343819800000	M=s	Nov	
+en-GB		1407330424000	M=n	8	
+en-GB		1231113845000	M=n	1	
+en-GB		343819800000	M=n	11	
+en-GB		1407330424000	M=2	08	
+en-GB		1231113845000	M=2	01	
+en-GB		343819800000	M=2	11	
+en-GB		1407330424000	M=a	A	
+en-GB		1231113845000	M=a	J	
+en-GB		343819800000	M=a	N	
+en-GB		1407330424000	d=n	6	
+en-GB		1231113845000	d=n	5	
+en-GB		343819800000	d=n	23	
+en-GB		1407330424000	d=2	06	
+en-GB		1231113845000	d=2	05	
+en-GB		343819800000	d=2	23	
+en-GB		1407330424000	w=l	Wednesday	
+en-GB		1231113845000	w=l	Monday	
+en-GB		343819800000	w=l	Sunday	
+en-GB		1407330424000	w=s	Wed	
+en-GB		1231113845000	w=s	Mon	
+en-GB		343819800000	w=s	Sun	
+en-GB		1407330424000	w=a	W	
+en-GB		1231113845000	w=a	M	
+en-GB		343819800000	w=a	S	
+en-GB		1407330424000	y=n,M=l	August 2014	
+en-GB		1231113845000	y=n,M=l	January 2009	
+en-GB		343819800000	y=n,M=l	November 1980	
+en-GB		1407330424000	y=n,M=s	Aug 2014	
+en-GB		1231113845000	y=n,M=s	Jan 2009	
+en-GB		343819800000	y=n,M=s	Nov 1980	
+en-GB		1407330424000	y=n,M=n	08/2014	
+en-GB		1231113845000	y=n,M=n	01/2009	
+en-GB		343819800000	y=n,M=n	11/1980	
+en-GB		1407330424000	y=n,M=2	08/2014	
+en-GB		1231113845000	y=n,M=2	01/2009	
+en-GB		343819800000	y=n,M=2	11/1980	
+en-GB		1407330424000	y=2,M=2	08/14	
+en-GB		1231113845000	y=2,M=2	01/09	
+en-GB		343819800000	y=2,M=2	11/80	
+en-GB		1407330424000	M=l,d=n	6 August	
+en-GB		1231113845000	M=l,d=n	5 January	
+en-GB		343819800000	M=l,d=n	23 November	
+en-GB		1407330424000	M=s,d=n	6 Aug	
+en-GB		1231113845000	M=s,d=n	5 Jan	
+en-GB		343819800000	M=s,d=n	23 Nov	
+en-GB		1407330424000	M=n,d=n	06/08	
+en-GB		1231113845000	M=n,d=n	05/01	
+en-GB		343819800000	M=n,d=n	23/11	
+en-GB		1407330424000	M=2,d=2	06/08	
+en-GB		1231113845000	M=2,d=2	05/01	
+en-GB		343819800000	M=2,d=2	23/11	
+en-GB		1407330424000	w=l,M=l,d=n	Wednesday 6 August	
+en-GB		1231113845000	w=l,M=l,d=n	Monday 5 January	
+en-GB		343819800000	w=l,M=l,d=n	Sunday 23 November	
+en-GB		1407330424000	w=s,M=s,d=n	Wed 6 Aug	
+en-GB		1231113845000	w=s,M=s,d=n	Mon 5 Jan	
+en-GB		343819800000	w=s,M=s,d=n	Sun 23 Nov	
+en-GB		1407330424000	w=s,M=n,d=n	Wed 06/08	
+en-GB		1231113845000	w=s,M=n,d=n	Mon 05/01	
+en-GB		343819800000	w=s,M=n,d=n	Sun 23/11	
+en-GB		1407330424000	w=l,d=n	Wednesday 6	
+en-GB		1231113845000	w=l,d=n	Monday 5	
+en-GB		343819800000	w=l,d=n	Sunday 23	
+en-GB		1407330424000	w=s,d=n	Wed 6	
+en-GB		1231113845000	w=s,d=n	Mon 5	
+en-GB		343819800000	w=s,d=n	Sun 23	
+en-GB		1407330424000	w=s,y=n,M=n,d=n	Wed, 06/08/2014	
+en-GB		1231113845000	w=s,y=n,M=n,d=n	Mon, 05/01/2009	
+en-GB		343819800000	w=s,y=n,M=n,d=n	Sun, 23/11/1980	
+en-GB		1407330424000	w=l,y=n,M=n,d=n	Wednesday, 06/08/2014	
+en-GB		1231113845000	w=l,y=n,M=n,d=n	Monday, 05/01/2009	
+en-GB		343819800000	w=l,y=n,M=n,d=n	Sunday, 23/11/1980	
+en-GB		1407330424000	w=l,y=n,M=s,d=n	Wednesday, 6 Aug 2014	
+en-GB		1231113845000	w=l,y=n,M=s,d=n	Monday, 5 Jan 2009	
+en-GB		343819800000	w=l,y=n,M=s,d=n	Sunday, 23 Nov 1980	
+en-GB		1407330424000	y=2,M=2,d=2	06/08/14	
+en-GB		1231113845000	y=2,M=2,d=2	05/01/09	
+en-GB		343819800000	y=2,M=2,d=2	23/11/80	
+en-GB		1407330424000	y=2,M=n,d=n	06/08/14	
+en-GB		1231113845000	y=2,M=n,d=n	05/01/09	
+en-GB		343819800000	y=2,M=n,d=n	23/11/80	
+en-GB		1407330424000	y=n,M=2,d=2	06/08/2014	
+en-GB		1231113845000	y=n,M=2,d=2	05/01/2009	
+en-GB		343819800000	y=n,M=2,d=2	23/11/1980	
+en-GB		1407330424000	y=n,M=a,d=n	6 A 2014	
+en-GB		1231113845000	y=n,M=a,d=n	5 J 2009	
+en-GB		343819800000	y=n,M=a,d=n	23 N 1980	
+en-GB		1407330424000	e=s,y=n	2014 AD	
+en-GB		1231113845000	e=s,y=n	2009 AD	
+en-GB		343819800000	e=s,y=n	1980 AD	
+en-GB		1407330424000	e=l,y=n	2014 Anno Domini	
+en-GB		1231113845000	e=l,y=n	2009 Anno Domini	
+en-GB		343819800000	e=l,y=n	1980 Anno Domini	
+en-GB		1407330424000	e=a,y=n	2014 A	
+en-GB		1231113845000	e=a,y=n	2009 A	
+en-GB		343819800000	e=a,y=n	1980 A	
+en-GB		1407330424000	e=s,y=n,M=l,d=n	6 August 2014 AD	
+en-GB		1231113845000	e=s,y=n,M=l,d=n	5 January 2009 AD	
+en-GB		343819800000	e=s,y=n,M=l,d=n	23 November 1980 AD	
+en-GB		1407330424000	e=s,y=n,M=n,d=n	06/08/2014 AD	
+en-GB		1231113845000	e=s,y=n,M=n,d=n	05/01/2009 AD	
+en-GB		343819800000	e=s,y=n,M=n,d=n	23/11/1980 AD	
+en-GB		1407330424000	e=s	06/08/2014 AD	
+en-GB		1231113845000	e=s	05/01/2009 AD	
+en-GB		343819800000	e=s	23/11/1980 AD	
+en-GB		1407330424000	h=n	13	
+en-GB		1231113845000	h=n	00	
+en-GB		343819800000	h=n	09	
+en-GB		1407330424000	h=2	13	
+en-GB		1231113845000	h=2	00	
+en-GB		343819800000	h=2	09	
+en-GB		1407330424000	h=n,m=n	13:07	
+en-GB		1231113845000	h=n,m=n	00:04	
+en-GB		343819800000	h=n,m=n	09:30	
+en-GB		1407330424000	h=2,m=2	13:07	
+en-GB		1231113845000	h=2,m=2	00:04	
+en-GB		343819800000	h=2,m=2	09:30	
+en-GB		1407330424000	h=n,m=n,s=n	13:07:04	
+en-GB		1231113845000	h=n,m=n,s=n	00:04:05	
+en-GB		343819800000	h=n,m=n,s=n	09:30:00	
+en-GB		1407330424000	h=2,m=2,s=2	13:07:04	
+en-GB		1231113845000	h=2,m=2,s=2	00:04:05	
+en-GB		343819800000	h=2,m=2,s=2	09:30:00	
+en-GB		1407330424000	m=n,s=n	07:04	
+en-GB		1231113845000	m=n,s=n	04:05	
+en-GB		343819800000	m=n,s=n	30:00	
+en-GB		1407330424000	m=n	7	
+en-GB		1231113845000	m=n	4	
+en-GB		343819800000	m=n	30	
+en-GB		1407330424000	s=n	4	
+en-GB		1231113845000	s=n	5	
+en-GB		343819800000	s=n	0	
+en-GB		1407330424000	m=2	7	
+en-GB		1231113845000	m=2	4	
+en-GB		343819800000	m=2	30	
+en-GB		1407330424000	s=2	4	
+en-GB		1231113845000	s=2	5	
+en-GB		343819800000	s=2	0	
+en-GB		1407330424000	h=n,hc=h23	13	
+en-GB		1231113845000	h=n,hc=h23	00	
+en-GB		343819800000	h=n,hc=h23	09	
+en-GB		1407330424000	h=n,m=n,hc=h23	13:07	
+en-GB		1231113845000	h=n,m=n,hc=h23	00:04	
+en-GB		343819800000	h=n,m=n,hc=h23	09:30	
+en-GB		1407330424000	h=n,m=n,h12=t	1:07 pm	
+en-GB		1231113845000	h=n,m=n,h12=t	12:04 am	
+en-GB		343819800000	h=n,m=n,h12=t	9:30 am	
+en-GB		1407330424000	h=n,m=n,h12=f	13:07	
+en-GB		1231113845000	h=n,m=n,h12=f	00:04	
+en-GB		343819800000	h=n,m=n,h12=f	09:30	
+en-GB		1407330424000	h=n,h12=t	1 pm	
+en-GB		1231113845000	h=n,h12=t	12 am	
+en-GB		343819800000	h=n,h12=t	9 am	
+en-GB		1407330424000	h=n,m=n,hc=h11	1:07 pm	
+en-GB		1231113845000	h=n,m=n,hc=h11	0:04 am	
+en-GB		343819800000	h=n,m=n,hc=h11	9:30 am	
+en-GB		1407330424000	h=n,m=n,hc=h24	13:07	
+en-GB		1231113845000	h=n,m=n,hc=h24	24:04	
+en-GB		343819800000	h=n,m=n,hc=h24	9:30	
+en-GB		1407330424000	h=n,m=n,hc=h12	1:07 pm	
+en-GB		1231113845000	h=n,m=n,hc=h12	12:04 am	
+en-GB		343819800000	h=n,m=n,hc=h12	9:30 am	
+en-GB		1407330424000	h=n,m=n,z=s	13:07 UTC	
+en-GB		1231113845000	h=n,m=n,z=s	00:04 UTC	
+en-GB		343819800000	h=n,m=n,z=s	09:30 UTC	
+en-GB		1407330424000	h=n,z=s	13 UTC	
+en-GB		1231113845000	h=n,z=s	00 UTC	
+en-GB		343819800000	h=n,z=s	09 UTC	
+en-GB		1407330424000	z=s	06/08/2014, UTC	
+en-GB		1231113845000	z=s	05/01/2009, UTC	
+en-GB		343819800000	z=s	23/11/1980, UTC	
+en-GB		1407330424000	z=l	06/08/2014, UTC	
+en-GB		1231113845000	z=l	05/01/2009, UTC	
+en-GB		343819800000	z=l	23/11/1980, UTC	
+en-GB		1407330424000	h=n,m=n,s=n,z=l	13:07:04 UTC	
+en-GB		1231113845000	h=n,m=n,s=n,z=l	0:04:05 UTC	
+en-GB		343819800000	h=n,m=n,s=n,z=l	9:30:00 UTC	
+en-GB		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6 Aug 2014, 13:07:04	
+en-GB		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5 Jan 2009, 00:04:05	
+en-GB		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23 Nov 1980, 09:30:00	
+en-GB		1407330424000	y=n,M=a,d=n,h=n,m=n	6 A 2014, 13:07	
+en-GB		1231113845000	y=n,M=a,d=n,h=n,m=n	5 J 2009, 00:04	
+en-GB		343819800000	y=n,M=a,d=n,h=n,m=n	23 N 1980, 09:30	
+en-GB		1407330424000	M=s,d=n,h=n,m=n	6 Aug, 13:07	
+en-GB		1231113845000	M=s,d=n,h=n,m=n	5 Jan, 00:04	
+en-GB		343819800000	M=s,d=n,h=n,m=n	23 Nov, 09:30	
+en-GB		1407330424000	M=l,d=n,h=n,m=n	6 August at 13:07	
+en-GB		1231113845000	M=l,d=n,h=n,m=n	5 January at 00:04	
+en-GB		343819800000	M=l,d=n,h=n,m=n	23 November at 09:30	
+en-GB		1407330424000	w=s,h=n,m=n	Wed 13:07	
+en-GB		1231113845000	w=s,h=n,m=n	Mon 00:04	
+en-GB		343819800000	w=s,h=n,m=n	Sun 09:30	
+en-GB		1407330424000	w=l,M=l,d=n,h=n,m=n	Wednesday 6 August at 13:07	
+en-GB		1231113845000	w=l,M=l,d=n,h=n,m=n	Monday 5 January at 00:04	
+en-GB		343819800000	w=l,M=l,d=n,h=n,m=n	Sunday 23 November at 09:30	
+en-GB		1407330424000	y=n,M=n,d=n,h=n	06/08/2014, 13	
+en-GB		1231113845000	y=n,M=n,d=n,h=n	05/01/2009, 00	
+en-GB		343819800000	y=n,M=n,d=n,h=n	23/11/1980, 09	
+en-GB		1407330424000	M=n,d=n,h=n,m=n	06/08, 13:07	
+en-GB		1231113845000	M=n,d=n,h=n,m=n	05/01, 00:04	
+en-GB		343819800000	M=n,d=n,h=n,m=n	23/11, 09:30	
+en-GB		1407330424000	y=n,M=l,h=n,m=n	August 2014 at 13:07	
+en-GB		1231113845000	y=n,M=l,h=n,m=n	January 2009 at 00:04	
+en-GB		343819800000	y=n,M=l,h=n,m=n	November 1980 at 09:30	
+en-GB		1407330424000	d=n,h=n,m=n	6, 13:07	
+en-GB		1231113845000	d=n,h=n,m=n	5, 00:04	
+en-GB		343819800000	d=n,h=n,m=n	23, 09:30	
+de		1407330424000		6.8.2014	
+de		1231113845000		5.1.2009	
+de		343819800000		23.11.1980	
+de		1407330424000	y=n	2014	
+de		1231113845000	y=n	2009	
+de		343819800000	y=n	1980	
+de		1407330424000	y=2	14	
+de		1231113845000	y=2	09	
+de		343819800000	y=2	80	
+de		1407330424000	M=l	August	
+de		1231113845000	M=l	Januar	
+de		343819800000	M=l	November	
+de		1407330424000	M=s	Aug	
+de		1231113845000	M=s	Jan	
+de		343819800000	M=s	Nov	
+de		1407330424000	M=n	8	
+de		1231113845000	M=n	1	
+de		343819800000	M=n	11	
+de		1407330424000	M=2	08	
+de		1231113845000	M=2	01	
+de		343819800000	M=2	11	
+de		1407330424000	M=a	A	
+de		1231113845000	M=a	J	
+de		343819800000	M=a	N	
+de		1407330424000	d=n	6	
+de		1231113845000	d=n	5	
+de		343819800000	d=n	23	
+de		1407330424000	d=2	06	
+de		1231113845000	d=2	05	
+de		343819800000	d=2	23	
+de		1407330424000	w=l	Mittwoch	
+de		1231113845000	w=l	Montag	
+de		343819800000	w=l	Sonntag	
+de		1407330424000	w=s	Mi	
+de		1231113845000	w=s	Mo	
+de		343819800000	w=s	So	
+de		1407330424000	w=a	M	
+de		1231113845000	w=a	M	
+de		343819800000	w=a	S	
+de		1407330424000	y=n,M=l	August 2014	
+de		1231113845000	y=n,M=l	Januar 2009	
+de		343819800000	y=n,M=l	November 1980	
+de		1407330424000	y=n,M=s	Aug. 2014	
+de		1231113845000	y=n,M=s	Jan. 2009	
+de		343819800000	y=n,M=s	Nov. 1980	
+de		1407330424000	y=n,M=n	8/2014	
+de		1231113845000	y=n,M=n	1/2009	
+de		343819800000	y=n,M=n	11/1980	
+de		1407330424000	y=n,M=2	08/2014	
+de		1231113845000	y=n,M=2	01/2009	
+de		343819800000	y=n,M=2	11/1980	
+de		1407330424000	y=2,M=2	08/14	
+de		1231113845000	y=2,M=2	01/09	
+de		343819800000	y=2,M=2	11/80	
+de		1407330424000	M=l,d=n	6. August	
+de		1231113845000	M=l,d=n	5. Januar	
+de		343819800000	M=l,d=n	23. November	
+de		1407330424000	M=s,d=n	6. Aug.	
+de		1231113845000	M=s,d=n	5. Jan.	
+de		343819800000	M=s,d=n	23. Nov.	
+de		1407330424000	M=n,d=n	6.8.	
+de		1231113845000	M=n,d=n	5.1.	
+de		343819800000	M=n,d=n	23.11.	
+de		1407330424000	M=2,d=2	06.08.	
+de		1231113845000	M=2,d=2	05.01.	
+de		343819800000	M=2,d=2	23.11.	
+de		1407330424000	w=l,M=l,d=n	Mittwoch, 6. August	
+de		1231113845000	w=l,M=l,d=n	Montag, 5. Januar	
+de		343819800000	w=l,M=l,d=n	Sonntag, 23. November	
+de		1407330424000	w=s,M=s,d=n	Mi., 6. Aug.	
+de		1231113845000	w=s,M=s,d=n	Mo., 5. Jan.	
+de		343819800000	w=s,M=s,d=n	So., 23. Nov.	
+de		1407330424000	w=s,M=n,d=n	Mi., 6.8.	
+de		1231113845000	w=s,M=n,d=n	Mo., 5.1.	
+de		343819800000	w=s,M=n,d=n	So., 23.11.	
+de		1407330424000	w=l,d=n	Mittwoch, 6.	
+de		1231113845000	w=l,d=n	Montag, 5.	
+de		343819800000	w=l,d=n	Sonntag, 23.	
+de		1407330424000	w=s,d=n	Mi., 6.	
+de		1231113845000	w=s,d=n	Mo., 5.	
+de		343819800000	w=s,d=n	So., 23.	
+de		1407330424000	w=s,y=n,M=n,d=n	Mi., 6.8.2014	
+de		1231113845000	w=s,y=n,M=n,d=n	Mo., 5.1.2009	
+de		343819800000	w=s,y=n,M=n,d=n	So., 23.11.1980	
+de		1407330424000	w=l,y=n,M=n,d=n	Mittwoch, 6.8.2014	
+de		1231113845000	w=l,y=n,M=n,d=n	Montag, 5.1.2009	
+de		343819800000	w=l,y=n,M=n,d=n	Sonntag, 23.11.1980	
+de		1407330424000	w=l,y=n,M=s,d=n	Mittwoch, 6. Aug. 2014	
+de		1231113845000	w=l,y=n,M=s,d=n	Montag, 5. Jan. 2009	
+de		343819800000	w=l,y=n,M=s,d=n	Sonntag, 23. Nov. 1980	
+de		1407330424000	y=2,M=2,d=2	06.08.14	
+de		1231113845000	y=2,M=2,d=2	05.01.09	
+de		343819800000	y=2,M=2,d=2	23.11.80	
+de		1407330424000	y=2,M=n,d=n	6.8.14	
+de		1231113845000	y=2,M=n,d=n	5.1.09	
+de		343819800000	y=2,M=n,d=n	23.11.80	
+de		1407330424000	y=n,M=2,d=2	06.08.2014	
+de		1231113845000	y=n,M=2,d=2	05.01.2009	
+de		343819800000	y=n,M=2,d=2	23.11.1980	
+de		1407330424000	y=n,M=a,d=n	6. A 2014	
+de		1231113845000	y=n,M=a,d=n	5. J 2009	
+de		343819800000	y=n,M=a,d=n	23. N 1980	
+de		1407330424000	e=s,y=n	2014 n. Chr.	
+de		1231113845000	e=s,y=n	2009 n. Chr.	
+de		343819800000	e=s,y=n	1980 n. Chr.	
+de		1407330424000	e=l,y=n	2014 n. Chr.	
+de		1231113845000	e=l,y=n	2009 n. Chr.	
+de		343819800000	e=l,y=n	1980 n. Chr.	
+de		1407330424000	e=a,y=n	2014 n. Chr.	
+de		1231113845000	e=a,y=n	2009 n. Chr.	
+de		343819800000	e=a,y=n	1980 n. Chr.	
+de		1407330424000	e=s,y=n,M=l,d=n	6. August 2014 n. Chr.	
+de		1231113845000	e=s,y=n,M=l,d=n	5. Januar 2009 n. Chr.	
+de		343819800000	e=s,y=n,M=l,d=n	23. November 1980 n. Chr.	
+de		1407330424000	e=s,y=n,M=n,d=n	06.08.2014 n. Chr.	
+de		1231113845000	e=s,y=n,M=n,d=n	05.01.2009 n. Chr.	
+de		343819800000	e=s,y=n,M=n,d=n	23.11.1980 n. Chr.	
+de		1407330424000	e=s	06.08.2014 n. Chr.	
+de		1231113845000	e=s	05.01.2009 n. Chr.	
+de		343819800000	e=s	23.11.1980 n. Chr.	
+de		1407330424000	h=n	13 Uhr	
+de		1231113845000	h=n	00 Uhr	
+de		343819800000	h=n	09 Uhr	
+de		1407330424000	h=2	13 Uhr	
+de		1231113845000	h=2	00 Uhr	
+de		343819800000	h=2	09 Uhr	
+de		1407330424000	h=n,m=n	13:07	
+de		1231113845000	h=n,m=n	00:04	
+de		343819800000	h=n,m=n	09:30	
+de		1407330424000	h=2,m=2	13:07	
+de		1231113845000	h=2,m=2	00:04	
+de		343819800000	h=2,m=2	09:30	
+de		1407330424000	h=n,m=n,s=n	13:07:04	
+de		1231113845000	h=n,m=n,s=n	00:04:05	
+de		343819800000	h=n,m=n,s=n	09:30:00	
+de		1407330424000	h=2,m=2,s=2	13:07:04	
+de		1231113845000	h=2,m=2,s=2	00:04:05	
+de		343819800000	h=2,m=2,s=2	09:30:00	
+de		1407330424000	m=n,s=n	07:04	
+de		1231113845000	m=n,s=n	04:05	
+de		343819800000	m=n,s=n	30:00	
+de		1407330424000	m=n	7	
+de		1231113845000	m=n	4	
+de		343819800000	m=n	30	
+de		1407330424000	s=n	4	
+de		1231113845000	s=n	5	
+de		343819800000	s=n	0	
+de		1407330424000	m=2	7	
+de		1231113845000	m=2	4	
+de		343819800000	m=2	30	
+de		1407330424000	s=2	4	
+de		1231113845000	s=2	5	
+de		343819800000	s=2	0	
+de		1407330424000	h=n,hc=h23	13 Uhr	
+de		1231113845000	h=n,hc=h23	00 Uhr	
+de		343819800000	h=n,hc=h23	09 Uhr	
+de		1407330424000	h=n,m=n,hc=h23	13:07	
+de		1231113845000	h=n,m=n,hc=h23	00:04	
+de		343819800000	h=n,m=n,hc=h23	09:30	
+de		1407330424000	h=n,m=n,h12=t	1:07 PM	
+de		1231113845000	h=n,m=n,h12=t	12:04 AM	
+de		343819800000	h=n,m=n,h12=t	9:30 AM	
+de		1407330424000	h=n,m=n,h12=f	13:07	
+de		1231113845000	h=n,m=n,h12=f	00:04	
+de		343819800000	h=n,m=n,h12=f	09:30	
+de		1407330424000	h=n,h12=t	1 PM	
+de		1231113845000	h=n,h12=t	12 AM	
+de		343819800000	h=n,h12=t	9 AM	
+de		1407330424000	h=n,m=n,hc=h11	1:07 PM	
+de		1231113845000	h=n,m=n,hc=h11	0:04 AM	
+de		343819800000	h=n,m=n,hc=h11	9:30 AM	
+de		1407330424000	h=n,m=n,hc=h24	13:07	
+de		1231113845000	h=n,m=n,hc=h24	24:04	
+de		343819800000	h=n,m=n,hc=h24	9:30	
+de		1407330424000	h=n,m=n,hc=h12	1:07 PM	
+de		1231113845000	h=n,m=n,hc=h12	12:04 AM	
+de		343819800000	h=n,m=n,hc=h12	9:30 AM	
+de		1407330424000	h=n,m=n,z=s	13:07 UTC	
+de		1231113845000	h=n,m=n,z=s	00:04 UTC	
+de		343819800000	h=n,m=n,z=s	09:30 UTC	
+de		1407330424000	h=n,z=s	13 Uhr UTC	
+de		1231113845000	h=n,z=s	00 Uhr UTC	
+de		343819800000	h=n,z=s	09 Uhr UTC	
+de		1407330424000	z=s	6.8.2014, UTC	
+de		1231113845000	z=s	5.1.2009, UTC	
+de		343819800000	z=s	23.11.1980, UTC	
+de		1407330424000	z=l	6.8.2014, UTC	
+de		1231113845000	z=l	5.1.2009, UTC	
+de		343819800000	z=l	23.11.1980, UTC	
+de		1407330424000	h=n,m=n,s=n,z=l	13:07:04 UTC	
+de		1231113845000	h=n,m=n,s=n,z=l	0:04:05 UTC	
+de		343819800000	h=n,m=n,s=n,z=l	9:30:00 UTC	
+de		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6. Aug. 2014, 13:07:04	
+de		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5. Jan. 2009, 00:04:05	
+de		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23. Nov. 1980, 09:30:00	
+de		1407330424000	y=n,M=a,d=n,h=n,m=n	6. A 2014, 13:07	
+de		1231113845000	y=n,M=a,d=n,h=n,m=n	5. J 2009, 00:04	
+de		343819800000	y=n,M=a,d=n,h=n,m=n	23. N 1980, 09:30	
+de		1407330424000	M=s,d=n,h=n,m=n	6. Aug., 13:07	
+de		1231113845000	M=s,d=n,h=n,m=n	5. Jan., 00:04	
+de		343819800000	M=s,d=n,h=n,m=n	23. Nov., 09:30	
+de		1407330424000	M=l,d=n,h=n,m=n	6. August um 13:07	
+de		1231113845000	M=l,d=n,h=n,m=n	5. Januar um 00:04	
+de		343819800000	M=l,d=n,h=n,m=n	23. November um 09:30	
+de		1407330424000	w=s,h=n,m=n	Mi., 13:07	
+de		1231113845000	w=s,h=n,m=n	Mo., 00:04	
+de		343819800000	w=s,h=n,m=n	So., 09:30	
+de		1407330424000	w=l,M=l,d=n,h=n,m=n	Mittwoch, 6. August um 13:07	
+de		1231113845000	w=l,M=l,d=n,h=n,m=n	Montag, 5. Januar um 00:04	
+de		343819800000	w=l,M=l,d=n,h=n,m=n	Sonntag, 23. November um 09:30	
+de		1407330424000	y=n,M=n,d=n,h=n	6.8.2014, 13 Uhr	
+de		1231113845000	y=n,M=n,d=n,h=n	5.1.2009, 00 Uhr	
+de		343819800000	y=n,M=n,d=n,h=n	23.11.1980, 09 Uhr	
+de		1407330424000	M=n,d=n,h=n,m=n	6.8., 13:07	
+de		1231113845000	M=n,d=n,h=n,m=n	5.1., 00:04	
+de		343819800000	M=n,d=n,h=n,m=n	23.11., 09:30	
+de		1407330424000	y=n,M=l,h=n,m=n	August 2014 um 13:07	
+de		1231113845000	y=n,M=l,h=n,m=n	Januar 2009 um 00:04	
+de		343819800000	y=n,M=l,h=n,m=n	November 1980 um 09:30	
+de		1407330424000	d=n,h=n,m=n	6, 13:07	
+de		1231113845000	d=n,h=n,m=n	5, 00:04	
+de		343819800000	d=n,h=n,m=n	23, 09:30	
+fr		1407330424000		06/08/2014	
+fr		1231113845000		05/01/2009	
+fr		343819800000		23/11/1980	
+fr		1407330424000	y=n	2014	
+fr		1231113845000	y=n	2009	
+fr		343819800000	y=n	1980	
+fr		1407330424000	y=2	14	
+fr		1231113845000	y=2	09	
+fr		343819800000	y=2	80	
+fr		1407330424000	M=l	août	
+fr		1231113845000	M=l	janvier	
+fr		343819800000	M=l	novembre	
+fr		1407330424000	M=s	août	
+fr		1231113845000	M=s	janv.	
+fr		343819800000	M=s	nov.	
+fr		1407330424000	M=n	8	
+fr		1231113845000	M=n	1	
+fr		343819800000	M=n	11	
+fr		1407330424000	M=2	08	
+fr		1231113845000	M=2	01	
+fr		343819800000	M=2	11	
+fr		1407330424000	M=a	A	
+fr		1231113845000	M=a	J	
+fr		343819800000	M=a	N	
+fr		1407330424000	d=n	6	
+fr		1231113845000	d=n	5	
+fr		343819800000	d=n	23	
+fr		1407330424000	d=2	06	
+fr		1231113845000	d=2	05	
+fr		343819800000	d=2	23	
+fr		1407330424000	w=l	mercredi	
+fr		1231113845000	w=l	lundi	
+fr		343819800000	w=l	dimanche	
+fr		1407330424000	w=s	mer.	
+fr		1231113845000	w=s	lun.	
+fr		343819800000	w=s	dim.	
+fr		1407330424000	w=a	M	
+fr		1231113845000	w=a	L	
+fr		343819800000	w=a	D	
+fr		1407330424000	y=n,M=l	août 2014	
+fr		1231113845000	y=n,M=l	janvier 2009	
+fr		343819800000	y=n,M=l	novembre 1980	
+fr		1407330424000	y=n,M=s	août 2014	
+fr		1231113845000	y=n,M=s	janv. 2009	
+fr		343819800000	y=n,M=s	nov. 1980	
+fr		1407330424000	y=n,M=n	08/2014	
+fr		1231113845000	y=n,M=n	01/2009	
+fr		343819800000	y=n,M=n	11/1980	
+fr		1407330424000	y=n,M=2	08/2014	
+fr		1231113845000	y=n,M=2	01/2009	
+fr		343819800000	y=n,M=2	11/1980	
+fr		1407330424000	y=2,M=2	08/14	
+fr		1231113845000	y=2,M=2	01/09	
+fr		343819800000	y=2,M=2	11/80	
+fr		1407330424000	M=l,d=n	6 août	
+fr		1231113845000	M=l,d=n	5 janvier	
+fr		343819800000	M=l,d=n	23 novembre	
+fr		1407330424000	M=s,d=n	6 août	
+fr		1231113845000	M=s,d=n	5 janv.	
+fr		343819800000	M=s,d=n	23 nov.	
+fr		1407330424000	M=n,d=n	06/08	
+fr		1231113845000	M=n,d=n	05/01	
+fr		343819800000	M=n,d=n	23/11	
+fr		1407330424000	M=2,d=2	06/08	
+fr		1231113845000	M=2,d=2	05/01	
+fr		343819800000	M=2,d=2	23/11	
+fr		1407330424000	w=l,M=l,d=n	mercredi 6 août	
+fr		1231113845000	w=l,M=l,d=n	lundi 5 janvier	
+fr		343819800000	w=l,M=l,d=n	dimanche 23 novembre	
+fr		1407330424000	w=s,M=s,d=n	mer. 6 août	
+fr		1231113845000	w=s,M=s,d=n	lun. 5 janv.	
+fr		343819800000	w=s,M=s,d=n	dim. 23 nov.	
+fr		1407330424000	w=s,M=n,d=n	mer. 06/08	
+fr		1231113845000	w=s,M=n,d=n	lun. 05/01	
+fr		343819800000	w=s,M=n,d=n	dim. 23/11	
+fr		1407330424000	w=l,d=n	mercredi 6	
+fr		1231113845000	w=l,d=n	lundi 5	
+fr		343819800000	w=l,d=n	dimanche 23	
+fr		1407330424000	w=s,d=n	mer. 6	
+fr		1231113845000	w=s,d=n	lun. 5	
+fr		343819800000	w=s,d=n	dim. 23	
+fr		1407330424000	w=s,y=n,M=n,d=n	mer. 06/08/2014	
+fr		1231113845000	w=s,y=n,M=n,d=n	lun. 05/01/2009	
+fr		343819800000	w=s,y=n,M=n,d=n	dim. 23/11/1980	
+fr		1407330424000	w=l,y=n,M=n,d=n	mercredi 06/08/2014	
+fr		1231113845000	w=l,y=n,M=n,d=n	lundi 05/01/2009	
+fr		343819800000	w=l,y=n,M=n,d=n	dimanche 23/11/1980	
+fr		1407330424000	w=l,y=n,M=s,d=n	mercredi 6 août 2014	
+fr		1231113845000	w=l,y=n,M=s,d=n	lundi 5 janv. 2009	
+fr		343819800000	w=l,y=n,M=s,d=n	dimanche 23 nov. 1980	
+fr		1407330424000	y=2,M=2,d=2	06/08/14	
+fr		1231113845000	y=2,M=2,d=2	05/01/09	
+fr		343819800000	y=2,M=2,d=2	23/11/80	
+fr		1407330424000	y=2,M=n,d=n	06/08/14	
+fr		1231113845000	y=2,M=n,d=n	05/01/09	
+fr		343819800000	y=2,M=n,d=n	23/11/80	
+fr		1407330424000	y=n,M=2,d=2	06/08/2014	
+fr		1231113845000	y=n,M=2,d=2	05/01/2009	
+fr		343819800000	y=n,M=2,d=2	23/11/1980	
+fr		1407330424000	y=n,M=a,d=n	6 A 2014	
+fr		1231113845000	y=n,M=a,d=n	5 J 2009	
+fr		343819800000	y=n,M=a,d=n	23 N 1980	
+fr		1407330424000	e=s,y=n	2014 ap. J.-C.	
+fr		1231113845000	e=s,y=n	2009 ap. J.-C.	
+fr		343819800000	e=s,y=n	1980 ap. J.-C.	
+fr		1407330424000	e=l,y=n	2014 après Jésus-Christ	
+fr		1231113845000	e=l,y=n	2009 après Jésus-Christ	
+fr		343819800000	e=l,y=n	1980 après Jésus-Christ	
+fr		1407330424000	e=a,y=n	2014 ap. J.-C.	
+fr		1231113845000	e=a,y=n	2009 ap. J.-C.	
+fr		343819800000	e=a,y=n	1980 ap. J.-C.	
+fr		1407330424000	e=s,y=n,M=l,d=n	6 août 2014 ap. J.-C.	
+fr		1231113845000	e=s,y=n,M=l,d=n	5 janvier 2009 ap. J.-C.	
+fr		343819800000	e=s,y=n,M=l,d=n	23 novembre 1980 ap. J.-C.	
+fr		1407330424000	e=s,y=n,M=n,d=n	06/08/2014 ap. J.-C.	
+fr		1231113845000	e=s,y=n,M=n,d=n	05/01/2009 ap. J.-C.	
+fr		343819800000	e=s,y=n,M=n,d=n	23/11/1980 ap. J.-C.	
+fr		1407330424000	e=s	06/08/2014 ap. J.-C.	
+fr		1231113845000	e=s	05/01/2009 ap. J.-C.	
+fr		343819800000	e=s	23/11/1980 ap. J.-C.	
+fr		1407330424000	h=n	13 h	
+fr		1231113845000	h=n	00 h	
+fr		343819800000	h=n	09 h	
+fr		1407330424000	h=2	13 h	
+fr		1231113845000	h=2	00 h	
+fr		343819800000	h=2	09 h	
+fr		1407330424000	h=n,m=n	13:07	
+fr		1231113845000	h=n,m=n	00:04	
+fr		343819800000	h=n,m=n	09:30	
+fr		1407330424000	h=2,m=2	13:07	
+fr		1231113845000	h=2,m=2	00:04	
+fr		343819800000	h=2,m=2	09:30	
+fr		1407330424000	h=n,m=n,s=n	13:07:04	
+fr		1231113845000	h=n,m=n,s=n	00:04:05	
+fr		343819800000	h=n,m=n,s=n	09:30:00	
+fr		1407330424000	h=2,m=2,s=2	13:07:04	
+fr		1231113845000	h=2,m=2,s=2	00:04:05	
+fr		343819800000	h=2,m=2,s=2	09:30:00	
+fr		1407330424000	m=n,s=n	07:04	
+fr		1231113845000	m=n,s=n	04:05	
+fr		343819800000	m=n,s=n	30:00	
+fr		1407330424000	m=n	7	
+fr		1231113845000	m=n	4	
+fr		343819800000	m=n	30	
+fr		1407330424000	s=n	4	
+fr		1231113845000	s=n	5	
+fr		343819800000	s=n	0	
+fr		1407330424000	m=2	7	
+fr		1231113845000	m=2	4	
+fr		343819800000	m=2	30	
+fr		1407330424000	s=2	4	
+fr		1231113845000	s=2	5	
+fr		343819800000	s=2	0	
+fr		1407330424000	h=n,hc=h23	13 h	
+fr		1231113845000	h=n,hc=h23	00 h	
+fr		343819800000	h=n,hc=h23	09 h	
+fr		1407330424000	h=n,m=n,hc=h23	13:07	
+fr		1231113845000	h=n,m=n,hc=h23	00:04	
+fr		343819800000	h=n,m=n,hc=h23	09:30	
+fr		1407330424000	h=n,m=n,h12=t	1:07 PM	
+fr		1231113845000	h=n,m=n,h12=t	12:04 AM	
+fr		343819800000	h=n,m=n,h12=t	9:30 AM	
+fr		1407330424000	h=n,m=n,h12=f	13:07	
+fr		1231113845000	h=n,m=n,h12=f	00:04	
+fr		343819800000	h=n,m=n,h12=f	09:30	
+fr		1407330424000	h=n,h12=t	1 PM	
+fr		1231113845000	h=n,h12=t	12 AM	
+fr		343819800000	h=n,h12=t	9 AM	
+fr		1407330424000	h=n,m=n,hc=h11	1:07 PM	
+fr		1231113845000	h=n,m=n,hc=h11	0:04 AM	
+fr		343819800000	h=n,m=n,hc=h11	9:30 AM	
+fr		1407330424000	h=n,m=n,hc=h24	13:07	
+fr		1231113845000	h=n,m=n,hc=h24	24:04	
+fr		343819800000	h=n,m=n,hc=h24	9:30	
+fr		1407330424000	h=n,m=n,hc=h12	1:07 PM	
+fr		1231113845000	h=n,m=n,hc=h12	12:04 AM	
+fr		343819800000	h=n,m=n,hc=h12	9:30 AM	
+fr		1407330424000	h=n,m=n,z=s	13:07 UTC	
+fr		1231113845000	h=n,m=n,z=s	00:04 UTC	
+fr		343819800000	h=n,m=n,z=s	09:30 UTC	
+fr		1407330424000	h=n,z=s	13 h UTC	
+fr		1231113845000	h=n,z=s	00 h UTC	
+fr		343819800000	h=n,z=s	09 h UTC	
+fr		1407330424000	z=s	06/08/2014 UTC	
+fr		1231113845000	z=s	05/01/2009 UTC	
+fr		343819800000	z=s	23/11/1980 UTC	
+fr		1407330424000	z=l	06/08/2014 UTC	
+fr		1231113845000	z=l	05/01/2009 UTC	
+fr		343819800000	z=l	23/11/1980 UTC	
+fr		1407330424000	h=n,m=n,s=n,z=l	13:07:04 UTC	
+fr		1231113845000	h=n,m=n,s=n,z=l	0:04:05 UTC	
+fr		343819800000	h=n,m=n,s=n,z=l	9:30:00 UTC	
+fr		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6 août 2014, 13:07:04	
+fr		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5 janv. 2009, 00:04:05	
+fr		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23 nov. 1980, 09:30:00	
+fr		1407330424000	y=n,M=a,d=n,h=n,m=n	6 A 2014 13:07	
+fr		1231113845000	y=n,M=a,d=n,h=n,m=n	5 J 2009 00:04	
+fr		343819800000	y=n,M=a,d=n,h=n,m=n	23 N 1980 09:30	
+fr		1407330424000	M=s,d=n,h=n,m=n	6 août, 13:07	
+fr		1231113845000	M=s,d=n,h=n,m=n	5 janv., 00:04	
+fr		343819800000	M=s,d=n,h=n,m=n	23 nov., 09:30	
+fr		1407330424000	M=l,d=n,h=n,m=n	6 août à 13:07	
+fr		1231113845000	M=l,d=n,h=n,m=n	5 janvier à 00:04	
+fr		343819800000	M=l,d=n,h=n,m=n	23 novembre à 09:30	
+fr		1407330424000	w=s,h=n,m=n	mer. 13:07	
+fr		1231113845000	w=s,h=n,m=n	lun. 00:04	
+fr		343819800000	w=s,h=n,m=n	dim. 09:30	
+fr		1407330424000	w=l,M=l,d=n,h=n,m=n	mercredi 6 août à 13:07	
+fr		1231113845000	w=l,M=l,d=n,h=n,m=n	lundi 5 janvier à 00:04	
+fr		343819800000	w=l,M=l,d=n,h=n,m=n	dimanche 23 novembre à 09:30	
+fr		1407330424000	y=n,M=n,d=n,h=n	06/08/2014 13 h	
+fr		1231113845000	y=n,M=n,d=n,h=n	05/01/2009 00 h	
+fr		343819800000	y=n,M=n,d=n,h=n	23/11/1980 09 h	
+fr		1407330424000	M=n,d=n,h=n,m=n	06/08 13:07	
+fr		1231113845000	M=n,d=n,h=n,m=n	05/01 00:04	
+fr		343819800000	M=n,d=n,h=n,m=n	23/11 09:30	
+fr		1407330424000	y=n,M=l,h=n,m=n	août 2014 à 13:07	
+fr		1231113845000	y=n,M=l,h=n,m=n	janvier 2009 à 00:04	
+fr		343819800000	y=n,M=l,h=n,m=n	novembre 1980 à 09:30	
+fr		1407330424000	d=n,h=n,m=n	6 13:07	
+fr		1231113845000	d=n,h=n,m=n	5 00:04	
+fr		343819800000	d=n,h=n,m=n	23 09:30	
+es		1407330424000		6/8/2014	
+es		1231113845000		5/1/2009	
+es		343819800000		23/11/1980	
+es		1407330424000	y=n	2014	
+es		1231113845000	y=n	2009	
+es		343819800000	y=n	1980	
+es		1407330424000	y=2	14	
+es		1231113845000	y=2	09	
+es		343819800000	y=2	80	
+es		1407330424000	M=l	agosto	
+es		1231113845000	M=l	enero	
+es		343819800000	M=l	noviembre	
+es		1407330424000	M=s	ago	
+es		1231113845000	M=s	ene	
+es		343819800000	M=s	nov	
+es		1407330424000	M=n	8	
+es		1231113845000	M=n	1	
+es		343819800000	M=n	11	
+es		1407330424000	M=2	08	
+es		1231113845000	M=2	01	
+es		343819800000	M=2	11	
+es		1407330424000	M=a	A	
+es		1231113845000	M=a	E	
+es		343819800000	M=a	N	
+es		1407330424000	d=n	6	
+es		1231113845000	d=n	5	
+es		343819800000	d=n	23	
+es		1407330424000	d=2	06	
+es		1231113845000	d=2	05	
+es		343819800000	d=2	23	
+es		1407330424000	w=l	miércoles	
+es		1231113845000	w=l	lunes	
+es		343819800000	w=l	domingo	
+es		1407330424000	w=s	mié	
+es		1231113845000	w=s	lun	
+es		343819800000	w=s	dom	
+es		1407330424000	w=a	X	
+es		1231113845000	w=a	L	
+es		343819800000	w=a	D	
+es		1407330424000	y=n,M=l	agosto de 2014	
+es		1231113845000	y=n,M=l	enero de 2009	
+es		343819800000	y=n,M=l	noviembre de 1980	
+es		1407330424000	y=n,M=s	ago 2014	
+es		1231113845000	y=n,M=s	ene 2009	
+es		343819800000	y=n,M=s	nov 1980	
+es		1407330424000	y=n,M=n	8/2014	
+es		1231113845000	y=n,M=n	1/2009	
+es		343819800000	y=n,M=n	11/1980	
+es		1407330424000	y=n,M=2	8/2014	
+es		1231113845000	y=n,M=2	1/2009	
+es		343819800000	y=n,M=2	11/1980	
+es		1407330424000	y=2,M=2	8/14	
+es		1231113845000	y=2,M=2	1/09	
+es		343819800000	y=2,M=2	11/80	
+es		1407330424000	M=l,d=n	6 de agosto	
+es		1231113845000	M=l,d=n	5 de enero	
+es		343819800000	M=l,d=n	23 de noviembre	
+es		1407330424000	M=s,d=n	6 ago	
+es		1231113845000	M=s,d=n	5 ene	
+es		343819800000	M=s,d=n	23 nov	
+es		1407330424000	M=n,d=n	6/8	
+es		1231113845000	M=n,d=n	5/1	
+es		343819800000	M=n,d=n	23/11	
+es		1407330424000	M=2,d=2	6/8	
+es		1231113845000	M=2,d=2	5/1	
+es		343819800000	M=2,d=2	23/11	
+es		1407330424000	w=l,M=l,d=n	miércoles, 6 de agosto	
+es		1231113845000	w=l,M=l,d=n	lunes, 5 de enero	
+es		343819800000	w=l,M=l,d=n	domingo, 23 de noviembre	
+es		1407330424000	w=s,M=s,d=n	mié, 6 ago	
+es		1231113845000	w=s,M=s,d=n	lun, 5 ene	
+es		343819800000	w=s,M=s,d=n	dom, 23 nov	
+es		1407330424000	w=s,M=n,d=n	mié, 6/8	
+es		1231113845000	w=s,M=n,d=n	lun, 5/1	
+es		343819800000	w=s,M=n,d=n	dom, 23/11	
+es		1407330424000	w=l,d=n	miércoles 6	
+es		1231113845000	w=l,d=n	lunes 5	
+es		343819800000	w=l,d=n	domingo 23	
+es		1407330424000	w=s,d=n	mié 6	
+es		1231113845000	w=s,d=n	lun 5	
+es		343819800000	w=s,d=n	dom 23	
+es		1407330424000	w=s,y=n,M=n,d=n	mié, 6/8/2014	
+es		1231113845000	w=s,y=n,M=n,d=n	lun, 5/1/2009	
+es		343819800000	w=s,y=n,M=n,d=n	dom, 23/11/1980	
+es		1407330424000	w=l,y=n,M=n,d=n	miércoles, 6/8/2014	
+es		1231113845000	w=l,y=n,M=n,d=n	lunes, 5/1/2009	
+es		343819800000	w=l,y=n,M=n,d=n	domingo, 23/11/1980	
+es		1407330424000	w=l,y=n,M=s,d=n	miércoles, 6 de ago de 2014	
+es		1231113845000	w=l,y=n,M=s,d=n	lunes, 5 de ene de 2009	
+es		343819800000	w=l,y=n,M=s,d=n	domingo, 23 de nov de 1980	
+es		1407330424000	y=2,M=2,d=2	06/08/14	
+es		1231113845000	y=2,M=2,d=2	05/01/09	
+es		343819800000	y=2,M=2,d=2	23/11/80	
+es		1407330424000	y=2,M=n,d=n	6/8/14	
+es		1231113845000	y=2,M=n,d=n	5/1/09	
+es		343819800000	y=2,M=n,d=n	23/11/80	
+es		1407330424000	y=n,M=2,d=2	06/08/2014	
+es		1231113845000	y=n,M=2,d=2	05/01/2009	
+es		343819800000	y=n,M=2,d=2	23/11/1980	
+es		1407330424000	y=n,M=a,d=n	6 A 2014	
+es		1231113845000	y=n,M=a,d=n	5 E 2009	
+es		343819800000	y=n,M=a,d=n	23 N 1980	
+es		1407330424000	e=s,y=n	2014 d. C.	
+es		1231113845000	e=s,y=n	2009 d. C.	
+es		343819800000	e=s,y=n	1980 d. C.	
+es		1407330424000	e=l,y=n	2014 después de Cristo	
+es		1231113845000	e=l,y=n	2009 después de Cristo	
+es		343819800000	e=l,y=n	1980 después de Cristo	
+es		1407330424000	e=a,y=n	2014 d. C.	
+es		1231113845000	e=a,y=n	2009 d. C.	
+es		343819800000	e=a,y=n	1980 d. C.	
+es		1407330424000	e=s,y=n,M=l,d=n	6 de agosto de 2014 d. C.	
+es		1231113845000	e=s,y=n,M=l,d=n	5 de enero de 2009 d. C.	
+es		343819800000	e=s,y=n,M=l,d=n	23 de noviembre de 1980 d. C.	
+es		1407330424000	e=s,y=n,M=n,d=n	6/8/2014 d. C.	
+es		1231113845000	e=s,y=n,M=n,d=n	5/1/2009 d. C.	
+es		343819800000	e=s,y=n,M=n,d=n	23/11/1980 d. C.	
+es		1407330424000	e=s	6/8/2014 d. C.	
+es		1231113845000	e=s	5/1/2009 d. C.	
+es		343819800000	e=s	23/11/1980 d. C.	
+es		1407330424000	h=n	13	
+es		1231113845000	h=n	0	
+es		343819800000	h=n	9	
+es		1407330424000	h=2	13	
+es		1231113845000	h=2	00	
+es		343819800000	h=2	09	
+es		1407330424000	h=n,m=n	13:07	
+es		1231113845000	h=n,m=n	0:04	
+es		343819800000	h=n,m=n	9:30	
+es		1407330424000	h=2,m=2	13:07	
+es		1231113845000	h=2,m=2	00:04	
+es		343819800000	h=2,m=2	09:30	
+es		1407330424000	h=n,m=n,s=n	13:07:04	
+es		1231113845000	h=n,m=n,s=n	0:04:05	
+es		343819800000	h=n,m=n,s=n	9:30:00	
+es		1407330424000	h=2,m=2,s=2	13:07:04	
+es		1231113845000	h=2,m=2,s=2	00:04:05	
+es		343819800000	h=2,m=2,s=2	09:30:00	
+es		1407330424000	m=n,s=n	07:04	
+es		1231113845000	m=n,s=n	04:05	
+es		343819800000	m=n,s=n	30:00	
+es		1407330424000	m=n	7	
+es		1231113845000	m=n	4	
+es		343819800000	m=n	30	
+es		1407330424000	s=n	4	
+es		1231113845000	s=n	5	
+es		343819800000	s=n	0	
+es		1407330424000	m=2	7	
+es		1231113845000	m=2	4	
+es		343819800000	m=2	30	
+es		1407330424000	s=2	4	
+es		1231113845000	s=2	5	
+es		343819800000	s=2	0	
+es		1407330424000	h=n,hc=h23	13	
+es		1231113845000	h=n,hc=h23	0	
+es		343819800000	h=n,hc=h23	9	
+es		1407330424000	h=n,m=n,hc=h23	13:07	
+es		1231113845000	h=n,m=n,hc=h23	0:04	
+es		343819800000	h=n,m=n,hc=h23	9:30	
+es		1407330424000	h=n,m=n,h12=t	1:07 p. m.	
+es		1231113845000	h=n,m=n,h12=t	12:04 a. m.	
+es		343819800000	h=n,m=n,h12=t	9:30 a. m.	
+es		1407330424000	h=n,m=n,h12=f	13:07	
+es		1231113845000	h=n,m=n,h12=f	0:04	
+es		343819800000	h=n,m=n,h12=f	9:30	
+es		1407330424000	h=n,h12=t	1 p. m.	
+es		1231113845000	h=n,h12=t	12 a. m.	
+es		343819800000	h=n,h12=t	9 a. m.	
+es		1407330424000	h=n,m=n,hc=h11	1:07 p. m.	
+es		1231113845000	h=n,m=n,hc=h11	0:04 a. m.	
+es		343819800000	h=n,m=n,hc=h11	9:30 a. m.	
+es		1407330424000	h=n,m=n,hc=h24	13:07	
+es		1231113845000	h=n,m=n,hc=h24	24:04	
+es		343819800000	h=n,m=n,hc=h24	9:30	
+es		1407330424000	h=n,m=n,hc=h12	1:07 p. m.	
+es		1231113845000	h=n,m=n,hc=h12	12:04 a. m.	
+es		343819800000	h=n,m=n,hc=h12	9:30 a. m.	
+es		1407330424000	h=n,m=n,z=s	13:07 UTC	
+es		1231113845000	h=n,m=n,z=s	0:04 UTC	
+es		343819800000	h=n,m=n,z=s	9:30 UTC	
+es		1407330424000	h=n,z=s	13 UTC	
+es		1231113845000	h=n,z=s	0 UTC	
+es		343819800000	h=n,z=s	9 UTC	
+es		1407330424000	z=s	6/8/2014, UTC	
+es		1231113845000	z=s	5/1/2009, UTC	
+es		343819800000	z=s	23/11/1980, UTC	
+es		1407330424000	z=l	6/8/2014, UTC	
+es		1231113845000	z=l	5/1/2009, UTC	
+es		343819800000	z=l	23/11/1980, UTC	
+es		1407330424000	h=n,m=n,s=n,z=l	13:07:04 (UTC)	
+es		1231113845000	h=n,m=n,s=n,z=l	0:04:05 (UTC)	
+es		343819800000	h=n,m=n,s=n,z=l	9:30:00 (UTC)	
+es		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6 ago 2014, 13:07:04	
+es		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5 ene 2009, 0:04:05	
+es		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23 nov 1980, 9:30:00	
+es		1407330424000	y=n,M=a,d=n,h=n,m=n	6 A 2014, 13:07	
+es		1231113845000	y=n,M=a,d=n,h=n,m=n	5 E 2009, 0:04	
+es		343819800000	y=n,M=a,d=n,h=n,m=n	23 N 1980, 9:30	
+es		1407330424000	M=s,d=n,h=n,m=n	6 ago, 13:07	
+es		1231113845000	M=s,d=n,h=n,m=n	5 ene, 0:04	
+es		343819800000	M=s,d=n,h=n,m=n	23 nov, 9:30	
+es		1407330424000	M=l,d=n,h=n,m=n	6 de agosto a las 13:07	
+es		1231113845000	M=l,d=n,h=n,m=n	5 de enero a las 0:04	
+es		343819800000	M=l,d=n,h=n,m=n	23 de noviembre a las 9:30	
+es		1407330424000	w=s,h=n,m=n	mié, 13:07	
+es		1231113845000	w=s,h=n,m=n	lun, 0:04	
+es		343819800000	w=s,h=n,m=n	dom, 9:30	
+es		1407330424000	w=l,M=l,d=n,h=n,m=n	miércoles, 6 de agosto, 13:07	
+es		1231113845000	w=l,M=l,d=n,h=n,m=n	lunes, 5 de enero, 0:04	
+es		343819800000	w=l,M=l,d=n,h=n,m=n	domingo, 23 de noviembre, 9:30	
+es		1407330424000	y=n,M=n,d=n,h=n	6/8/2014, 13	
+es		1231113845000	y=n,M=n,d=n,h=n	5/1/2009, 0	
+es		343819800000	y=n,M=n,d=n,h=n	23/11/1980, 9	
+es		1407330424000	M=n,d=n,h=n,m=n	6/8, 13:07	
+es		1231113845000	M=n,d=n,h=n,m=n	5/1, 0:04	
+es		343819800000	M=n,d=n,h=n,m=n	23/11, 9:30	
+es		1407330424000	y=n,M=l,h=n,m=n	agosto de 2014 a las 13:07	
+es		1231113845000	y=n,M=l,h=n,m=n	enero de 2009 a las 0:04	
+es		343819800000	y=n,M=l,h=n,m=n	noviembre de 1980 a las 9:30	
+es		1407330424000	d=n,h=n,m=n	6, 13:07	
+es		1231113845000	d=n,h=n,m=n	5, 0:04	
+es		343819800000	d=n,h=n,m=n	23, 9:30	
+it		1407330424000		06/08/2014	
+it		1231113845000		05/01/2009	
+it		343819800000		23/11/1980	
+it		1407330424000	y=n	2014	
+it		1231113845000	y=n	2009	
+it		343819800000	y=n	1980	
+it		1407330424000	y=2	14	
+it		1231113845000	y=2	09	
+it		343819800000	y=2	80	
+it		1407330424000	M=l	agosto	
+it		1231113845000	M=l	gennaio	
+it		343819800000	M=l	novembre	
+it		1407330424000	M=s	ago	
+it		1231113845000	M=s	gen	
+it		343819800000	M=s	nov	
+it		1407330424000	M=n	8	
+it		1231113845000	M=n	1	
+it		343819800000	M=n	11	
+it		1407330424000	M=2	08	
+it		1231113845000	M=2	01	
+it		343819800000	M=2	11	
+it		1407330424000	M=a	A	
+it		1231113845000	M=a	G	
+it		343819800000	M=a	N	
+it		1407330424000	d=n	6	
+it		1231113845000	d=n	5	
+it		343819800000	d=n	23	
+it		1407330424000	d=2	06	
+it		1231113845000	d=2	05	
+it		343819800000	d=2	23	
+it		1407330424000	w=l	mercoledì	
+it		1231113845000	w=l	lunedì	
+it		343819800000	w=l	domenica	
+it		1407330424000	w=s	mer	
+it		1231113845000	w=s	lun	
+it		343819800000	w=s	dom	
+it		1407330424000	w=a	M	
+it		1231113845000	w=a	L	
+it		343819800000	w=a	D	
+it		1407330424000	y=n,M=l	agosto 2014	
+it		1231113845000	y=n,M=l	gennaio 2009	
+it		343819800000	y=n,M=l	novembre 1980	
+it		1407330424000	y=n,M=s	ago 2014	
+it		1231113845000	y=n,M=s	gen 2009	
+it		343819800000	y=n,M=s	nov 1980	
+it		1407330424000	y=n,M=n	08/2014	
+it		1231113845000	y=n,M=n	01/2009	
+it		343819800000	y=n,M=n	11/1980	
+it		1407330424000	y=n,M=2	08/2014	
+it		1231113845000	y=n,M=2	01/2009	
+it		343819800000	y=n,M=2	11/1980	
+it		1407330424000	y=2,M=2	08/14	
+it		1231113845000	y=2,M=2	01/09	
+it		343819800000	y=2,M=2	11/80	
+it		1407330424000	M=l,d=n	6 agosto	
+it		1231113845000	M=l,d=n	5 gennaio	
+it		343819800000	M=l,d=n	23 novembre	
+it		1407330424000	M=s,d=n	6 ago	
+it		1231113845000	M=s,d=n	5 gen	
+it		343819800000	M=s,d=n	23 nov	
+it		1407330424000	M=n,d=n	06/08	
+it		1231113845000	M=n,d=n	05/01	
+it		343819800000	M=n,d=n	23/11	
+it		1407330424000	M=2,d=2	06/08	
+it		1231113845000	M=2,d=2	05/01	
+it		343819800000	M=2,d=2	23/11	
+it		1407330424000	w=l,M=l,d=n	mercoledì 6 agosto	
+it		1231113845000	w=l,M=l,d=n	lunedì 5 gennaio	
+it		343819800000	w=l,M=l,d=n	domenica 23 novembre	
+it		1407330424000	w=s,M=s,d=n	mer 6 ago	
+it		1231113845000	w=s,M=s,d=n	lun 5 gen	
+it		343819800000	w=s,M=s,d=n	dom 23 nov	
+it		1407330424000	w=s,M=n,d=n	mer 06/08	
+it		1231113845000	w=s,M=n,d=n	lun 05/01	
+it		343819800000	w=s,M=n,d=n	dom 23/11	
+it		1407330424000	w=l,d=n	mercoledì 6	
+it		1231113845000	w=l,d=n	lunedì 5	
+it		343819800000	w=l,d=n	domenica 23	
+it		1407330424000	w=s,d=n	mer 6	
+it		1231113845000	w=s,d=n	lun 5	
+it		343819800000	w=s,d=n	dom 23	
+it		1407330424000	w=s,y=n,M=n,d=n	mer 06/08/2014	
+it		1231113845000	w=s,y=n,M=n,d=n	lun 05/01/2009	
+it		343819800000	w=s,y=n,M=n,d=n	dom 23/11/1980	
+it		1407330424000	w=l,y=n,M=n,d=n	mercoledì 06/08/2014	
+it		1231113845000	w=l,y=n,M=n,d=n	lunedì 05/01/2009	
+it		343819800000	w=l,y=n,M=n,d=n	domenica 23/11/1980	
+it		1407330424000	w=l,y=n,M=s,d=n	mercoledì 6 ago 2014	
+it		1231113845000	w=l,y=n,M=s,d=n	lunedì 5 gen 2009	
+it		343819800000	w=l,y=n,M=s,d=n	domenica 23 nov 1980	
+it		1407330424000	y=2,M=2,d=2	06/08/14	
+it		1231113845000	y=2,M=2,d=2	05/01/09	
+it		343819800000	y=2,M=2,d=2	23/11/80	
+it		1407330424000	y=2,M=n,d=n	06/08/14	
+it		1231113845000	y=2,M=n,d=n	05/01/09	
+it		343819800000	y=2,M=n,d=n	23/11/80	
+it		1407330424000	y=n,M=2,d=2	06/08/2014	
+it		1231113845000	y=n,M=2,d=2	05/01/2009	
+it		343819800000	y=n,M=2,d=2	23/11/1980	
+it		1407330424000	y=n,M=a,d=n	6 A 2014	
+it		1231113845000	y=n,M=a,d=n	5 G 2009	
+it		343819800000	y=n,M=a,d=n	23 N 1980	
+it		1407330424000	e=s,y=n	2014 d.C.	
+it		1231113845000	e=s,y=n	2009 d.C.	
+it		343819800000	e=s,y=n	1980 d.C.	
+it		1407330424000	e=l,y=n	2014 dopo Cristo	
+it		1231113845000	e=l,y=n	2009 dopo Cristo	
+it		343819800000	e=l,y=n	1980 dopo Cristo	
+it		1407330424000	e=a,y=n	2014 dC	
+it		1231113845000	e=a,y=n	2009 dC	
+it		343819800000	e=a,y=n	1980 dC	
+it		1407330424000	e=s,y=n,M=l,d=n	6 agosto 2014 d.C.	
+it		1231113845000	e=s,y=n,M=l,d=n	5 gennaio 2009 d.C.	
+it		343819800000	e=s,y=n,M=l,d=n	23 novembre 1980 d.C.	
+it		1407330424000	e=s,y=n,M=n,d=n	06/08/2014 d.C.	
+it		1231113845000	e=s,y=n,M=n,d=n	05/01/2009 d.C.	
+it		343819800000	e=s,y=n,M=n,d=n	23/11/1980 d.C.	
+it		1407330424000	e=s	06/08/2014 d.C.	
+it		1231113845000	e=s	05/01/2009 d.C.	
+it		343819800000	e=s	23/11/1980 d.C.	
+it		1407330424000	h=n	13	
+it		1231113845000	h=n	0	
+it		343819800000	h=n	9	
+it		1407330424000	h=2	13	
+it		1231113845000	h=2	00	
+it		343819800000	h=2	09	
+it		1407330424000	h=n,m=n	13:07	
+it		1231113845000	h=n,m=n	00:04	
+it		343819800000	h=n,m=n	09:30	
+it		1407330424000	h=2,m=2	13:07	
+it		1231113845000	h=2,m=2	00:04	
+it		343819800000	h=2,m=2	09:30	
+it		1407330424000	h=n,m=n,s=n	13:07:04	
+it		1231113845000	h=n,m=n,s=n	00:04:05	
+it		343819800000	h=n,m=n,s=n	09:30:00	
+it		1407330424000	h=2,m=2,s=2	13:07:04	
+it		1231113845000	h=2,m=2,s=2	00:04:05	
+it		343819800000	h=2,m=2,s=2	09:30:00	
+it		1407330424000	m=n,s=n	07:04	
+it		1231113845000	m=n,s=n	04:05	
+it		343819800000	m=n,s=n	30:00	
+it		1407330424000	m=n	7	
+it		1231113845000	m=n	4	
+it		343819800000	m=n	30	
+it		1407330424000	s=n	4	
+it		1231113845000	s=n	5	
+it		343819800000	s=n	0	
+it		1407330424000	m=2	7	
+it		1231113845000	m=2	4	
+it		343819800000	m=2	30	
+it		1407330424000	s=2	4	
+it		1231113845000	s=2	5	
+it		343819800000	s=2	0	
+it		1407330424000	h=n,hc=h23	13	
+it		1231113845000	h=n,hc=h23	0	
+it		343819800000	h=n,hc=h23	9	
+it		1407330424000	h=n,m=n,hc=h23	13:07	
+it		1231113845000	h=n,m=n,hc=h23	00:04	
+it		343819800000	h=n,m=n,hc=h23	09:30	
+it		1407330424000	h=n,m=n,h12=t	1:07 PM	
+it		1231113845000	h=n,m=n,h12=t	12:04 AM	
+it		343819800000	h=n,m=n,h12=t	9:30 AM	
+it		1407330424000	h=n,m=n,h12=f	13:07	
+it		1231113845000	h=n,m=n,h12=f	00:04	
+it		343819800000	h=n,m=n,h12=f	09:30	
+it		1407330424000	h=n,h12=t	1 PM	
+it		1231113845000	h=n,h12=t	12 AM	
+it		343819800000	h=n,h12=t	9 AM	
+it		1407330424000	h=n,m=n,hc=h11	1:07 PM	
+it		1231113845000	h=n,m=n,hc=h11	0:04 AM	
+it		343819800000	h=n,m=n,hc=h11	9:30 AM	
+it		1407330424000	h=n,m=n,hc=h24	13:07	
+it		1231113845000	h=n,m=n,hc=h24	24:04	
+it		343819800000	h=n,m=n,hc=h24	9:30	
+it		1407330424000	h=n,m=n,hc=h12	1:07 PM	
+it		1231113845000	h=n,m=n,hc=h12	12:04 AM	
+it		343819800000	h=n,m=n,hc=h12	9:30 AM	
+it		1407330424000	h=n,m=n,z=s	13:07 UTC	
+it		1231113845000	h=n,m=n,z=s	00:04 UTC	
+it		343819800000	h=n,m=n,z=s	09:30 UTC	
+it		1407330424000	h=n,z=s	13 UTC	
+it		1231113845000	h=n,z=s	00 UTC	
+it		343819800000	h=n,z=s	09 UTC	
+it		1407330424000	z=s	06/08/2014, UTC	
+it		1231113845000	z=s	05/01/2009, UTC	
+it		343819800000	z=s	23/11/1980, UTC	
+it		1407330424000	z=l	06/08/2014, UTC	
+it		1231113845000	z=l	05/01/2009, UTC	
+it		343819800000	z=l	23/11/1980, UTC	
+it		1407330424000	h=n,m=n,s=n,z=l	13:07:04 UTC	
+it		1231113845000	h=n,m=n,s=n,z=l	0:04:05 UTC	
+it		343819800000	h=n,m=n,s=n,z=l	9:30:00 UTC	
+it		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6 ago 2014, 13:07:04	
+it		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5 gen 2009, 00:04:05	
+it		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23 nov 1980, 09:30:00	
+it		1407330424000	y=n,M=a,d=n,h=n,m=n	6 A 2014, 13:07	
+it		1231113845000	y=n,M=a,d=n,h=n,m=n	5 G 2009, 00:04	
+it		343819800000	y=n,M=a,d=n,h=n,m=n	23 N 1980, 09:30	
+it		1407330424000	M=s,d=n,h=n,m=n	6 ago, 13:07	
+it		1231113845000	M=s,d=n,h=n,m=n	5 gen, 00:04	
+it		343819800000	M=s,d=n,h=n,m=n	23 nov, 09:30	
+it		1407330424000	M=l,d=n,h=n,m=n	6 agosto alle ore 13:07	
+it		1231113845000	M=l,d=n,h=n,m=n	5 gennaio alle ore 00:04	
+it		343819800000	M=l,d=n,h=n,m=n	23 novembre alle ore 09:30	
+it		1407330424000	w=s,h=n,m=n	mer 13:07	
+it		1231113845000	w=s,h=n,m=n	lun 00:04	
+it		343819800000	w=s,h=n,m=n	dom 09:30	
+it		1407330424000	w=l,M=l,d=n,h=n,m=n	mercoledì 6 agosto alle ore 13:07	
+it		1231113845000	w=l,M=l,d=n,h=n,m=n	lunedì 5 gennaio alle ore 00:04	
+it		343819800000	w=l,M=l,d=n,h=n,m=n	domenica 23 novembre alle ore 09:30	
+it		1407330424000	y=n,M=n,d=n,h=n	06/08/2014, 13	
+it		1231113845000	y=n,M=n,d=n,h=n	05/01/2009, 0	
+it		343819800000	y=n,M=n,d=n,h=n	23/11/1980, 9	
+it		1407330424000	M=n,d=n,h=n,m=n	06/08, 13:07	
+it		1231113845000	M=n,d=n,h=n,m=n	05/01, 00:04	
+it		343819800000	M=n,d=n,h=n,m=n	23/11, 09:30	
+it		1407330424000	y=n,M=l,h=n,m=n	agosto 2014 alle ore 13:07	
+it		1231113845000	y=n,M=l,h=n,m=n	gennaio 2009 alle ore 00:04	
+it		343819800000	y=n,M=l,h=n,m=n	novembre 1980 alle ore 09:30	
+it		1407330424000	d=n,h=n,m=n	6, 13:07	
+it		1231113845000	d=n,h=n,m=n	5, 00:04	
+it		343819800000	d=n,h=n,m=n	23, 09:30	
+pt-BR		1407330424000		06/08/2014	
+pt-BR		1231113845000		05/01/2009	
+pt-BR		343819800000		23/11/1980	
+pt-BR		1407330424000	y=n	2014	
+pt-BR		1231113845000	y=n	2009	
+pt-BR		343819800000	y=n	1980	
+pt-BR		1407330424000	y=2	14	
+pt-BR		1231113845000	y=2	09	
+pt-BR		343819800000	y=2	80	
+pt-BR		1407330424000	M=l	agosto	
+pt-BR		1231113845000	M=l	janeiro	
+pt-BR		343819800000	M=l	novembro	
+pt-BR		1407330424000	M=s	ago.	
+pt-BR		1231113845000	M=s	jan.	
+pt-BR		343819800000	M=s	nov.	
+pt-BR		1407330424000	M=n	8	
+pt-BR		1231113845000	M=n	1	
+pt-BR		343819800000	M=n	11	
+pt-BR		1407330424000	M=2	08	
+pt-BR		1231113845000	M=2	01	
+pt-BR		343819800000	M=2	11	
+pt-BR		1407330424000	M=a	A	
+pt-BR		1231113845000	M=a	J	
+pt-BR		343819800000	M=a	N	
+pt-BR		1407330424000	d=n	6	
+pt-BR		1231113845000	d=n	5	
+pt-BR		343819800000	d=n	23	
+pt-BR		1407330424000	d=2	06	
+pt-BR		1231113845000	d=2	05	
+pt-BR		343819800000	d=2	23	
+pt-BR		1407330424000	w=l	quarta-feira	
+pt-BR		1231113845000	w=l	segunda-feira	
+pt-BR		343819800000	w=l	domingo	
+pt-BR		1407330424000	w=s	qua.	
+pt-BR		1231113845000	w=s	seg.	
+pt-BR		343819800000	w=s	dom.	
+pt-BR		1407330424000	w=a	Q	
+pt-BR		1231113845000	w=a	S	
+pt-BR		343819800000	w=a	D	
+pt-BR		1407330424000	y=n,M=l	agosto de 2014	
+pt-BR		1231113845000	y=n,M=l	janeiro de 2009	
+pt-BR		343819800000	y=n,M=l	novembro de 1980	
+pt-BR		1407330424000	y=n,M=s	ago. de 2014	
+pt-BR		1231113845000	y=n,M=s	jan. de 2009	
+pt-BR		343819800000	y=n,M=s	nov. de 1980	
+pt-BR		1407330424000	y=n,M=n	08/2014	
+pt-BR		1231113845000	y=n,M=n	01/2009	
+pt-BR		343819800000	y=n,M=n	11/1980	
+pt-BR		1407330424000	y=n,M=2	08/2014	
+pt-BR		1231113845000	y=n,M=2	01/2009	
+pt-BR		343819800000	y=n,M=2	11/1980	
+pt-BR		1407330424000	y=2,M=2	08/14	
+pt-BR		1231113845000	y=2,M=2	01/09	
+pt-BR		343819800000	y=2,M=2	11/80	
+pt-BR		1407330424000	M=l,d=n	6 de agosto	
+pt-BR		1231113845000	M=l,d=n	5 de janeiro	
+pt-BR		343819800000	M=l,d=n	23 de novembro	
+pt-BR		1407330424000	M=s,d=n	6 de ago.	
+pt-BR		1231113845000	M=s,d=n	5 de jan.	
+pt-BR		343819800000	M=s,d=n	23 de nov.	
+pt-BR		1407330424000	M=n,d=n	06/08	
+pt-BR		1231113845000	M=n,d=n	05/01	
+pt-BR		343819800000	M=n,d=n	23/11	
+pt-BR		1407330424000	M=2,d=2	06/08	
+pt-BR		1231113845000	M=2,d=2	05/01	
+pt-BR		343819800000	M=2,d=2	23/11	
+pt-BR		1407330424000	w=l,M=l,d=n	quarta-feira, 6 de agosto	
+pt-BR		1231113845000	w=l,M=l,d=n	segunda-feira, 5 de janeiro	
+pt-BR		343819800000	w=l,M=l,d=n	domingo, 23 de novembro	
+pt-BR		1407330424000	w=s,M=s,d=n	qua., 6 de ago.	
+pt-BR		1231113845000	w=s,M=s,d=n	seg., 5 de jan.	
+pt-BR		343819800000	w=s,M=s,d=n	dom., 23 de nov.	
+pt-BR		1407330424000	w=s,M=n,d=n	qua., 06/08	
+pt-BR		1231113845000	w=s,M=n,d=n	seg., 05/01	
+pt-BR		343819800000	w=s,M=n,d=n	dom., 23/11	
+pt-BR		1407330424000	w=l,d=n	quarta-feira, 6	
+pt-BR		1231113845000	w=l,d=n	segunda-feira, 5	
+pt-BR		343819800000	w=l,d=n	domingo, 23	
+pt-BR		1407330424000	w=s,d=n	qua., 6	
+pt-BR		1231113845000	w=s,d=n	seg., 5	
+pt-BR		343819800000	w=s,d=n	dom., 23	
+pt-BR		1407330424000	w=s,y=n,M=n,d=n	qua., 06/08/2014	
+pt-BR		1231113845000	w=s,y=n,M=n,d=n	seg., 05/01/2009	
+pt-BR		343819800000	w=s,y=n,M=n,d=n	dom., 23/11/1980	
+pt-BR		1407330424000	w=l,y=n,M=n,d=n	quarta-feira, 06/08/2014	
+pt-BR		1231113845000	w=l,y=n,M=n,d=n	segunda-feira, 05/01/2009	
+pt-BR		343819800000	w=l,y=n,M=n,d=n	domingo, 23/11/1980	
+pt-BR		1407330424000	w=l,y=n,M=s,d=n	quarta-feira, 6 de ago. de 2014	
+pt-BR		1231113845000	w=l,y=n,M=s,d=n	segunda-feira, 5 de jan. de 2009	
+pt-BR		343819800000	w=l,y=n,M=s,d=n	domingo, 23 de nov. de 1980	
+pt-BR		1407330424000	y=2,M=2,d=2	06/08/14	
+pt-BR		1231113845000	y=2,M=2,d=2	05/01/09	
+pt-BR		343819800000	y=2,M=2,d=2	23/11/80	
+pt-BR		1407330424000	y=2,M=n,d=n	06/08/14	
+pt-BR		1231113845000	y=2,M=n,d=n	05/01/09	
+pt-BR		343819800000	y=2,M=n,d=n	23/11/80	
+pt-BR		1407330424000	y=n,M=2,d=2	06/08/2014	
+pt-BR		1231113845000	y=n,M=2,d=2	05/01/2009	
+pt-BR		343819800000	y=n,M=2,d=2	23/11/1980	
+pt-BR		1407330424000	y=n,M=a,d=n	6 de A de 2014	
+pt-BR		1231113845000	y=n,M=a,d=n	5 de J de 2009	
+pt-BR		343819800000	y=n,M=a,d=n	23 de N de 1980	
+pt-BR		1407330424000	e=s,y=n	2014 d.C.	
+pt-BR		1231113845000	e=s,y=n	2009 d.C.	
+pt-BR		343819800000	e=s,y=n	1980 d.C.	
+pt-BR		1407330424000	e=l,y=n	2014 depois de Cristo	
+pt-BR		1231113845000	e=l,y=n	2009 depois de Cristo	
+pt-BR		343819800000	e=l,y=n	1980 depois de Cristo	
+pt-BR		1407330424000	e=a,y=n	2014 d.C.	
+pt-BR		1231113845000	e=a,y=n	2009 d.C.	
+pt-BR		343819800000	e=a,y=n	1980 d.C.	
+pt-BR		1407330424000	e=s,y=n,M=l,d=n	6 de agosto de 2014 d.C.	
+pt-BR		1231113845000	e=s,y=n,M=l,d=n	5 de janeiro de 2009 d.C.	
+pt-BR		343819800000	e=s,y=n,M=l,d=n	23 de novembro de 1980 d.C.	
+pt-BR		1407330424000	e=s,y=n,M=n,d=n	06/08/2014 d.C.	
+pt-BR		1231113845000	e=s,y=n,M=n,d=n	05/01/2009 d.C.	
+pt-BR		343819800000	e=s,y=n,M=n,d=n	23/11/1980 d.C.	
+pt-BR		1407330424000	e=s	06/08/2014 d.C.	
+pt-BR		1231113845000	e=s	05/01/2009 d.C.	
+pt-BR		343819800000	e=s	23/11/1980 d.C.	
+pt-BR		1407330424000	h=n	13	
+pt-BR		1231113845000	h=n	00	
+pt-BR		343819800000	h=n	09	
+pt-BR		1407330424000	h=2	13	
+pt-BR		1231113845000	h=2	00	
+pt-BR		343819800000	h=2	09	
+pt-BR		1407330424000	h=n,m=n	13:07	
+pt-BR		1231113845000	h=n,m=n	00:04	
+pt-BR		343819800000	h=n,m=n	09:30	
+pt-BR		1407330424000	h=2,m=2	13:07	
+pt-BR		1231113845000	h=2,m=2	00:04	
+pt-BR		343819800000	h=2,m=2	09:30	
+pt-BR		1407330424000	h=n,m=n,s=n	13:07:04	
+pt-BR		1231113845000	h=n,m=n,s=n	00:04:05	
+pt-BR		343819800000	h=n,m=n,s=n	09:30:00	
+pt-BR		1407330424000	h=2,m=2,s=2	13:07:04	
+pt-BR		1231113845000	h=2,m=2,s=2	00:04:05	
+pt-BR		343819800000	h=2,m=2,s=2	09:30:00	
+pt-BR		1407330424000	m=n,s=n	07:04	
+pt-BR		1231113845000	m=n,s=n	04:05	
+pt-BR		343819800000	m=n,s=n	30:00	
+pt-BR		1407330424000	m=n	7	
+pt-BR		1231113845000	m=n	4	
+pt-BR		343819800000	m=n	30	
+pt-BR		1407330424000	s=n	4	
+pt-BR		1231113845000	s=n	5	
+pt-BR		343819800000	s=n	0	
+pt-BR		1407330424000	m=2	7	
+pt-BR		1231113845000	m=2	4	
+pt-BR		343819800000	m=2	30	
+pt-BR		1407330424000	s=2	4	
+pt-BR		1231113845000	s=2	5	
+pt-BR		343819800000	s=2	0	
+pt-BR		1407330424000	h=n,hc=h23	13	
+pt-BR		1231113845000	h=n,hc=h23	00	
+pt-BR		343819800000	h=n,hc=h23	09	
+pt-BR		1407330424000	h=n,m=n,hc=h23	13:07	
+pt-BR		1231113845000	h=n,m=n,hc=h23	00:04	
+pt-BR		343819800000	h=n,m=n,hc=h23	09:30	
+pt-BR		1407330424000	h=n,m=n,h12=t	1:07 PM	
+pt-BR		1231113845000	h=n,m=n,h12=t	12:04 AM	
+pt-BR		343819800000	h=n,m=n,h12=t	9:30 AM	
+pt-BR		1407330424000	h=n,m=n,h12=f	13:07	
+pt-BR		1231113845000	h=n,m=n,h12=f	00:04	
+pt-BR		343819800000	h=n,m=n,h12=f	09:30	
+pt-BR		1407330424000	h=n,h12=t	1 PM	
+pt-BR		1231113845000	h=n,h12=t	12 AM	
+pt-BR		343819800000	h=n,h12=t	9 AM	
+pt-BR		1407330424000	h=n,m=n,hc=h11	1:07 PM	
+pt-BR		1231113845000	h=n,m=n,hc=h11	0:04 AM	
+pt-BR		343819800000	h=n,m=n,hc=h11	9:30 AM	
+pt-BR		1407330424000	h=n,m=n,hc=h24	13:07	
+pt-BR		1231113845000	h=n,m=n,hc=h24	24:04	
+pt-BR		343819800000	h=n,m=n,hc=h24	9:30	
+pt-BR		1407330424000	h=n,m=n,hc=h12	1:07 PM	
+pt-BR		1231113845000	h=n,m=n,hc=h12	12:04 AM	
+pt-BR		343819800000	h=n,m=n,hc=h12	9:30 AM	
+pt-BR		1407330424000	h=n,m=n,z=s	13:07 UTC	
+pt-BR		1231113845000	h=n,m=n,z=s	00:04 UTC	
+pt-BR		343819800000	h=n,m=n,z=s	09:30 UTC	
+pt-BR		1407330424000	h=n,z=s	13 UTC	
+pt-BR		1231113845000	h=n,z=s	00 UTC	
+pt-BR		343819800000	h=n,z=s	09 UTC	
+pt-BR		1407330424000	z=s	06/08/2014, UTC	
+pt-BR		1231113845000	z=s	05/01/2009, UTC	
+pt-BR		343819800000	z=s	23/11/1980, UTC	
+pt-BR		1407330424000	z=l	06/08/2014, UTC	
+pt-BR		1231113845000	z=l	05/01/2009, UTC	
+pt-BR		343819800000	z=l	23/11/1980, UTC	
+pt-BR		1407330424000	h=n,m=n,s=n,z=l	13:07:04 UTC	
+pt-BR		1231113845000	h=n,m=n,s=n,z=l	0:04:05 UTC	
+pt-BR		343819800000	h=n,m=n,s=n,z=l	9:30:00 UTC	
+pt-BR		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6 de ago. de 2014, 13:07:04	
+pt-BR		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5 de jan. de 2009, 00:04:05	
+pt-BR		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23 de nov. de 1980, 09:30:00	
+pt-BR		1407330424000	y=n,M=a,d=n,h=n,m=n	6 de A de 2014, 13:07	
+pt-BR		1231113845000	y=n,M=a,d=n,h=n,m=n	5 de J de 2009, 00:04	
+pt-BR		343819800000	y=n,M=a,d=n,h=n,m=n	23 de N de 1980, 09:30	
+pt-BR		1407330424000	M=s,d=n,h=n,m=n	6 de ago., 13:07	
+pt-BR		1231113845000	M=s,d=n,h=n,m=n	5 de jan., 00:04	
+pt-BR		343819800000	M=s,d=n,h=n,m=n	23 de nov., 09:30	
+pt-BR		1407330424000	M=l,d=n,h=n,m=n	6 de agosto às 13:07	
+pt-BR		1231113845000	M=l,d=n,h=n,m=n	5 de janeiro às 00:04	
+pt-BR		343819800000	M=l,d=n,h=n,m=n	23 de novembro às 09:30	
+pt-BR		1407330424000	w=s,h=n,m=n	qua., 13:07	
+pt-BR		1231113845000	w=s,h=n,m=n	seg., 00:04	
+pt-BR		343819800000	w=s,h=n,m=n	dom., 09:30	
+pt-BR		1407330424000	w=l,M=l,d=n,h=n,m=n	quarta-feira, 6 de agosto às 13:07	
+pt-BR		1231113845000	w=l,M=l,d=n,h=n,m=n	segunda-feira, 5 de janeiro às 00:04	
+pt-BR		343819800000	w=l,M=l,d=n,h=n,m=n	domingo, 23 de novembro às 09:30	
+pt-BR		1407330424000	y=n,M=n,d=n,h=n	06/08/2014, 13	
+pt-BR		1231113845000	y=n,M=n,d=n,h=n	05/01/2009, 00	
+pt-BR		343819800000	y=n,M=n,d=n,h=n	23/11/1980, 09	
+pt-BR		1407330424000	M=n,d=n,h=n,m=n	06/08, 13:07	
+pt-BR		1231113845000	M=n,d=n,h=n,m=n	05/01, 00:04	
+pt-BR		343819800000	M=n,d=n,h=n,m=n	23/11, 09:30	
+pt-BR		1407330424000	y=n,M=l,h=n,m=n	agosto de 2014 às 13:07	
+pt-BR		1231113845000	y=n,M=l,h=n,m=n	janeiro de 2009 às 00:04	
+pt-BR		343819800000	y=n,M=l,h=n,m=n	novembro de 1980 às 09:30	
+pt-BR		1407330424000	d=n,h=n,m=n	6, 13:07	
+pt-BR		1231113845000	d=n,h=n,m=n	5, 00:04	
+pt-BR		343819800000	d=n,h=n,m=n	23, 09:30	
+nl		1407330424000		6-8-2014	
+nl		1231113845000		5-1-2009	
+nl		343819800000		23-11-1980	
+nl		1407330424000	y=n	2014	
+nl		1231113845000	y=n	2009	
+nl		343819800000	y=n	1980	
+nl		1407330424000	y=2	14	
+nl		1231113845000	y=2	09	
+nl		343819800000	y=2	80	
+nl		1407330424000	M=l	augustus	
+nl		1231113845000	M=l	januari	
+nl		343819800000	M=l	november	
+nl		1407330424000	M=s	aug	
+nl		1231113845000	M=s	jan	
+nl		343819800000	M=s	nov	
+nl		1407330424000	M=n	8	
+nl		1231113845000	M=n	1	
+nl		343819800000	M=n	11	
+nl		1407330424000	M=2	08	
+nl		1231113845000	M=2	01	
+nl		343819800000	M=2	11	
+nl		1407330424000	M=a	A	
+nl		1231113845000	M=a	J	
+nl		343819800000	M=a	N	
+nl		1407330424000	d=n	6	
+nl		1231113845000	d=n	5	
+nl		343819800000	d=n	23	
+nl		1407330424000	d=2	06	
+nl		1231113845000	d=2	05	
+nl		343819800000	d=2	23	
+nl		1407330424000	w=l	woensdag	
+nl		1231113845000	w=l	maandag	
+nl		343819800000	w=l	zondag	
+nl		1407330424000	w=s	wo	
+nl		1231113845000	w=s	ma	
+nl		343819800000	w=s	zo	
+nl		1407330424000	w=a	W	
+nl		1231113845000	w=a	M	
+nl		343819800000	w=a	Z	
+nl		1407330424000	y=n,M=l	augustus 2014	
+nl		1231113845000	y=n,M=l	januari 2009	
+nl		343819800000	y=n,M=l	november 1980	
+nl		1407330424000	y=n,M=s	aug 2014	
+nl		1231113845000	y=n,M=s	jan 2009	
+nl		343819800000	y=n,M=s	nov 1980	
+nl		1407330424000	y=n,M=n	8-2014	
+nl		1231113845000	y=n,M=n	1-2009	
+nl		343819800000	y=n,M=n	11-1980	
+nl		1407330424000	y=n,M=2	08-2014	
+nl		1231113845000	y=n,M=2	01-2009	
+nl		343819800000	y=n,M=2	11-1980	
+nl		1407330424000	y=2,M=2	08-14	
+nl		1231113845000	y=2,M=2	01-09	
+nl		343819800000	y=2,M=2	11-80	
+nl		1407330424000	M=l,d=n	6 augustus	
+nl		1231113845000	M=l,d=n	5 januari	
+nl		343819800000	M=l,d=n	23 november	
+nl		1407330424000	M=s,d=n	6 aug	
+nl		1231113845000	M=s,d=n	5 jan	
+nl		343819800000	M=s,d=n	23 nov	
+nl		1407330424000	M=n,d=n	6-8	
+nl		1231113845000	M=n,d=n	5-1	
+nl		343819800000	M=n,d=n	23-11	
+nl		1407330424000	M=2,d=2	06-08	
+nl		1231113845000	M=2,d=2	05-01	
+nl		343819800000	M=2,d=2	23-11	
+nl		1407330424000	w=l,M=l,d=n	woensdag 6 augustus	
+nl		1231113845000	w=l,M=l,d=n	maandag 5 januari	
+nl		343819800000	w=l,M=l,d=n	zondag 23 november	
+nl		1407330424000	w=s,M=s,d=n	wo 6 aug	
+nl		1231113845000	w=s,M=s,d=n	ma 5 jan	
+nl		343819800000	w=s,M=s,d=n	zo 23 nov	
+nl		1407330424000	w=s,M=n,d=n	wo 6-8	
+nl		1231113845000	w=s,M=n,d=n	ma 5-1	
+nl		343819800000	w=s,M=n,d=n	zo 23-11	
+nl		1407330424000	w=l,d=n	woensdag 6	
+nl		1231113845000	w=l,d=n	maandag 5	
+nl		343819800000	w=l,d=n	zondag 23	
+nl		1407330424000	w=s,d=n	wo 6	
+nl		1231113845000	w=s,d=n	ma 5	
+nl		343819800000	w=s,d=n	zo 23	
+nl		1407330424000	w=s,y=n,M=n,d=n	wo 6-8-2014	
+nl		1231113845000	w=s,y=n,M=n,d=n	ma 5-1-2009	
+nl		343819800000	w=s,y=n,M=n,d=n	zo 23-11-1980	
+nl		1407330424000	w=l,y=n,M=n,d=n	woensdag 6-8-2014	
+nl		1231113845000	w=l,y=n,M=n,d=n	maandag 5-1-2009	
+nl		343819800000	w=l,y=n,M=n,d=n	zondag 23-11-1980	
+nl		1407330424000	w=l,y=n,M=s,d=n	woensdag 6 aug 2014	
+nl		1231113845000	w=l,y=n,M=s,d=n	maandag 5 jan 2009	
+nl		343819800000	w=l,y=n,M=s,d=n	zondag 23 nov 1980	
+nl		1407330424000	y=2,M=2,d=2	06-08-14	
+nl		1231113845000	y=2,M=2,d=2	05-01-09	
+nl		343819800000	y=2,M=2,d=2	23-11-80	
+nl		1407330424000	y=2,M=n,d=n	6-8-14	
+nl		1231113845000	y=2,M=n,d=n	5-1-09	
+nl		343819800000	y=2,M=n,d=n	23-11-80	
+nl		1407330424000	y=n,M=2,d=2	06-08-2014	
+nl		1231113845000	y=n,M=2,d=2	05-01-2009	
+nl		343819800000	y=n,M=2,d=2	23-11-1980	
+nl		1407330424000	y=n,M=a,d=n	6 A 2014	
+nl		1231113845000	y=n,M=a,d=n	5 J 2009	
+nl		343819800000	y=n,M=a,d=n	23 N 1980	
+nl		1407330424000	e=s,y=n	2014 n.Chr.	
+nl		1231113845000	e=s,y=n	2009 n.Chr.	
+nl		343819800000	e=s,y=n	1980 n.Chr.	
+nl		1407330424000	e=l,y=n	2014 na Christus	
+nl		1231113845000	e=l,y=n	2009 na Christus	
+nl		343819800000	e=l,y=n	1980 na Christus	
+nl		1407330424000	e=a,y=n	2014 n.C.	
+nl		1231113845000	e=a,y=n	2009 n.C.	
+nl		343819800000	e=a,y=n	1980 n.C.	
+nl		1407330424000	e=s,y=n,M=l,d=n	6 augustus 2014 n.Chr.	
+nl		1231113845000	e=s,y=n,M=l,d=n	5 januari 2009 n.Chr.	
+nl		343819800000	e=s,y=n,M=l,d=n	23 november 1980 n.Chr.	
+nl		1407330424000	e=s,y=n,M=n,d=n	6/8/2014 n.Chr.	
+nl		1231113845000	e=s,y=n,M=n,d=n	5/1/2009 n.Chr.	
+nl		343819800000	e=s,y=n,M=n,d=n	23/11/1980 n.Chr.	
+nl		1407330424000	e=s	6/8/2014 n.Chr.	
+nl		1231113845000	e=s	5/1/2009 n.Chr.	
+nl		343819800000	e=s	23/11/1980 n.Chr.	
+nl		1407330424000	h=n	13	
+nl		1231113845000	h=n	00	
+nl		343819800000	h=n	09	
+nl		1407330424000	h=2	13	
+nl		1231113845000	h=2	00	
+nl		343819800000	h=2	09	
+nl		1407330424000	h=n,m=n	13:07	
+nl		1231113845000	h=n,m=n	00:04	
+nl		343819800000	h=n,m=n	09:30	
+nl		1407330424000	h=2,m=2	13:07	
+nl		1231113845000	h=2,m=2	00:04	
+nl		343819800000	h=2,m=2	09:30	
+nl		1407330424000	h=n,m=n,s=n	13:07:04	
+nl		1231113845000	h=n,m=n,s=n	00:04:05	
+nl		343819800000	h=n,m=n,s=n	09:30:00	
+nl		1407330424000	h=2,m=2,s=2	13:07:04	
+nl		1231113845000	h=2,m=2,s=2	00:04:05	
+nl		343819800000	h=2,m=2,s=2	09:30:00	
+nl		1407330424000	m=n,s=n	07:04	
+nl		1231113845000	m=n,s=n	04:05	
+nl		343819800000	m=n,s=n	30:00	
+nl		1407330424000	m=n	7	
+nl		1231113845000	m=n	4	
+nl		343819800000	m=n	30	
+nl		1407330424000	s=n	4	
+nl		1231113845000	s=n	5	
+nl		343819800000	s=n	0	
+nl		1407330424000	m=2	7	
+nl		1231113845000	m=2	4	
+nl		343819800000	m=2	30	
+nl		1407330424000	s=2	4	
+nl		1231113845000	s=2	5	
+nl		343819800000	s=2	0	
+nl		1407330424000	h=n,hc=h23	13	
+nl		1231113845000	h=n,hc=h23	00	
+nl		343819800000	h=n,hc=h23	09	
+nl		1407330424000	h=n,m=n,hc=h23	13:07	
+nl		1231113845000	h=n,m=n,hc=h23	00:04	
+nl		343819800000	h=n,m=n,hc=h23	09:30	
+nl		1407330424000	h=n,m=n,h12=t	1:07 p.m.	
+nl		1231113845000	h=n,m=n,h12=t	12:04 a.m.	
+nl		343819800000	h=n,m=n,h12=t	9:30 a.m.	
+nl		1407330424000	h=n,m=n,h12=f	13:07	
+nl		1231113845000	h=n,m=n,h12=f	00:04	
+nl		343819800000	h=n,m=n,h12=f	09:30	
+nl		1407330424000	h=n,h12=t	1 p.m.	
+nl		1231113845000	h=n,h12=t	12 a.m.	
+nl		343819800000	h=n,h12=t	9 a.m.	
+nl		1407330424000	h=n,m=n,hc=h11	1:07 p.m.	
+nl		1231113845000	h=n,m=n,hc=h11	0:04 a.m.	
+nl		343819800000	h=n,m=n,hc=h11	9:30 a.m.	
+nl		1407330424000	h=n,m=n,hc=h24	13:07	
+nl		1231113845000	h=n,m=n,hc=h24	24:04	
+nl		343819800000	h=n,m=n,hc=h24	9:30	
+nl		1407330424000	h=n,m=n,hc=h12	1:07 p.m.	
+nl		1231113845000	h=n,m=n,hc=h12	12:04 a.m.	
+nl		343819800000	h=n,m=n,hc=h12	9:30 a.m.	
+nl		1407330424000	h=n,m=n,z=s	13:07 UTC	
+nl		1231113845000	h=n,m=n,z=s	00:04 UTC	
+nl		343819800000	h=n,m=n,z=s	09:30 UTC	
+nl		1407330424000	h=n,z=s	13 UTC	
+nl		1231113845000	h=n,z=s	00 UTC	
+nl		343819800000	h=n,z=s	09 UTC	
+nl		1407330424000	z=s	6-8-2014, UTC	
+nl		1231113845000	z=s	5-1-2009, UTC	
+nl		343819800000	z=s	23-11-1980, UTC	
+nl		1407330424000	z=l	6-8-2014, UTC	
+nl		1231113845000	z=l	5-1-2009, UTC	
+nl		343819800000	z=l	23-11-1980, UTC	
+nl		1407330424000	h=n,m=n,s=n,z=l	13:07:04 UTC	
+nl		1231113845000	h=n,m=n,s=n,z=l	0:04:05 UTC	
+nl		343819800000	h=n,m=n,s=n,z=l	9:30:00 UTC	
+nl		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6 aug 2014, 13:07:04	
+nl		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5 jan 2009, 00:04:05	
+nl		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23 nov 1980, 09:30:00	
+nl		1407330424000	y=n,M=a,d=n,h=n,m=n	6 A 2014, 13:07	
+nl		1231113845000	y=n,M=a,d=n,h=n,m=n	5 J 2009, 00:04	
+nl		343819800000	y=n,M=a,d=n,h=n,m=n	23 N 1980, 09:30	
+nl		1407330424000	M=s,d=n,h=n,m=n	6 aug, 13:07	
+nl		1231113845000	M=s,d=n,h=n,m=n	5 jan, 00:04	
+nl		343819800000	M=s,d=n,h=n,m=n	23 nov, 09:30	
+nl		1407330424000	M=l,d=n,h=n,m=n	6 augustus om 13:07	
+nl		1231113845000	M=l,d=n,h=n,m=n	5 januari om 00:04	
+nl		343819800000	M=l,d=n,h=n,m=n	23 november om 09:30	
+nl		1407330424000	w=s,h=n,m=n	wo 13:07	
+nl		1231113845000	w=s,h=n,m=n	ma 00:04	
+nl		343819800000	w=s,h=n,m=n	zo 09:30	
+nl		1407330424000	w=l,M=l,d=n,h=n,m=n	woensdag 6 augustus om 13:07	
+nl		1231113845000	w=l,M=l,d=n,h=n,m=n	maandag 5 januari om 00:04	
+nl		343819800000	w=l,M=l,d=n,h=n,m=n	zondag 23 november om 09:30	
+nl		1407330424000	y=n,M=n,d=n,h=n	6-8-2014, 13	
+nl		1231113845000	y=n,M=n,d=n,h=n	5-1-2009, 00	
+nl		343819800000	y=n,M=n,d=n,h=n	23-11-1980, 09	
+nl		1407330424000	M=n,d=n,h=n,m=n	6-8, 13:07	
+nl		1231113845000	M=n,d=n,h=n,m=n	5-1, 00:04	
+nl		343819800000	M=n,d=n,h=n,m=n	23-11, 09:30	
+nl		1407330424000	y=n,M=l,h=n,m=n	augustus 2014 om 13:07	
+nl		1231113845000	y=n,M=l,h=n,m=n	januari 2009 om 00:04	
+nl		343819800000	y=n,M=l,h=n,m=n	november 1980 om 09:30	
+nl		1407330424000	d=n,h=n,m=n	6, 13:07	
+nl		1231113845000	d=n,h=n,m=n	5, 00:04	
+nl		343819800000	d=n,h=n,m=n	23, 09:30	
+ru		1407330424000		06.08.2014	
+ru		1231113845000		05.01.2009	
+ru		343819800000		23.11.1980	
+ru		1407330424000	y=n	2014	
+ru		1231113845000	y=n	2009	
+ru		343819800000	y=n	1980	
+ru		1407330424000	y=2	14	
+ru		1231113845000	y=2	09	
+ru		343819800000	y=2	80	
+ru		1407330424000	M=l	август	
+ru		1231113845000	M=l	январь	
+ru		343819800000	M=l	ноябрь	
+ru		1407330424000	M=s	авг.	
+ru		1231113845000	M=s	янв.	
+ru		343819800000	M=s	нояб.	
+ru		1407330424000	M=n	8	
+ru		1231113845000	M=n	1	
+ru		343819800000	M=n	11	
+ru		1407330424000	M=2	08	
+ru		1231113845000	M=2	01	
+ru		343819800000	M=2	11	
+ru		1407330424000	M=a	А	
+ru		1231113845000	M=a	Я	
+ru		343819800000	M=a	Н	
+ru		1407330424000	d=n	6	
+ru		1231113845000	d=n	5	
+ru		343819800000	d=n	23	
+ru		1407330424000	d=2	06	
+ru		1231113845000	d=2	05	
+ru		343819800000	d=2	23	
+ru		1407330424000	w=l	среда	
+ru		1231113845000	w=l	понедельник	
+ru		343819800000	w=l	воскресенье	
+ru		1407330424000	w=s	ср	
+ru		1231113845000	w=s	пн	
+ru		343819800000	w=s	вс	
+ru		1407330424000	w=a	С	
+ru		1231113845000	w=a	П	
+ru		343819800000	w=a	В	
+ru		1407330424000	y=n,M=l	август 2014 г.	
+ru		1231113845000	y=n,M=l	январь 2009 г.	
+ru		343819800000	y=n,M=l	ноябрь 1980 г.	
+ru		1407330424000	y=n,M=s	авг. 2014 г.	
+ru		1231113845000	y=n,M=s	янв. 2009 г.	
+ru		343819800000	y=n,M=s	нояб. 1980 г.	
+ru		1407330424000	y=n,M=n	08.2014	
+ru		1231113845000	y=n,M=n	01.2009	
+ru		343819800000	y=n,M=n	11.1980	
+ru		1407330424000	y=n,M=2	08.2014	
+ru		1231113845000	y=n,M=2	01.2009	
+ru		343819800000	y=n,M=2	11.1980	
+ru		1407330424000	y=2,M=2	08.14	
+ru		1231113845000	y=2,M=2	01.09	
+ru		343819800000	y=2,M=2	11.80	
+ru		1407330424000	M=l,d=n	6 августа	
+ru		1231113845000	M=l,d=n	5 января	
+ru		343819800000	M=l,d=n	23 ноября	
+ru		1407330424000	M=s,d=n	6 авг.	
+ru		1231113845000	M=s,d=n	5 янв.	
+ru		343819800000	M=s,d=n	23 нояб.	
+ru		1407330424000	M=n,d=n	06.08	
+ru		1231113845000	M=n,d=n	05.01	
+ru		343819800000	M=n,d=n	23.11	
+ru		1407330424000	M=2,d=2	06.08	
+ru		1231113845000	M=2,d=2	05.01	
+ru		343819800000	M=2,d=2	23.11	
+ru		1407330424000	w=l,M=l,d=n	среда, 6 августа	
+ru		1231113845000	w=l,M=l,d=n	понедельник, 5 января	
+ru		343819800000	w=l,M=l,d=n	воскресенье, 23 ноября	
+ru		1407330424000	w=s,M=s,d=n	ср, 6 авг.	
+ru		1231113845000	w=s,M=s,d=n	пн, 5 янв.	
+ru		343819800000	w=s,M=s,d=n	вс, 23 нояб.	
+ru		1407330424000	w=s,M=n,d=n	ср, 06.08	
+ru		1231113845000	w=s,M=n,d=n	пн, 05.01	
+ru		343819800000	w=s,M=n,d=n	вс, 23.11	
+ru		1407330424000	w=l,d=n	среда, 6	
+ru		1231113845000	w=l,d=n	понедельник, 5	
+ru		343819800000	w=l,d=n	воскресенье, 23	
+ru		1407330424000	w=s,d=n	ср, 6	
+ru		1231113845000	w=s,d=n	пн, 5	
+ru		343819800000	w=s,d=n	вс, 23	
+ru		1407330424000	w=s,y=n,M=n,d=n	ср, 06.08.2014	
+ru		1231113845000	w=s,y=n,M=n,d=n	пн, 05.01.2009	
+ru		343819800000	w=s,y=n,M=n,d=n	вс, 23.11.1980	
+ru		1407330424000	w=l,y=n,M=n,d=n	среда, 06.08.2014	
+ru		1231113845000	w=l,y=n,M=n,d=n	понедельник, 05.01.2009	
+ru		343819800000	w=l,y=n,M=n,d=n	воскресенье, 23.11.1980	
+ru		1407330424000	w=l,y=n,M=s,d=n	среда, 6 авг. 2014 г.	
+ru		1231113845000	w=l,y=n,M=s,d=n	понедельник, 5 янв. 2009 г.	
+ru		343819800000	w=l,y=n,M=s,d=n	воскресенье, 23 нояб. 1980 г.	
+ru		1407330424000	y=2,M=2,d=2	06.08.14	
+ru		1231113845000	y=2,M=2,d=2	05.01.09	
+ru		343819800000	y=2,M=2,d=2	23.11.80	
+ru		1407330424000	y=2,M=n,d=n	06.08.14	
+ru		1231113845000	y=2,M=n,d=n	05.01.09	
+ru		343819800000	y=2,M=n,d=n	23.11.80	
+ru		1407330424000	y=n,M=2,d=2	06.08.2014	
+ru		1231113845000	y=n,M=2,d=2	05.01.2009	
+ru		343819800000	y=n,M=2,d=2	23.11.1980	
+ru		1407330424000	y=n,M=a,d=n	6 А 2014 г.	
+ru		1231113845000	y=n,M=a,d=n	5 Я 2009 г.	
+ru		343819800000	y=n,M=a,d=n	23 Н 1980 г.	
+ru		1407330424000	e=s,y=n	2014 г. н. э.	
+ru		1231113845000	e=s,y=n	2009 г. н. э.	
+ru		343819800000	e=s,y=n	1980 г. н. э.	
+ru		1407330424000	e=l,y=n	2014 г. от Рождества Христова	
+ru		1231113845000	e=l,y=n	2009 г. от Рождества Христова	
+ru		343819800000	e=l,y=n	1980 г. от Рождества Христова	
+ru		1407330424000	e=a,y=n	2014 г. н.э.	
+ru		1231113845000	e=a,y=n	2009 г. н.э.	
+ru		343819800000	e=a,y=n	1980 г. н.э.	
+ru		1407330424000	e=s,y=n,M=l,d=n	6 августа 2014 г. н. э.	
+ru		1231113845000	e=s,y=n,M=l,d=n	5 января 2009 г. н. э.	
+ru		343819800000	e=s,y=n,M=l,d=n	23 ноября 1980 г. н. э.	
+ru		1407330424000	e=s,y=n,M=n,d=n	06.08.2014 н. э.	
+ru		1231113845000	e=s,y=n,M=n,d=n	05.01.2009 н. э.	
+ru		343819800000	e=s,y=n,M=n,d=n	23.11.1980 н. э.	
+ru		1407330424000	e=s	06.08.2014 н. э.	
+ru		1231113845000	e=s	05.01.2009 н. э.	
+ru		343819800000	e=s	23.11.1980 н. э.	
+ru		1407330424000	h=n	13	
+ru		1231113845000	h=n	0	
+ru		343819800000	h=n	9	
+ru		1407330424000	h=2	13	
+ru		1231113845000	h=2	00	
+ru		343819800000	h=2	09	
+ru		1407330424000	h=n,m=n	13:07	
+ru		1231113845000	h=n,m=n	00:04	
+ru		343819800000	h=n,m=n	09:30	
+ru		1407330424000	h=2,m=2	13:07	
+ru		1231113845000	h=2,m=2	00:04	
+ru		343819800000	h=2,m=2	09:30	
+ru		1407330424000	h=n,m=n,s=n	13:07:04	
+ru		1231113845000	h=n,m=n,s=n	00:04:05	
+ru		343819800000	h=n,m=n,s=n	09:30:00	
+ru		1407330424000	h=2,m=2,s=2	13:07:04	
+ru		1231113845000	h=2,m=2,s=2	00:04:05	
+ru		343819800000	h=2,m=2,s=2	09:30:00	
+ru		1407330424000	m=n,s=n	07:04	
+ru		1231113845000	m=n,s=n	04:05	
+ru		343819800000	m=n,s=n	30:00	
+ru		1407330424000	m=n	7	
+ru		1231113845000	m=n	4	
+ru		343819800000	m=n	30	
+ru		1407330424000	s=n	4	
+ru		1231113845000	s=n	5	
+ru		343819800000	s=n	0	
+ru		1407330424000	m=2	7	
+ru		1231113845000	m=2	4	
+ru		343819800000	m=2	30	
+ru		1407330424000	s=2	4	
+ru		1231113845000	s=2	5	
+ru		343819800000	s=2	0	
+ru		1407330424000	h=n,hc=h23	13	
+ru		1231113845000	h=n,hc=h23	0	
+ru		343819800000	h=n,hc=h23	9	
+ru		1407330424000	h=n,m=n,hc=h23	13:07	
+ru		1231113845000	h=n,m=n,hc=h23	00:04	
+ru		343819800000	h=n,m=n,hc=h23	09:30	
+ru		1407330424000	h=n,m=n,h12=t	1:07 PM	
+ru		1231113845000	h=n,m=n,h12=t	12:04 AM	
+ru		343819800000	h=n,m=n,h12=t	9:30 AM	
+ru		1407330424000	h=n,m=n,h12=f	13:07	
+ru		1231113845000	h=n,m=n,h12=f	00:04	
+ru		343819800000	h=n,m=n,h12=f	09:30	
+ru		1407330424000	h=n,h12=t	1 PM	
+ru		1231113845000	h=n,h12=t	12 AM	
+ru		343819800000	h=n,h12=t	9 AM	
+ru		1407330424000	h=n,m=n,hc=h11	1:07 PM	
+ru		1231113845000	h=n,m=n,hc=h11	0:04 AM	
+ru		343819800000	h=n,m=n,hc=h11	9:30 AM	
+ru		1407330424000	h=n,m=n,hc=h24	13:07	
+ru		1231113845000	h=n,m=n,hc=h24	24:04	
+ru		343819800000	h=n,m=n,hc=h24	9:30	
+ru		1407330424000	h=n,m=n,hc=h12	1:07 PM	
+ru		1231113845000	h=n,m=n,hc=h12	12:04 AM	
+ru		343819800000	h=n,m=n,hc=h12	9:30 AM	
+ru		1407330424000	h=n,m=n,z=s	13:07 UTC	
+ru		1231113845000	h=n,m=n,z=s	00:04 UTC	
+ru		343819800000	h=n,m=n,z=s	09:30 UTC	
+ru		1407330424000	h=n,z=s	13 UTC	
+ru		1231113845000	h=n,z=s	00 UTC	
+ru		343819800000	h=n,z=s	09 UTC	
+ru		1407330424000	z=s	06.08.2014, UTC	
+ru		1231113845000	z=s	05.01.2009, UTC	
+ru		343819800000	z=s	23.11.1980, UTC	
+ru		1407330424000	z=l	06.08.2014, UTC	
+ru		1231113845000	z=l	05.01.2009, UTC	
+ru		343819800000	z=l	23.11.1980, UTC	
+ru		1407330424000	h=n,m=n,s=n,z=l	13:07:04 UTC	
+ru		1231113845000	h=n,m=n,s=n,z=l	0:04:05 UTC	
+ru		343819800000	h=n,m=n,s=n,z=l	9:30:00 UTC	
+ru		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	6 авг. 2014 г., 13:07:04	
+ru		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	5 янв. 2009 г., 00:04:05	
+ru		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	23 нояб. 1980 г., 09:30:00	
+ru		1407330424000	y=n,M=a,d=n,h=n,m=n	6 А 2014 г., 13:07	
+ru		1231113845000	y=n,M=a,d=n,h=n,m=n	5 Я 2009 г., 00:04	
+ru		343819800000	y=n,M=a,d=n,h=n,m=n	23 Н 1980 г., 09:30	
+ru		1407330424000	M=s,d=n,h=n,m=n	6 авг., 13:07	
+ru		1231113845000	M=s,d=n,h=n,m=n	5 янв., 00:04	
+ru		343819800000	M=s,d=n,h=n,m=n	23 нояб., 09:30	
+ru		1407330424000	M=l,d=n,h=n,m=n	6 августа в 13:07	
+ru		1231113845000	M=l,d=n,h=n,m=n	5 января в 00:04	
+ru		343819800000	M=l,d=n,h=n,m=n	23 ноября в 09:30	
+ru		1407330424000	w=s,h=n,m=n	ср 13:07	
+ru		1231113845000	w=s,h=n,m=n	пн 00:04	
+ru		343819800000	w=s,h=n,m=n	вс 09:30	
+ru		1407330424000	w=l,M=l,d=n,h=n,m=n	среда, 6 августа в 13:07	
+ru		1231113845000	w=l,M=l,d=n,h=n,m=n	понедельник, 5 января в 00:04	
+ru		343819800000	w=l,M=l,d=n,h=n,m=n	воскресенье, 23 ноября в 09:30	
+ru		1407330424000	y=n,M=n,d=n,h=n	06.08.2014, 13	
+ru		1231113845000	y=n,M=n,d=n,h=n	05.01.2009, 0	
+ru		343819800000	y=n,M=n,d=n,h=n	23.11.1980, 9	
+ru		1407330424000	M=n,d=n,h=n,m=n	06.08, 13:07	
+ru		1231113845000	M=n,d=n,h=n,m=n	05.01, 00:04	
+ru		343819800000	M=n,d=n,h=n,m=n	23.11, 09:30	
+ru		1407330424000	y=n,M=l,h=n,m=n	август 2014 г. в 13:07	
+ru		1231113845000	y=n,M=l,h=n,m=n	январь 2009 г. в 00:04	
+ru		343819800000	y=n,M=l,h=n,m=n	ноябрь 1980 г. в 09:30	
+ru		1407330424000	d=n,h=n,m=n	6, 13:07	
+ru		1231113845000	d=n,h=n,m=n	5, 00:04	
+ru		343819800000	d=n,h=n,m=n	23, 09:30	
+ja		1407330424000		2014/8/6	
+ja		1231113845000		2009/1/5	
+ja		343819800000		1980/11/23	
+ja		1407330424000	y=n	2014年	
+ja		1231113845000	y=n	2009年	
+ja		343819800000	y=n	1980年	
+ja		1407330424000	y=2	14年	
+ja		1231113845000	y=2	09年	
+ja		343819800000	y=2	80年	
+ja		1407330424000	M=l	8月	
+ja		1231113845000	M=l	1月	
+ja		343819800000	M=l	11月	
+ja		1407330424000	M=s	8月	
+ja		1231113845000	M=s	1月	
+ja		343819800000	M=s	11月	
+ja		1407330424000	M=n	8月	
+ja		1231113845000	M=n	1月	
+ja		343819800000	M=n	11月	
+ja		1407330424000	M=2	08月	
+ja		1231113845000	M=2	01月	
+ja		343819800000	M=2	11月	
+ja		1407330424000	M=a	8月	
+ja		1231113845000	M=a	1月	
+ja		343819800000	M=a	11月	
+ja		1407330424000	d=n	6日	
+ja		1231113845000	d=n	5日	
+ja		343819800000	d=n	23日	
+ja		1407330424000	d=2	06日	
+ja		1231113845000	d=2	05日	
+ja		343819800000	d=2	23日	
+ja		1407330424000	w=l	水曜日	
+ja		1231113845000	w=l	月曜日	
+ja		343819800000	w=l	日曜日	
+ja		1407330424000	w=s	水	
+ja		1231113845000	w=s	月	
+ja		343819800000	w=s	日	
+ja		1407330424000	w=a	水	
+ja		1231113845000	w=a	月	
+ja		343819800000	w=a	日	
+ja		1407330424000	y=n,M=l	2014年8月	
+ja		1231113845000	y=n,M=l	2009年1月	
+ja		343819800000	y=n,M=l	1980年11月	
+ja		1407330424000	y=n,M=s	2014年8月	
+ja		1231113845000	y=n,M=s	2009年1月	
+ja		343819800000	y=n,M=s	1980年11月	
+ja		1407330424000	y=n,M=n	2014/8	
+ja		1231113845000	y=n,M=n	2009/1	
+ja		343819800000	y=n,M=n	1980/11	
+ja		1407330424000	y=n,M=2	2014/08	
+ja		1231113845000	y=n,M=2	2009/01	
+ja		343819800000	y=n,M=2	1980/11	
+ja		1407330424000	y=2,M=2	14/08	
+ja		1231113845000	y=2,M=2	09/01	
+ja		343819800000	y=2,M=2	80/11	
+ja		1407330424000	M=l,d=n	8月6日	
+ja		1231113845000	M=l,d=n	1月5日	
+ja		343819800000	M=l,d=n	11月23日	
+ja		1407330424000	M=s,d=n	8月6日	
+ja		1231113845000	M=s,d=n	1月5日	
+ja		343819800000	M=s,d=n	11月23日	
+ja		1407330424000	M=n,d=n	8/6	
+ja		1231113845000	M=n,d=n	1/5	
+ja		343819800000	M=n,d=n	11/23	
+ja		1407330424000	M=2,d=2	08/06	
+ja		1231113845000	M=2,d=2	01/05	
+ja		343819800000	M=2,d=2	11/23	
+ja		1407330424000	w=l,M=l,d=n	8月6日水曜日	
+ja		1231113845000	w=l,M=l,d=n	1月5日月曜日	
+ja		343819800000	w=l,M=l,d=n	11月23日日曜日	
+ja		1407330424000	w=s,M=s,d=n	8月6日(水)	
+ja		1231113845000	w=s,M=s,d=n	1月5日(月)	
+ja		343819800000	w=s,M=s,d=n	11月23日(日)	
+ja		1407330424000	w=s,M=n,d=n	8/6(水)	
+ja		1231113845000	w=s,M=n,d=n	1/5(月)	
+ja		343819800000	w=s,M=n,d=n	11/23(日)	
+ja		1407330424000	w=l,d=n	6日水曜日	
+ja		1231113845000	w=l,d=n	5日月曜日	
+ja		343819800000	w=l,d=n	23日日曜日	
+ja		1407330424000	w=s,d=n	6日(水)	
+ja		1231113845000	w=s,d=n	5日(月)	
+ja		343819800000	w=s,d=n	23日(日)	
+ja		1407330424000	w=s,y=n,M=n,d=n	2014/8/6(水)	
+ja		1231113845000	w=s,y=n,M=n,d=n	2009/1/5(月)	
+ja		343819800000	w=s,y=n,M=n,d=n	1980/11/23(日)	
+ja		1407330424000	w=l,y=n,M=n,d=n	2014/8/6水曜日	
+ja		1231113845000	w=l,y=n,M=n,d=n	2009/1/5月曜日	
+ja		343819800000	w=l,y=n,M=n,d=n	1980/11/23日曜日	
+ja		1407330424000	w=l,y=n,M=s,d=n	2014年8月6日水曜日	
+ja		1231113845000	w=l,y=n,M=s,d=n	2009年1月5日月曜日	
+ja		343819800000	w=l,y=n,M=s,d=n	1980年11月23日日曜日	
+ja		1407330424000	y=2,M=2,d=2	14/08/06	
+ja		1231113845000	y=2,M=2,d=2	09/01/05	
+ja		343819800000	y=2,M=2,d=2	80/11/23	
+ja		1407330424000	y=2,M=n,d=n	14/8/6	
+ja		1231113845000	y=2,M=n,d=n	09/1/5	
+ja		343819800000	y=2,M=n,d=n	80/11/23	
+ja		1407330424000	y=n,M=2,d=2	2014/08/06	
+ja		1231113845000	y=n,M=2,d=2	2009/01/05	
+ja		343819800000	y=n,M=2,d=2	1980/11/23	
+ja		1407330424000	y=n,M=a,d=n	2014年8月6日	
+ja		1231113845000	y=n,M=a,d=n	2009年1月5日	
+ja		343819800000	y=n,M=a,d=n	1980年11月23日	
+ja		1407330424000	e=s,y=n	西暦2014年	
+ja		1231113845000	e=s,y=n	西暦2009年	
+ja		343819800000	e=s,y=n	西暦1980年	
+ja		1407330424000	e=l,y=n	西暦2014年	
+ja		1231113845000	e=l,y=n	西暦2009年	
+ja		343819800000	e=l,y=n	西暦1980年	
+ja		1407330424000	e=a,y=n	AD2014年	
+ja		1231113845000	e=a,y=n	AD2009年	
+ja		343819800000	e=a,y=n	AD1980年	
+ja		1407330424000	e=s,y=n,M=l,d=n	西暦2014年8月6日	
+ja		1231113845000	e=s,y=n,M=l,d=n	西暦2009年1月5日	
+ja		343819800000	e=s,y=n,M=l,d=n	西暦1980年11月23日	
+ja		1407330424000	e=s,y=n,M=n,d=n	西暦2014/8/6	
+ja		1231113845000	e=s,y=n,M=n,d=n	西暦2009/1/5	
+ja		343819800000	e=s,y=n,M=n,d=n	西暦1980/11/23	
+ja		1407330424000	e=s	西暦2014/8/6	
+ja		1231113845000	e=s	西暦2009/1/5	
+ja		343819800000	e=s	西暦1980/11/23	
+ja		1407330424000	h=n	13時	
+ja		1231113845000	h=n	0時	
+ja		343819800000	h=n	9時	
+ja		1407330424000	h=2	13時	
+ja		1231113845000	h=2	00時	
+ja		343819800000	h=2	09時	
+ja		1407330424000	h=n,m=n	13:07	
+ja		1231113845000	h=n,m=n	0:04	
+ja		343819800000	h=n,m=n	9:30	
+ja		1407330424000	h=2,m=2	13:07	
+ja		1231113845000	h=2,m=2	00:04	
+ja		343819800000	h=2,m=2	09:30	
+ja		1407330424000	h=n,m=n,s=n	13:07:04	
+ja		1231113845000	h=n,m=n,s=n	0:04:05	
+ja		343819800000	h=n,m=n,s=n	9:30:00	
+ja		1407330424000	h=2,m=2,s=2	13:07:04	
+ja		1231113845000	h=2,m=2,s=2	00:04:05	
+ja		343819800000	h=2,m=2,s=2	09:30:00	
+ja		1407330424000	m=n,s=n	07:04	
+ja		1231113845000	m=n,s=n	04:05	
+ja		343819800000	m=n,s=n	30:00	
+ja		1407330424000	m=n	7	
+ja		1231113845000	m=n	4	
+ja		343819800000	m=n	30	
+ja		1407330424000	s=n	4	
+ja		1231113845000	s=n	5	
+ja		343819800000	s=n	0	
+ja		1407330424000	m=2	7	
+ja		1231113845000	m=2	4	
+ja		343819800000	m=2	30	
+ja		1407330424000	s=2	4	
+ja		1231113845000	s=2	5	
+ja		343819800000	s=2	0	
+ja		1407330424000	h=n,hc=h23	13時	
+ja		1231113845000	h=n,hc=h23	0時	
+ja		343819800000	h=n,hc=h23	9時	
+ja		1407330424000	h=n,m=n,hc=h23	13:07	
+ja		1231113845000	h=n,m=n,hc=h23	0:04	
+ja		343819800000	h=n,m=n,hc=h23	9:30	
+ja		1407330424000	h=n,m=n,h12=t	午後1:07	
+ja		1231113845000	h=n,m=n,h12=t	午前12:04	
+ja		343819800000	h=n,m=n,h12=t	午前9:30	
+ja		1407330424000	h=n,m=n,h12=f	13:07	
+ja		1231113845000	h=n,m=n,h12=f	0:04	
+ja		343819800000	h=n,m=n,h12=f	9:30	
+ja		1407330424000	h=n,h12=t	午後1時	
+ja		1231113845000	h=n,h12=t	午前12時	
+ja		343819800000	h=n,h12=t	午前9時	
+ja		1407330424000	h=n,m=n,hc=h11	午後1:07	
+ja		1231113845000	h=n,m=n,hc=h11	午前0:04	
+ja		343819800000	h=n,m=n,hc=h11	午前9:30	
+ja		1407330424000	h=n,m=n,hc=h24	13:07	
+ja		1231113845000	h=n,m=n,hc=h24	24:04	
+ja		343819800000	h=n,m=n,hc=h24	9:30	
+ja		1407330424000	h=n,m=n,hc=h12	午後1:07	
+ja		1231113845000	h=n,m=n,hc=h12	午前12:04	
+ja		343819800000	h=n,m=n,hc=h12	午前9:30	
+ja		1407330424000	h=n,m=n,z=s	13:07 UTC	
+ja		1231113845000	h=n,m=n,z=s	0:04 UTC	
+ja		343819800000	h=n,m=n,z=s	9:30 UTC	
+ja		1407330424000	h=n,z=s	13時 UTC	
+ja		1231113845000	h=n,z=s	0時 UTC	
+ja		343819800000	h=n,z=s	9時 UTC	
+ja		1407330424000	z=s	2014/8/6 UTC	
+ja		1231113845000	z=s	2009/1/5 UTC	
+ja		343819800000	z=s	1980/11/23 UTC	
+ja		1407330424000	z=l	2014/8/6 UTC	
+ja		1231113845000	z=l	2009/1/5 UTC	
+ja		343819800000	z=l	1980/11/23 UTC	
+ja		1407330424000	h=n,m=n,s=n,z=l	13時07分04秒 UTC	
+ja		1231113845000	h=n,m=n,s=n,z=l	0時04分05秒 UTC	
+ja		343819800000	h=n,m=n,s=n,z=l	9時30分00秒 UTC	
+ja		1407330424000	y=n,M=s,d=n,h=n,m=n,s=n	2014年8月6日 13:07:04	
+ja		1231113845000	y=n,M=s,d=n,h=n,m=n,s=n	2009年1月5日 0:04:05	
+ja		343819800000	y=n,M=s,d=n,h=n,m=n,s=n	1980年11月23日 9:30:00	
+ja		1407330424000	y=n,M=a,d=n,h=n,m=n	2014年8月6日 13:07	
+ja		1231113845000	y=n,M=a,d=n,h=n,m=n	2009年1月5日 0:04	
+ja		343819800000	y=n,M=a,d=n,h=n,m=n	1980年11月23日 9:30	
+ja		1407330424000	M=s,d=n,h=n,m=n	8月6日 13:07	
+ja		1231113845000	M=s,d=n,h=n,m=n	1月5日 0:04	
+ja		343819800000	M=s,d=n,h=n,m=n	11月23日 9:30	
+ja		1407330424000	M=l,d=n,h=n,m=n	8月6日 13:07	
+ja		1231113845000	M=l,d=n,h=n,m=n	1月5日 0:04	
+ja		343819800000	M=l,d=n,h=n,m=n	11月23日 9:30	
+ja		1407330424000	w=s,h=n,m=n	13:07 (水)	
+ja		1231113845000	w=s,h=n,m=n	0:04 (月)	
+ja		343819800000	w=s,h=n,m=n	9:30 (日)	
+ja		1407330424000	w=l,M=l,d=n,h=n,m=n	8月6日水曜日 13:07	
+ja		1231113845000	w=l,M=l,d=n,h=n,m=n	1月5日月曜日 0:04	
+ja		343819800000	w=l,M=l,d=n,h=n,m=n	11月23日日曜日 9:30	
+ja		1407330424000	y=n,M=n,d=n,h=n	2014/8/6 13時	
+ja		1231113845000	y=n,M=n,d=n,h=n	2009/1/5 0時	
+ja		343819800000	y=n,M=n,d=n,h=n	1980/11/23 9時	
+ja		1407330424000	M=n,d=n,h=n,m=n	8/6 13:07	
+ja		1231113845000	M=n,d=n,h=n,m=n	1/5 0:04	
+ja		343819800000	M=n,d=n,h=n,m=n	11/23 9:30	
+ja		1407330424000	y=n,M=l,h=n,m=n	2014年8月 13:07	
+ja		1231113845000	y=n,M=l,h=n,m=n	2009年1月 0:04	
+ja		343819800000	y=n,M=l,h=n,m=n	1980年11月 9:30	
+ja		1407330424000	d=n,h=n,m=n	6日 13:07	
+ja		1231113845000	d=n,h=n,m=n	5日 0:04	
+ja		343819800000	d=n,h=n,m=n	23日 9:30	
+en-US	buddhist	1407330424000	y=n,M=n,d=n	8/6/2557 BE	
+en-US	buddhist	-2204376900000	y=n,M=n,d=n	2/23/2443 BE	
+en-US	buddhist	1407330424000	y=n,M=s,d=n	Aug 6, 2557 BE	
+en-US	buddhist	-2204376900000	y=n,M=s,d=n	Feb 23, 2443 BE	
+en-US	buddhist	1407330424000	y=n,M=l,d=n	August 6, 2557 BE	
+en-US	buddhist	-2204376900000	y=n,M=l,d=n	February 23, 2443 BE	
+en-US	buddhist	1407330424000	w=l,y=n,M=l,d=n	Wednesday, August 6, 2557 BE	
+en-US	buddhist	-2204376900000	w=l,y=n,M=l,d=n	Friday, February 23, 2443 BE	
+en-US	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	Aug 6, 2557 BE, 1:07 PM	
+en-US	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	Feb 23, 2443 BE, 9:05 AM	
+en-US	buddhist	1407330424000	y=n	2557 BE	
+en-US	buddhist	-2204376900000	y=n	2443 BE	
+en-US	buddhist	1407330424000	y=n,M=l	August 2557 BE	
+en-US	buddhist	-2204376900000	y=n,M=l	February 2443 BE	
+en-US	roc	1407330424000	y=n,M=n,d=n	8/6/103 Minguo	
+en-US	roc	-2204376900000	y=n,M=n,d=n	2/23/12 B.R.O.C.	
+en-US	roc	1407330424000	y=n,M=s,d=n	Aug 6, 103 Minguo	
+en-US	roc	-2204376900000	y=n,M=s,d=n	Feb 23, 12 B.R.O.C.	
+en-US	roc	1407330424000	y=n,M=l,d=n	August 6, 103 Minguo	
+en-US	roc	-2204376900000	y=n,M=l,d=n	February 23, 12 B.R.O.C.	
+en-US	roc	1407330424000	w=l,y=n,M=l,d=n	Wednesday, August 6, 103 Minguo	
+en-US	roc	-2204376900000	w=l,y=n,M=l,d=n	Friday, February 23, 12 B.R.O.C.	
+en-US	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	Aug 6, 103 Minguo, 1:07 PM	
+en-US	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	Feb 23, 12 B.R.O.C., 9:05 AM	
+en-US	roc	1407330424000	y=n	103 Minguo	
+en-US	roc	-2204376900000	y=n	12 B.R.O.C.	
+en-US	roc	1407330424000	y=n,M=l	August 103 Minguo	
+en-US	roc	-2204376900000	y=n,M=l	February 12 B.R.O.C.	
+en-GB	buddhist	1407330424000	y=n,M=n,d=n	06/08/2557 BE	
+en-GB	buddhist	-2204376900000	y=n,M=n,d=n	23/02/2443 BE	
+en-GB	buddhist	1407330424000	y=n,M=s,d=n	6 Aug 2557 BE	
+en-GB	buddhist	-2204376900000	y=n,M=s,d=n	23 Feb 2443 BE	
+en-GB	buddhist	1407330424000	y=n,M=l,d=n	6 August 2557 BE	
+en-GB	buddhist	-2204376900000	y=n,M=l,d=n	23 February 2443 BE	
+en-GB	buddhist	1407330424000	w=l,y=n,M=l,d=n	Wednesday, 6 August 2557 BE	
+en-GB	buddhist	-2204376900000	w=l,y=n,M=l,d=n	Friday, 23 February 2443 BE	
+en-GB	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6 Aug 2557 BE, 13:07	
+en-GB	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 Feb 2443 BE, 09:05	
+en-GB	buddhist	1407330424000	y=n	2557 BE	
+en-GB	buddhist	-2204376900000	y=n	2443 BE	
+en-GB	buddhist	1407330424000	y=n,M=l	August 2557 BE	
+en-GB	buddhist	-2204376900000	y=n,M=l	February 2443 BE	
+en-GB	roc	1407330424000	y=n,M=n,d=n	06/08/103 Minguo	
+en-GB	roc	-2204376900000	y=n,M=n,d=n	23/02/12 B.R.O.C.	
+en-GB	roc	1407330424000	y=n,M=s,d=n	6 Aug 103 Minguo	
+en-GB	roc	-2204376900000	y=n,M=s,d=n	23 Feb 12 B.R.O.C.	
+en-GB	roc	1407330424000	y=n,M=l,d=n	6 August 103 Minguo	
+en-GB	roc	-2204376900000	y=n,M=l,d=n	23 February 12 B.R.O.C.	
+en-GB	roc	1407330424000	w=l,y=n,M=l,d=n	Wednesday, 6 August 103 Minguo	
+en-GB	roc	-2204376900000	w=l,y=n,M=l,d=n	Friday, 23 February 12 B.R.O.C.	
+en-GB	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6 Aug 103 Minguo, 13:07	
+en-GB	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 Feb 12 B.R.O.C., 09:05	
+en-GB	roc	1407330424000	y=n	103 Minguo	
+en-GB	roc	-2204376900000	y=n	12 B.R.O.C.	
+en-GB	roc	1407330424000	y=n,M=l	August 103 Minguo	
+en-GB	roc	-2204376900000	y=n,M=l	February 12 B.R.O.C.	
+de	buddhist	1407330424000	y=n,M=n,d=n	6.8.2557 BE	06.08.2557 BE
+de	buddhist	-2204376900000	y=n,M=n,d=n	23.2.2443 BE	23.02.2443 BE
+de	buddhist	1407330424000	y=n,M=s,d=n	6. Aug. 2557 BE	
+de	buddhist	-2204376900000	y=n,M=s,d=n	23. Feb. 2443 BE	
+de	buddhist	1407330424000	y=n,M=l,d=n	6. August 2557 BE	
+de	buddhist	-2204376900000	y=n,M=l,d=n	23. Februar 2443 BE	
+de	buddhist	1407330424000	w=l,y=n,M=l,d=n	Mittwoch, 6. August 2557 BE	
+de	buddhist	-2204376900000	w=l,y=n,M=l,d=n	Freitag, 23. Februar 2443 BE	
+de	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6. Aug. 2557 BE, 13:07	
+de	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23. Feb. 2443 BE, 09:05	
+de	buddhist	1407330424000	y=n	2557 BE	
+de	buddhist	-2204376900000	y=n	2443 BE	
+de	buddhist	1407330424000	y=n,M=l	August 2557 BE	
+de	buddhist	-2204376900000	y=n,M=l	Februar 2443 BE	
+de	roc	1407330424000	y=n,M=n,d=n	6.8.103 Minguo	06.08.103 Minguo
+de	roc	-2204376900000	y=n,M=n,d=n	23.2.12 v. VR China	23.02.12 B.R.O.C.
+de	roc	1407330424000	y=n,M=s,d=n	6. Aug. 103 Minguo	
+de	roc	-2204376900000	y=n,M=s,d=n	23. Feb. 12 BROC	23. Feb. 12 B.R.O.C.
+de	roc	1407330424000	y=n,M=l,d=n	6. August 103 Minguo	
+de	roc	-2204376900000	y=n,M=l,d=n	23. Februar 12 BROC	23. Februar 12 B.R.O.C.
+de	roc	1407330424000	w=l,y=n,M=l,d=n	Mittwoch, 6. August 103 Minguo	
+de	roc	-2204376900000	w=l,y=n,M=l,d=n	Freitag, 23. Februar 12 BROC	Freitag, 23. Februar 12 B.R.O.C.
+de	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6. Aug. 103 Minguo, 13:07	
+de	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23. Feb. 12 BROC, 09:05	23. Feb. 12 B.R.O.C., 09:05
+de	roc	1407330424000	y=n	103 Minguo	
+de	roc	-2204376900000	y=n	12 BROC	12 B.R.O.C.
+de	roc	1407330424000	y=n,M=l	August 103 Minguo	
+de	roc	-2204376900000	y=n,M=l	Februar 12 BROC	Februar 12 B.R.O.C.
+fr	buddhist	1407330424000	y=n,M=n,d=n	06/08/2557 EB	06/08/2557 BE
+fr	buddhist	-2204376900000	y=n,M=n,d=n	23/02/2443 EB	23/02/2443 BE
+fr	buddhist	1407330424000	y=n,M=s,d=n	6 août 2557 E. B.	6 août 2557 BE
+fr	buddhist	-2204376900000	y=n,M=s,d=n	23 févr. 2443 E. B.	23 févr. 2443 BE
+fr	buddhist	1407330424000	y=n,M=l,d=n	6 août 2557 E. B.	6 août 2557 BE
+fr	buddhist	-2204376900000	y=n,M=l,d=n	23 février 2443 E. B.	23 février 2443 BE
+fr	buddhist	1407330424000	w=l,y=n,M=l,d=n	mercredi 6 août 2557 E. B.	mercredi 6 août 2557 BE
+fr	buddhist	-2204376900000	w=l,y=n,M=l,d=n	vendredi 23 février 2443 E. B.	vendredi 23 février 2443 BE
+fr	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6 août 2557 E. B., 13:07	6 août 2557 BE, 13:07
+fr	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 févr. 2443 E. B., 09:05	23 févr. 2443 BE, 09:05
+fr	buddhist	1407330424000	y=n	2557 E. B.	2557 BE
+fr	buddhist	-2204376900000	y=n	2443 E. B.	2443 BE
+fr	buddhist	1407330424000	y=n,M=l	août 2557 E. B.	août 2557 BE
+fr	buddhist	-2204376900000	y=n,M=l	février 2443 E. B.	février 2443 BE
+fr	roc	1407330424000	y=n,M=n,d=n	06/08/103 RdC	06/08/103 Minguo
+fr	roc	-2204376900000	y=n,M=n,d=n	23/02/12 av. RdC	23/02/12 B.R.O.C.
+fr	roc	1407330424000	y=n,M=s,d=n	6 août 103 RdC	6 août 103 Minguo
+fr	roc	-2204376900000	y=n,M=s,d=n	23 févr. 12 av. RdC	23 févr. 12 B.R.O.C.
+fr	roc	1407330424000	y=n,M=l,d=n	6 août 103 RdC	6 août 103 Minguo
+fr	roc	-2204376900000	y=n,M=l,d=n	23 février 12 av. RdC	23 février 12 B.R.O.C.
+fr	roc	1407330424000	w=l,y=n,M=l,d=n	mercredi 6 août 103 RdC	mercredi 6 août 103 Minguo
+fr	roc	-2204376900000	w=l,y=n,M=l,d=n	vendredi 23 février 12 av. RdC	vendredi 23 février 12 B.R.O.C.
+fr	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6 août 103 RdC, 13:07	6 août 103 Minguo, 13:07
+fr	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 févr. 12 av. RdC, 09:05	23 févr. 12 B.R.O.C., 09:05
+fr	roc	1407330424000	y=n	103 RdC	103 Minguo
+fr	roc	-2204376900000	y=n	12 av. RdC	12 B.R.O.C.
+fr	roc	1407330424000	y=n,M=l	août 103 RdC	août 103 Minguo
+fr	roc	-2204376900000	y=n,M=l	février 12 av. RdC	février 12 B.R.O.C.
+es	buddhist	1407330424000	y=n,M=n,d=n	6/8/2557 BE	
+es	buddhist	-2204376900000	y=n,M=n,d=n	23/2/2443 BE	
+es	buddhist	1407330424000	y=n,M=s,d=n	6 ago 2557 BE	
+es	buddhist	-2204376900000	y=n,M=s,d=n	23 feb 2443 BE	
+es	buddhist	1407330424000	y=n,M=l,d=n	6 de agosto de 2557 BE	
+es	buddhist	-2204376900000	y=n,M=l,d=n	23 de febrero de 2443 BE	
+es	buddhist	1407330424000	w=l,y=n,M=l,d=n	miércoles, 6 de agosto de 2557 BE	
+es	buddhist	-2204376900000	w=l,y=n,M=l,d=n	viernes, 23 de febrero de 2443 BE	
+es	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6 ago 2557 BE, 13:07	
+es	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 feb 2443 BE, 09:05	23 feb 2443 BE, 9:05
+es	buddhist	1407330424000	y=n	2557 BE	
+es	buddhist	-2204376900000	y=n	2443 BE	
+es	buddhist	1407330424000	y=n,M=l	agosto de 2557 BE	
+es	buddhist	-2204376900000	y=n,M=l	febrero de 2443 BE	
+es	roc	1407330424000	y=n,M=n,d=n	6/8/103 minguo	6/8/103 Minguo
+es	roc	-2204376900000	y=n,M=n,d=n	23/2/12 antes de RDC	23/2/12 B.R.O.C.
+es	roc	1407330424000	y=n,M=s,d=n	6 ago 103 minguo	6 ago 103 Minguo
+es	roc	-2204376900000	y=n,M=s,d=n	23 feb 12 antes de RDC	23 feb 12 B.R.O.C.
+es	roc	1407330424000	y=n,M=l,d=n	6 de agosto de 103 minguo	6 de agosto de 103 Minguo
+es	roc	-2204376900000	y=n,M=l,d=n	23 de febrero de 12 antes de RDC	23 de febrero de 12 B.R.O.C.
+es	roc	1407330424000	w=l,y=n,M=l,d=n	miércoles, 6 de agosto de 103 minguo	miércoles, 6 de agosto de 103 Minguo
+es	roc	-2204376900000	w=l,y=n,M=l,d=n	viernes, 23 de febrero de 12 antes de RDC	viernes, 23 de febrero de 12 B.R.O.C.
+es	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6 ago 103 minguo, 13:07	6 ago 103 Minguo, 13:07
+es	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 feb 12 antes de RDC, 09:05	23 feb 12 B.R.O.C., 9:05
+es	roc	1407330424000	y=n	103 minguo	103 Minguo
+es	roc	-2204376900000	y=n	12 antes de RDC	12 B.R.O.C.
+es	roc	1407330424000	y=n,M=l	agosto de 103 minguo	agosto de 103 Minguo
+es	roc	-2204376900000	y=n,M=l	febrero de 12 antes de RDC	febrero de 12 B.R.O.C.
+it	buddhist	1407330424000	y=n,M=n,d=n	6/8/2557 EB	06/08/2557 BE
+it	buddhist	-2204376900000	y=n,M=n,d=n	23/2/2443 EB	23/02/2443 BE
+it	buddhist	1407330424000	y=n,M=s,d=n	6 ago 2557 EB	6 ago 2557 BE
+it	buddhist	-2204376900000	y=n,M=s,d=n	23 feb 2443 EB	23 feb 2443 BE
+it	buddhist	1407330424000	y=n,M=l,d=n	6 agosto 2557 EB	6 agosto 2557 BE
+it	buddhist	-2204376900000	y=n,M=l,d=n	23 febbraio 2443 EB	23 febbraio 2443 BE
+it	buddhist	1407330424000	w=l,y=n,M=l,d=n	mercoledì 6 agosto 2557 EB	mercoledì 6 agosto 2557 BE
+it	buddhist	-2204376900000	w=l,y=n,M=l,d=n	venerdì 23 febbraio 2443 EB	venerdì 23 febbraio 2443 BE
+it	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6 ago 2557 EB, 13:07	6 ago 2557 BE, 13:07
+it	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 feb 2443 EB, 09:05	23 feb 2443 BE, 09:05
+it	buddhist	1407330424000	y=n	2557 EB	2557 BE
+it	buddhist	-2204376900000	y=n	2443 EB	2443 BE
+it	buddhist	1407330424000	y=n,M=l	agosto 2557 EB	agosto 2557 BE
+it	buddhist	-2204376900000	y=n,M=l	febbraio 2443 EB	febbraio 2443 BE
+it	roc	1407330424000	y=n,M=n,d=n	6/8/103 Minguo	06/08/103 Minguo
+it	roc	-2204376900000	y=n,M=n,d=n	23/2/12 Prima di R.O.C.	23/02/12 B.R.O.C.
+it	roc	1407330424000	y=n,M=s,d=n	6 ago 103 Minguo	
+it	roc	-2204376900000	y=n,M=s,d=n	23 feb 12 Prima di R.O.C.	23 feb 12 B.R.O.C.
+it	roc	1407330424000	y=n,M=l,d=n	6 agosto 103 Minguo	
+it	roc	-2204376900000	y=n,M=l,d=n	23 febbraio 12 Prima di R.O.C.	23 febbraio 12 B.R.O.C.
+it	roc	1407330424000	w=l,y=n,M=l,d=n	mercoledì 6 agosto 103 Minguo	
+it	roc	-2204376900000	w=l,y=n,M=l,d=n	venerdì 23 febbraio 12 Prima di R.O.C.	venerdì 23 febbraio 12 B.R.O.C.
+it	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6 ago 103 Minguo, 13:07	
+it	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 feb 12 Prima di R.O.C., 09:05	23 feb 12 B.R.O.C., 09:05
+it	roc	1407330424000	y=n	103 Minguo	
+it	roc	-2204376900000	y=n	12 Prima di R.O.C.	12 B.R.O.C.
+it	roc	1407330424000	y=n,M=l	agosto 103 Minguo	
+it	roc	-2204376900000	y=n,M=l	febbraio 12 Prima di R.O.C.	febbraio 12 B.R.O.C.
+pt-BR	buddhist	1407330424000	y=n,M=n,d=n	06/08/2557 EB	06/08/2557 BE
+pt-BR	buddhist	-2204376900000	y=n,M=n,d=n	23/02/2443 EB	23/02/2443 BE
+pt-BR	buddhist	1407330424000	y=n,M=s,d=n	6 de ago. de 2557 BE	
+pt-BR	buddhist	-2204376900000	y=n,M=s,d=n	23 de fev. de 2443 BE	
+pt-BR	buddhist	1407330424000	y=n,M=l,d=n	6 de agosto de 2557 BE	
+pt-BR	buddhist	-2204376900000	y=n,M=l,d=n	23 de fevereiro de 2443 BE	
+pt-BR	buddhist	1407330424000	w=l,y=n,M=l,d=n	quarta-feira, 6 de agosto de 2557 BE	
+pt-BR	buddhist	-2204376900000	w=l,y=n,M=l,d=n	sexta-feira, 23 de fevereiro de 2443 BE	
+pt-BR	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6 de ago. de 2557 BE, 13:07	
+pt-BR	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 de fev. de 2443 BE, 09:05	
+pt-BR	buddhist	1407330424000	y=n	2557 BE	
+pt-BR	buddhist	-2204376900000	y=n	2443 BE	
+pt-BR	buddhist	1407330424000	y=n,M=l	agosto de 2557 BE	
+pt-BR	buddhist	-2204376900000	y=n,M=l	fevereiro de 2443 BE	
+pt-BR	roc	1407330424000	y=n,M=n,d=n	06/08/103 Minguo	
+pt-BR	roc	-2204376900000	y=n,M=n,d=n	23/02/12 Antes da R.C.	23/02/12 B.R.O.C.
+pt-BR	roc	1407330424000	y=n,M=s,d=n	6 de ago. de 103 Minguo	
+pt-BR	roc	-2204376900000	y=n,M=s,d=n	23 de fev. de 12 Antes da R.C.	23 de fev. de 12 B.R.O.C.
+pt-BR	roc	1407330424000	y=n,M=l,d=n	6 de agosto de 103 Minguo	
+pt-BR	roc	-2204376900000	y=n,M=l,d=n	23 de fevereiro de 12 Antes da R.C.	23 de fevereiro de 12 B.R.O.C.
+pt-BR	roc	1407330424000	w=l,y=n,M=l,d=n	quarta-feira, 6 de agosto de 103 Minguo	
+pt-BR	roc	-2204376900000	w=l,y=n,M=l,d=n	sexta-feira, 23 de fevereiro de 12 Antes da R.C.	sexta-feira, 23 de fevereiro de 12 B.R.O.C.
+pt-BR	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6 de ago. de 103 Minguo, 13:07	
+pt-BR	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 de fev. de 12 Antes da R.C., 09:05	23 de fev. de 12 B.R.O.C., 09:05
+pt-BR	roc	1407330424000	y=n	103 Minguo	
+pt-BR	roc	-2204376900000	y=n	12 Antes da R.C.	12 B.R.O.C.
+pt-BR	roc	1407330424000	y=n,M=l	agosto de 103 Minguo	
+pt-BR	roc	-2204376900000	y=n,M=l	fevereiro de 12 Antes da R.C.	fevereiro de 12 B.R.O.C.
+nl	buddhist	1407330424000	y=n,M=n,d=n	6-8-2557 BE	6/8/2557 BE
+nl	buddhist	-2204376900000	y=n,M=n,d=n	23-2-2443 BE	23/2/2443 BE
+nl	buddhist	1407330424000	y=n,M=s,d=n	6 aug 2557 BE	
+nl	buddhist	-2204376900000	y=n,M=s,d=n	23 feb 2443 BE	
+nl	buddhist	1407330424000	y=n,M=l,d=n	6 augustus 2557 BE	
+nl	buddhist	-2204376900000	y=n,M=l,d=n	23 februari 2443 BE	
+nl	buddhist	1407330424000	w=l,y=n,M=l,d=n	woensdag 6 augustus 2557 BE	
+nl	buddhist	-2204376900000	w=l,y=n,M=l,d=n	vrijdag 23 februari 2443 BE	
+nl	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6 aug 2557 BE, 13:07	
+nl	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 feb 2443 BE, 09:05	
+nl	buddhist	1407330424000	y=n	2557 BE	
+nl	buddhist	-2204376900000	y=n	2443 BE	
+nl	buddhist	1407330424000	y=n,M=l	augustus 2557 BE	
+nl	buddhist	-2204376900000	y=n,M=l	februari 2443 BE	
+nl	roc	1407330424000	y=n,M=n,d=n	6-8-103 Minguo	6/8/103 Minguo
+nl	roc	-2204376900000	y=n,M=n,d=n	23-2-12 voor R.O.C.	23/2/12 B.R.O.C.
+nl	roc	1407330424000	y=n,M=s,d=n	6 aug 103 Minguo	
+nl	roc	-2204376900000	y=n,M=s,d=n	23 feb 12 voor R.O.C.	23 feb 12 B.R.O.C.
+nl	roc	1407330424000	y=n,M=l,d=n	6 augustus 103 Minguo	
+nl	roc	-2204376900000	y=n,M=l,d=n	23 februari 12 voor R.O.C.	23 februari 12 B.R.O.C.
+nl	roc	1407330424000	w=l,y=n,M=l,d=n	woensdag 6 augustus 103 Minguo	
+nl	roc	-2204376900000	w=l,y=n,M=l,d=n	vrijdag 23 februari 12 voor R.O.C.	vrijdag 23 februari 12 B.R.O.C.
+nl	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6 aug 103 Minguo, 13:07	
+nl	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 feb 12 voor R.O.C., 09:05	23 feb 12 B.R.O.C., 09:05
+nl	roc	1407330424000	y=n	103 Minguo	
+nl	roc	-2204376900000	y=n	12 voor R.O.C.	12 B.R.O.C.
+nl	roc	1407330424000	y=n,M=l	augustus 103 Minguo	
+nl	roc	-2204376900000	y=n,M=l	februari 12 voor R.O.C.	februari 12 B.R.O.C.
+ru	buddhist	1407330424000	y=n,M=n,d=n	06.08.2557 BE	
+ru	buddhist	-2204376900000	y=n,M=n,d=n	23.02.2443 BE	
+ru	buddhist	1407330424000	y=n,M=s,d=n	6 авг. 2557 г. BE	
+ru	buddhist	-2204376900000	y=n,M=s,d=n	23 февр. 2443 г. BE	
+ru	buddhist	1407330424000	y=n,M=l,d=n	6 августа 2557 г. BE	
+ru	buddhist	-2204376900000	y=n,M=l,d=n	23 февраля 2443 г. BE	
+ru	buddhist	1407330424000	w=l,y=n,M=l,d=n	среда, 6 августа 2557 г. BE	
+ru	buddhist	-2204376900000	w=l,y=n,M=l,d=n	пятница, 23 февраля 2443 г. BE	
+ru	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	6 авг. 2557 г. BE, 13:07	
+ru	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 февр. 2443 г. BE, 09:05	
+ru	buddhist	1407330424000	y=n	2557 г. BE	
+ru	buddhist	-2204376900000	y=n	2443 г. BE	
+ru	buddhist	1407330424000	y=n,M=l	август 2557 г. BE	
+ru	buddhist	-2204376900000	y=n,M=l	февраль 2443 г. BE	
+ru	roc	1407330424000	y=n,M=n,d=n	06.08.103 Minguo	
+ru	roc	-2204376900000	y=n,M=n,d=n	23.02.12 BROC	23.02.12 B.R.O.C.
+ru	roc	1407330424000	y=n,M=s,d=n	6 авг. 103 г. Minguo	
+ru	roc	-2204376900000	y=n,M=s,d=n	23 февр. 12 г. BROC	23 февр. 12 г. B.R.O.C.
+ru	roc	1407330424000	y=n,M=l,d=n	6 августа 103 г. Minguo	
+ru	roc	-2204376900000	y=n,M=l,d=n	23 февраля 12 г. BROC	23 февраля 12 г. B.R.O.C.
+ru	roc	1407330424000	w=l,y=n,M=l,d=n	среда, 6 августа 103 г. Minguo	
+ru	roc	-2204376900000	w=l,y=n,M=l,d=n	пятница, 23 февраля 12 г. BROC	пятница, 23 февраля 12 г. B.R.O.C.
+ru	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	6 авг. 103 г. Minguo, 13:07	
+ru	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	23 февр. 12 г. BROC, 09:05	23 февр. 12 г. B.R.O.C., 09:05
+ru	roc	1407330424000	y=n	103 г. Minguo	
+ru	roc	-2204376900000	y=n	12 г. BROC	12 г. B.R.O.C.
+ru	roc	1407330424000	y=n,M=l	август 103 г. Minguo	
+ru	roc	-2204376900000	y=n,M=l	февраль 12 г. BROC	февраль 12 г. B.R.O.C.
+ja	buddhist	1407330424000	y=n,M=n,d=n	BE2557/8/6	
+ja	buddhist	-2204376900000	y=n,M=n,d=n	BE2443/2/23	
+ja	buddhist	1407330424000	y=n,M=s,d=n	仏暦2557年8月6日	BE2557年8月6日
+ja	buddhist	-2204376900000	y=n,M=s,d=n	仏暦2443年2月23日	BE2443年2月23日
+ja	buddhist	1407330424000	y=n,M=l,d=n	仏暦2557年8月6日	BE2557年8月6日
+ja	buddhist	-2204376900000	y=n,M=l,d=n	仏暦2443年2月23日	BE2443年2月23日
+ja	buddhist	1407330424000	w=l,y=n,M=l,d=n	仏暦2557年8月6日水曜日	BE2557年8月6日水曜日
+ja	buddhist	-2204376900000	w=l,y=n,M=l,d=n	仏暦2443年2月23日金曜日	BE2443年2月23日金曜日
+ja	buddhist	1407330424000	y=n,M=s,d=n,h=n,m=n	仏暦2557年8月6日 13:07	BE2557年8月6日 13:07
+ja	buddhist	-2204376900000	y=n,M=s,d=n,h=n,m=n	仏暦2443年2月23日 9:05	BE2443年2月23日 9:05
+ja	buddhist	1407330424000	y=n	仏暦2557年	BE2557年
+ja	buddhist	-2204376900000	y=n	仏暦2443年	BE2443年
+ja	buddhist	1407330424000	y=n,M=l	仏暦2557年8月	BE2557年8月
+ja	buddhist	-2204376900000	y=n,M=l	仏暦2443年2月	BE2443年2月
+ja	roc	1407330424000	y=n,M=n,d=n	民国103/8/6	Minguo103/8/6
+ja	roc	-2204376900000	y=n,M=n,d=n	民国前12/2/23	B.R.O.C.12/2/23
+ja	roc	1407330424000	y=n,M=s,d=n	民国103年8月6日	Minguo103年8月6日
+ja	roc	-2204376900000	y=n,M=s,d=n	民国前12年2月23日	B.R.O.C.12年2月23日
+ja	roc	1407330424000	y=n,M=l,d=n	民国103年8月6日	Minguo103年8月6日
+ja	roc	-2204376900000	y=n,M=l,d=n	民国前12年2月23日	B.R.O.C.12年2月23日
+ja	roc	1407330424000	w=l,y=n,M=l,d=n	民国103年8月6日(水曜日)	Minguo103年8月6日水曜日
+ja	roc	-2204376900000	w=l,y=n,M=l,d=n	民国前12年2月23日(金曜日)	B.R.O.C.12年2月23日金曜日
+ja	roc	1407330424000	y=n,M=s,d=n,h=n,m=n	民国103年8月6日 13:07	Minguo103年8月6日 13:07
+ja	roc	-2204376900000	y=n,M=s,d=n,h=n,m=n	民国前12年2月23日 9:05	B.R.O.C.12年2月23日 9:05
+ja	roc	1407330424000	y=n	民国103年	Minguo103年
+ja	roc	-2204376900000	y=n	民国前12年	B.R.O.C.12年
+ja	roc	1407330424000	y=n,M=l	民国103年8月	Minguo103年8月
+ja	roc	-2204376900000	y=n,M=l	民国前12年2月	B.R.O.C.12年2月
+ja		3582971443974	y=2,M=s,s=2	83年7月 43	
+nl		-342999349099	w=a,e=s,M=a,d=n,h=2,h12=f	n.Chr. W 18 F, 02	
+ru		3305249462023	w=l,M=s,h=2,m=n,h12=f	сент. четверг, 04:51	
+en-GB		3118138380387	w=a,d=2,h=2,m=n,z=s	M 22, 13:33 UTC	
+es		-2030647912280	M=n,d=2,h=2,hc=h11	27/8, 03 a. m.	
+en-US		160031943282	y=2,M=n,s=2	1/75, 3	
+en-GB		576499583615	w=l,y=n,M=a,d=2,h=2,m=n,s=n	Friday, 08 A 1988, 10:46:23	
+pt-BR		-612089112442	y=n,M=2,d=n,h=n,z=l	9/08/1950, 15 UTC	
+fr		2101482275644	w=s,y=n,h=n,h12=f	2036 lun. 17 h	
+ja		-1878904464983	y=n,M=2	1910/06	
+es		-1863511841297	h=2,s=n	18 (hora: 13)	
+en-GB		890065876210	y=n,d=2,m=n,h12=f	1998 (day: 16), 31	
+ru		-1720428306713	h=2,m=n	15:14	
+ja		2525658462837	w=s,M=2,m=n,hc=h24	木 (月: 01月) 47	
+en-GB		467939186552	d=2	29	
+pt-BR		2491316566970	y=n,m=n	2048, 22	
+nl		-1426160730776	w=l,e=a,M=l,h=n	oktober woensdag om 12	
+pt-BR		2773448232001	w=s,h=n,m=2	ter., 02:17	
+pt-BR		1458703251158	w=s,e=l,M=s,d=2,s=2	depois de Cristo qua., 23 de mar., 51	
+es		2722844504599	w=s,M=n,d=n,h=2,m=n,s=n	jue, 13/4, 09:41:44	
+en-US		-2122341061972	y=2,M=2,h=n,m=n	09/02, 8:48 PM	
+es		2049614047667	e=l,y=n	2034 después de Cristo	
+de		1613743056744	M=2,h=2,s=n	02, 36 (Stunde: 13 Uhr)	
+de		-444436165644	y=n,m=n	1955, 30	
+en-US		3613695491281	M=a,d=n,h=2,s=n,z=l	J 6, 04 AM UTC (second: 11)	
+pt-BR		1421072370928	y=2,d=2,hc=h12	15 (dia: 12)	
+nl		3280438021020	y=2,M=l	december 73	
+de		-1472658394837	y=2,m=n,s=n	23, 13:25	
+ja		1980855850986	s=2	10	
+fr		223551673375	w=l,M=l,d=2,h=2,s=2	lundi 31 janvier à 09 h (seconde: 13)	
+de		3674255903553	w=l,y=2,M=a,d=2,s=n	Freitag, 07. J 86, 23	
+en-GB		-2087992631260	w=s,e=s,y=n	1903 AD Mon	
+fr		3571274552090	M=l,h=n,s=n	mars à 04 h (seconde: 32)	
+pt-BR		3919075054478	w=l,M=n,d=2,h=2	quarta-feira, 10/03, 15	
+de		2975867517766	e=s,y=n,M=n,h=2,hc=h23	04/2064 n. Chr., 21 Uhr	
+es		493172700360	M=2,d=n,h=n,m=n,s=n,z=s	18/8, 0:25:00 UTC	
+pt-BR		-661468021516	y=n,M=s,d=2,h=2,m=2	15 de jan. de 1949, 02:52	
+en-US		-388898966842	M=2	09	
+es		3470368573033	e=a,y=2,M=2,d=2,h=n,z=l,hc=h23	21/12/79 d. C., 7 UTC	
+en-US		1732663338756	y=2,M=n,d=n,h=n,hc=h12	11/26/24, 11 PM	
+en-US		1331562097498	e=l,d=n,h=n,s=n	12 Anno Domini, 2 PM (second: 37)	
+en-US		2137658774484	y=2,M=n	9/37	
+ja		-1328417563758	d=2,m=2,s=2,z=l,h12=f	27日 07:16 UTC	
+fr		-495621312027	w=a,y=n,h=n,m=2,s=2	1954 D 15:24:47	
+nl		-1732397957469	w=a,d=2	M 08	
+it		2445768524472	h=n,s=2	12 (secondo: 44)	
+es		1576499541313	y=n,M=a,h=2,s=2	D 2019, 12 (segundo: 21)	
+it		-507282818467	d=n,h=2,m=2,h12=t	4, 04:06 PM	
+de		1103435734010	y=2,M=a,h=n,hc=h24	D 04, 05 Uhr	
+fr		1670572345892	y=2,h=n	22 07 h	
+es		1402501580447	d=n,h=2	11, 15	
+de		1978559410669	y=2,s=2	32, 10	
+fr		666208432864	w=l,y=n,M=a,d=n,h=n,m=2	dimanche 10 F 1991 17:53	
+en-GB		2244412015804	d=2,m=2,s=n	13, 46:55	
+it		3094379215469	e=s,h=2,h12=f	d.C., 13	
+pt-BR		-98415429079	e=a,d=2,h=n,s=n	d.C. 18, 22 (segundo: 50)	
+en-US		-315471106936	w=a,d=2,h12=t	02 S	
+ja		890516884844	y=2,M=s,d=n,m=n	98年3月21日 48	
+fr		2825266710219	y=2	59	
+nl		3428951484184	d=n,h=2	28, 22	
+nl		63642461968	M=n,hc=h11	1	
+es		17119991360	d=n,h12=f	18	
+es		3072057767866	M=2,d=n,m=n	8/5, 22	
+en-US		291597279531	d=n,h=2,m=2,z=s	29, 11:14 PM UTC	
+fr		3954160814667	y=n,M=s,d=2,m=2	20 avr. 2095, 0	
+ja		1560449250952	d=n	13日	
+en-GB		-1545219254075	e=a,M=a,h=n,s=2,z=s	A (month: J), 12 UTC (second: 45)	
+ru		-1032960190502	y=n,d=n,h=n,m=n,s=n	1937 (день: 8), 10:36:49	
+en-GB		2929506503528	y=n,M=l,d=n,m=2,z=s	31 October 2062 at 48 UTC	
+pt-BR		-1787218874374	y=2,M=s,m=2	mai. de 13, 18	
+en-US		2002909616822	h=2	07 PM	
+es		3646717720256	w=l,y=2,M=2,d=n,m=n,hc=h12	lunes, 23/07/85, 8	
+en-GB		967473663871	M=l,d=2,m=2,hc=h12	28 August at 41	
+en-GB		1350178906688	d=2,h=2	14, 01	
+es		-50519585939	e=s,h=n,h12=f	d. C., 6	
+it		3947396806386	w=s,y=n,h=2,z=s,hc=h11	2095 mar, 11 AM UTC	
+nl		1785478712196	y=n,d=n	2026 (dag: 31)	
+ru		-1195073646099	w=l,y=n,d=n,h=n	1932 четверг, 18, 3	
+pt-BR		1191498484184	y=n,h=2,m=n,s=2	2007, 11:48:04	
+en-GB		2631535479469	M=s	May	
+it		451850726054	y=2,d=2	84 (giorno: 26)	
+ja		1418164714678	e=l,y=n,M=2,z=l,h12=f	西暦2014/12 UTC	
+fr		-870267675933	M=a,d=2,s=2	04 J 44	
+ru		-168479261913	M=2,m=n	08, 12	
+pt-BR		-405878955350	e=a,y=2,d=n,m=2	57 d.C. (dia: 20), 50	
+en-GB		354661208967	m=2	0	
+nl		724384308586	y=2,h=2,m=2,s=2,z=l	92, 01:51:48 UTC	
+pt-BR		2508935550748	w=a,y=2,M=a,d=2,m=2	S, 03 de J de 49, 32	
+ja		1485414093992	M=2,h=2,m=2	01月 07:01	
+fr		2880670384815	y=2,M=s,m=n	avr. 61, 13	
+ja		1248963509263	w=a,M=l,h=2	7月 木 14時	
+en-GB		-2150621437305	M=l,h=n,m=n,s=n,h12=t	November at 1:09:22 pm	
+es		1578372650936	w=l,d=2,m=n,s=n,z=l	martes 07, 50:50 UTC	
+it		-482410872471	w=l,y=2,M=l,m=2,s=2	settembre 54 sabato alle ore 58:47	
+fr		1899383505874	y=n,d=n,m=n,z=s	2030 (jour: 10) 31 UTC	
+de		2375035552614	y=2,M=s,d=n,h=n,m=2,hc=h24	5. Apr. 45, 20:05	
+es		3482378928804	y=n,h=n	2080, 7	
+de		-57717929962	y=2,m=2	68, 14	
+es		523244225694	M=2,m=2	08, 37	
+en-US		3079014604769	y=2,d=n,h=2,s=2	27 67, 05 PM (second: 4)	
+en-GB		421451219689	d=2	10	
+en-US		654285731009	h=n,m=2	6:02 PM	
+es		874488722141	d=2,h=n,m=n,s=2	17, 9:32:02	
+it		-75049573067	y=n,d=2,h=n,m=n	1967 (giorno: 16), 08:53	
+it		-212311662948	w=l,M=a,d=n,h=n	mercoledì 10 A, 16	
+ja		2503144962504	y=2,M=s	49年4月	
+de		1066328230642	d=2	16	
+es		3954008918832	y=2,d=2,h=n,s=2	95 (día: 18), 23 (segundo: 38)	
+it		408079040150	w=l,M=a,d=n,h=2,m=n	martedì 7 D, 03:17	
+ru		-579401339093	y=n,M=s	авг. 1951 г.	
+en-US		-1349750305636	m=n,s=2	21:34	
+es		-1223978561279	y=2,M=s,h=n,m=2,z=s,h12=t	mar 31, 1:57 p. m. UTC	
+en-US		3849377903299	d=2,h=n,m=n	24, 11:38 PM	
+pt-BR		3168798342430		31/05/2070	
+fr		-785655722110	e=s,M=l,d=n	ap. J.-C. 7 février	
+pt-BR		1730613522341	w=a,e=a,y=2,M=n,h=2,m=2	11/24 d.C. D, 05:58	
+de		391531869394	w=s,M=n,d=n,m=2	Sa., 29.5., 51	
+nl		2332634717586	e=s,M=s,h=2	n.Chr. (maand: dec), 02	
+fr		3562436110412	M=s,d=n,s=n,z=s	20 nov., 10 UTC	
+en-GB		3027866142864	w=l,M=s,d=n,m=n	Saturday 12 Dec, 55	
+es		-1330852715599	y=n,M=n	10/1927	
+fr		3309014010284	w=a,y=2,h=n,h12=t	74 V 6 PM	
+es		-811645338195	y=n,h=2	1944, 22	
+ja		3179888889756	w=s,y=n,M=n,d=2,h=2	2070/10/07(火) 06時	
+pt-BR		3714911172319	M=n,h=n,h12=t	9, 3 PM	
+en-GB		3907259807986	e=s,y=2,d=2,h=2	93 AD (day: 24), 21	
+fr		886637300095	w=s,y=n,M=l,d=n,h=n,m=n,s=n	jeu. 5 février 1998 à 00:08:20	
+pt-BR		-1989140780116	y=n,d=n,s=2,h12=f	1906 (dia: 20), 39	
+it		3886366520102	h=2,h12=f	02	
+en-US		1225650380207	w=l,h=2	Sunday 06 PM	
+en-US		2650294526973	m=2,s=2	55:26	
+en-GB		-1824803652132	w=s,y=2,d=2,m=2	Tue 05 12, 5	
+de		-1635194344984	w=s,y=2,M=l,d=2	Sa., 09. März 18	
+de		2856464462513	M=l,h12=f	Juli	
+nl		-1694418987637	y=2,d=n,s=n	16 22, 32	
+ja		2847296499773	w=a,y=2,d=n,h=2,s=2	60年 23日(火) 19時 (秒: 39)	
+de		130842958526	e=l,y=n,M=s,d=2,h=2,m=n	23. Feb. 1974 n. Chr., 09:15	
+it		-316156670508	M=a	D	
+es		1025982042260	y=n,h=n	2002, 19	
+nl		2943432296261	y=n,M=s,d=n,m=2	10 apr 2063, 4	
+ru		1048124448044	w=s,y=2,d=2,h=n,m=2,s=2,z=l	03 чт, 20, 1:40:48 UTC	
+ru		-313264708466	y=n,h12=f	1960	
+fr		1079609330872	M=2,h=2,hc=h11	03 11 AM	
+ru		-892806536813	d=2,h=n	16, 14	
+ru		2405293772898	y=2,d=2,m=n	46 (день: 22), 9	
+ja		3369855378272	d=n,h=2,s=2,h12=t	13日 午後10時 (秒: 18)	
+es		-876799280617	M=s,h=2	mar, 20	
+fr		-248947687616	d=n,h=n,m=2,s=2,hc=h23	10 15:51:52	
+ru		3464507372608	d=2,m=2,s=n,z=s	14, 09:32 UTC	
+pt-BR		32037505222	y=2,M=n,s=2	01/71, 25	
+nl		-1651620604210	w=l,y=2,d=2,h=2	17 vrijdag 31, 00	
+pt-BR		-1392780898687	w=l,h=n	quinta-feira, 20	
+ru		-41531624599	y=2,d=n	68 7	
+de		-951202138796	w=l,M=s,d=2,h=n,m=2,s=2	Freitag, 10. Nov., 17:11:01	
+es		-1567724335669	M=s,d=n,h=n,m=n,hc=h24	28 abr, 1:01	
+en-GB		-345934395269	e=l,y=n,M=2	01/1959 Anno Domini	
+ru		-1696408131537	y=n,M=a	М 1916 г.	
+es		3894357918326	y=n,h=2,m=2	2093, 14:05	
+fr		-1161233274231	y=2,hc=h11	33	
+de		1343231334952	M=n,h=n	7, 15 Uhr	
+fr		-877550079486	h=2,m=n,s=n	04:05:20	
+it		501290555989	y=2,d=n,h=n,m=2,hc=h24	85 19, 23:22	
+pt-BR		1477057036881	y=2,M=2,d=2	21/10/16	
+it		2038578994356	d=2,m=n	07, 56	
+en-US		-481964143007	w=a,y=2,d=2,h=n,m=n	23 T 54, 5:04 PM	
+en-GB		-1315842942423	e=s,M=n,d=n,h=2,m=2,s=n,z=s	21/04 AD, 08:04:17 UTC	
+de		2996829269429	y=2,d=2,h=2,m=n,s=n	64 (Tag: 18), 12:34:29	
+nl		3454804235900	M=n,m=2,h12=f	6, 50	
+it		-116732915333	y=n,s=n	1966, 24	
+en-US		2204927173473	w=s,d=2,hc=h12	14 Mon	
+pt-BR		974281308810	M=n,h=n,z=l	11, 09 UTC	
+it		3439250886182	y=2,M=2,h=n,m=n	12/78, 03:28	
+en-US		1515887679076	M=s,z=l,h12=f	Jan, UTC	
+fr		212527933707	y=2,M=2,h=2	09/76 19 h	
+nl		933308393973	M=l,d=n,s=n	30 juli om 53	
+es		3200917249226	w=l,M=a	domingo (mes: J)	
+ja		-1214820455913	M=n,h=2,s=2,z=s	7月 13時 UTC (秒: 24)	
+es		253314177106	w=s,y=n,h=2,h12=f	1978 mar, 21	
+en-GB		-625207379384	M=n,m=n,hc=h12	3, 17	
+pt-BR		3587881656205	w=s,e=a,y=n,M=a,m=n,hc=h23	S de 2083 d.C. sáb., 47	
+de		3712250447094	w=l,d=2	Mittwoch, 20.	
+en-GB		14059007986	y=2,M=2,d=n,m=2,hc=h11	12/06/70, 16	
+en-GB		-1847890539185	y=2,h=n,m=n	11, 09:04	
+en-US		-1037076347805	M=n,hc=h24	2	
+it		831609128533	M=2,hc=h11	05	
+es		2516106753195	e=l,y=n,M=a,d=n,s=2,hc=h24	24 S 2049 después de Cristo, 33	
+de		143865634809	M=n	7	
+de		608722056021	w=l,M=l	April Sonntag	
+nl		-1141404157995	z=s,hc=h23	31-10-1933, UTC	
+ja		1375027539144	w=s,e=s,y=2,hc=h24	西暦13年 日	
+es		2933266731473	M=s,m=2	dic, 18	
+en-US		1132563086670	w=a,y=n,m=n,z=l	2005 M, 51 UTC	
+fr		2383724919888	d=2	15	
+es		-47342891579	y=n,M=2,d=n,h=n	2/07/1968, 1	
+pt-BR		3792425436659	d=2,h=2,hc=h12	05, 07 PM	
+it		1600280879443	y=n,M=n,d=n,m=2,s=2	16/09/2020, 27:59	
+nl		3745054073971	w=a,M=a	S V	
+fr		2521874171909	w=a,y=2,M=2,d=n,h=n,h12=t	M 30/11/49 8 AM	
+it		784215157663	y=n,M=2,m=n	11/1994, 32	
+de		1266991687191	M=a,m=2,s=n,h12=f	F, 08:07	
+de		2685316277422	d=2,hc=h24	04	
+it		2181485127077	w=l,M=a,d=n,m=2,hc=h24	mercoledì 16 F, 5	
+es		-603722033374	w=s,d=2	mar 14	
+fr		-1939635733987	w=a,e=l,d=2	après Jésus-Christ M 15	
+en-US		3697446902867	y=n,M=s,h=n	Mar 2087, 12 PM	
+it		1428379586907	w=a,d=n,h=2	M 7, 04	
+it		289346004148	y=n,d=2,h=n	1979 (giorno: 03), 21	
+ru		-780451371321	w=s,y=2,M=a,s=2,h12=f	А 45 г. вс, 8	
+es		952939591256	m=n	26	
+es		3103516198312	w=a,y=n,M=2,d=n,m=2	D, 6/05/2068, 49	
+es		3571610051058	M=s,d=2	07 mar	
+pt-BR		-1086295052519	y=n,M=l,h=n	julho de 1935 às 03	
+de		-1769613474609	w=a,M=s,h=n,z=s	Dez D, 08 Uhr UTC	
+ru		3202396651709	e=l,y=n,d=n,h=2	2071 г. от Рождества Христова (день: 24), 18	
+ru		3157694143494	M=n,h=n,hc=h12	1, 9 AM	
+en-GB		3446098898153	y=2,M=n,d=2,m=n,s=n	15/3/79, 41:38	
+nl		-423737215554	M=l,hc=h12	juli	
+de		1939406756533	y=2,d=2,h=2	31 (Tag: 16), 20 Uhr	
+ja		3694120919556	M=n	1月	
+ja		1908190516521	y=2,M=2,m=2,z=s	30/06 55 UTC	
+en-US		2175566085854	y=2,M=2,d=2,h=n,h12=t	12/10/38, 3 AM	
+it		-90981361870	y=2,M=a,d=2,h=n	12 F 67, 23	
+fr		4012334671303	w=l,y=n,M=n,d=2,h=n,s=2	vendredi 22/02/2097 01 h (seconde: 31)	
+en-GB		3239646184723	M=n,s=2	8, 4	
+nl		1530692442984	M=n	7	
+fr		605985878099	w=a,y=2,M=a,h=2,m=2	M 89 M 17:24	
+fr		567261733156	w=s,m=2	mer. 42	
+pt-BR		-1415603601371	d=n,s=n	21, 38	
+en-GB		2121688221868	m=2	50	
+es		771332777021	w=a,M=l,s=2	junio S, 17	
+fr		3927210566092	w=l,M=s,h=n	juin samedi, 19 h	
+ja		282742676345	e=s,m=2,hc=h23	西暦 37	
+fr		3285952720367	w=l,m=2,hc=h12	jeudi 38	
+ja		2835365678957	y=n,h=2	2059年 17時	
+pt-BR		3144869547809	y=2,d=n,m=2	69 27, 52	
+ja		-1985159518059	y=n,d=n,h12=t	1907年 (日: 4日)	
+nl		3923854882814	M=s,d=2	04 mei	
+ja		3422313777542	e=l,M=l,d=n	西暦 6月13日	
+ja		-1116652501932	w=s,y=n	1934年 月	
+ja		1725974960982	w=a,M=l,d=2,m=2,h12=f	9月10日(火) 29	
+ru		2857400545617	y=2,M=a,d=2,h=n,s=n	18 И 60 г., 18 (секунда: 25)	
+it		2361624494641	y=n,h=n,z=s	2044, 14 UTC	
+nl		-230874360919	w=a,e=s,y=n,m=n,s=2,hc=h11	1962 n.Chr. V, 13:59	
+it		2154757521712	y=n,s=n,z=s,h12=t	2038, 21 UTC	
+pt-BR		1427343936690	M=a,s=2,z=l	M, 36 UTC	
+es		612265598089	y=n,d=2,z=l,h12=t	1989 (día: 27), UTC	
+en-GB		136846125407	e=a	03/05/1974 A	
+es		1533220225922	w=a,e=a,d=2,h=2,s=n	d. C. J 02, 25 (hora: 14)	
+fr		1276306706718	y=n,M=2,d=2,h=n,z=l	12/06/2010 01 h UTC	
+ja		3543676923306	M=n,d=n,s=2,z=s	4/17 3 UTC	
+es		3697178727350	s=2	27	
+nl		-232006195471	w=s,y=n,d=2,m=2,s=2,h12=t	1962 za 25, 50:04	
+fr		1966769573218	y=2,h=2,m=n	32 12:52	
+fr		2383832533956	y=2,M=s,m=n,z=s,hc=h24	juil. 45, 42 UTC	
+es		685542196981	w=s,y=n,M=s,d=n,m=n	dom, 22 sept 1991, 23	
+nl		2082781702291	y=2,d=2,h=n	36 (dag: 01), 06	
+de		-2021423165308	M=s,d=2,h=n,m=2	11. Dez., 21:33	
+en-GB		33981691387	M=l,d=2,h=2,s=2	29 January at 07 (second: 31)	
+es		3046486196699	w=s,d=n,m=n	vie 16, 9	
+en-GB		2604469605138	y=n,M=s,h=2,m=n	Jul 2052, 07:46	
+en-US		2614985740036	w=s,y=2,M=2,d=n,h=2	Tue, 11/12/52, 12 AM	
+en-GB		2878496277031	M=l,d=2,h=n,m=2	19 March at 22:17	
+en-US		-1607730973685	w=s,y=2,M=l,d=2,h=n,m=2	Tue, January 21, 19 at 12:03 AM	
+de		-1338720257425	M=s,h=2	Jul, 13 Uhr	
+de		1592938818795	y=2,d=2	20 (Tag: 23)	
+fr		-1255976087776	w=l,y=2,M=l,d=2,h=2	samedi 15 mars 30 à 05 h	
+pt-BR		-831581123615	y=2,M=a,d=n,h=2,m=2,hc=h12	26 de A de 43, 05:14 AM	
+es		3883995351549	M=2,d=n,h=n	28/1, 15	
+de		1133434237192	y=2,M=s,d=2,m=n,h12=t	01. Dez. 05, 50	
+de		1910037783603	w=s,d=2	Do., 11.	
+ru		-196993342815	y=n,d=2,hc=h23	1963 (день: 04)	
+de		-2167216966206	w=a,y=2,s=n	01 M, 13	
+en-US		589030932727	d=n,m=2	31, 42	
+de		1485620752033	h=2,m=2	16:25	
+ru		-1774500933177	y=2,z=s	13, UTC	
+pt-BR		3220493569681	e=a,y=n,M=n	01/2072 d.C.	
+en-US		119182995056	w=l,y=n,M=s,d=2	Thursday, Oct 11, 1973	
+it		3367938703995	y=n,d=2,h=n,s=2	2076 (giorno: 21), 18 (secondo: 43)	
+en-GB		-349393156284	M=2,h=n,z=l	12, 02 UTC	
+pt-BR		-119753938725	y=n,d=2,h=2	1966 (dia: 16), 23	
+ja		-125318815453	y=n,M=l,d=2	1966年1月11日	
+de		2917101782283	w=s,M=2	Fr (Monat: 06)	
+pt-BR		2135237556395	w=l,e=l,d=n,h=2,m=n,hc=h12	depois de Cristo domingo, 30, 09:32 AM	
+fr		-338999669859	e=s,M=2,d=2,m=2,z=l	ap. J.-C. 05/04 25 UTC	
+ru		1265289116887	w=a,y=n,M=l,m=2,z=l	февраль 2010 г. Ч в 11 UTC	
+de		3823632405626	w=s,s=2,hc=h24	Fr, 45	
+ja		3914367645803	y=2,d=2,h12=t	94年 (日: 15日)	
+ru		1926010205416	w=s,d=2,h=2	вс, 12, 18	
+de		-239612056949	w=a,e=s,y=n,M=s	Mai 1962 n. Chr. D	
+es		2237900064149	w=s	vie	
+nl		572310027968	e=l,M=l,h=2,m=n	na Christus (maand: februari) om 23:00	
+ru		606377570561	w=s,M=2,m=2	пн (месяц: 03), 12	
+ja		-788865935655	w=s,y=n,M=a,d=2,m=2	1945年1月01日(月) 34	
+es		-807081391922	y=n,M=a	J 1944	
+nl		679013250614	d=2,s=2,hc=h23	08, 30	
+pt-BR		2258086051690	w=a,M=s,d=n	S, 22 de jul.	
+es		1848660909540	w=l,M=n	7 lunes	
+en-GB		658932874219	y=n,d=2,h=2,m=2,s=2,h12=t	1990 (day: 18), 12:54:34 pm	
+it		-1887443499964	w=s,y=n,M=n,s=n	03/1910 ven, 20	
+fr		1323396793339	M=n,d=2,h=2,m=2,s=n	09/12 02:13:13	
+de		-973007899406	w=s,d=n,h=n	Fr., 3., 08 Uhr	
+de		-662207149655	w=a,d=2,h=2	D, 06., 13 Uhr	
+it		-503258229815	w=l,M=l,d=n,h=2,m=n	mercoledì 20 gennaio alle ore 06:02	
+ja		2651431775146	w=l,y=2,d=n	54年 7日水曜日	
+de		-1006818741770	w=s,y=2,M=2,m=n	02/38 Sa, 7	
+en-GB		-1267919594743	w=a,y=n,M=n,d=n,h=2,z=l	M, 28/10/1929, 00 UTC	
+en-US		1615833215209	M=l,m=2	March at 33	
+nl		1849972370771	y=n,M=n,h=n,m=2	8-2028, 17:12	
+fr		-1173023032330	y=n,d=n	1932 (jour: 30)	
+fr		-2113500025165	w=a,M=l,d=2,h=n	D 11 janvier à 04 h	
+ja		3771315501105	y=n,M=l,d=n,h=n	2089年7月4日 11時	
+en-GB		1284791871477	e=a,y=n,M=s,s=2,hc=h23	Sept 2010 A, 51	
+nl		3810743149216	y=2	90	
+ru		2581950689716	M=2,d=2,h=n,m=n	26.10, 16:31	
+fr		-1578455019798	y=2,d=n,h=2,s=2	19 25 20 h (seconde: 20)	
+de		1828205945607	M=2,h=n,s=n	12, 18 Uhr (Sekunde: 5)	
+pt-BR		172542618066		21/06/1975	
+ja		-598091728844	y=2,h=n	51年 15時	
+es		-866076487677	w=l,d=n,m=2	miércoles 22, 11	
+en-US		2852103162560	w=l,M=l	May Tuesday	
+es		1732918569490	h=n,s=2,z=s,hc=h12	10 p. m. UTC (segundo: 9)	
+es		216799210918	y=n,h=2,hc=h11	1976, 06 a. m.	
+nl		13711249021	w=s,d=n,z=s	ma 8, UTC	
+nl		-1370782637152	M=l,h=n,m=2,s=2,h12=t	juli om 11:02:42 a.m.	
+nl		1669499452790	y=n,h=n,z=s	2022, 21 UTC	
+ru		3569456857129	w=l,d=2,h=n,s=n	среда, 10, 3 (секунда: 37)	
+nl		-670668341070	y=2,M=n	9-48	
+en-GB		3986815249580	w=l,M=s,d=n,h=2,z=l	Wednesday 2 May, 16 UTC	
+de		560279400512	w=s,d=n,h=2,m=n,s=2	Sa., 3., 17:10:00	
+pt-BR		410550760378	d=2,h=2,m=2,z=s	04, 17:52 UTC	
+en-US		2242315469444	d=n,h=2	20, 05 PM	
+es		1498992886018	w=l,e=a,y=2,d=2,h12=t	17 d. C. domingo 02	
+en-GB		57193066721	y=2,M=n,h=n,s=2	10/71, 22 (second: 46)	
+fr		2441556882313	M=s	mai	
+es		2535829213474	w=l,M=n,d=n,m=n	martes, 10/5, 0	
+en-US		3722428492305	e=l,M=a,d=2,h=n,m=n,s=n	D 16 Anno Domini, 3:54:52 PM	
+pt-BR		3783992837211	d=n,h=n,m=2	28, 5:07	
+pt-BR		1820691598409	h=n,m=n,z=l	19:39 UTC	
+en-US		-1740391562875	y=n,M=l,d=2,h=2,m=2,s=n	November 07, 1914 at 01:53:57 PM	
+ja		-563368285910	d=n,m=n,s=2,h12=t	24日 48:34	
+it		-1612262799733	M=2,d=2,h=2	29/11, 13	
+fr		-1192107910993	y=n,m=2,s=2	1932 54:49	
+it		-1521604271612	y=2,M=n,d=n	13/10/21	
+pt-BR		1857381108292	M=l,d=2,h=n	09 de novembro às 11	
+ja		-473514019830	M=a,h=n,hc=h12	12月 午後12時	
+ja		3724672340860	y=2,m=n,h12=f	88年 12	
+nl		3709213716269	M=n,h=2,m=2	7, 17:08	
+en-GB		2780095923863	d=n	5	
+fr		3335815795764	h=n	23 h	
+it		-1470259724682	d=2,h=n	31, 2	
+en-GB		-2022303238605	w=l,M=s,h=n	Dec Friday, 17	
+en-GB		3159747711530	w=s,M=2,d=2,h=n,hc=h12	Sun 16/02, 3 am	
+nl		-564137059643	y=n,M=a,d=n,h=2,m=2,h12=f	15 F 1952, 15:15	
+it		-1636632150469	e=l,M=a,d=2,s=2,h12=t	dopo Cristo 20 F, 29	
+fr		1659786870167	w=s,y=n,d=2,m=2,hc=h12	2022 sam. 06 54	
+it		-1140387217390	d=n,m=2,h12=f	12, 46	
+ru		3684997576567	y=n,M=2,d=2,h=2,m=2	09.10.2086, 10:26	
+de		-1023462978557	h=2,s=n	41 (Stunde: 08 Uhr)	
+it		739216716637	y=2,M=s,h12=t	giu 93	
+es		1883074867980	d=n,h12=t	2	
+fr		98710957059	h=n,m=2,z=l	11:42 UTC	
+fr		1922011787003	y=2,M=n,d=2	27/11/30	
+en-GB		-621496505904	w=s,y=n,d=2,s=2	Sat 22 1950, 54	
+en-GB		947921099274	m=2,s=n,hc=h11	24:59	
+ru		-590993043044	w=a,M=a,d=2	В, 10 А	
+nl		-181687038744	y=n,M=a,h=2,m=n	M 1964, 03:22	
+fr		2301270157021	M=l,h=n,hc=h23	décembre à 01 h	
+nl		3256752592430	w=a,y=n,M=2	03-2073 D	
+ja		-391371636363	y=n,M=2,d=2,m=n	1957/08/07 39	
+ru		3126252641631	w=a,y=2,M=n,h=2,m=n	01.69 Ч, 11:30	
+ja		-1437885713529	d=n,h=n,m=n	8日 19:18	
+en-US		-57990712346	M=s,d=n,h=2	Feb 29, 07 PM	
+fr		228359103238	M=a,h=n,h12=f	M 01 h	
+it		-674937058420	w=l,y=n,d=n,h=2,s=n,hc=h12	1948 giovedì 12, 05 AM (secondo: 1)	
+ru		1835916154466	M=a,m=n,h12=t	М, 42	
+en-GB		3902322241103	e=a,y=n,M=n,d=2,h=n,m=n,h12=t	28/08/2093 A, 6:24 pm	
+ru		-1418570854467	w=a,y=2,M=a,h=2,m=2	Я 25 г. В, 08:32	
+de		2933798731331	y=n,d=2,h=2,s=2	2062 (Tag: 20), 00 Uhr (Sekunde: 31)	
+pt-BR		2942089320237	M=l,d=2,s=n	25 de março às 0	
+ja		-1385791101008	y=2,M=n,h12=t	26/2	
+en-GB		3979617869546	y=n,h12=t	2096	
+pt-BR		1656686073762	M=2,d=n,h=2,hc=h11	1/07, 02 PM	
+ja		572690018841	d=n,z=s	24日 UTC	
+de		1238056649	w=l,M=s,d=n,h=n	Donnerstag, 15. Jan., 07 Uhr	
+de		1041472040572	y=2,M=2,d=2,h=n	02.01.03, 01 Uhr	
+ru		3365762297921	y=n,M=s,d=n,hc=h11	27 авг. 2076 г.	
+fr		2861572708319	y=2	60	
+fr		557879215308	M=s,d=n,h=2,m=2,s=n	5 sept., 22:26:55	
+es		40449778613	w=l,y=2	71 miércoles	
+pt-BR		960377358653	e=a,y=n,M=2,h=n	06/2000 d.C., 11	
+es		-160063442630	s=2,h12=f	57	
+en-GB		-1552711685222	d=n,s=2	18, 54	
+fr		3310894020656	d=n,h=n,m=2	1 12:47	
+es		2287214106768	M=n,d=n,s=2	24/6, 6	
+fr		1600899547187	M=s,z=s	sept., UTC	
+pt-BR		2500347449324	w=a,y=n,d=n,h=n,hc=h24	2049 S, 26, 04	
+pt-BR		1383007140261	w=a,y=2,M=s,s=2	out. de 13 T, 0	
+ja		2995896128255	w=a,y=2,M=n,m=2,hc=h23	64/12 日 22	
+en-US		1610007673553	M=2,d=n,m=2,s=n	01/7, 21:13	
+es		1947992058569	w=s,d=2	mié 24	
+fr		3397685376854	y=2,h=2	77 01 h	
+en-US		3074114643736	y=n,M=n,m=n	6/2067, 44	
+en-US		2944139599543	e=s,d=n,h=2,s=n	AD (day: 18), 04 PM (second: 19)	
+pt-BR		3858981766793	d=n,h=n,m=n,hc=h11	14, 3:22 AM	
+fr		-1908540652380	h=n,m=2,h12=f	9:49	
+en-US		3272146118385	y=2,d=2,m=2,s=n	73 (day: 09), 28:38	
+ru		971763318588	h=2,m=n,s=2	06:15:18	
+ru		-2163799944732	d=2,s=2	08, 35	
+de		-15957405402	e=s,y=2,M=2	06/69 n. Chr.	
+de		-1771854656029	e=a,y=n,h=2,z=l	1913 n. Chr., 10 Uhr UTC	
+en-GB		-1991465380368	h=2,h12=f	15	
+it		2947407411420	y=2,M=a,d=2,m=2,z=l	26 M 63, 16 UTC	
+de		2034662788319	w=l,y=n,M=2,d=n,h=n,hc=h11	Freitag, 23.06.2034, 8 AM	
+de		-41539066123	e=a,d=n,hc=h24	n. Chr. 7	
+fr		-187470670398	M=2,d=2,h=n,m=2,h12=f	23/01 4:48	
+ru		2944519302395	y=n,M=l,d=2,h=n,m=2	23 апреля 2063 г. в 2:01	
+fr		2675059029362	w=l,y=2,m=n,hc=h24	54 jeudi 57	
+en-US		3992526295521	y=2,h=n,m=n	96, 7:04 PM	
+pt-BR		3523236239927	w=a,d=2,m=2	D, 24, 43	
+it		-1238766575881	y=n,d=n,h12=f	1930 (giorno: 30)	
+nl		581769947065	y=2,m=2,hc=h12	88, 45	
+es		2017596900471	w=a,y=2,M=n,d=2,m=2	X, 07/12/33, 35	
+pt-BR		2233779069267	h=2	22	
+en-US		2200924018877	y=2,d=2	39 (day: 29)	
+ru		2537717664627	w=s,M=2,h=2	ср (месяц: 06), 17	
+nl		1373722071984	w=s,y=2,M=n,d=n,h=2	za 13-7-13, 13	
+ru		2070454238284	y=2,M=l,h=2	август 35 г. в 14	
+it		2476671691481	w=l,y=n,M=a,h=n	G 2048 giovedì, 4	
+ja		-1237669881366	y=2,h=2,h12=f	30年 02時	
+de		3006480319882	M=l,d=2,s=n	09. April um 19	
+pt-BR		-428150988240	w=s,d=n,h=n	qui., 7, 13	
+fr		253357459616	w=l,M=n,d=n,h=2,m=n	mercredi 11/01 09:04	
+en-GB		3398249028169	e=l,M=a,d=n	7 S Anno Domini	
+en-US		-877209860500	w=a,y=n,M=l,d=n,h=2	M, March 16, 1942 at 02 AM	
+de		1252363037867	e=l,y=2,M=a,d=n,h=2,m=2	7. S 09 n. Chr., 22:37	
+pt-BR		3342807918185	y=n,d=n,h=2,m=2	2075 (dia: 5), 21:45	
+pt-BR		-1197024108478	w=s,y=n,M=a,d=n,h=2,m=n	ter., 26 de J de 1932, 13:18	
+ru		-287706073265	y=n,M=2,d=n,m=n,h12=t	19.11.1960, 38	
+de		151152213198	y=2,M=2	10/74	
+ru		-1318491410589	y=n,M=a,d=2,h=n,s=n	21 М 1928 г., 16 (секунда: 9)	
+pt-BR		2313923123020	y=2,M=2,d=2,h=n	29/04/43, 12	
+pt-BR		2860260560834	h=2	20	
+ja		2134947225300	M=2,z=l	08月 UTC	
+ja		1204761503747	y=n,M=s,h=2,s=2	2008年3月 23時 (秒: 23)	
+en-GB		3718207883287	y=n,d=n,h=n,z=s	2087 (day: 28), 19 UTC	
+es		3327754841926	y=n,M=n,m=2	6/2075, 20	
+en-US		-1046129454804	M=n,d=2,h=n	11/07, 12 AM	
+pt-BR		1806133941866	M=s,s=n,hc=h12	mar., 21	
+nl		4088833302889	y=n,h=2,m=n,s=2	2099, 11:01:42	
+en-US		358176749806	y=n,M=n,h=n,m=2	5/1981, 1:32 PM	
+en-US		3388351339121	y=n,M=a,d=2,m=2	M 16, 2077, 42	
+de		3251640741952	w=a,e=a,M=2,d=2	n. Chr. S, 14.01.	
+fr		-2114350801136	y=n,d=n,m=n,s=n,hc=h24	1903 (jour: 1) 19:58	
+nl		-1773075303930	y=n,h=n,s=n,hc=h11	1913, 7 a.m. (seconde: 56)	
+es		1305644793799	w=s,y=n,d=n	2011 mar 17	
+de		-33964400557	w=s,e=l,M=s,s=n	Dez Di, 39	
+en-GB		-426737219287	e=l,y=n,M=a,h=n	J 1956 Anno Domini, 21	
+ru		3167769925068	y=2,M=l,d=n,h=2,m=n,z=s	20 мая 70 г. в 00:05 UTC	
+ru		-533691730011	y=2,M=2,d=2	02.02.53	
+ru		3072816103776	h=2,m=n	00:01	
+ja		1687804839221	m=n	40	
+es		2157887083485	w=a,y=n,d=2,m=2,s=2	2038 X 19, 04:43	
+fr		1001620955965	y=2,M=n,d=2,m=2,hc=h11	27/9/01 2	
+fr		3006788672866	M=2,d=2,h=2	12/04 19 h	
+nl		-1422117757270	w=l,y=n,M=n,m=2,s=2	12-1924 maandag, 17:22	
+en-US		488347269181	y=n,M=a,h12=f	J 1985	
+ru		1551998315144	w=s,y=2,M=n,d=2	чт, 07.03.19	
+fr		-1841582238984	w=l,e=a,M=a,d=n,m=n	ap. J.-C. jeudi 24 A 22	
+es		893759153956	M=l,d=2,h=2	28 de abril a las 10	
+it		-269581157002	M=l,h12=f	giugno	
+pt-BR		-1975613799549	w=s,d=n,h=2,m=n	dom., 26, 02:23	
+nl		3685692181941	y=n,M=a	O 2086	
+en-GB		1203367609716	h=n	20	
+es		3529030914837	y=n,d=n,h=n	2081 (día: 30), 6	
+nl		1004587109878	w=a,d=2,h=n,m=2	D 01, 3:58	
+nl		4024764963233	d=2	15	
+en-US		-1496621634424	y=2,M=a,d=n,h=n,m=2,s=2	J 29, 22, 11:46:05 PM	
+pt-BR		2498668642227	w=a,y=2,M=2,d=2,h=2,m=n,s=2	S, 06/03/49, 18:37:22	
+en-GB		2914425284967	e=s,y=n,d=n,h=2,z=s,h12=t	2062 AD (day: 9), 06 pm UTC	
+fr		-1910039571229	w=l,d=n,hc=h23	mercredi 23	
+it		-1835850756773	w=l,y=n,h=2	1911 domenica, 17	
+es		3486765781808	M=n,d=n,hc=h12	28/6	
+fr		1187127686884	M=2,d=n,h12=t	14/08	
+en-GB		1724021309799	y=n,M=n,d=n,h=2	18/08/2024, 22	
+pt-BR		3754716902428	w=s,d=2,h=n	sex., 24, 08	
+nl		37127992179	y=2,d=n,s=n,hc=h12	71 6, 52	
+en-US		3554284888426	w=l,M=l,h=n,m=2	August Tuesday at 1:21 PM	
+it		604109019793	M=2,h=2	02, 00	
+es		2637022226079	M=l,d=2,h=2,z=s	25 de julio a las 02 UTC	
+fr		2444693563790	w=l,M=2,d=2,m=2,h12=t	vendredi 21/06 32	
+fr		-139794208189	y=n,M=l,d=2,h12=f	28 juillet 1965	
+nl		3260168204659	M=2,d=n,h=n,h12=f	23-04, 10	
+nl		3447960830797	d=n,h=n,s=2	5, 22 (seconde: 50)	
+nl		-2009336852803	w=s,M=s,h=n	apr ma, 18	
+en-GB		-2127696031605	w=l,y=2,M=l,d=n,h=n,z=l,hc=h11	Wednesday, 30 July 02 at 9 pm UTC	
+de		919695152572	y=2,m=n	99, 52	
+fr		3709401799892	y=2,d=2,h=n,s=2	87 (jour: 18) 21 h (seconde: 19)	
+nl		3881443870063	y=n,M=a,d=2,h=2,m=2	30 D 2092, 02:51	
+ru		3973782322098	w=l,y=n,s=n	2095 суббота, 22	
+ja		-548495597527	y=2,d=2,h=n,m=2,s=2,h12=t	52年 (日: 14日) 午後4:06:42	
+es		429769011890	M=a,h=2,m=2	A, 04:16	
+it		-1255133407253	y=n,M=n,d=2,h=2,m=n	24/03/1930, 23:49	
+es		1589582640298	y=n,d=2,h=n,s=2	2020 (día: 15), 22 (segundo: 0)	
+pt-BR		689171185783	w=s,y=n,d=n,h=n,m=2,h12=t	1991 dom., 3, 12:26 PM	
+ru		3833475109105	y=2,M=2	06.91	
+fr		2216612785511	y=2,M=l,d=2	29 mars 40	
+en-US		-1450755553500	d=2,h=n	11, 8 PM	
+en-GB		243430107338	d=2,h=2,h12=t	18, 11 am	
+fr		-112930981647	y=n,d=n	1966 (jour: 3)	
+pt-BR		2013338213895	w=l,y=2,m=n	33 quarta-feira, 36	
+ru		-2152480636687	w=s,d=2	чт, 17	
+de		685427992226	y=2,M=a,m=n,hc=h12	S 91, 39	
+nl		1697962580418	e=a,y=n,d=n,m=2	2023 n.C. (dag: 22), 16	
+nl		1795717260930	M=s,d=2,h=n,m=2,s=n	26 nov, 18:21:00	
+en-US		2994177928401	y=2,d=n,h=n,m=n	17 64, 8:05 PM	
+pt-BR		3768421649292	y=2,M=2,d=n	31/05/89	
+ru		-894314888351		30.08.1941	
+ru		515754856975	d=2,h=2	06, 09	
+it		2008004700360	h=n	19	
+de		887452224794	M=s,d=2,h=2,hc=h24	14. Feb., 10 Uhr	
+fr		401890259867	y=2,M=l,d=n,h=n,m=n	26 septembre 82 à 12:10	
+ru		-748347672330	M=s,d=2,z=s	15 апр., UTC	
+nl		-1752567003201	e=l,hc=h23	19/6/1914 na Christus	
+ru		1142256723092	y=n,M=l,d=n	13 марта 2006 г.	
+nl		3610707945927	y=2,M=2	06-84	
+en-GB		3482377929547	w=s,y=2,M=a,d=n,h=2,h12=f	Wed, 8 M 80, 07	
+pt-BR		-616230837491	y=n,h=2	1950, 16	
+en-GB		-2081202643775	e=a,y=n,d=2,h=2,z=l	1904 A (day: 20), 00 UTC	
+ru		49991604430	y=2,d=2,h=n,m=2,s=n	71 (день: 02), 14:33:24	
+nl		-1942746093867	hc=h11	9-6-1908	
+it		-420563376423	w=l,y=n,M=l,d=n,s=n	lunedì 3 settembre 1956 alle ore 23	
+it		1465663538435	w=l,M=l,d=n	sabato 11 giugno	
+ja		1813137499898	y=2,d=2,s=n,z=s,hc=h11	27年 (日: 16日) 19 UTC	
+it		-1590428406011	M=s	ago	
+de		1146554120579	M=a,m=n	M, 15	
+ja		2969936360555	y=2,d=2,h=2,m=n	64年 (日: 11日) 06:19	
+pt-BR		414346541288	d=n,m=2	17, 15	
+ru		-1519092810357	w=a,y=n,h=n,m=2,hc=h12	1921 П, 9:46 PM	
+nl		3361936542248	M=a,s=n	J, 42	
+ru		-1918718455124	w=a,M=s,d=2,m=n	В, 14 мар., 39	
+ru		3144245539920		20.08.2069	
+pt-BR		-1121846708796	w=l,y=n	1934 quinta-feira	
+nl		-1857305543162	w=s,y=2,M=l,m=n	februari 11 do om 47	
+nl		2930608351563	w=s,d=n,h=2,m=2,h12=t	ma 13, 01:52 a.m.	
+ja		-934192683971	w=s,d=2,h=n,m=2	25日(土) 14:01	
+nl		355887232281	w=a,y=n,M=a,d=n,h12=f	Z 12 A 1981	
+es		-1929630886413	w=s,d=2,h=2,hc=h24	dom 08, 07	
+de		3455269215024	y=n,M=l,d=n,h=2,s=n,z=s	29. Juni 2079 um 13 Uhr UTC (Sekunde: 15)	
+es		-355761494179	y=n,m=n	1958, 21	
+fr		1228297108490	M=n,m=n	12 38	
+en-GB		2304277375975	y=2,M=2,d=2,h=n	07/01/43, 21	
+pt-BR		-1067388301649	y=2,m=2,s=2	36, 14:58	
+de		1283214424277	y=n,M=2,d=2,h=2,m=2	31.08.2010, 00:27	
+fr		3952860293828	e=s,y=n,h=n,z=l	2095 ap. J.-C. 16 h UTC	
+pt-BR		1600276271106	w=a,M=a,d=n	Q, 16 de S	
+en-GB		3537372689198	y=n,d=n,m=2	2082 (day: 3), 31	
+nl		-414247346677	d=n	15	
+es		-1760940593601	y=n,M=l,h=n,m=n	marzo de 1914 a las 17:50	
+en-US		-1644368338532	y=2,h=n,m=n	17, 11:01 PM	
+nl		3143584536021	y=2,M=a,d=n,m=2,z=l	13 A 69, 55 UTC	
+en-US		2207241526935	y=2,h=n,s=n	39, 6 PM (second: 46)	
+es		-1502453984251	y=2,M=2,m=n	5/22, 40	
+ru		1788669504892	y=n,M=n	09.2026	
+es		-1621676200492	w=s,y=2,m=n	18 lun, 23	
+fr		2896195273351	y=n,M=l,d=2,h=2,m=n,h12=t	10 octobre 2061 à 06:41 PM	
+en-GB		-474791208025	w=a,y=n,d=n,h=2,m=n,z=l,hc=h12	W 15 1954, 05:33 pm UTC	
+de		-1394931407849	w=l,M=l,d=n,h=2,s=n	Sonntag, 18. Oktober um 12 (Stunde: 23 Uhr)	
+it		1951580958074	y=n,M=a,h=2,m=n	N 2031, 17:49	
+ru		-1977314557965	w=l,e=l,y=2,M=l,m=2	май 07 г. от Рождества Христова понедельник в 57	
+ja		2663508325795	M=n,h=n,s=2,z=l	5月 15時 UTC (秒: 25)	
+ru		-1046021320534	M=a,s=2,z=s	Н, 19 UTC	
+en-US		3635617790203	e=s,y=2,M=s,h=n	Mar 85 AD, 9 PM	
+ja		-176778827964	M=n,h=2,hc=h12	5月 午後10時	
+en-GB		3099616186111	y=n,d=n,h=n,h12=t	2068 (day: 22), 4 am	
+nl		2986078572246	w=a,y=n,M=a,h=2	A 2064 Z, 02	
+it		-244546905267	w=s,M=n,h=n,z=l	4 lun, 14 UTC	
+es		1959079134947	m=2,hc=h11	38	
+es		3944503088298	e=l,y=2	94 después de Cristo	
+ja		1489923480849	y=n,M=l	2017年3月	
+ja		2575196629918	y=2	51年	
+es		4078496968069	w=l,e=a,y=n,M=a	M 2099 d. C. domingo	
+fr		2562534417855	e=s,h=2,m=2	ap. J.-C. 23:06	
+nl		813634675348	M=l,h=n,hc=h24	oktober om 01	
+en-GB		2729254151472	w=a,M=a,d=2,h=n,m=2,s=2	M 26 J, 14:09:11	
+en-GB		452320175383	y=2,d=2,z=s	84 (day: 02), UTC	
+ja		-368318172978	w=s,y=2	58年 木	
+es		-2101013912992	w=a,y=2,M=2,h=2,z=l,h12=t	6/03 J, 05 p. m. UTC	
+pt-BR		-210542426059	M=n,d=2	01/5	
+ru		-1784215116080	d=2,z=s	18, UTC	
+fr		3773799616524	w=l,M=l,d=n,m=n,s=2	mardi 2 août à 40:16	
+pt-BR		-1524728158195	w=s,M=l,h=n	qua. (mês: setembro) às 16	
+nl		-1163401720051	w=s,y=2,d=2,h=2,z=l	33 za 18, 16 UTC	
+it		-1571027372814	d=2,h=n,m=n	20, 19:30	
+en-GB		2653867617650	h=n,m=2,s=2	1:26:57	
+it		1967364264679	M=s,d=n,h=2,m=2,s=2	5 mag, 10:04:24	
+ru		1421010799081	y=n,M=l,h=n,m=n	январь 2015 г. в 21:13	
+pt-BR		2559046303674	h=2,h12=f	14	
+it		-799189340387	M=l,h=2,m=2,h12=t	settembre alle ore 02:57 AM	
+en-US		2123636008296	y=2,M=2,z=s	04/37, UTC	
+ru		-269189717293	w=s,M=n,d=n,h12=t	ср, 21.06	
+ja		-524178845901	w=s,y=2,M=a,h=n	53年5月 土 2時	
+en-US		-544404868368	y=n,M=n,d=n,s=2	10/1/1952, 31	
+en-GB		-380785200817	w=l,y=2,M=l,h=2,m=2,s=n	December 57 Saturday at 18:19:59	
+it		1398214057968	w=l,d=2,h=n,m=2,s=n	mercoledì 23, 00:47:37	
+en-US		-163944868656	y=2,d=n,s=n	21 64, 31	
+nl		535637013169	w=s,y=n,d=2	1986 ma 22	
+ja		174725907256	e=s,h=n,m=n	西暦 6:58	
+ja		1322783421656	w=l,y=n,h=2	2011年 木曜日 23時	
+en-US		3100337824319	e=a,M=2,d=n,h=2,m=n,z=l	03/30 A, 12:57 PM UTC	
+fr		2027507183093	d=n,h=n,m=2	1 12:26	
+nl		201087962478	M=s,d=2,m=n,h12=f	16 mei, 46	
+ru		-1386781173363	y=n,M=2,m=n,s=2	01.1926, 00:26	
+pt-BR		3006910818772	e=l,y=2,m=n,hc=h24	65 depois de Cristo, 0	
+nl		-377119111671	w=l,y=n,M=s,z=l	jan 1958 zondag, UTC	
+fr		4054542643909	d=n	25	
+pt-BR		2264849586793	w=a,y=n,M=s,d=n,h=n	T, 8 de out. de 2041, 12	
+es		-1268743240895	h=2,m=2	11:19	
+pt-BR		-1825574224528	w=s,M=l,h=2,m=2,hc=h11	dom. (mês: fevereiro) às 04:02 PM	
+en-GB		1197712548601	y=n,M=2,h=2,h12=t	12/2007, 09 am	
+ja		3064245868474	w=a,y=n,M=s,d=n,h=n,s=2,h12=t	2067年2月6日(日) 午後7時 (秒: 28)	
+fr		3757223420301	w=s,d=2,h=n	sam. 22 09 h	
+ru		1910677293196	w=s,M=s,h12=t	июль пт	
+nl		3931693840020	e=a,M=a,m=2,s=n	n.C. (maand: A), 10:40	
+fr		963687027629	d=2,m=n	15 50	
+ru		-495969855703	d=n,h=2,z=s	14, 14 UTC	
+de		758306462267	w=s,h=2,m=n,s=n,h12=f	Di., 16:41:02	
+es		-709532764020	M=2,d=n	8/7	
+ru		1862181108387	M=n,d=n,h=n,hc=h23	04.01, 0	
+en-US		2184096233328	w=l,y=2,d=n,m=2,s=2	18 Friday 39, 23:53	
+es		-884530949982	w=s,M=2,h=n,s=2	dom (mes: 12), 8 (segundo: 30)	
+it		-1571371916524	y=2,z=l	20, UTC	
+de		3169929941863	w=a,y=n,M=2,d=n,m=n	S, 14.06.2070, 5	
+ja		-215802629419	w=a,d=n,h=n,h12=f	1日(金) 6時	
+pt-BR		1008710303124	y=n,M=l,d=2,h=2,m=2	18 de dezembro de 2001 às 21:18	
+it		3040356294678	M=l,h=n,h12=t	maggio alle ore 7 AM	
+ja		2003573377494	y=2,m=2	33年 9	
+it		841701944495	y=2,M=2,m=n,h12=t	09/96, 5	
+en-GB		-1892511174479	w=s,d=2,h=n	Tue 11, 22	
+nl		-685000162659	M=s,d=2,m=2,s=n,z=l	17 apr, 10:37 UTC	
+en-GB		2205860330812	y=n,M=2	11/2039	
+de		-87168905129	y=2,M=n,s=n	3/67, 54	
+ru		3809039100600	M=l,d=n,h=2,m=n,hc=h12	14 сентября в 02:25 AM	
+en-US		-1681282520997	w=l,m=2	Thursday, 4	
+en-GB		3516207746032	M=a	J	
+fr		-1222713171660	w=l,y=n,M=l,d=n,hc=h23	samedi 4 avril 1931	
+fr		-854524676111	w=l,e=a,y=n,M=a,d=2,h=2	jeudi 03 D 1942 ap. J.-C. 16 h	
+it		2038535939618	w=a,h=n,m=2	L 03:58	
+es		2221161316780	w=a,y=n,M=l,d=n	D, 20 de mayo de 2040	
+ja		2775864468501	e=s,y=2,M=a,d=n,m=2	西暦57年12月18日 27	
+ja		-1955474884346	M=a,d=2,m=2,s=2	1月14日 31:55	
+es		2193859683995	y=2,d=n,h=2,s=n,h12=f	39 9, 3 (hora: 21)	
+pt-BR		-1585331985232	M=a,h=2,s=2,hc=h12	O, 06 AM (segundo: 14)	
+fr		983052593091	y=2,m=n	01 9	
+en-US		2348221291120	w=s,M=l,hc=h24	Mon (month: May)	
+ja		1292905062929	M=2,d=n	12/21	
+fr		753476284619	w=s,y=2,s=2,h12=f	93 mar. 4	
+pt-BR		1686122107103	e=a,y=2,d=n,h=n,m=2	23 d.C. (dia: 7), 7:15	
+ja		730921184349	y=n,h=2	1993年 17時	
+en-GB		2860201040402	w=a,y=n,M=2,d=n,m=2	F, 20/08/2060, 17	
+it		-878313896613	y=n,M=a	M 1942	
+en-US		941156826485	y=2,M=l,h=2,m=2	October 99 at 12:27 AM	
+fr		1638874446517	y=n,M=s,d=n	7 déc. 2021	
+es		-248510049918	y=n,M=2,m=n	2/1962, 25	
+en-US		-1605067626882	e=s,y=n,M=l,d=2,s=2,h12=t	February 20, 1919 AD at 53	
+it		-841978778997	y=2,M=l,d=n,h=n,z=l	27 aprile 43 alle ore 21 UTC	
+nl		3522659986222	w=a,M=l,h=n,s=n	augustus Z om 12 (seconde: 46)	
+pt-BR		3496847576556	w=a,y=n,d=n,h=n,z=l,h12=f	2080 T, 22, 18 UTC	
+ru		1748625914952	w=a,h=n,hc=h24	П, 17	
+de		-686620598471	h=n,m=2	0:03	
+es		1432964713013	e=l,y=n,h12=f	2015 después de Cristo	
+fr		3064262698602	w=a,y=2,M=2,d=2,h=n,m=n	L 07/02/67 00:04	
+it		4051802952424	y=2,M=n,d=n,h=n	24/05/98, 20	
+en-GB		743971509183	y=n,M=a,d=2,h=n,m=2,s=n,h12=t	29 J 1993, 6:45:09 pm	
+it		3130646502658	y=n,M=2,h=n,hc=h12	03/2069, 8 AM	
+ja		1576261198017	y=2,M=n,m=n,z=l	19/12 19 UTC	
+en-GB		-1156688019937	w=l,h=2	Sunday, 09	
+es		-956995114970	e=l,M=2,d=n,m=2	después de Cristo 4/9, 1	
+fr		2311507137804	w=s,M=s,h=2	avr. mer., 13 h	
+fr		-1063062353341	y=2,M=s,h=2	avr. 36, 00 h	
+en-US		1078100488523	w=a,M=a,h=2,m=n,z=l	M M, 12:21 AM UTC	
+fr		-623340513646	w=s,M=l,m=2	sam. (mois: avril) à 51	
+de		936039656434	y=n,M=s,h=n,s=n,hc=h24	Aug. 1999, 56 (Stunde: 19 Uhr)	
+nl		1249244122587	y=2,M=l,d=n,m=2,h12=t	2 augustus 09 om 15	
+es		3058968745346	d=n,h=2	7, 17	
+it		-1631733697138	w=a,y=n,h=n	1918 G, 4	
+ja		-1741479485974	y=2,M=n	14/10	
+ru		-976081385245	y=n,d=n,h=n	1939 (день: 26), 18	
+en-GB		2307117520679	e=s,y=n,M=a,d=n,h=2,m=2,s=n,z=s	9 F 2043 AD, 17:58:40 UTC	
+ru		3748619752514	y=n,M=l,h=n,m=2,s=n	октябрь 2088 г. в 19:15:52	
+en-GB		2514511519226	w=a,M=s,d=2,h=2,m=n	M 06 Sept, 03:25	
+es		1492123904352	d=2,m=n	13, 51	
+ru		-888288886984	w=s,e=a,y=2,M=n,d=n,m=2	пт, 07.11.41 н.э., 5	
+pt-BR		-127740120242	e=l,y=2,M=2,d=2,m=n	14/12/65 depois de Cristo, 37	
+en-US		-1653026443766	y=n,M=l,z=l	August 1917 at UTC	
+nl		962128091660	h=n	17	
+ru		1376970010408	y=2,d=n,z=s	13 20, UTC	
+de		4090716005377	w=l,y=2,M=a,m=n	A 99 Dienstag, 0	
+ja		1338474796645	m=n,s=n	33:16	
+ru		373345988186	M=n,d=2,m=n	31.10, 13	
+ru		1126714726694	M=n,m=2,hc=h24	9, 18	
+ru		328705373637	M=l,d=2,m=2	01 июня в 2	
+en-US		3419620045987	w=l,M=s	May Thursday	
+nl		3575814360436	y=2,M=a,m=n,z=s	A 83, 46 UTC	
+nl		529464369412	y=n,s=2	1986, 9	
+fr		1918454511033	M=a,d=2,h=n,s=n,hc=h11	17 O 8 AM (seconde: 51)	
+ja		-1011164592920	M=2,d=2,s=2	12/16 47	
+en-US		-791663964628	w=l,y=2,M=a,d=n,h=2	Thursday, N 30, 44, 05 AM	
+nl		-902377674649	w=l,M=n,d=n,h=2,m=n,hc=h11	woensdag 28-5, 07:32 p.m.	
+ru		-2141109424605	w=s,M=2,s=n	вт (месяц: 02), 55	
+pt-BR		-1654172345796	w=a,y=n,M=2,d=2,h=2,m=n,z=l	Q, 01/08/1917, 11:40 UTC	
+ru		-1588170285719	M=l,d=2	04 сентября	
+en-US		-394847195178	M=l,m=2	June at 13	
+nl		2363667125225	w=s,e=l,y=n,M=2,h=n,s=2	11/2044 na Christus vr, 06 (seconde: 5)	
+en-US		-535327589643	M=a,h=n,s=n	J, 1 AM (second: 30)	
+en-US		-640411654938	w=a,d=n,h=n	15 T, 7 PM	
+pt-BR		3247032533015	M=n	11	
+pt-BR		1395262553452	w=a,y=n,M=a,s=n	M de 2014 Q, 53	
+pt-BR		-473576236785	y=2,M=n,z=l,h12=t	12/54, UTC	
+pt-BR		586852168112	w=a,e=s,y=2,d=2	88 d.C. (dia: S, 06)	
+de		710118370341	M=l,d=n,s=n,h12=t	2. Juli um 10	
+en-US		876662609501	M=2,h=2	10, 01 PM	
+fr		1636764144212	y=2,M=a,d=2,h12=t	13 N 21	
+it		2725914159464	y=n,M=l,d=n,s=n,h12=f	18 maggio 2056 alle ore 39	
+de		106375085488	M=n,d=n,h=n	16.5., 04 Uhr	
+nl		1385815260258	M=s,d=n	30 nov	
+fr		2894389335820	w=a,y=n,M=a,d=n,s=n,h12=t	L 19 S 2061 15	
+en-US		2514383512973	d=n,m=2	4, 51	
+ru		-247997858854	h=n,hc=h24	15	
+en-US		-355622108156	y=2,h=2,m=n,h12=f	58, 00:04	
+es		1330748213202	e=s,M=a,h=n	d. C. (mes: M), 4	
+it		1313984494702	M=s,d=n,h=2,s=n	22 ago, 34 (ora: 03)	
+it		-1945530183209	e=a,y=n,d=n,h=n,m=2	1908 dC (giorno: 8), 6:56	
+ru		1014859884624	w=l,y=2,M=s,d=2,h=2	четверг, 28 февр. 02 г., 01	
+es		2663492374425	y=n,M=a,d=n	27 M 2054	
+fr		3951434827694	d=n,m=2	20 47	
+de		1876903468885	y=2,h=n,m=n	29, 10:04	
+en-US		2953961437661	e=a,M=l,d=2,m=n,hc=h11	August 10 A at 50	
+it		-1479732368137	M=2,m=2	02, 13	
+ru		-27679505005	w=s,M=s,d=n,h=2,s=2	пт, 14 февр., 15 (секунда: 54)	
+it		1048774562984	y=n,M=l,m=2,s=2,h12=f	marzo 2003 alle ore 16:02	
+es		1000731845274	M=s,d=2	17 sept	
+en-GB		-918729455452	w=s,h=n,m=n,s=2,z=s	Wed, 13:22:24 UTC	
+de		1202807025238	d=n	12	
+it		848586831977	s=n	51	
+it		380350796759	d=n,hc=h24	20	
+ja		2149985158412	w=l,M=l,d=n,m=2	2月17日水曜日 5	
+pt-BR		-821356587986	y=2,M=2,z=s	12/43, UTC	
+en-GB		2712825144291	M=l,d=2,h=n,m=n,s=n	19 December at 10:32:24	
+en-GB		-2009591804333	w=s,e=a,y=n,d=2,s=2,hc=h12	Fri 27 1906 A, 15	
+es		-2171578219136	y=2,d=n,m=n,s=2	01 9, 49:40	
+nl		3543178188409	y=2,d=2,m=n,z=s,hc=h12	82 (dag: 12), 9 UTC	
+pt-BR		3870864154518	y=n,h=2	2092, 16	
+ru		-73470747481	M=l,d=2,m=2,h12=f	03 сентября в 27	
+nl		1324452588865	y=2,d=2,m=2,hc=h12	11 (dag: 21), 29	
+it		-186663237185	M=2,d=2,h=n,m=2,s=2	01/02, 13:06:02	
+fr		3355323881682	w=l,h=2,m=2	mardi 18:24	
+pt-BR		2911706658695	M=a,d=n,m=2	8 de A, 24	
+en-US		2674016710576	y=2,M=l,m=n,s=n	September 54 at 25:10	
+es		1125647908485	M=l,d=n	2 de septiembre	
+ru		-208592026868	w=l,y=n,M=n,h=2,m=2,z=s	05.1963 четверг, 17:46 UTC	
+ru		1853344759270	w=l,d=2,h=n,s=n	суббота, 23, 17 (секунда: 19)	
+ru		673455875658	y=n,M=a,h=2,m=n	М 1991 г., 15:04	
+ja		2048384394701	y=2,M=a,d=2,m=n	34年11月29日 39	
+ja		3555585653201	M=2,d=n,h=n,z=s	09/2 14時 UTC	
+nl		281357974007	M=l,d=n,m=n,s=2	1 december om 59:34	
+de		-2168050801838	M=l,d=2,h=2,hc=h12	19. April um 07 PM	
+pt-BR		3429226949867	M=n,d=n	01/09	
+nl		-454582666672	h=2,hc=h23	15	
+it		3674623137738	y=n,h=n,m=n,s=2	2086, 08:38:57	
+de		3459343092013	y=2,d=2,h=n	79 (Tag: 15), 16 Uhr	
+ja		3198356762674	w=s,d=2,z=s,hc=h11	09日(土) UTC	
+es		-1317464888875	M=l,h=n,s=n	abril a las 13 (segundo: 51)	
+de		2413034228376	y=n,d=2,m=n	2046 (Tag: 19), 17	
+ru		-1470762046617	w=l,y=2,m=2	23 пятница, 59	
+fr		2315692090992	w=a,y=n,M=n,d=n,z=s	M 19/05/2043 UTC	
+pt-BR		3318973385799	M=a,d=n,h=2	5 de M, 01	
+ja		2098077561191	y=n,d=n,h=n	2036年 (日: 26日) 7時	
+pt-BR		371343073648	w=s,M=l,h=n,s=n	qua. (mês: outubro) às 22 (segundo: 13)	
+fr		748802643473	w=a,M=2,h=2,h12=t	09 J 04 PM	
+en-US		2009535467577	w=a,M=l,m=n,s=2,hc=h12	September M at 17:47	
+ru		-1453452673710	y=n,M=l	декабрь 1923 г.	
+en-US		3100140765020	M=s,s=2,z=l	Mar, 45 UTC	
+de		150989501879	h=n,h12=f	13 Uhr	
+fr		2590976121713	y=2,M=n,hc=h11	02/52	
+nl		1437024043470	M=s,z=l	jul, UTC	
+it		-1473217753756	w=s,y=n,M=a,h=n,s=2	A 1923 gio, 20 (secondo: 46)	
+nl		3483808496299	d=2,hc=h23	24	
+es		-1105552157482	M=2,d=n,h=n,h12=f	20/12, 6	
+fr		1581626681888	w=l,M=l,d=n,h=2,m=n	jeudi 13 février à 20:44	
+nl		2415485884117	M=2,h=2,m=2,h12=f	07, 00:18	
+nl		207399682194	y=2	76	
+ru		-335625485637	M=a,d=2,h=n,hc=h12	14 М, 10 AM	
+ja		-274056406018	y=n,M=l,d=2,h=2,z=s,h12=f	1961年4月26日 01時 UTC	
+en-US		991084384798	y=n,M=2,d=n,h=2,m=n,h12=t	05/28/2001, 09:13 PM	
+en-US		-2104770893352	y=n,h=n,m=2	1903, 5:25 AM	
+en-US		-1458146020787	y=n,M=a,d=2,h=n,m=2,s=n	O 18, 1923, 7:26:19 AM	
+nl		500260538347	y=2,h=2,h12=f	85, 01	
+en-US		2387340781690	h=2,s=n	06 AM (second: 1)	
+es		-1555242410088	M=n,d=n,h=n	19/9, 12	
+pt-BR		2125602064957	w=s,y=n,d=n	2037 dom., 10	
+en-US		2019850045052	M=2,s=n,hc=h11	01, 25	
+ru		480921047608	y=n	1985	
+nl		1294743272042	y=n,s=2	2011, 32	
+de		-80612614396	w=l,M=2,h=2	06 Montag, 23 Uhr	
+fr		3161899393349	h=2,m=2,hc=h12	01:23 AM	
+fr		-372273942233	y=n,M=n,m=n	03/1958 34	
+nl		2945852945655	y=n,M=2,s=2	05-2063, 5	
+nl		28917321767	M=n,d=2,m=n,h12=t	01-12, 35	
+nl		2387233133823	M=l,d=n,h=2,m=2,s=n,hc=h24	25 augustus om 24:18:53	
+en-US		-1610451156153	y=n,d=2,h=2,s=n	1918 (day: 20), 12 PM (second: 23)	
+en-GB		3517075976667	w=s,d=2,m=2,z=s,hc=h23	Fri 13, 32 UTC	
+ja		605934652968	y=n,M=s,d=2,h=n,s=2	1989年3月15日 3時 (秒: 52)	
+pt-BR		2196502475501	s=n	35	
+en-US		947152797248	d=2,hc=h24	06	
+pt-BR		-1191642104543		28/03/1932	
+en-GB		3204503835746	M=s,h=2	Jul, 03	
+de		1840755218151	M=2,d=n,h=2	01.05., 00 Uhr	
+en-US		1196675315738	M=l,d=n	December 3	
+nl		-1967022916371	d=n	2	
+pt-BR		1908301395808	w=s,y=n,M=s,d=n,h=2,m=n,s=n	sex., 21 de jun. de 2030, 19:43:15	
+de		-1943048737862	w=l,M=l,d=n,h=2,m=2,s=n	Samstag, 6. Juni um 00:14:22	
+en-US		2113846982536	w=a,e=a,y=2,d=2,h=n,m=2,s=2	36 A (day: 25 T), 7:43:02 PM	
+en-GB		-72525377168	y=2	67	
+en-GB		1155883582305	w=l,y=2,d=2,m=2	Friday 18 06, 46	
+ru		2214291713518	h=n	9	
+nl		2983859237810	M=s,d=n,s=n	21 jul, 17	
+en-GB		1249997566547	w=l,y=n,M=l,h=2	August 2009 Tuesday at 13	
+it		-837685992786	d=2,m=n	16, 26	
+en-GB		1017574966474	w=l,h=2,z=s	Sunday, 11 UTC	
+de		3880017705919	y=2,d=n,m=2,h12=t	92 13, 41	
+en-GB		2073190811500	M=a,d=n,m=2,z=l	12 S, 20 UTC	
+nl		-789883336212	M=a,m=n,h12=t	D, 57	
+ja		768039445891	M=n	5月	
+en-US		-1598692743855	h=n,m=2	2:40 PM	
+en-GB		2204687394480	w=a,y=2,M=l,m=2,hc=h11	November 39 S at 9	
+es		982238940975	y=n,M=n,d=n,m=2	15/2/2001, 9	
+fr		2827295235119	w=s,y=2,M=2,d=n,h=n,m=2,h12=f	mar. 05/08/59 7:47	
+es		4045426347149	M=2,d=n,m=2,z=s,hc=h11	12/3, 32 UTC	
+ja		-1732373377224	M=s,d=2,h=n	2月08日 9時	
+ja		2817336519407	y=2,d=2,h=n,h12=f	59年 (日: 12日) 1時	
+ja		3573567480313	w=s,y=2,M=2,d=2,h=n	83/03/29(月) 17時	
+en-GB		2940864196255	w=s,y=2,M=n,d=2,m=2,s=2	Sun, 11/03/63, 43:16	
+fr		3611738019410	y=2,d=n,h=n,m=2	84 13 12:33	
+nl		2774976897840	w=a,h=2	V, 18	
+en-US		-102144709455	M=a,h=2,s=2	O, 06 PM (second: 10)	
+es		2787199278249	d=2,m=2,hc=h11	28, 1	
+ja		-2098390487963	w=a,y=n,d=2,h=n	1903年 05日(日) 1時	
+fr		287545090821	M=s,d=n,s=2,z=s	11 févr., 10 UTC	
+es		-2143958226105	e=s,d=n,s=2	d. C. (día: 23), 53	
+en-US		-18686106533	w=s,y=2,M=l,m=2	May 69 Thu at 24	
+en-GB		-1544358798539	M=s,d=2,h=n,hc=h23	23 Jan, 11	
+es		2198562623936	w=s,M=n,h=2,m=n	9 vie, 07:50	
+es		2653437248075	w=l,y=2,M=a,m=2	E 54 sábado, 54	
+fr		-312779200495	w=l,M=a,h=n	mardi (mois: F) 20 h	
+en-US		-523127633730	e=l,d=n,h=n	4 Anno Domini, 6 AM	
+ja		1806368920018	y=n,M=s,d=n,h=n	2027年3月30日 1時	
+pt-BR		-1918705542670	w=s,M=n,m=n	3 dom., 14	
+it		1911483899083	M=l,h=2,h12=t	luglio alle ore 03 PM	
+en-GB		-112819920143	e=a,y=2,M=a,m=n	J 66 A, 7	
+de		1828043207837	w=l,y=2,d=n,h=n,s=2	27 Sonntag, 5., 21 Uhr (Sekunde: 47)	
+en-GB		1839132298893	M=a,d=n,h=2,m=2,s=2	12 A, 06:04:58	
+nl		320425501759	d=n,m=n	26, 5	
+it		1513938824325	M=2,h=n	12, 10	
+ja		2394830397284	w=l,M=l,s=2	11月 月曜日 57	
+ru		3078308438876	w=l,e=l,M=n,d=2,s=2	от Рождества Христова вторник, 19.07, 38	
+pt-BR		1551343384668	w=a,y=n,h=n	2019 Q, 08	
+de		382058808603	w=l,y=2,h=n,m=2,s=2	82 Montag, 23:26:48	
+fr		-2129039238339	M=n,d=n,h=n	15/07 08 h	
+de		-94854323605	w=a,d=2,m=2,z=s,hc=h23	F, 30., 34 UTC	
+en-US		2262095553035	w=l,y=n,M=a,d=n,h=n,m=2,hc=h23	Friday, S 6, 2041, 15:52	
+ru		-592200340580	y=n,M=n,d=2,z=l	27.3.1951, UTC	
+it		109173932970	e=l,d=n,h=2	dopo Cristo 17, 14	
+ru		3901017285327	w=l,m=2	четверг, 54	
+fr		1502521014552	w=a,y=n	2017 S	
+de		-1659757279663	y=n,h=2	1917, 20 Uhr	
+en-US		850988494024	d=2,h=2,hc=h11	19, 09 AM	
+en-GB		2065560575507	e=a,y=n,M=s,d=n,h=n,m=2,hc=h11	15 Jun 2035 A, 10:49 pm	
+ja		3214650782031	y=n,M=l,h=2,s=2,h12=t	2071年11月 午後02時 (秒: 2)	
+fr		-526026686086	M=n,d=2	01/05	
+de		3595429325675	w=l,d=2,h=n	Dienstag, 07., 18 Uhr	
+en-US		-415456990997	w=l,y=n,d=n,m=n,s=n,z=l	1 Thursday 1956, 16:49 UTC	
+en-GB		-1137012072119	w=a,M=a,d=2,h=2,m=2,s=2	T 21 D, 03:18:47	
+en-GB		3153963605229	w=a,y=2,s=n	69 W, 5	
+en-GB		2951997651370	w=l,M=2,h=2,m=n	07 Wednesday, 15:20	
+fr		-521451264525	w=a,y=n,M=2,d=n,s=n,h12=t	M 23/06/1953 35	
+de		389694915229	M=2	05	
+ru		1549229532063	y=n,M=n,d=n,h=n,m=2	03.02.2019, 21:32	
+it		-41900847011	M=a,h=n,m=n,s=2	S, 00:52:32	
+en-US		477319914555	M=s,h=n,m=n,h12=t	Feb, 12:51 PM	
+pt-BR		610191793635	M=a,h=n,m=2,h12=t	M, 9:43 AM	
+fr		3534744741063	w=a,y=n,M=s	janv. 2082 D	
+en-GB		1781678083421	d=n,h=n,m=2,hc=h24	17, 6:34	
+en-US		3825624451778	w=l,d=n,m=2,z=s	25 Sunday, 27 UTC	
+es		584305587393	e=s,y=n,M=l,d=n,h=n,h12=t	7 de julio de 1988 d. C. a las 7 p. m.	
+nl		-1800670763739	h=2,z=s	21 UTC	
+nl		424505998855	M=n,d=2,m=2,s=n	15-6, 19:58	
+ru		2522686594057	y=n,M=n,m=n,s=2	12.2049, 16:34	
+en-US		1315891590810	y=n,d=n,h=2,m=n,z=l,h12=f	2011 (day: 13), 05:26 UTC	
+nl		577580536898	d=2	20	
+it		308669455348	d=2,h=2,s=n,h12=t	13, 01 PM (secondo: 55)	
+en-GB		2449462342991	d=n,z=l	15, UTC	
+nl		1919588967165	y=2,M=n,d=n,m=n,s=2,hc=h12	30-10-30, 09:27	
+es		2949076824035	w=s,M=l,h=2	jue (mes: junio), 20	
+ru		-1338016003345	w=s,y=2,M=n,m=2,s=n	08.27 пн, 53:16	
+en-US		-1704081567749	M=s,d=2,s=n	Jan 01, 32	
+en-US		-867729174498	w=s,y=n	1942 Fri	
+it		1234273423287	y=2,M=2,m=2,hc=h11	02/09, 43	
+en-US		1042350141806	d=n,h=n,z=s	12, 5 AM UTC	
+it		3681644999801	w=a,y=2	86 S	
+it		269233591290	y=n,M=2,m=2	07/1978, 6	
+ja		3000395203665	y=n,M=2,d=n,m=n,s=n,h12=f	2065/01/28 06:43	
+ru		-1548282528391		09.12.1920	
+en-GB		-49567633757	y=2,M=n,d=n,s=2	06/06/68, 46	
+it		275494320995	w=s,M=l	dom (mese: settembre)	
+ru		1021783230263	e=a,M=a,h=2	н.э. (месяц: М), 04	
+de		2195026998039	w=l,d=2,h=2	Samstag, 23., 09 Uhr	
+ja		3944589856108	y=2	94年	
+pt-BR		-57594987589	w=l,M=n,m=n,s=2,z=s	3 terça-feira, 23:32 UTC	
+ja		1633787674443	d=2,h=n	09日 13時	
+pt-BR		2865540813986	y=2,d=2,h=n,m=n	60 (dia: 20), 23:33	
+fr		3696513273820	w=l,y=n,m=n,h12=t	2087 mercredi 14	
+pt-BR		-923875310047	e=l,d=2	depois de Cristo (dia: 21)	
+es		-1019508279094	M=a	S	
+es		2663040986662	e=l,M=2,d=n,h=n	después de Cristo 22/5, 5	
+en-US		-1336154699646	d=n,m=2	30, 55	
+it		1339404027493	w=a,y=2,M=s,d=n,h=n	L 11 giu 12, 8	
+ja		-1619065010479	d=2,m=2,hc=h12	11日 43	
+fr		2370013895340	M=a,h=2	F 17 h	
+en-GB		2212487132331	w=s,y=2,d=2,m=2,hc=h23	Fri 10 40, 45	
+fr		2254753921480	M=l,h=2	juin à 16 h	
+it		746149787395	s=n	47	
+pt-BR		3451819226895	M=n,m=2	5, 40	
+es		-120141881036	w=l,y=2,M=a,h=2,m=n	M 66 sábado, 11:15	
+nl		3515710859759	w=a,y=2,M=s,d=n,z=l	D 29 mei 81, UTC	
+ru		-1023606130897	d=n,s=n	25, 49	
+ru		1126161084111	d=2,z=l,hc=h11	08, UTC	
+pt-BR		2039256377248	y=n,d=2	2034 (dia: 15)	
+en-GB		2115296861393	d=n,m=2	11, 27	
+ru		495298505839	e=s,M=l,d=n,m=n	н. э. 11 сентября в 55	
+it		-1947716962449	y=n,d=n,h=2,m=n,z=l,hc=h23	1908 (giorno: 12), 23:30 UTC	
+it		3414367886643	d=2,m=2	13, 31	
+ja		2822487345304	w=l,M=s,d=n,m=2,z=s	6月10日火曜日 15 UTC	
+ru		2497220152043	y=2,M=a	Ф 49 г.	
+nl		-1543714247107	y=n,d=2,h=2	1921 (dag: 30), 22	
+es		995309640360	d=2,m=2	16, 54	
+fr		-1010240167321	d=n	27	
+ru		1543432514778	w=a,M=a,d=2	С, 28 Н	
+ja		1543637720958	M=a,m=2,z=l	12月 15 UTC	
+en-US		3487693820896	y=2,M=a,m=2	J 80, 50	
+ru		-1001362158017	e=a,y=n,M=2,h=2,m=2,hc=h11	04.1938 н.э., 03:50 AM	
+pt-BR		-286580813234	d=2,h=2,s=n	02, 6 (hora: 02)	
+fr		413629850871	y=2	83	
+nl		487405731312	e=a,y=2,M=l,m=n	juni 85 n.C. om 28	
+ja		2226778050523	w=l,M=s,h=2	7月 火曜日 21時	
+pt-BR		-102515201511	M=l,d=n	2 de outubro	
+pt-BR		831797827875	y=n,d=n,h=n,s=n	1996 (dia: 11), 06 (segundo: 7)	
+nl		3707578294546	M=2,h=n,h12=f	06, 18	
+pt-BR		2441187440946	y=n,M=a,m=2	M de 2047, 37	
+pt-BR		3478375212861	h=n	23	
+en-US		2664492307093	w=s,d=n,m=n	8 Mon, 45	
+ja		642590448223	M=s,m=2	5月 20	
+en-GB		-1259369717827	w=l,y=2,M=l,d=n,h=n,m=2	Monday, 3 February 30 at 23:04	
+fr		-469324783063	y=2,m=n	55 0	
+ja		2898642849773	w=s,m=n,s=n	火 34:09	
+fr		-405975286635	y=2,d=2	57 (jour: 19)	
+fr		-1169940204911	y=n,M=l,hc=h23	décembre 1932	
+ru		-253360346424		21.12.1961	
+en-GB		2135251246212	M=s,h=2,m=2	Aug, 13:20	
+en-GB		709289745540	w=l,y=n,d=n,h=2	Tuesday 23 1992, 08	
+pt-BR		-1549285949641	y=2,d=2,h=n,s=n	20 (dia: 27), 10 (segundo: 30)	
+de		-532297690501	y=2,M=l	Februar 53	
+en-US		-12307468946	M=l,d=2,hc=h23	August 11	
+de		3862336221573	w=l,y=2,h=2,h12=t	92 Donnerstag, 11 PM	
+es		-834246327860	e=a,y=n	1943 d. C.	
+de		2236050500246	y=2,M=a	N 40	
+en-GB		283049345288	w=s,y=n,M=s,d=2,h=n,m=2	Thu, 21 Dec 1978, 0:49	
+it		705963340483	y=n,d=2,h=2,h12=t	1992 (giorno: 15), 08 PM	
+ru		4082989230899	w=a,hc=h24	С	
+nl		2525661609026	M=a,d=n	13 J	
+es		60425488746	y=n,d=n,m=n,s=2	1971 (día: 1), 51:28	
+ru		3189379123068	w=a,d=2	В, 25	
+es		3744631386918	w=s,y=2,M=l,h=2,z=l	agosto de 88 dom, 15 UTC	
+nl		-1307801986945	w=a,M=n,h=2,m=2,s=2,hc=h24	7 M, 09:40:13	
+de		644869538210	y=n,M=s,d=n,h12=t	8. Juni 1990	
+en-US		565785178554	M=2,h=n	12, 10 AM	
+en-GB		581219509451	d=n,m=n,s=2	2, 51:49	
+en-US		3924166671477	hc=h12	5/8/2094	
+ru		-1511639267930	w=s,e=a,y=n,M=s	февр. 1922 г. н.э. пн	
+ru		2978901562354	y=n,h=2	2064, 00	
+en-US		3003223083962	e=s,y=2,M=n,m=n	3/65 AD, 38	
+nl		902244110046	M=a,h=n	A, 15	
+es		-1088699126007	y=n,d=2,m=n,s=n	1935 (día: 03), 34:33	
+es		-1060067519291	m=2	48	
+en-US		351615793425	M=s,d=2,m=2,s=n,hc=h11	Feb 21, 03:13	
+es		2119314797640	M=2,d=2,m=n,s=2	27/2, 33:17	
+it		-1089904009163	y=2,M=s,d=n,h=2,m=2	19 giu 35, 08:53	
+it		1994287518628	M=n	3	
+fr		4087166216485	y=2,M=a	J 99	
+ja		-484124976841	y=n,M=s,d=2	1954年8月29日	
+en-US		34768078490	y=n,M=n,d=n,m=n	2/7/1971, 47	
+en-GB		482744550014	M=s,h=n	Apr, 07	
+en-US		1969152374295	y=n,h=n,h12=f	2032, 02	
+it		-556095586902	d=2,h=2,s=2	18, 17 (secondo: 13)	
+nl		2939110303834	y=2,d=2,h=n,m=2,h12=t	63 (dag: 19), 11:31 a.m.	
+pt-BR		1599792382519	w=s,e=s,y=2,d=2,s=n,hc=h11	20 d.C. (dia: sex., 11), 22	
+it		-492570500499	y=n,d=2,m=n,z=s,hc=h24	1954 (giorno: 23), 51 UTC	
+en-US		-695193437718	y=2,M=a,h=2,m=2	D 47, 06:42 PM	
+it		-581683701645	y=2,M=2,d=n,m=2,s=2	27/07/51, 11:38	
+ru		-978810771160	w=l,M=s,d=n,hc=h24	понедельник, 26 дек.	
+nl		3592236415435	w=l,M=l,d=n	zondag 31 oktober	
+es		2522854198796	M=a,m=2,s=n	D, 49:58	
+en-US		-522523196578	y=n,M=a,h=n,s=2	J 1953, 6 AM (second: 3)	
+ja		2734929835482	y=n,d=n,s=2,h12=f	2056年 (日: 31日) 55	
+nl		409756023604	y=2,d=n,m=n,s=n	82 26, 07:03	
+pt-BR		473784194610	w=l,y=2,d=2,hc=h23	85 sábado, 05	
+en-GB		701897325293	d=n,m=n,s=2	29, 28:45	
+nl		-1307364067104	e=s,M=2,h=2	n.Chr. (maand: 07), 11	
+it		-1691607570094	M=l,d=2,h=n,m=n,s=2	25 maggio alle ore 05:00:29	
+ru		421478434740	M=a,d=n,m=n	11 М, 20	
+ja		1970536077376	w=s,hc=h23	金	
+pt-BR		873864301324	y=n,M=l,d=n,hc=h12	10 de setembro de 1997	
+it		859304619816	w=l,y=2,M=s,h=2,z=l,hc=h24	mar 97 martedì, 15 UTC	
+it		4041206039377	y=2,M=s,d=2	22 gen 98	
+it		1086781638380	y=2,m=n,s=2	04, 47:18	
+it		-1685535391312	m=2	43	
+es		-616094368416	y=2,M=2,h=n,m=2	6/50, 6:40	
+nl		1106406171501	w=s,M=l,d=n,m=2	za 22 januari om 2	
+ru		1869160261044	M=2,h=n,m=2,s=n	03, 19:11:01	
+ru		2804151656413	y=2,h=n,z=s	58, 11 UTC	
+nl		872665291740	w=a,s=2	W, 31	
+nl		-608852099714		16-9-1950	
+nl		3198899539810	y=n,M=2,s=n	05-2071, 19	
+es		3666877878481	e=s,y=n,M=l,h=n	marzo de 2086 d. C. a las 17	
+es		-1071837517089	m=n,s=n	21:22	
+nl		1259126950631	y=n,z=l	2009, UTC	
+en-US		-327578956363	y=n,d=n,m=n,h12=t	1959 (day: 15), 50	
+pt-BR		272384296159	e=s,y=2,M=n,d=2,h=2,m=n,h12=t	19/08/78 d.C., 02:18 PM	
+fr		-2013526934529	w=a,y=n,d=n,h=2,z=s,h12=f	1906 M 13 06 h UTC	
+es		3485266450031	w=a,M=a,h=2	J L, 17	
+en-GB		-635017892103	y=2,M=n,d=n,s=n,h12=t	17/11/49, 27	
+it		2743811043878	M=n,d=n,h12=t	12/12	
+ja		1455494029522	y=2,M=l,h=2,h12=t	16年2月 午後11時	
+pt-BR		-1019777142335	M=n,m=2,s=n,z=l	9, 34:17 UTC	
+en-GB		1585674635513	d=n,h=n	31, 17	
+nl		-1181007215333	y=2,M=l,h=n,hc=h12	juli 32 om 10 p.m.	
+it		2138220051094	w=a,M=s,d=n,h=n,m=2	S 3 ott, 22:00	
+ja		1245411159041	w=a,M=l,s=n	6月 金 39	
+de		1559786178004		6.6.2019	
+en-GB		-947719389743	M=a,h=2	D, 00	
+en-GB		-1223452415889	w=s,M=n,d=2,m=n	Thu 26/03, 6	
+es		3975884584795	M=2,h=2	12, 04	
+fr		518590427141	h=2,m=n	04:53	
+en-US		3465689203794	y=n,M=l,h=2	October 2079 at 03 AM	
+de		-2057784112240	w=s,d=n,h=n	Mo., 17., 01 Uhr	
+en-US		1468484493002	y=2,M=l,d=2,h12=t	July 14, 16	
+pt-BR		-916485659799	d=n,h=n	16, 12	
+ru		2930016585867	M=a,d=n,h=2,m=2	6 Н, 05:29	
+de		-7437735428	w=l,hc=h23	Montag	
+ja		1474322607658	M=a,h=2	9月 22時	
+nl		-1488573305019	M=2	10	
+de		2095621837887	w=s,y=n,M=l,s=n	Mai 2036 Mi um 37	
+fr		167743956680	M=s,h=2,hc=h11	avr., 11 AM	
+de		3699765553133	w=l,y=n,d=2,m=n,hc=h24	2087 Samstag, 29., 39	
+en-US		873393370744	M=2,d=n,h=2	09/4, 05 PM	
+es		3416331730245	w=s,M=2,d=2,h=2	lun, 04/04, 21	
+nl		1021636321894	h=n	11	
+pt-BR		1073861947255	w=l,y=n,m=n,s=n,h12=t	2004 domingo, 59:07	
+es		-1441836799503	w=s,y=n,M=l,m=n	abril de 1924 jue, 46	
+en-GB		-97250147347	w=a,y=2,h=2	66 F, 10	
+it		1611595006047	w=a,M=s,d=2,m=2	L 25 gen, 16	
+de		-2007774075573	y=n,d=n,h=n	1906 (Tag: 18), 20 Uhr	
+pt-BR		-1595531545321	w=s,d=2,h=n,s=2	qua., 11, 04 (segundo: 34)	
+ru		2200148291492	y=n,M=s,m=2	сент. 2039 г., 18	
+nl		1604719877483	y=2,m=n	20, 31	
+nl		1829890851109	e=a,M=n,h=n,m=2,s=2	n.C. 12, 7:00:51	
+de		3377544734994	y=n,M=a,d=n,h=2,h12=f	10. J 2077, 22 Uhr	
+de		-1172659083936	y=n,M=2,d=n,h=n	3.11.1932, 13 Uhr	
+de		1950683953255	y=2,M=a,d=n,z=l	25. O 31, UTC	
+es		-2027085194769	w=s,e=s,M=2,h=n	d. C. sáb, 8	
+ja		-1906846057027	w=a,M=n,d=2,h=n,s=n,hc=h12	7/30(金) 午前12時 (秒: 22)	
+en-GB		3447079467283	w=a,y=2,M=a	M 79 S	
+it		-1950668126042	y=2,M=s,d=n,s=2,h12=t	9 mar 08, 33	
+de		1545361231568	M=2,h=2,hc=h23	12, 03 Uhr	
+it		1287463479782	M=2,d=n,m=n	19/10, 44	
+fr		251216715249	w=s,s=2,hc=h12	sam. 15	
+nl		-1871004254810	w=l,e=a,M=a,d=2,h=2	n.C. zaterdag 17 S, 20	
+es		-977042842121	M=n,m=2	1, 12	
+it		2263214264996	w=s,y=2,d=n,h=2	41 gio 19, 14	
+es		-881826792360	M=a	E	
+ru		-1570992694198	e=l,M=l,h=n,m=n	от Рождества Христова (месяц: март) в 05:08	
+pt-BR		-193085070582	y=n,M=n,d=n,hc=h23	19/11/1963	
+nl		1701317287951	w=l,y=2,d=2,h=n,m=2	23 donderdag 30, 4:08	
+pt-BR		2023724601188	e=s,y=2,M=a,d=2	16 de F de 34 d.C.	
+it		144884557763	y=2,M=2,m=2,h12=t	08/74, 42	
+ja		-1091411933078	M=a,h=2,m=2,hc=h11	6月 午後10:01	
+fr		321303332606	e=s,y=n,M=n,d=n,h=n,z=l	07/03/1980 ap. J.-C. 18 h UTC	
+en-US		-1498096311011	w=a,M=a,d=2	W, J 12	
+ja		36534630612	y=2,M=n,d=n,h=2	71/2/27 20時	
+en-GB		-1063998499633	w=l,y=n,M=a,d=2	Tuesday, 14 A 1936	
+en-GB		2907645153386	w=s,y=n,M=a,h=2,s=n	F 2062 Mon, 33 (hour: 07)	
+ru		1388700422945	y=2,M=2,d=n,h=n,m=2	2.01.14, 22:07	
+nl		3643936057051	y=2,d=n,h=2	85 21, 04	
+pt-BR		1393584037315	e=a,d=n,m=2,h12=f	d.C. 28, 40	
+en-GB		1191640957617	y=n,d=n	2007 (day: 6)	
+de		410406563227	w=s,y=n,M=a,h=n,s=2	J 1983 Mo, 01 Uhr (Sekunde: 23)	
+en-US		104985019492	y=2,M=s,d=n	Apr 30, 73	
+es		1074946521374	y=n,M=n,h=2,m=2,hc=h12	1/2004, 12:15 p. m.	
+es		3716624117258	w=l,e=s,y=n,M=a,d=2,h=2	viernes, 10 O 2087 d. C., 11	
+nl		127058864511	M=l,d=2,m=2	10 januari om 7	
+es		2431809062666	y=2,h=n	47, 22	
+ja		2451746330806	y=2,d=n,h=n,m=n,h12=t	47年 10日 午後4:38	
+pt-BR		1144206625593	y=n,d=2,h=2,m=2,s=n,hc=h24	2006 (dia: 05), 03:10:25	
+fr		791816681191	M=n,d=2	03/02	
+fr		3159582866503	w=a,e=l,y=2,M=s,z=l	févr. 70 après Jésus-Christ V, UTC	
+en-GB		1202438846167	s=n,hc=h12	26	
+nl		1492554038807	M=n,h=2	4, 22	
+ja		3483353036564	w=a,y=2,m=n,hc=h11	80年 日 3	
+ja		-1824097139438	w=l,d=2,s=n	13日水曜日 0	
+fr		-154252090420	w=l,y=n,M=l	février 1965 mercredi	
+fr		-266725567904	w=l,y=n,M=s,d=n	mercredi 19 juil. 1961	
+en-GB		163540767058	y=2,d=n,m=2,hc=h11	8 75, 59	
+de		3702497928002	w=s,M=n,h=2,m=n	4 Di, 23:38	
+nl		1341469585140	w=a,M=l	juli D	
+en-US		637972525923	M=2,m=n,hc=h24	03, 35	
+en-GB		259358185666	y=2,M=s	Mar 78	
+fr		-1519832129530	w=l,m=n,s=2,z=s	jeudi 24:30 UTC	
+ja		2449962429824	e=l,d=n,h=2	西暦 21日 01時	
+es		4092820798544	e=l,M=n	después de Cristo 9	
+it		1966330724657	h=2,s=n	44 (ora: 10)	
+de		2274735658013	y=2,d=n	42 30	
+en-GB		1162088607857	y=2,M=2,d=n,h=2	29/10/06, 02	
+fr		-1238782922545	y=n,M=a,z=l	S 1930 UTC	
+fr		-2112899313183	w=s,y=n,s=n	1903 dim. 26	
+it		2040861071827	M=s,h=2,m=n,hc=h11	set, 01:51 AM	
+en-US		-1907177776453	w=a,y=n,d=2	26 M 1909	
+nl		-1120878520162	w=a,y=n,M=n,h=n	6-1934 M, 20	
+es		-1367822417060	w=l,y=n,M=2,d=n,h=n,m=n	sábado, 28/08/1926, 17:19	
+es		-1777675562897	w=a,e=l,y=2,d=n,h=n,m=n,h12=f	13 después de Cristo (día: M 2), 1:13	
+ru		-413552203467	w=l,d=2,h=n,m=2	пятница, 23, 12:23	
+en-US		2819673563343	M=s,m=n,h12=f	May, 39	
+de		2525949869603	w=l,M=n,s=2,h12=t	1 Sonntag, 29	
+en-US		3675198058611	y=2,M=l,h=2,s=2	June 86 at 12 AM (second: 58)	
+fr		2110358071889	y=2,M=l,m=2,h12=t	novembre 36 à 34	
+en-GB		765319930575	M=s,m=n	Apr, 52	
+ja		-1556240807134	y=n,m=2,hc=h11	1920年 53	
+it		3093648018196	w=a,y=2,M=a,h=n,hc=h24	G 68 V, 2	
+de		3961611465128	w=s,y=n,M=s,d=n,z=l,hc=h24	Fr., 15. Juli 2095, UTC	
+it		548605122689	w=a,y=2,h=2	87 G, 14	
+es		2936965801968	e=l,y=2,d=n	63 después de Cristo (día: 25)	
+it		1472082169802	y=n,M=a,d=2	24 A 2016	
+de		3962336496400	y=n,M=l,d=n,m=n	24. Juli 2095 um 1	
+en-US		-1100738489612	y=n,d=2,h=n,m=n,h12=t	1935 (day: 13), 11:18 PM	
+de		1996778577412	M=l,d=n,s=2	10. April um 57	
+pt-BR		3123933646034	e=s,y=n,M=n,d=n,m=n,s=2,z=l	28/12/2068 d.C., 20:46 UTC	
+en-GB		3209162607071	y=n,M=n,h=2	09/2071, 02	
+pt-BR		49265976543	w=l,y=2,h=2	71 domingo, 04	
+it		2823291855691	y=n,d=n,m=2,h12=f	2059 (giorno: 19), 44	
+pt-BR		1297411762079	y=n,M=n,d=n,s=2	11/02/2011, 22	
+pt-BR		2740777808981	M=s,m=2	nov., 10	
+pt-BR		2351584067651	y=2,d=n,h=n	44 8, 09	
+nl		-1826515317141	w=l,M=n,hc=h23	2 woensdag	
+ru		2032413975810	y=n,M=a,d=2,h=2,z=l	28 М 2034 г., 07 UTC	
+en-GB		1065532469630	e=a,y=n,z=s	2003 A, UTC	
+it		1005775547914	e=s,m=n,s=2	d.C., 05:47	
+en-GB		699343616053	w=a,e=s,m=n,s=n	AD S, 06:56	
+ru		385711910351	M=a,d=2,h=2,s=2,h12=t	23 М, 06 AM (секунда: 50)	
+en-GB		1059110755262	w=a,M=a,d=2,h=n,m=n	F 25 J, 05:25	
+de		800818827568	w=l,M=l,h=n,m=n	Mai Donnerstag um 17:40	
+en-US		447230552489	w=s,d=n,m=n	4 Sun, 42	
+nl		3049155446465	M=n,d=n,h=2,m=n,h12=f	16-8, 03:37	
+ja		-961576896506	e=a,y=n,d=2,h=n	AD1939年 (日: 13日) 15時	
+ja		2817341021940	y=2,M=2,m=n,s=2,z=l	59/04 43:41 UTC	
+en-GB		-1207753605255	w=s,y=n,d=n,m=n,h12=t	Thu 24 1931, 53	
+en-GB		2163498137629	M=2,d=n,h=n,m=2,hc=h24	23/07, 11:42	
+fr		-979069884301	w=s,e=l,M=n,d=n,h=n,z=s	après Jésus-Christ ven. 23/12 04 h UTC	
+nl		475866536830	y=2,m=n	85, 8	
+fr		2281216080181	e=s,y=n,d=n,s=n	2042 ap. J.-C. (jour: 15) 0	
+ru		-444400190934	w=a,e=a,M=2,h=2,h12=t	н.э. 12, 11 AM	
+en-GB		-775376341983	M=n,d=2,h=2,m=n,hc=h12	06/6, 05:40 pm	
+es		240804234130	M=l,d=2,m=n,s=2	19 de agosto a las 03:54	
+es		-797556967866	w=a,e=a,M=2,d=n,s=n	d. C. S, 23/09, 52	
+nl		1644449546523	y=2,M=a,m=2	F 22, 32	
+es		958330929424	M=2,d=n,hc=h24	14/5	
+es		935581748521	y=2,M=2,h=2	8/99, 11	
+es		3248820341385	y=2,M=a,d=2,h=2,m=n	13 D 72, 02:05	
+ru		306630075288	M=s,h=n,m=2	сент., 23:01	
+pt-BR		-778559575597	z=s	30/04/1945, UTC	
+fr		-332244199345	y=2	59	
+fr		1131737021729	d=n	11	
+it		-992774493033	y=2,M=l,s=n	luglio 38 alle ore 26	
+it		3678557906438	M=2,h=2,s=n	07, 26 (ora: 21)	
+it		-1882067738444	w=s,y=n,M=2,h=n,m=2	05/1910 gio, 19:24	
+ru		3995980750915	y=n,M=a,m=2,hc=h11	А 2096 г., 39	
+fr		1292663126717	e=l,y=2,d=n,h=2	10 après Jésus-Christ (jour: 18) 09 h	
+ja		3678656076061	M=n,d=n,m=2	7/28 54	
+ja		1683116608927	s=n,h12=t	28	
+en-GB		-191291156460	w=a,e=l,y=n,M=s,d=2,h=2,m=n	M, 09 Dec 1963 Anno Domini, 23:34	
+en-GB		-1941067674716	w=l,d=n,m=2	Sunday 28, 32	
+ru		586705757902	M=l,d=2,m=2	04 августа в 49	
+it		-1422061997277	M=2,d=n,h=n,m=n	08/12, 22:46	
+ru		-1396919639192	M=2,s=2	09, 0	
+ru		-1698963053	d=n,h=2	12, 08	
+de		2462336845671	y=2,M=n,z=l	1/48, UTC	
+ru		3796810260290	d=2,m=n,z=l	25, 31 UTC	
+es		-408130418828	M=a,d=n,h=2,m=2,z=l,hc=h11	25 E, 06:26 a. m. UTC	
+ja		914569651954	M=s,d=2	12月25日	
+ja		-697188217131	e=l,y=n,d=n	西暦1947年 (日: 28日)	
+fr		1850735435516	h=n,m=n	13:10	
+pt-BR		2323073224046	y=2,h=n,z=s	43, 10 UTC	
+en-US		1272476101712		4/28/2010	
+en-GB		2447478922776	w=a,e=a,s=n,h12=t	A T, 22	
+pt-BR		106469294822	d=2,m=n,s=n,hc=h24	17, 48:14	
+es		3256271942609	w=l,d=n,z=l,hc=h24	jueves 9, UTC	
+ja		3290435349187	w=s,y=n,M=l,d=n,h12=f	2074年4月8日(日)	
+en-GB		-47728969100	h=2,s=n	10 (hour: 13)	
+ja		3682656660510	e=l,M=s,h12=f	西暦 9月	
+ja		992078017740	y=2,hc=h11	01年	
+de		2673372028360	w=l,M=s,h=2	Sep Freitag, 19 Uhr	
+de		-431638432331	y=2,M=n,z=s	4/56, UTC	
+nl		-1741190204098	w=l,M=s,h=n,m=2	okt donderdag, 8:03	
+es		3763364588941	d=n,m=2,hc=h12	3, 3	
+nl		-333408342218	y=2,M=a,d=2,z=s	09 J 59, UTC	
+it		2425589925552	w=a,M=a,m=n	N D, 58	
+en-GB		1283889602926	m=2	0	
+de		-260179657685	h=n,s=2	15 Uhr (Sekunde: 22)	
+fr		3616050826024	y=2,M=l,d=2,h=2	02 août 84 à 10 h	
+en-US		492037719618	h=n	9 PM	
+ja		2710236638876	y=2,M=a,d=n,hc=h23	55年11月19日	
+nl		-221359137372	w=a,y=2,M=n,h=n,m=2	12-62 W, 23:21	
+nl		-2197030412925	y=n,M=l,d=2,h=n,h12=t	19 mei 1900 om 9 a.m.	
+ru		-596189232256	w=a,e=s,y=n,M=l,s=n	февраль 1951 г. н. э. П в 47	
+en-GB		-1578217981414	M=2,d=n,h=2	28/12, 14	
+fr		3311689157133	w=a,y=2,M=2,d=2,h=n,m=2,s=2	L 10/12/74 17:39:17	
+it		707277911166	w=s,M=a,d=n,h=n	dom 31 M, 2	
+it		-2088757092025	y=n,M=n,d=n	24/10/1903	
+ja		3398192224834	h=n	22時	
+pt-BR		3675884455386	w=s,y=n,h=n	2086 ter., 23	
+en-US		2148638646783	w=a,M=n,h=2	2 M, 12 PM	
+ru		667862214459	w=a,e=s,M=l,d=2,h=n,hc=h23	н. э. П, 01 марта в 21	
+pt-BR		1182479597319	e=s,m=n,s=n,z=s	d.C., 33:17 UTC	
+es		-1590417365693	y=n,M=n,d=2,hc=h24	09/8/1919	
+ja		-1471020402967	M=l,h=n,m=2,hc=h11	5月 午前7:13	
+de		-1492834670485	h=n,m=n	19:42	
+de		2558931810899	w=a,y=2,M=l,h=n,m=n,hc=h23	Februar 51 D um 06:23	
+it		3591301856198	h=2,h12=f	23	
+pt-BR		-1463383000246	w=a,M=a,d=n,h=n	S, 18 de A, 16	
+en-US		3898706790759	y=n	2093	
+pt-BR		-1801775934302	e=a,M=s,m=n	d.C. nov., 41	
+en-US		1348874964864	d=n,h=2	28, 11 PM	
+de		2322744057133	y=n,M=n,z=l	8/2043, UTC	
+ja		4069337418189	y=n,M=a,z=l	2098年12月 UTC	
+nl		2309479681227	w=s,y=n,d=2,m=2,h12=t	2043 ma 09, 8	
+ja		-1609049848519	d=n,m=n	5日 42	
+en-GB		-1327580058797	d=n,h=2	7, 11	
+en-GB		-1278817594120	M=a,m=2	J, 53	
+fr		-985925650797	w=s,y=2,d=2,m=2	38 mar. 04 45	
+en-GB		1231868710568	y=2,d=2,h=2,h12=t	09 (day: 13), 05 pm	
+ru		1315640173416	y=2	11	
+ja		707004023721	y=2,M=n,m=n,s=2	92/5 00:23	
+nl		2454460639701	d=2,h=n,s=2,z=l	12, 02 UTC (seconde: 19)	
+nl		-397838860995	y=n,d=n,h=n,s=n,h12=t	1957 (dag: 24), 9 a.m. (seconde: 19)	
+fr		-271115599427	d=n,h=2	30 02 h	
+ja		2870843250637	y=2,M=s,d=2	60年12月21日	
+en-GB		1801449367676	w=l,M=2,h=n,m=n,s=2,hc=h23	02 Monday, 02:36:07	
+it		3526096575494	w=l,e=l,y=2,d=n,h=n	81 dopo Cristo venerdì 26, 7	
+de		-1118276868643	w=l,y=n,h=n,m=n	1934 Mittwoch, 23:32	
+nl		-1606658561108	y=2,M=n,m=2	2-19, 57	
+nl		3050262229064	y=2,d=2,z=l	66 (dag: 28), UTC	
+ja		2736814098574	w=a,y=n,M=s	2056年9月 金	
+nl		58204007377	y=2,h=n,m=n	71, 15:46	
+fr		-330693955439	M=n	7	
+pt-BR		3776447690865	w=a,m=2	Q, 14	
+ru		2194536445290	w=s,M=l	вс (месяц: июль)	
+nl		-1614573181150	d=n,h=n,s=n,hc=h23	2, 19 (seconde: 58)	
+ja		-2202995929872	y=n,h=n	1900年 8時	
+it		3701949707856	y=2,M=2,h=2,h12=t	04/87, 03 PM	
+en-US		1714609174276	w=l,m=n,s=2	Thursday, 19:34	
+en-US		-156553660743	M=l,d=2,h=2,s=2,z=l	January 15 at 12 AM UTC (second: 19)	
+en-GB		3983853070651	w=l,M=n,d=n,h=2,m=2,hc=h24	Thursday 29/03, 09:51	
+nl		2326017494237	d=n,s=2	16, 14	
+pt-BR		2972032736454	M=s,d=2,hc=h12	06 de mar.	
+de		1057137277651	w=s,y=2,m=n,h12=f	03 Mi, 14	
+ja		1211213438282	w=l,m=n,s=n	月曜日 10:38	
+ja		495062111093	e=a,y=2,d=2,s=n	AD85年 (日: 08日) 11	
+de		411740544471	w=s,y=n,M=a,d=n,h=2,s=2	Di., 18. J 1983, 12 Uhr (Sekunde: 24)	
+pt-BR		-1930589978872	M=s,h=2,s=n	out., 21 (hora: 05)	
+en-GB		-928386294246	h=2	18	
+en-US		-75839163670	w=l,y=2,h=n	67 Monday, 5 AM	
+fr		1387329608805	w=a,y=n,d=2,h=2,s=n	2013 M 18 8 (heure: 01 h)	
+de		-2097440963387	w=l,y=n,M=s,h=n,s=n	Juli 1903 Donnerstag, 01 Uhr (Sekunde: 36)	
+nl		-1929446723403	e=l,M=a,d=2,h=2,m=2	na Christus 10 N, 10:34	
+pt-BR		3318920220934	w=s,d=2,m=n,hc=h11	seg., 04, 17	
+ru		3132221054953	y=2,h=2,m=n,hc=h23	69, 13:24	
+fr		3323533126377	w=a,h=2,m=n,s=n	V 19:38:46	
+es		369440199400	M=l,d=2,z=s	15 de septiembre a las UTC	
+ja		3196717749505	y=n,M=l,d=2,h=2	2071年4月20日 01時	
+fr		3257024346167	y=n,M=s,d=2,h=2,z=l	18 mars 2073, 00 h UTC	
+es		855012400830	y=2,M=l,m=n,hc=h24	febrero de 97 a las 26	
+en-US		-434312247818	y=n,M=a,d=n,h=n,m=n	M 28, 1956, 5:42 AM	
+it		2625552762082	y=n,h=n,z=s	2053, 08 UTC	
+fr		-1649335650937	y=n,d=2,h=2,m=n	1917 (jour: 26) 11:12	
+en-US		855561620233	y=2,d=2,h=n,z=s	97 (day: 10), 8 AM UTC	
+ja		321579818118	y=n,M=s,h=n,s=2,hc=h12	1980年3月 午後11時 (秒: 38)	
+nl		-309649562308	z=l	10-3-1960, UTC	
+en-GB		-216614380008	w=a,y=n,M=s,d=2,m=n	T, 19 Feb 1963, 20	
+nl		-1924518711177	M=l,h=n,m=n	januari om 11:28	
+nl		1616548402333	d=2	24	
+de		-1234669385352	w=s,y=n,M=a,z=s,h12=f	N 1930 So, UTC	
+de		2036217766938	w=l,e=a,y=n,M=2,h=n,m=n	07/2034 n. Chr. Dienstag, 08:02	
+ja		-1797615192516	w=s,M=l,d=2,h=n,m=2,s=2	1月14日(火) 6:26:47	
+en-US		-322626916422	w=l,h=n,m=2	Sunday 9:24 PM	
+es		-311956928320	e=l,m=2	después de Cristo, 17	
+de		1939543265285	y=n,d=n,h=2,hc=h12	2031 (Tag: 18), 10 AM	
+es		3454553637014	y=n,M=n,hc=h24	6/2079	
+fr		939687747204	w=a,y=n,M=a,s=n	O 1999 M 27	
+nl		2845895954807	w=l,y=2,d=2	60 zondag 07	
+pt-BR		1693897765806	y=n,M=n,h=n	09/2023, 07	
+en-US		-2150343945189	y=n,M=l,d=2,h=n,s=n	November 10, 1901 at 6 PM (second: 14)	
+es		3813967170137	y=n,M=a,d=2,h=n,m=n,hc=h24	10 N 2090, 3:19	
+it		1677067054492	w=a,e=s,M=l	d.C. (mese: febbraio)	
+en-US		4077036173802	m=n	2	
+ru		-1098319500748		13.03.1935	
+it		1221826515775	y=2,d=2,h=2	08 (giorno: 19), 12	
+fr		2333677796102	d=2,m=n,h12=t	14 49	
+ru		-1982816059776	d=2,m=2	03, 45	
+it		-855516783717	w=a,y=2,d=2,s=2	42 D 22, 56	
+nl		3526892267440	w=s,z=s	zo, UTC	
+de		2780362728341	y=2,M=2,d=n,z=s	8.02.58, UTC	
+pt-BR		4099928429162	M=s,d=2,m=2,h12=t	02 de dez., 0	
+en-US		-188159386036	y=n,d=2,h=n,s=n	1964 (day: 15), 5 AM (second: 13)	
+nl		-1123764061980	y=n,M=a,h=n,h12=f	M 1934, 11	
+it		-1171694908494	y=2,M=n,h=2,m=2,s=2	11/32, 17:11:31	
+en-GB		-916711030392	M=a,d=n,m=2,s=n	13 D, 02:49	
+pt-BR		2159163285649	M=n,h=n	6, 07	
+pt-BR		-1903387165227	w=l,y=n,M=s,d=2,h=n	quarta-feira, 08 de set. de 1909, 01	
+ru		-713014519695	e=a,M=2,d=n,s=n,h12=t	н.э. 29.05, 40	
+fr		3914441088231	M=s,h=2,m=n	janv., 00:44	
+de		2932720154222	d=2,h=2,hc=h11	07, 00 PM	
+pt-BR		1339605360084	y=n,M=l,hc=h12	junho de 2012	
+pt-BR		1232360396297	h=2,m=n	10:19	
+ru		2417414974158	w=s	чт	
+nl		3780928181569	y=n,M=2,h=n,m=n	10-2089, 17:49	
+ja		-724929071730	h=n,s=n,z=s,hc=h12	午後2時 UTC (秒: 48)	
+fr		-844839333519	M=n	3	
+en-GB		76898858516	y=2,M=a,d=2	09 J 72	
+es		3228244097078	e=s,y=2,M=n,d=n,h=2,m=n	18/4/72 d. C., 22:28	
+nl		1078661713701	w=l,y=n,d=n,hc=h24	2004 zondag 7	
+ru		2410178718630	d=n,m=n	17, 5	
+ru		854775114101	w=a,M=2	02 С	
+pt-BR		-1204202238125	w=l,y=n,M=2,d=2,s=2	quarta-feira, 04/11/1931, 41	
+nl		1587088823271	w=s,h=n,h12=t	vr 2 a.m.	
+pt-BR		-570183093168	y=n,h=n,h12=t	1951, 3 PM	
+en-US		4091284979203	e=s,h=2,m=2	AD, 08:02 PM	
+pt-BR		-722594643494	e=s,M=2,h=2,m=n	d.C. (mês: 02), 15:15	
+de		3144301464497	M=a,d=n,h=n,m=2,s=2	21. A, 9:04:24	
+ru		-644613137008	y=2,M=a,h=n,s=2	И 49 г., 4 (секунда: 42)	
+pt-BR		-497503317974	y=2,M=s,h=n,m=n,s=n	mar. de 54, 20:38:02	
+pt-BR		483422657367	M=n,d=2,m=2,s=n	27/4, 04:17	
+pt-BR		-1732598137976	w=l,y=n,M=l,d=n	sexta-feira, 5 de fevereiro de 1915	
+nl		3205253666218	w=a,y=2,M=s,m=n	jul 71 M, 14	
+pt-BR		-1539049988687	y=n,h=n	1921, 22	
+ru		1262825048321	h=n	0	
+es		-767842305020	w=a,y=n	1945 S	
+de		3147533616134	y=2,M=l,d=2,h=n	27. September 69 um 18 Uhr	
+en-US		-1734163100345	y=n,M=a,s=n	J 1915, 39	
+en-US		145227216111	h12=f	8/8/1974	
+fr		-842642000364	y=2,M=l,d=n	20 avril 43	
+de		1668173828565	y=2,d=n	22 11	
+it		2536076820467	M=s,d=n,h=2,m=n,h12=t	13 mag, 05:47 PM	
+fr		449961691512	w=l,M=s,d=n,m=n	mercredi 4 avr., 21	
+fr		2013720503057	y=n,h=n,h12=f	2033 22 h	
+de		609726184098	M=n	4	
+nl		878379961456	y=n,M=2,d=2,m=2,z=s	01-11-1997, 26 UTC	
+en-GB		656537356131		21/10/1990	
+it		-321791568680	M=n,d=2,h=2,s=2	21/10, 13 (secondo: 11)	
+ja		1047454249514	y=2,d=2,s=n,z=l	03年 (日: 12日) 49 UTC	
+pt-BR		664912438069	d=n,h=2,s=2	26, 17 (segundo: 58)	
+pt-BR		-695698932293	w=a,y=2,d=2,h=2	47 S, 15, 22	
+es		1367799204195	h=n	0	
+pt-BR		-2064939643991	w=s,y=n,M=2,d=n	ter., 26/07/1904	
+it		-1363449249464	w=l,y=2,M=a,d=2,m=2,s=2,z=s	lunedì 18 O 26, 05:50 UTC	
+ru		1504032860550	y=n,M=s,m=2,s=2	авг. 2017 г., 54:20	
+nl		3337646097524	w=l,M=2,d=n,h=n,m=n	maandag 7-10, 03:54	
+ru		959926643918	d=2,h=2,m=n,h12=f	02, 06:17	
+de		-96569433110	w=a,M=l,d=2,m=2	S, 10. Dezember um 9	
+ru		621383617097	w=s,y=2,M=a,d=n,h=2	сб, 9 С 89 г., 22	
+nl		2755770349388	M=2,hc=h12	04	
+pt-BR		1145344514466	y=n,M=l,h=2,z=l	abril de 2006 às 07 UTC	
+es		-2081485730259	e=a,h=n,m=n	d. C., 17:31	
+nl		123665325568	y=2,M=2,d=n,h=n,s=n,z=s	2-12-73, 07 UTC (seconde: 45)	
+en-US		112119255319	h=n	4 PM	
+nl		-1496336192339	y=n,M=2,h=2,s=2	08-1922, 07 (seconde: 27)	
+es		212273762479	y=n,m=n,s=2	1976, 56:02	
+pt-BR		704932586624	y=n,d=n,h=n,m=2,s=n	1992 (dia: 3), 22:36:26	
+it		2637684196906	y=2,d=n,h=n,s=n	53 1, 18 (secondo: 16)	
+pt-BR		2827746321636	y=2,M=l,h=2,m=n	agosto de 59 às 13:05	
+nl		328321689923	M=a,m=n,hc=h24	M, 28	
+ru		572285800402	d=n,m=2,z=l	19, 16 UTC	
+de		1337958705540	d=2,s=2	25, 45	
+de		-220058426968	y=2,d=n,h=n,m=n,s=n	63 11, 00:39:33	
+pt-BR		-546318954864	M=2,d=2,h=n	08/09, 20	
+ru		-1449453483812	w=s,M=2,d=n,m=2,z=s	сб, 26.01, 1 UTC	
+ja		1602486169914	w=l,M=n,m=2,s=n,hc=h11	10月 月曜日 02:49	
+pt-BR		1185152860276	h=n,m=n	01:07	
+fr		1684369538696	w=s,M=n	5 jeu.	
+ru		-18246921457	w=a,M=2,d=2,h=2	В, 03.06, 19	
+es		-1315367632748	y=2,h=2,m=n	28, 20:06	
+fr		2342197485179	y=2,hc=h24	44	
+fr		-704225854225		08/09/1947	
+pt-BR		-461370566005	d=n,z=l,h12=f	20, UTC	
+en-US		771678581558	w=l,y=2,d=2,m=n,s=n	15 Wednesday 94, 09:41	
+ja		-47428226631	M=a,d=2,s=n,hc=h11	7月01日 33	
+fr		-1071492162217	y=n,M=n,m=n	01/1936 17	
+en-US		278411129260	w=s,M=s,d=2,h=n,s=n	Sat, Oct 28, 8 AM (second: 29)	
+it		2872953768958	M=a,h=n,h12=f	G, 18	
+es		-1085798768739	y=n,d=n,h=n	1935 (día: 5), 21	
+de		-54496612911	y=n,d=n,s=2,z=l	1968 (Tag: 10), 7 UTC	
+es		-802157387009	e=s,y=n,M=s,h=2,m=n	jul 1944 d. C., 18:30	
+en-US		-1879712585919	hc=h11	6/9/1910	
+en-GB		79390512446	M=l,d=2,h=n	07 July at 20	
+ja		2984933256545	w=s,y=n,M=2,d=n,h=n,m=2	2064/08/2(土) 20:07	
+ru		-1965661836167	w=l,y=n,M=a,m=2	С 1907 г. среда, 49	
+en-US		3983693912571	w=s,y=2,d=n,h=n,h12=t	27 Tue 96, 1 PM	
+en-GB		3540846856400	y=2,M=l,d=n,m=2,s=2	16 March 82 at 34:16	
+de		-629891232053	y=n,h=2	1950, 14 Uhr	
+fr		-923692697355	M=2,d=2,h=n,m=2,hc=h24	24/09 2:41	
+pt-BR		2558414946840	w=a,y=n,h=2,m=n	2051 S, 06:49	
+es		2373225644507	y=n,M=2,d=2,m=2	15/03/2045, 20	
+pt-BR		3998096344872	y=2,d=n,h=2,s=n	96 10, 4 (hora: 06)	
+it		-602569193858	w=l,M=n,s=2,z=s,h12=t	11 lunedì, 6 UTC	
+ru		3106826507989	w=l,y=n,d=n,h=2,hc=h24	2068 среда, 13, 15	
+nl		3877755866336	y=2	92	
+de		-1884984530546	w=l,M=a,hc=h12	Samstag (Monat: A)	
+de		265274999135	m=n	29	
+de		-1586915009166	y=2,M=2,d=n,h=n,hc=h12	18.09.19, 10 PM	
+ru		-2082229162549	M=a,d=n,h=2,h12=t	8 Я, 03 AM	
+de		2388293708147	y=2,d=n,h=n,m=2,s=n,z=l,hc=h11	45 6, 6:55:08 AM UTC	
+de		-1432173725641	w=l,y=2,d=n,m=n	24 Mittwoch, 13., 57	
+it		2963345051753	y=2,M=s,d=n,hc=h12	26 nov 63	
+es		421586417652	w=a,d=n,h=2,z=l	J 12, 11 UTC	
+nl		2954977052781	y=2,M=2,d=2,s=n,hc=h12	22-08-63, 32	
+en-US		-1674735742306	d=2,hc=h11	06	
+fr		4011065591781	w=l,h=2,m=2,hc=h23	jeudi 08:53	
+en-US		-779575688876	w=l,M=a,s=2	Thursday (month: A), 51	
+de		2250737553184	w=a,M=s,d=2	S, 28. Apr.	
+fr		-397691040070	e=l,y=n,d=n,h=n	1957 après Jésus-Christ (jour: 26) 02 h	
+es		3476127806659	e=a,M=2,d=2,h=2	d. C. 25/2, 23	
+en-US		1895000629324	y=n,s=2,h12=f	2030, 49	
+en-US		-1808790226996	w=a,M=2,d=2	F, 09/06	
+nl		3510247877825	y=2,M=n,d=2,m=n,hc=h12	26-3-81, 51	
+ja		2816256321444	y=n,d=n,h=2,s=n	2059年 (日: 30日) 21 (時: 13時)	
+de		3398051733751	M=l,h=2	September um 07 Uhr	
+ja		3971540599903	y=2,M=l,d=n	95年11月7日	
+pt-BR		4041334845035	y=2,d=n,h=n	98 23, 17	
+it		-1853136766177	y=2,M=n,m=2	04/11, 47	
+es		-1759345718189	w=l,y=n,d=n,h=2	1914 jueves 2, 04	
+ru		3200985117859	h=n	10	
+pt-BR		3573807711910	d=n,s=2	1, 51	
+it		-552575885923	y=n,m=n	1952, 41	
+en-GB		321380307700	M=2,h=2,m=n,s=n,h12=f	03, 16:18:27	
+de		-488053009376	M=a,d=2,h=2,hc=h11	15. J, 05 AM	
+fr		-1983935510893	w=s,m=2,s=2	lun. 48:09	
+en-US		2404719838057	M=a,d=2,m=2	M 15, 43	
+es		2519659228324	d=2,h=n,m=2,s=2	04, 17:20:28	
+ru		863387253527	M=n	5	
+pt-BR		-603171085845	w=l,y=2,M=a,d=2,h=n,m=2	segunda-feira, 20 de N de 50, 20:28	
+es		-597339275323	d=2,m=n	27, 25	
+fr		2509929950767	y=2,M=a,h12=f	J 49	
+en-GB		173692502427	h=n	07	
+es		2004722117118	y=n,M=s,h=2	jul 2033, 19	
+de		4018953079065	w=s,d=n,m=2,h12=f	Do., 9., 51	
+ja		2399784510683	w=a,d=2,h=n,m=n,s=n,h12=f	17日(水) 6:48:30	
+ru		3317224884956	w=s,y=2,M=s,h=2,h12=f	февр. 75 г. вт, 19	
+es		-2087626039244	y=n,h=2,hc=h12	1903, 03 p. m.	
+en-GB		899538985495	y=2,d=n,m=n,s=2,hc=h11	4 98, 56:25	
+de		3047609090843	d=2	29	
+en-GB		-1394882601506	w=s,M=2,d=2,h=2,m=2,s=n	Mon 19/10, 12:36:38	
+de		2151525114382	y=2,M=s,h=2,m=2,s=n	März 38, 21:51:54	
+ru		2247635820710	s=n,h12=t	0	
+it		-443178248408	e=s	16/12/1955 d.C.	
+fr		-591245255435	w=s,M=s,d=n,h=n	sam. 7 avr., 21 h	
+pt-BR		-701061159762	y=n,M=s,h=2,m=n	out. de 1947, 20:47	
+ru		-1620723212316	y=2,M=n,h=2	08.18, 15	
+fr		-804618498952	w=s,M=2,d=2,h=n	lun. 03/07 06 h	
+it		4007708484563	d=n,m=2	30, 21	
+en-GB		706371498638	y=2,M=n,d=2,h=2,s=2	20/5/92, 14 (second: 18)	
+it		2985993312138	M=2,h=n,s=n,z=s,h12=f	08, 02 UTC (secondo: 12)	
+en-US		1835155398297	y=n,M=n	2/2028	
+pt-BR		2807219249576	w=l,e=s,y=n,M=a,h=n	D de 2058 d.C. domingo, 23	
+fr		-1730296200278	M=2,d=2,h=2,m=n,s=n	04/03 10:09:59	
+fr		2851182288731	y=n,d=2,m=n	2060 (jour: 07) 4	
+de		-959826220809	y=2,M=l,h=2,h12=t	August 39 um 09 PM	
+de		-1805387785852	w=l,M=2,d=n,m=n,z=l,hc=h24	Mittwoch, 16.10., 23 UTC	
+de		-878896893831	y=n,M=n,d=n,h12=f	24.2.1942	
+de		2176539701333	w=l,M=2,m=n,z=l	12 Dienstag, 21 UTC	
+en-US		1053997779151	e=s,M=2,d=n,h=n,z=l	05/27 AD, 1 AM UTC	
+fr		3914772240432	w=a,d=n,m=n,hc=h11	M 19 44	
+de		784947839127		16.11.1994	
+it		-1321463958275	w=a,e=l,d=n,h=n,m=n,z=l,h12=f	dopo Cristo G 16, 06:40 UTC	
+nl		-766154015271	w=l,d=2,h=n,s=2	vrijdag 21, 11 (seconde: 24)	

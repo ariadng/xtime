@@ -1,13 +1,17 @@
 //! Helpers of the formatting tests.
 //!
 //! The expected values of the `format_*` tests were produced by running
-//! Luxon 3.7.2 on Node 22 (ICU 78) at development time, with the settings
-//! of `common::fixed_ctx()`: now = 2020-07-15T12:34:56.789Z, default zone
+//! Luxon master f427515 on Node 22 (ICU 78) at development time, with the settings
+//! of `common::zoned_ctx()`: now = 2020-07-15T12:34:56.789Z, default zone
 //! America/New_York, locale en-US. The tests themselves need neither Node
 //! nor the host's zone or locale data.
 //!
 //! [`eq`] records a mismatch instead of panicking, and [`done`] fails the
 //! test with every mismatch it saw, so one run shows all differences.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 #![allow(dead_code)]
 
 use std::cell::RefCell;
@@ -62,7 +66,7 @@ pub fn done() {
     );
 }
 
-/// A time in the default zone (New York under `common::fixed_ctx()`).
+/// A time in the default zone (New York under `common::zoned_ctx()`).
 pub fn ny(y: i32, mo: u8, d: u8, h: u8, mi: u8, s: u8, ms: u16) -> DateTime {
     DateTime::local(y, mo, d, h, mi, s, ms).unwrap()
 }
