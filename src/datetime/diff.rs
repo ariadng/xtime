@@ -9,7 +9,7 @@ use crate::error::{Error, Result};
 use crate::interval::Interval;
 use crate::locale::LocaleConfig;
 use crate::math::days_from_civil;
-use crate::options::{DiffOptions, LocaleOptions, StartOfOptions};
+use crate::options::{DiffOptions, Disambiguation, LocaleOptions, StartOfOptions};
 use crate::settings::{Ctx, ctx};
 use crate::unit::{Unit, UnitSet};
 
@@ -78,6 +78,10 @@ fn plus_results(earlier: &DateTime, results: &[Option<i64>; 9]) -> Result<DateTi
 /// Luxon `Duration.fromMillis(ms).shiftTo(...units)` for a non-negative
 /// number of milliseconds and a set of time units: whole numbers in every
 /// unit, the remainder as a fraction of the smallest one.
+///
+/// This is `shiftTo` as rewritten in the reference commit (Luxon `master`
+/// f427515). The published 3.7.2 release divides in another order and
+/// gives other last digits for some fractional results.
 fn shift_millis(remaining: f64, units: UnitSet, values: &mut [Option<f64>; 9]) {
     let mut left = remaining;
     let mut last: Option<(Unit, f64)> = None;
@@ -210,10 +214,12 @@ impl DateTime {
     /// use xtime::DateTime;
     /// let a = DateTime::utc_ymd(2017, 1, 1).unwrap();
     /// let b = DateTime::utc_ymd(2016, 1, 1).unwrap();
-    /// assert_eq!(DateTime::min(&[a.clone(), b.clone()]), Some(&b));
-    /// assert_eq!(DateTime::min(&[]), None);
+    /// assert_eq!(DateTime::min_of(&[a.clone(), b.clone()]), Some(&b));
+    /// assert_eq!(DateTime::min_of(&[]), None);
+    /// // Two values compare with the standard library, since `DateTime: Ord`.
+    /// assert_eq!(std::cmp::min(&a, &b), &b);
     /// ```
-    pub fn min(dts: &[DateTime]) -> Option<&DateTime> {
+    pub fn min_of(dts: &[DateTime]) -> Option<&DateTime> {
         dts.iter()
             .reduce(|best, dt| if dt.ts < best.ts { dt } else { best })
     }
@@ -225,12 +231,45 @@ impl DateTime {
     /// use xtime::DateTime;
     /// let a = DateTime::utc_ymd(2017, 1, 1).unwrap();
     /// let b = DateTime::utc_ymd(2016, 1, 1).unwrap();
-    /// assert_eq!(DateTime::max(&[b.clone(), a.clone()]), Some(&a));
-    /// assert_eq!(DateTime::max(&[]), None);
+    /// assert_eq!(DateTime::max_of(&[b.clone(), a.clone()]), Some(&a));
+    /// assert_eq!(DateTime::max_of(&[]), None);
+    /// assert_eq!(std::cmp::max(&a, &b), &a);
     /// ```
-    pub fn max(dts: &[DateTime]) -> Option<&DateTime> {
+    pub fn max_of(dts: &[DateTime]) -> Option<&DateTime> {
         dts.iter()
             .reduce(|best, dt| if dt.ts > best.ts { dt } else { best })
+    }
+
+    /// The older name of [`DateTime::min_of`], kept for existing callers.
+    ///
+    /// Prefer `min_of`: this inherent function takes the place of
+    /// `Ord::min` in path form, so `DateTime::min(a, b)` does not compile
+    /// while it exists. `a.min(b)`, `std::cmp::min(a, b)` and
+    /// `Ord::min(a, b)` work as usual.
+    ///
+    /// ```
+    /// use xtime::DateTime;
+    /// let a = DateTime::utc_ymd(2017, 1, 1).unwrap();
+    /// let b = DateTime::utc_ymd(2016, 1, 1).unwrap();
+    /// assert_eq!(DateTime::min(&[a.clone(), b.clone()]), Some(&b));
+    /// assert_eq!(Ord::min(a.clone(), b.clone()), b);
+    /// ```
+    pub fn min(dts: &[DateTime]) -> Option<&DateTime> {
+        DateTime::min_of(dts)
+    }
+
+    /// The older name of [`DateTime::max_of`], kept for existing callers.
+    /// See [`DateTime::min`] for why `max_of` is preferred.
+    ///
+    /// ```
+    /// use xtime::DateTime;
+    /// let a = DateTime::utc_ymd(2017, 1, 1).unwrap();
+    /// let b = DateTime::utc_ymd(2016, 1, 1).unwrap();
+    /// assert_eq!(DateTime::max(&[b.clone(), a.clone()]), Some(&a));
+    /// assert_eq!(Ord::max(a.clone(), b), a);
+    /// ```
+    pub fn max(dts: &[DateTime]) -> Option<&DateTime> {
+        DateTime::max_of(dts)
     }
 
     /// Luxon `diff`: `self - other` expressed in the given units.
@@ -353,13 +392,12 @@ impl DateTime {
     /// let dt = DateTime::utc_ymd(1970, 1, 3).unwrap();
     /// assert_eq!(dt.diff_now(Unit::Day).unwrap().days(), 2.0);
     /// ```
+    ///
+    /// "Now" is [`DateTime::now`]: a custom default zone that reports an
+    /// out-of-range offset is replaced by UTC there, and here too.
     pub fn diff_now(&self, units: impl Into<UnitSet>) -> Result<Duration> {
         let ctx = ctx();
-        let now = DateTime::from_ts(
-            ctx.now(),
-            ctx.default_zone.clone(),
-            LocaleConfig::from_ctx(&ctx),
-        )?;
+        let now = DateTime::now_in(&ctx);
         self.diff_in(&now, units.into(), &DiffOptions::default(), &ctx)
     }
 
@@ -384,6 +422,13 @@ impl DateTime {
     /// local calendar fields read in the other value's zone, so two values
     /// with the same wall-clock date in different zones are on the same
     /// day. Weeks are ISO weeks (Monday first).
+    ///
+    /// The unit runs from its [`DateTime::start_of`] to its
+    /// [`DateTime::end_of`], both included. As in Luxon, the answer is
+    /// `false` when either of them cannot be represented, which only
+    /// happens within one unit of the first or last representable instant
+    /// (±8.64e15 ms): no value shares the last year with the last instant,
+    /// for example, because the end of that year lies beyond it.
     ///
     /// ```
     /// use xtime::{DateTime, Unit};
@@ -410,21 +455,25 @@ impl DateTime {
     /// assert!(!saturday.has_same_with(&sunday, Unit::Week, locale_weeks));
     /// ```
     pub fn has_same_with(&self, other: &DateTime, unit: Unit, o: StartOfOptions) -> bool {
-        let Ok(adjusted) = self.keep_local_in(&other.zone) else {
+        // Nothing is rejected here: the question has an answer whatever
+        // the disambiguation setting is. `LuxonCompat` asks for Luxon's
+        // own `startOf`.
+        let policy = match crate::settings::disambiguation() {
+            Disambiguation::LuxonCompat => Disambiguation::LuxonCompat,
+            _ => Disambiguation::Earlier,
+        };
+        let Ok(adjusted) = self.keep_local_in(&other.zone, Disambiguation::Earlier) else {
             return false;
         };
-        let Ok(start) = adjusted.start_of_with(unit, o) else {
+        let Ok(start) = adjusted.start_of_impl(unit, o, policy) else {
             return false;
         };
-        if start.ts > other.ts {
+        // A unit whose end is not representable has no members (Luxon:
+        // the comparison with an invalid end is false).
+        let Ok(end) = adjusted.end_of_impl(unit, o, policy) else {
             return false;
-        }
-        match adjusted.end_of_with(unit, o) {
-            Ok(end) => other.ts <= end.ts,
-            // The unit runs past the last representable instant.
-            Err(Error::InvalidInput) => true,
-            Err(_) => false,
-        }
+        };
+        start.ts <= other.ts && other.ts <= end.ts
     }
 
     /// Luxon `equals`: same instant, same zone and same locale

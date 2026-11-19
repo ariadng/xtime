@@ -26,7 +26,7 @@ fn sql(text: &str) -> String {
 
 #[test]
 fn rfc2822_forms() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(
         rfc("Fri, 25 Nov 2016 13:23:12 +0600"),
         "2016-11-25T07:23:12.000Z"
@@ -54,7 +54,7 @@ fn rfc2822_forms() {
 
 #[test]
 fn rfc2822_obsolete_zones() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let cases = [
         ("GMT", 0),
         ("UT", 0),
@@ -84,7 +84,7 @@ fn rfc2822_obsolete_zones() {
 
 #[test]
 fn rfc2822_two_digit_years() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(rfc("1 Nov 16 13:23:12 PST"), "2016-11-01T21:23:12.000Z");
     assert_eq!(rfc("1 Nov 60 13:23:12 Z"), "2060-11-01T13:23:12.000Z");
     assert_eq!(rfc("1 Nov 61 13:23:12 Z"), "1961-11-01T13:23:12.000Z");
@@ -101,7 +101,7 @@ fn rfc2822_two_digit_years() {
 
 #[test]
 fn rfc2822_comments_and_folding() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let want = "2016-11-01T06:53:12.000Z";
     assert_eq!(rfc("Tue, 01 Nov 2016 13:23:12 +0630 (comment)"), want);
     assert_eq!(rfc("Tue,  01 Nov 2016 13:23:12 +0630"), want);
@@ -123,7 +123,7 @@ fn rfc2822_comments_and_folding() {
 
 #[test]
 fn rfc2822_weekday_must_match() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_invalid(
         DateTime::from_rfc2822("Wed, 01 Nov 2016 13:23:12 +0600"),
         "mismatched weekday",
@@ -141,7 +141,7 @@ fn rfc2822_weekday_must_match() {
 
 #[test]
 fn rfc2822_failures() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_invalid(
         DateTime::from_rfc2822("nope"),
         "unparsable",
@@ -194,8 +194,8 @@ fn rfc2822_failures() {
 
 #[test]
 fn rfc2822_zone_options() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     // Converted to the default zone (America/New_York) unless asked.
     let dt = DateTime::from_rfc2822("Fri, 25 Nov 2016 13:23:12 +0600").unwrap();
     assert_eq!(iso(&dt), "2016-11-25T02:23:12.000-05:00");
@@ -211,7 +211,7 @@ fn rfc2822_zone_options() {
 
 #[test]
 fn http_three_forms() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let want = "1994-11-06T08:49:37.000Z";
     assert_eq!(http("Sun, 06 Nov 1994 08:49:37 GMT"), want);
     assert_eq!(http("Sunday, 06-Nov-94 08:49:37 GMT"), want);
@@ -240,8 +240,8 @@ fn http_three_forms() {
 
 #[test]
 fn http_is_always_utc() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let dt = DateTime::from_http("Sun, 06 Nov 1994 08:49:37 GMT").unwrap();
     assert_eq!(iso(&dt), "1994-11-06T03:49:37.000-05:00");
     let dt = DateTime::from_http_with("Sun, 06 Nov 1994 08:49:37 GMT", &keep()).unwrap();
@@ -254,7 +254,7 @@ fn http_is_always_utc() {
 
 #[test]
 fn http_failures() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_invalid(
         DateTime::from_http("Sun Nov 16 08:49:37 1994"),
         "mismatched weekday",
@@ -306,7 +306,7 @@ fn http_failures() {
 
 #[test]
 fn sql_forms() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(sql("2017-05-15"), "2017-05-15T00:00:00.000Z");
     assert_eq!(sql("2017-05-15 09:12:34"), "2017-05-15T09:12:34.000Z");
     assert_eq!(sql("2017-05-15 09:12:34.342"), "2017-05-15T09:12:34.342Z");
@@ -335,8 +335,8 @@ fn sql_forms() {
 
 #[test]
 fn sql_zone_names() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     assert_eq!(
         sql("2017-05-15 09:12:34.342 America/Los_Angeles"),
         "2017-05-15T16:12:34.342Z"
@@ -362,7 +362,7 @@ fn sql_zone_names() {
 
 #[test]
 fn sql_utc_needs_no_database() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = DateTime::from_sql_with("2017-05-15 09:12:34 UTC", &keep()).unwrap();
     assert_eq!(dt.to_millis(), 1_494_839_554_000);
     assert_eq!(dt.zone_name(), "UTC");
@@ -370,7 +370,7 @@ fn sql_utc_needs_no_database() {
 
 #[test]
 fn sql_failures() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_invalid(
         DateTime::from_sql("2017-05-15T09:12:34"),
         "unparsable",
@@ -406,8 +406,8 @@ fn sql_failures() {
 
 #[test]
 fn sql_zone_options() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     // Zone-less text is wall time in the default zone.
     let dt = DateTime::from_sql("2017-05-15 09:12:34").unwrap();
     assert_eq!(iso(&dt), "2017-05-15T09:12:34.000-04:00");

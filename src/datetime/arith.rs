@@ -4,7 +4,7 @@
 
 use super::DateTime;
 use super::create::week_fields;
-use super::resolve::fix_offset;
+use super::resolve::{first_instant, fix_offset, resolve_moved};
 use crate::duration::IntoDuration;
 use crate::error::{Error, Result};
 use crate::limits::MAX_TS;
@@ -13,8 +13,8 @@ use crate::math::{
     RawFields, WeekDate, days_in_month, local_ms_from_raw, validate_gregorian, validate_ordinal,
     validate_time, validate_week, week_to_year_ordinal,
 };
-use crate::options::{LocaleOptions, StartOfOptions};
-use crate::settings::ctx;
+use crate::options::{Disambiguation, LocaleOptions, StartOfOptions};
+use crate::settings::{ctx, disambiguation};
 use crate::unit::{DateObject, Unit};
 use crate::util::num::{f64_to_i64_trunc, js_round};
 use crate::zone::{TimeZone, ToZone};
@@ -34,7 +34,10 @@ const CASUAL_MS: [f64; 9] = [
 ];
 
 /// Luxon `snapFloatingPoint`: a value within a few ulps of an integer
-/// becomes that integer.
+/// becomes that integer. (A function of the reference commit, Luxon
+/// `master` f427515; the published 3.7.2 release does not have it, which
+/// is why some fractional `plus` results differ from the release by one
+/// millisecond.)
 pub(super) fn snap_floating_point(v: f64) -> f64 {
     let r = js_round(v);
     if (v - r).abs() < 4.0 * f64::EPSILON * r.abs().max(1.0) {
@@ -46,15 +49,23 @@ pub(super) fn snap_floating_point(v: f64) -> f64 {
 
 /// `Duration.fromObject(values).as("milliseconds")` with the casual matrix,
 /// with Luxon's operations in Luxon's order (`shiftTo("milliseconds")`):
-/// every unit is converted and summed from the largest down, the sum is
-/// snapped, and its whole and fractional parts are added back together.
+/// every unit is converted and summed from the largest down, and the sum
+/// is snapped. (Luxon then adds the whole and the fractional part of the
+/// sum back together, which gives the sum again.)
 fn casual_millis(values: &[f64; 9]) -> f64 {
     let mut own = 0.0;
     for (value, factor) in values.iter().zip(CASUAL_MS) {
         own += factor * value;
     }
-    let own = snap_floating_point(own);
-    own.trunc() + own % 1.0
+    snap_floating_point(own)
+}
+
+/// Units whose start is a calendar date at midnight.
+fn is_calendar_unit(unit: Unit) -> bool {
+    matches!(
+        unit,
+        Unit::Year | Unit::Quarter | Unit::Month | Unit::Week | Unit::Day
+    )
 }
 
 /// Splits a duration value into its whole part (as an integer) and its
@@ -104,7 +115,8 @@ impl DateTime {
     /// assert_eq!(kept.to_millis() - dt.to_millis(), 4 * 3_600_000);
     /// ```
     pub fn to_utc_keep_local(&self, offset_minutes: i32) -> Result<DateTime> {
-        self.keep_local_in(&TimeZone::fixed(offset_minutes)?)
+        // A fixed zone has every local time exactly once.
+        self.keep_local_in(&TimeZone::fixed(offset_minutes)?, Disambiguation::Earlier)
     }
 
     /// Luxon `toLocal()`: the same instant in the default zone.
@@ -145,13 +157,18 @@ impl DateTime {
 
     /// The same wall-clock time in another zone (Luxon `setZone` with
     /// `keepLocalTime`). The offset guess is the target zone's offset at
-    /// the current instant.
-    pub(super) fn keep_local_in(&self, zone: &TimeZone) -> Result<DateTime> {
+    /// the current instant; the offset to keep is the one this value has.
+    pub(super) fn keep_local_in(
+        &self,
+        zone: &TimeZone,
+        policy: Disambiguation,
+    ) -> Result<DateTime> {
         if *zone == self.zone {
             return Ok(self.clone());
         }
         let guess = zone.offset_checked(self.ts)?;
-        let (ts, offset, was_hole) = fix_offset(zone, self.local_ms(), guess)?;
+        let (ts, offset, was_hole) =
+            resolve_moved(zone, self.local_ms(), guess, self.offset, policy)?;
         Ok(DateTime::from_parts(
             ts,
             zone.clone(),
@@ -180,6 +197,16 @@ impl DateTime {
     /// time in another zone. A local time that does not exist there moves
     /// forward ([`DateTime::was_hole`]).
     ///
+    /// A local time that occurs twice in the target zone keeps the offset
+    /// this value has when that is one of the two; otherwise the result is
+    /// the one whose offset the target zone has at this value's instant
+    /// (Luxon's rule). The disambiguation setting
+    /// ([`Disambiguation`](crate::Disambiguation)) changes the two cases
+    /// in which something had to be chosen: under `Later` the later
+    /// instant is taken when the offset cannot be kept, and under `Reject`
+    /// that case is `AmbiguousTime` and a local time that does not exist
+    /// is `NonexistentTime`.
+    ///
     /// ```
     /// use xtime::DateTime;
     /// let dt = DateTime::utc(2017, 5, 15, 9, 10, 23, 0).unwrap();
@@ -188,7 +215,7 @@ impl DateTime {
     /// assert_eq!(dt.to_millis() - kept.to_millis(), 2 * 3_600_000);
     /// ```
     pub fn set_zone_keep_local(&self, zone: impl ToZone) -> Result<DateTime> {
-        self.keep_local_in(&zone.to_zone()?)
+        self.keep_local_in(&zone.to_zone()?, disambiguation())
     }
 
     /// Luxon `reconfigure`: a copy with another locale, numbering system,
@@ -240,8 +267,21 @@ impl DateTime {
     /// ordinal replaces the day of the year. Mixing week year or week
     /// number with calendar fields, or an ordinal with month or day, is
     /// `ConflictingSpecification`. A result outside the representable range
-    /// is `InvalidInput`. Inside a DST overlap the current offset is kept
-    /// when it is still valid.
+    /// is `InvalidInput`.
+    ///
+    /// A weekday (or locale weekday) given next to year, month, day or
+    /// ordinal wins: the weekday of the current week is taken and the
+    /// calendar fields are ignored, as in Luxon.
+    /// [`DateTime::set_checked`] refuses that mix.
+    ///
+    /// Inside a DST overlap the current offset is kept when it is still
+    /// valid; when it is not, the result is the instant Luxon's `fixOffset`
+    /// lands on. A local time that does not exist moves forward by the
+    /// length of the gap. The disambiguation setting
+    /// ([`Disambiguation`](crate::Disambiguation)) changes exactly these
+    /// two cases: under `Later` an overlap whose offset cannot be kept
+    /// gives the later instant; under `Reject` it is `AmbiguousTime`, and
+    /// a local time that does not exist is `NonexistentTime`.
     ///
     /// ```
     /// use xtime::{DateObject, DateTime};
@@ -258,7 +298,7 @@ impl DateTime {
     /// assert_eq!(sunday.day(), 28);
     /// ```
     pub fn set(&self, values: DateObject) -> Result<DateTime> {
-        self.set_impl(&values, false)
+        self.set_impl(&values, false, disambiguation())
     }
 
     /// Like [`DateTime::set`], but validates ranges the way
@@ -266,6 +306,12 @@ impl DateTime {
     /// from the replacement must form a valid date and time, otherwise the
     /// error is `UnitOutOfRange` with Luxon's wording. The day is still
     /// clamped to the month when it is not given.
+    ///
+    /// Any week field (ISO or locale, the weekday included) next to year,
+    /// month, day or ordinal is `ConflictingSpecification`: plain `set`
+    /// silently ignores the calendar fields next to a weekday.
+    ///
+    /// Overlaps and gaps are handled as in [`DateTime::set`].
     ///
     /// ```
     /// use xtime::{DateObject, DateTime};
@@ -277,14 +323,45 @@ impl DateTime {
     ///     "you specified 25 (of type number) as a hour, which is invalid"
     /// );
     /// assert!(dt.set_checked(DateObject::new().month(2).day(31)).is_err());
+    /// // `set` takes the Wednesday of the current week and ignores the year.
+    /// let mixed = DateObject::new().year(2020).weekday(3);
+    /// assert_eq!(dt.set(mixed).unwrap().to_iso_date(), "2017-02-01");
+    /// assert_eq!(
+    ///     dt.set_checked(mixed).unwrap_err().kind(),
+    ///     xtime::ErrorKind::ConflictingSpecification
+    /// );
     /// ```
     pub fn set_checked(&self, values: DateObject) -> Result<DateTime> {
-        self.set_impl(&values, true)
+        self.set_impl(&values, true, disambiguation())
     }
 
     /// The shared body of `set` and `set_checked` (R§3.5).
-    pub(super) fn set_impl(&self, f: &DateObject, checked: bool) -> Result<DateTime> {
+    pub(super) fn set_impl(
+        &self,
+        f: &DateObject,
+        checked: bool,
+        policy: Disambiguation,
+    ) -> Result<DateTime> {
+        let local_ms = self.set_local_ms(f, checked)?;
+        let (ts, offset, was_hole) =
+            resolve_moved(&self.zone, local_ms, self.offset, self.offset, policy)?;
+        self.at(ts, offset, was_hole)
+    }
+
+    /// The wall-clock time `set` asks for, in milliseconds as if it were
+    /// UTC (the field logic of R§3.5, without the zone).
+    fn set_local_ms(&self, f: &DateObject, checked: bool) -> Result<i64> {
         let week = week_fields(f, &self.loc)?;
+        if checked
+            && week.any()
+            && (f.year.is_some() || f.month.is_some() || f.day.is_some() || f.ordinal.is_some())
+        {
+            // `week_fields` has refused a week year or week number here;
+            // what is left is a weekday, which unchecked `set` lets win.
+            return Err(Error::ConflictingSpecification(
+                "Can't mix a weekday with year/month/day or ordinals",
+            ));
+        }
         let c = &self.c;
         let hour = f.hour.unwrap_or(i64::from(c.hour));
         let minute = f.minute.unwrap_or(i64::from(c.minute));
@@ -336,7 +413,7 @@ impl DateTime {
             (year, month, day)
         };
 
-        let local_ms = local_ms_from_raw(&RawFields {
+        local_ms_from_raw(&RawFields {
             year,
             month,
             day,
@@ -345,13 +422,24 @@ impl DateTime {
             second,
             millisecond,
         })
-        .ok_or(Error::InvalidInput)?;
-        let (ts, offset, was_hole) = fix_offset(&self.zone, local_ms, self.offset)?;
-        self.at(ts, offset, was_hole)
+        .ok_or(Error::InvalidInput)
     }
 
-    /// Luxon `adjustTime` (R§3.6). `values` are in `Unit::ALL` order.
+    /// Luxon `adjustTime` (R§3.6) exactly: the calendar step is resolved
+    /// with `fixOffset`, whatever the disambiguation setting. For the
+    /// internal steps of `end_of`, `diff` and `has_same`.
     pub(super) fn adjust(&self, values: &[f64; 9]) -> Result<DateTime> {
+        self.adjust_with(values, Disambiguation::Earlier)
+    }
+
+    /// Luxon `adjustTime` (R§3.6). `values` are in `Unit::ALL` order. The
+    /// wall time the calendar step lands on is resolved under `policy`
+    /// (see `resolve::resolve_moved`).
+    pub(super) fn adjust_with(
+        &self,
+        values: &[f64; 9],
+        policy: Disambiguation,
+    ) -> Result<DateTime> {
         let [
             years,
             quarters,
@@ -397,7 +485,8 @@ impl DateTime {
             millisecond: i64::from(c.millisecond),
         })
         .ok_or(Error::InvalidInput)?;
-        let (ts, offset, was_hole) = fix_offset(&self.zone, local_ms, self.offset)?;
+        let (ts, offset, was_hole) =
+            resolve_moved(&self.zone, local_ms, self.offset, self.offset, policy)?;
 
         let millis_to_add = casual_millis(&[
             years_frac,
@@ -435,6 +524,17 @@ impl DateTime {
     /// matrix (30-day months, 365-day years) and added as elapsed time. A
     /// result outside the representable range is `InvalidInput`.
     ///
+    /// The calendar step can land on a wall-clock time that occurs twice
+    /// or not at all. As in Luxon, the current offset is kept when it is
+    /// valid there (otherwise the result is the instant `fixOffset` lands
+    /// on), and a time that does not exist moves forward by the length of
+    /// the gap. The disambiguation setting
+    /// ([`Disambiguation`](crate::Disambiguation)) changes exactly these
+    /// two cases: under `Later` an overlap whose offset cannot be kept
+    /// gives the later instant; under `Reject` it is `AmbiguousTime`, and
+    /// a time that does not exist is `NonexistentTime`. Exact time units
+    /// never meet either case.
+    ///
     /// ```
     /// use xtime::{DateTime, DurationObject};
     /// let dt = DateTime::utc_ymd(2017, 4, 30).unwrap();
@@ -447,7 +547,7 @@ impl DateTime {
     /// ```
     pub fn plus(&self, d: impl IntoDuration) -> Result<DateTime> {
         let d = d.into_duration()?;
-        self.adjust(&d.values().map(|v| v.unwrap_or(0.0)))
+        self.adjust_with(&d.values().map(|v| v.unwrap_or(0.0)), disambiguation())
     }
 
     /// Luxon `minus`: [`DateTime::plus`] with the negated duration.
@@ -461,14 +561,39 @@ impl DateTime {
     /// ```
     pub fn minus(&self, d: impl IntoDuration) -> Result<DateTime> {
         let d = d.into_duration()?;
-        self.adjust(&d.values().map(|v| match v {
-            Some(v) if v != 0.0 => -v,
-            _ => 0.0,
-        }))
+        self.adjust_with(
+            &d.values().map(|v| match v {
+                Some(v) if v != 0.0 => -v,
+                _ => 0.0,
+            }),
+            disambiguation(),
+        )
     }
 
     /// Luxon `startOf`: the first instant of the enclosing unit. Weeks
     /// start on Monday.
+    ///
+    /// For a year, quarter, month, week or day this is the first instant
+    /// at which the zone shows that date at all:
+    ///
+    /// - where the first wall-clock time of the unit occurs twice (the
+    ///   clocks went back over midnight), the earlier of the two instants.
+    ///   Luxon keeps the current offset there and can return the second
+    ///   midnight, which is not the start of the day;
+    /// - where it does not exist (the clocks went forward over midnight),
+    ///   the instant of the jump, with [`DateTime::was_hole`] set.
+    ///
+    /// For an hour, minute or second the current offset is kept, so the
+    /// result stays in the same pass of a repeated hour.
+    ///
+    /// The start of a unit is one definite instant, so
+    /// [`Disambiguation::Reject`](crate::Disambiguation) and `Later` have
+    /// nothing to decide here, with one theoretical exception: the start
+    /// of an hour, minute or second that occurs twice with neither
+    /// occurrence at the current offset (`AmbiguousTime` under `Reject`,
+    /// the later instant under `Later`). Under
+    /// [`Disambiguation::LuxonCompat`](crate::Disambiguation) the result
+    /// is Luxon's for every unit.
     ///
     /// ```
     /// use xtime::{DateTime, Unit};
@@ -493,6 +618,16 @@ impl DateTime {
     /// assert_eq!((start.year(), start.month(), start.day()), (2020, 12, 27));
     /// ```
     pub fn start_of_with(&self, unit: Unit, opts: StartOfOptions) -> Result<DateTime> {
+        self.start_of_impl(unit, opts, disambiguation())
+    }
+
+    /// `start_of_with` under an explicit policy.
+    pub(super) fn start_of_impl(
+        &self,
+        unit: Unit,
+        opts: StartOfOptions,
+        policy: Disambiguation,
+    ) -> Result<DateTime> {
         let mut o = DateObject::new();
         // Luxon's fall-through switch: each unit resets everything below it.
         if unit <= Unit::Year {
@@ -532,10 +667,30 @@ impl DateTime {
             }
             _ => {}
         }
-        self.set_impl(&o, false)
+        let local_ms = self.set_local_ms(&o, false)?;
+        let (ts, offset, was_hole) = if policy == Disambiguation::LuxonCompat {
+            fix_offset(&self.zone, local_ms, self.offset)?
+        } else if is_calendar_unit(unit) {
+            first_instant(&self.zone, local_ms, self.offset)?
+        } else {
+            let kept = fix_offset(&self.zone, local_ms, self.offset)?;
+            if kept.2 {
+                // The start of the hour was skipped: the hour begins at
+                // the jump.
+                first_instant(&self.zone, local_ms, self.offset)?
+            } else if kept.1 == self.offset {
+                kept
+            } else {
+                resolve_moved(&self.zone, local_ms, self.offset, self.offset, policy)?
+            }
+        };
+        self.at(ts, offset, was_hole)
     }
 
-    /// Luxon `endOf`: the last millisecond of the enclosing unit.
+    /// Luxon `endOf`: the last millisecond of the enclosing unit: one
+    /// millisecond before the start of the next one (see
+    /// [`DateTime::start_of`] for what the start is next to a zone
+    /// transition).
     ///
     /// ```
     /// use xtime::{DateTime, Unit};
@@ -552,7 +707,9 @@ impl DateTime {
     /// [`DateTime::end_of`] with options (locale weeks). As in Luxon this
     /// is `plus` one unit, `start_of`, `minus` one millisecond. Unlike
     /// Luxon, the result is always the end of the period this value is in,
-    /// also next to a day that the zone skipped.
+    /// also next to a day that the zone skipped or whose first hour
+    /// repeats: when the recipe lands in a later period, the unit is added
+    /// to the start of this one instead.
     ///
     /// ```
     /// use xtime::{DateTime, StartOfOptions, Unit};
@@ -561,6 +718,18 @@ impl DateTime {
     /// assert_eq!((end.day(), end.hour()), (9, 23));
     /// ```
     pub fn end_of_with(&self, unit: Unit, opts: StartOfOptions) -> Result<DateTime> {
+        self.end_of_impl(unit, opts, disambiguation())
+    }
+
+    /// `end_of_with` under an explicit policy. The `plus` and `minus`
+    /// steps are internal and always Luxon's; the policy is that of the
+    /// `start_of` steps.
+    pub(super) fn end_of_impl(
+        &self,
+        unit: Unit,
+        opts: StartOfOptions,
+        policy: Disambiguation,
+    ) -> Result<DateTime> {
         let mut one = [0.0; 9];
         if let Some(slot) = one.get_mut(unit.index()) {
             *slot = 1.0;
@@ -571,7 +740,7 @@ impl DateTime {
         }
         let end = self
             .adjust(&one)?
-            .start_of_with(unit, opts)?
+            .start_of_impl(unit, opts, policy)?
             .adjust(&minus_one_ms)?;
         // Where a zone skipped a whole day (Kiritimati had no 31 December
         // 1994), `plus` one unit from late in a period can land in the gap
@@ -579,21 +748,18 @@ impl DateTime {
         // recipe return the end of the wrong period. The end found must
         // lie in a period that starts at or before this value; if not, the
         // unit is added to the start of the period instead.
-        let calendar_unit = matches!(
-            unit,
-            Unit::Year | Unit::Quarter | Unit::Month | Unit::Week | Unit::Day
-        );
+        let calendar_unit = is_calendar_unit(unit);
         // (At the first instant of the time line the start of the period may
         // not be representable; there is nothing to correct then.)
         let overshot = calendar_unit
             && end
-                .start_of_with(unit, opts)
+                .start_of_impl(unit, opts, policy)
                 .is_ok_and(|start| start.ts() > self.ts());
         if overshot {
             return self
-                .start_of_with(unit, opts)?
+                .start_of_impl(unit, opts, policy)?
                 .adjust(&one)?
-                .start_of_with(unit, opts)?
+                .start_of_impl(unit, opts, policy)?
                 .adjust(&minus_one_ms);
         }
         Ok(end)

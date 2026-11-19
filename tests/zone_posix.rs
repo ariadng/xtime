@@ -5,7 +5,8 @@ mod common;
 mod zone_support;
 
 use xtime::{
-    Error, ErrorKind, IanaZone, LocalResolution, TzDataError, TzDataSource, Zone, ZoneKind,
+    DateTime, DateTimeOptions, Error, ErrorKind, IanaZone, IsoOptions, LocalResolution, TimeZone,
+    ToZone, TzDataError, TzDataSource, Zone, ZoneKind,
 };
 use zone_support::{MAX_TS, assert_zone_sane, utc_ms};
 
@@ -227,5 +228,117 @@ fn random_strings_never_panic() {
             let context = format!("{text:?} (seed {}, iteration {i})", rng.seed());
             assert_zone_sane(&z, &context);
         }
+    }
+}
+
+/// Review finding 1 (zones): a TZ string is not a zone name a reader can
+/// look up, and printed in the bracket of extended ISO text
+/// (`[<+03>-3]`, `[CET-1CEST,M3.5.0,M10.5.0/3]`) it does not parse at all.
+/// Such a zone names itself by its numeric offset instead.
+#[test]
+fn bracket_name_is_the_numeric_offset() {
+    let _guard = common::fixed_ctx_utc();
+    let summer = utc_ms(2020, 7, 1, 12, 0, 0);
+    let winter = utc_ms(2020, 1, 15, 12, 0, 0);
+    for (tz, in_winter, in_summer) in [
+        ("<+03>-3", "+03:00", "+03:00"),
+        ("UTC0", "+00:00", "+00:00"),
+        ("EST5", "-05:00", "-05:00"),
+        ("<+0545>-5:45", "+05:45", "+05:45"),
+        ("CET-1CEST,M3.5.0,M10.5.0/3", "+01:00", "+02:00"),
+        ("EST5EDT,M3.2.0,M11.1.0", "-05:00", "-04:00"),
+        ("AEST-10AEDT,M10.1.0,M4.1.0/3", "+11:00", "+10:00"),
+    ] {
+        let zone = posix(tz);
+        assert_eq!(zone.name(), tz);
+        assert_eq!(zone.iana_name_at(winter), in_winter, "{tz}");
+        assert_eq!(zone.iana_name_at(summer), in_summer, "{tz}");
+        // Without an instant: the offset of standard time.
+        let standard = if tz.starts_with("AEST") {
+            in_summer
+        } else {
+            in_winter
+        };
+        assert_eq!(zone.iana_name(), standard, "{tz}");
+        // The same through the handle.
+        let handle: TimeZone = zone.to_zone().unwrap();
+        assert_eq!(handle.iana_name_at(summer), in_summer, "{tz}");
+        assert_eq!(handle.iana_name(), standard, "{tz}");
+        // What is printed is always something the bracket grammar reads.
+        for name in [zone.iana_name(), zone.iana_name_at(summer)] {
+            let text = format!("2020-07-01T12:00:00{name}[{name}]");
+            let opts = DateTimeOptions::new().set_zone(true);
+            let read = DateTime::from_iso_with(&text, &opts);
+            assert!(read.is_ok(), "{tz}: {text}: {read:?}");
+        }
+    }
+}
+
+/// Extended ISO output of a value in a POSIX-rule zone reads back to the
+/// same instant and offset.
+#[test]
+fn extended_iso_round_trips() {
+    let _guard = common::fixed_ctx_utc();
+    let extended = IsoOptions::new().extended_zone(true);
+    let keep = DateTimeOptions::new().set_zone(true);
+    let instants = [
+        utc_ms(2020, 1, 15, 12, 0, 0),
+        utc_ms(2020, 7, 1, 12, 0, 0),
+        utc_ms(1995, 3, 26, 0, 59, 59),
+        utc_ms(2031, 10, 26, 1, 0, 0),
+    ];
+    for tz in [
+        "<+03>-3",
+        "UTC0",
+        "EST5",
+        "<+0545>-5:45",
+        "CET-1CEST,M3.5.0,M10.5.0/3",
+        "EST5EDT,M3.2.0,M11.1.0",
+        "<+1030>-10:30<+11>-11,M10.1.0,M4.1.0",
+    ] {
+        let zone: TimeZone = posix(tz).to_zone().unwrap();
+        for ts in instants {
+            let dt = DateTime::from_millis(ts).unwrap().set_zone(&zone).unwrap();
+            let text = dt.to_iso_with(&extended).unwrap();
+            // Never the TZ string itself.
+            assert!(!text.contains(tz), "{text}");
+            let bracket = zone.iana_name_at(ts);
+            let numeric = bracket.len() == 6
+                && bracket.starts_with(['+', '-'])
+                && bracket.as_bytes()[3] == b':';
+            assert!(numeric, "{tz}: {bracket}");
+            if text.ends_with(&format!("[{bracket}]")) {
+                let back = DateTime::from_iso_with(&text, &keep)
+                    .unwrap_or_else(|e| panic!("{tz}: {text}: {e:?}"));
+                assert_eq!(back.to_millis(), ts, "{tz}: {text}");
+                assert_eq!(back.offset_seconds(), dt.offset_seconds(), "{tz}: {text}");
+            } else {
+                // The writer printed the name without the instant
+                // (`Zone::iana_name`, the offset of standard time). Such
+                // text is refused by the reader, never read as another
+                // instant.
+                assert!(text.ends_with(&format!("[{}]", zone.iana_name())), "{text}");
+                match DateTime::from_iso_with(&text, &keep) {
+                    Ok(back) => assert_eq!(back.to_millis(), ts, "{tz}: {text}"),
+                    Err(e) => assert_eq!(e.reason(), "offset mismatch", "{tz}: {text}"),
+                }
+            }
+        }
+        // Values in standard time always round-trip exactly.
+        let standard = instants
+            .into_iter()
+            .find(|ts| zone.iana_name_at(*ts) == zone.iana_name())
+            .unwrap();
+        let dt = DateTime::from_millis(standard)
+            .unwrap()
+            .set_zone(&zone)
+            .unwrap();
+        let text = dt.to_iso_with(&extended).unwrap();
+        let back = DateTime::from_iso_with(&text, &keep).unwrap();
+        assert_eq!(
+            (back.to_millis(), back.offset_seconds()),
+            (dt.to_millis(), dt.offset_seconds()),
+            "{tz}: {text}"
+        );
     }
 }

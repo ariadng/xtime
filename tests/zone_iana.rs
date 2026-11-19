@@ -5,8 +5,8 @@ mod common;
 mod zone_support;
 
 use xtime::{
-    ErrorKind, IanaZone, LocalResolution, Locale, OffsetNameFormat, OffsetStyle, TimeZone,
-    TzDataSource, Zone, ZoneKind,
+    ErrorKind, IanaZone, LocalResolution, Locale, OffsetNameFormat, OffsetStyle, TimeZone, Zone,
+    ZoneKind,
 };
 use zone_support::{MAX_TS, utc_ms};
 
@@ -23,15 +23,15 @@ fn at(z: &IanaZone, y: i64, mo: i64, d: i64, h: i64, mi: i64, s: i64) -> i32 {
 
 #[test]
 fn new_york_dst_2020() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let ny = zone("America/New_York");
     assert_eq!(ny.kind(), ZoneKind::Iana);
     assert_eq!(ny.name(), "America/New_York");
     assert_eq!(ny.iana_name(), "America/New_York");
     assert!(!ny.is_universal());
     assert!(ny.is_valid());
-    assert_eq!(ny.source(), TzDataSource::Embedded);
+    assert_eq!(ny.source(), common::test_tz_data_source());
     // Spring forward at 2020-03-08T07:00:00Z.
     assert_eq!(at(&ny, 2020, 3, 8, 6, 59, 59), -5 * H);
     assert_eq!(at(&ny, 2020, 3, 8, 7, 0, 0), -4 * H);
@@ -59,8 +59,8 @@ fn new_york_dst_2020() {
 
 #[test]
 fn new_york_history() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let ny = zone("America/New_York");
     // Local mean time until 1883-11-18T17:00:00Z: -4:56:02.
     assert_eq!(at(&ny, 1800, 1, 1, 0, 0, 0), -17_762);
@@ -83,8 +83,8 @@ fn new_york_history() {
 
 #[test]
 fn paris() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let paris = zone("Europe/Paris");
     assert_eq!(at(&paris, 2020, 1, 1, 0, 0, 0), H);
     assert_eq!(at(&paris, 2020, 7, 1, 0, 0, 0), 2 * H);
@@ -104,8 +104,8 @@ fn paris() {
 
 #[test]
 fn kolkata() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let kolkata = zone("Asia/Kolkata");
     assert_eq!(at(&kolkata, 2020, 1, 1, 0, 0, 0), 19_800);
     assert_eq!(at(&kolkata, 2020, 7, 1, 0, 0, 0), 19_800);
@@ -121,6 +121,10 @@ fn kolkata() {
     // War time +6:30 in 1943.
     assert_eq!(at(&kolkata, 1943, 1, 1, 0, 0, 0), 23_400);
     // The old spelling is the same zone under its own name.
+    if !common::backward_names_available() {
+        println!("skipped: the old zone names are not installed");
+        return;
+    }
     let calcutta = zone("Asia/Calcutta");
     assert_eq!(calcutta.name(), "Asia/Calcutta");
     assert_eq!(at(&calcutta, 2020, 1, 1, 0, 0, 0), 19_800);
@@ -129,8 +133,8 @@ fn kolkata() {
 
 #[test]
 fn lord_howe_half_hour_dst() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let lh = zone("Australia/Lord_Howe");
     assert_eq!(at(&lh, 2020, 1, 15, 0, 0, 0), 11 * H);
     assert_eq!(at(&lh, 2020, 7, 15, 0, 0, 0), 10 * H + 1800);
@@ -173,8 +177,8 @@ fn lord_howe_half_hour_dst() {
 
 #[test]
 fn apia_skips_a_day() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let apia = zone("Pacific/Apia");
     // At 2011-12-30T10:00:00Z the zone moved across the date line.
     assert_eq!(at(&apia, 2011, 12, 30, 9, 59, 59), -10 * H);
@@ -214,8 +218,8 @@ fn apia_skips_a_day() {
 
 #[test]
 fn local_time_resolution_in_new_york() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let ny = zone("America/New_York");
     // 02:30 on 2020-03-08 does not exist.
     assert_eq!(
@@ -282,8 +286,8 @@ fn local_time_resolution_in_new_york() {
 
 #[test]
 fn midnight_gaps_and_base_offset_changes() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     // Sao Paulo: daylight time began at midnight; 2018-11-04 00:00 to
     // 01:00 did not exist.
     let sp = zone("America/Sao_Paulo");
@@ -324,8 +328,8 @@ fn midnight_gaps_and_base_offset_changes() {
 
 #[test]
 fn far_future_uses_the_footer_rule() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let ny = zone("America/New_York");
     for year in [2038, 2100, 2500, 9999, 100_000, 275_000] {
         assert_eq!(at(&ny, year, 1, 15, 12, 0, 0), -5 * H, "January {year}");
@@ -353,8 +357,8 @@ fn far_future_uses_the_footer_rule() {
 
 #[test]
 fn any_instant_is_safe() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let mut rng = common::Rng::from_env();
     for name in [
         "America/New_York",
@@ -393,8 +397,8 @@ fn any_instant_is_safe() {
 
 #[test]
 fn round_trip_instant_to_local_and_back() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let mut rng = common::Rng::from_env();
     let names = [
         "America/New_York",
@@ -443,8 +447,8 @@ fn round_trip_instant_to_local_and_back() {
 
 #[test]
 fn gaps_are_real_gaps() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     // Walk two years of local time in 10-minute steps: a gap is exactly a
     // local time no instant maps to, with a larger offset after it.
     for name in [
@@ -491,8 +495,8 @@ fn gaps_are_real_gaps() {
 
 #[test]
 fn names_are_case_insensitive_and_canonical() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     assert_eq!(zone("america/new_york").name(), "America/New_York");
     assert_eq!(zone("AMERICA/NEW_YORK").name(), "America/New_York");
     assert_eq!(
@@ -515,10 +519,13 @@ fn names_are_case_insensitive_and_canonical() {
         "EST",
         "EST5EDT",
         "Etc/GMT-14",
-        "Asia/Calcutta",
-        "US/Eastern",
     ] {
         assert!(IanaZone::is_valid_zone(name), "{name}");
+    }
+    if common::backward_names_available() {
+        for name in ["Asia/Calcutta", "US/Eastern"] {
+            assert!(IanaZone::is_valid_zone(name), "{name}");
+        }
     }
     for name in [
         "Fantasia/Castle",
@@ -542,7 +549,7 @@ fn names_are_case_insensitive_and_canonical() {
 
 #[test]
 fn unknown_zones_are_errors_with_luxon_wording() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     common::assert_invalid(
         IanaZone::create("Fantasia/Castle"),
         "unsupported zone",
@@ -564,8 +571,8 @@ fn unknown_zones_are_errors_with_luxon_wording() {
 
 #[test]
 fn equality_cache_and_handles() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let a = zone("America/New_York");
     let b = zone("america/new_york");
     assert!(a.equals(&b));
@@ -584,7 +591,10 @@ fn equality_cache_and_handles() {
     assert_eq!(handle.kind(), ZoneKind::Iana);
     assert_eq!(handle.name(), "Europe/Paris");
     assert_eq!(handle.to_string(), "Europe/Paris");
-    assert_eq!(handle.as_iana().unwrap().source(), TzDataSource::Embedded);
+    assert_eq!(
+        handle.as_iana().unwrap().source(),
+        common::test_tz_data_source()
+    );
     assert_eq!(handle, TimeZone::iana("Europe/Paris").unwrap());
     assert_ne!(handle, TimeZone::fixed(60).unwrap());
     assert_eq!(
@@ -604,8 +614,8 @@ fn equality_cache_and_handles() {
 
 #[test]
 fn offset_names_come_from_the_zone_data() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let ny = zone("America/New_York");
     let locale = Locale::resolve("en-US");
     // Whatever the wording, a name is always available and never empty.
@@ -623,8 +633,8 @@ fn offset_names_come_from_the_zone_data() {
 
 #[test]
 fn concurrent_lookups() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let names = [
         "America/New_York",
         "Europe/Paris",
@@ -634,7 +644,7 @@ fn concurrent_lookups() {
     let threads: Vec<_> = (0..8)
         .map(|i| {
             std::thread::spawn(move || {
-                let _scope = common::fixed_ctx();
+                let _scope = common::zoned_ctx();
                 for round in 0..200 {
                     let name = names[(i + round) % names.len()];
                     let z = IanaZone::create(name).unwrap();

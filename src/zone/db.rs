@@ -16,6 +16,11 @@
 //!   and nothing is dropped while it is held.
 //! - Only successful loads are cached, under the canonical name that was
 //!   resolved, and the cache stops growing at `MAX_ZONE_CACHE` entries.
+//! - A request in another spelling than the canonical one is remembered in
+//!   a second, equally bounded map from the exact spelling asked for to the
+//!   canonical name it resolved to. Entries are per source and per exact
+//!   spelling, so a file whose name differs from another only in case is
+//!   never served under the other's name.
 
 use super::iana::TzInfo;
 use super::{TzDataSource, TzSource, embedded, tzif};
@@ -70,6 +75,16 @@ struct CacheKey {
 static CACHE: LazyLock<RwLock<HashMap<CacheKey, Loaded>>> =
     LazyLock::new(|| RwLock::new(HashMap::new()));
 
+/// Spellings that are not canonical: the key holds the source and the exact
+/// text that was asked for, the value the canonical name it resolved to
+/// (which is then looked up in [`CACHE`]). At most `MAX_ZONE_CACHE` entries;
+/// emptied by [`reset_cache`]. An entry is only ever written after the
+/// source itself resolved that exact spelling, and it is used only while
+/// the zone it names is still cached, so it answers exactly what a fresh
+/// resolution answered when the zone was loaded.
+static ALIASES: LazyLock<RwLock<HashMap<CacheKey, String>>> =
+    LazyLock::new(|| RwLock::new(HashMap::new()));
+
 /// The single choke point for zone names: strict character set, no `..`, no
 /// absolute paths, no NUL, length and component caps, reserved names
 /// refused. Must pass before any file or index access.
@@ -94,10 +109,12 @@ pub(crate) fn validate_zone_name(name: &str) -> Result<(), TzDataError> {
     }
     // Files of a zoneinfo directory that are not zones, and the trees that
     // repeat every zone (`posix/`) or count leap seconds (`right/`).
+    // `Factory` is the placeholder zone of the database ("-00", no zone
+    // chosen); ICU and Luxon refuse it too.
     let lower = name.to_ascii_lowercase();
     let reserved = matches!(
         lower.as_str(),
-        "localtime" | "posixrules" | "leapseconds" | "posix" | "right"
+        "localtime" | "posixrules" | "leapseconds" | "posix" | "right" | "factory"
     ) || lower.starts_with("posix/")
         || lower.starts_with("right/")
         || lower.ends_with(".tab")
@@ -135,7 +152,7 @@ fn is_device_name(component: &str) -> bool {
 
 /// `TZDIR` when it is an absolute path. The value is hostile until proven
 /// otherwise: it is only ever used as a directory to look zone names up in.
-fn tzdir_env() -> Option<PathBuf> {
+pub(crate) fn tzdir_env() -> Option<PathBuf> {
     env_var("TZDIR")
         .map(PathBuf::from)
         .filter(|p| p.is_absolute())
@@ -425,6 +442,16 @@ fn find_embedded(name: &str) -> Result<Found, TzDataError> {
 /// canonical name; the cache is then asked for that name before the file
 /// is read. So what a name resolves to never depends on what was loaded
 /// before, also in a directory whose entries differ only in case.
+///
+/// The canonical name a spelling resolved to is remembered per exact
+/// spelling (see [`ALIASES`]), so that `america/new_york` lists the
+/// directories once and not on every call.
+///
+/// `TzSource::Auto` asks the system directory first and falls back to the
+/// embedded database only when the system has no such zone
+/// (`NotFound`) or no database at all (`NoDatabase`). Any other failure of
+/// the system file (malformed, too large, unreadable, outside the root) is
+/// returned as it is: a damaged installation is reported, not papered over.
 pub(crate) fn load_zone(
     name: &str,
     source: &TzSource,
@@ -437,49 +464,99 @@ pub(crate) fn load_zone(
         TzSource::Embedded => (SourceKind::Embedded, None),
         TzSource::Dir(dir) => (SourceKind::Dir, Some(dir.clone())),
     };
+    let root = match source {
+        TzSource::Auto | TzSource::System => system_root(dir.as_deref()),
+        TzSource::Dir(root) => Some(root.clone()),
+        TzSource::Embedded => None,
+    };
+    load_zone_from(name, &kind, dir.as_deref(), root.as_deref())
+}
+
+/// [`load_zone`] with the source taken apart: its kind, the directory part
+/// of the cache key, and the directory to read (if the kind reads one).
+/// `name` has passed `validate_zone_name`.
+fn load_zone_from(
+    name: &str,
+    kind: &SourceKind,
+    dir: Option<&Path>,
+    root: Option<&Path>,
+) -> Result<Loaded, TzDataError> {
     let key_for = |name: &str| CacheKey {
         kind: kind.clone(),
-        dir: dir.clone(),
+        dir: dir.map(Path::to_path_buf),
         name: name.to_string(),
     };
-    let cached = read_lock(&CACHE).get(&key_for(name)).cloned();
+    let requested = key_for(name);
+    let cached = read_lock(&CACHE).get(&requested).cloned();
     if let Some(hit) = cached {
         return Ok(hit);
+    }
+    // A spelling that was resolved before: straight to its canonical name.
+    let alias = read_lock(&ALIASES).get(&requested).cloned();
+    if let Some(canonical) = alias {
+        let cached = read_lock(&CACHE).get(&key_for(&canonical)).cloned();
+        if let Some(hit) = cached {
+            return Ok(hit);
+        }
     }
 
     // No lock is held while a source is searched, read or parsed.
     let load = |found: Found| -> Result<Loaded, TzDataError> {
         let key = key_for(found.canonical());
-        if found.canonical() != name {
-            let cached = read_lock(&CACHE).get(&key).cloned();
-            if let Some(hit) = cached {
-                return Ok(hit);
+        let other_spelling = found.canonical() != name;
+        let cached = if other_spelling {
+            read_lock(&CACHE).get(&key).cloned()
+        } else {
+            None
+        };
+        let loaded = match cached {
+            Some(hit) => hit,
+            None => {
+                let loaded = found.load()?;
+                let displaced =
+                    insert_capped(&mut write_lock(&CACHE), key, &loaded, MAX_ZONE_CACHE);
+                // Dropped after the lock is released.
+                drop(displaced);
+                loaded
             }
+        };
+        if other_spelling {
+            remember_alias(
+                &mut write_lock(&ALIASES),
+                requested.clone(),
+                &loaded.0,
+                MAX_ZONE_CACHE,
+            );
         }
-        let loaded = found.load()?;
-        let displaced = insert_capped(&mut write_lock(&CACHE), key, &loaded, MAX_ZONE_CACHE);
-        // Dropped after the lock is released.
-        drop(displaced);
         Ok(loaded)
     };
-    match source {
-        TzSource::Embedded => load(find_embedded(name)?),
-        TzSource::Dir(root) => load(find_in_dir(root, name)?),
-        TzSource::System => {
-            let root = system_root(dir.as_deref()).ok_or(TzDataError::NoDatabase)?;
-            load(find_in_dir(&root, name)?)
-        }
-        TzSource::Auto => {
-            let from_system = match system_root(dir.as_deref()) {
-                Some(root) => find_in_dir(&root, name).and_then(&load),
-                None => Err(TzDataError::NoDatabase),
-            };
-            match from_system {
-                Ok(loaded) => Ok(loaded),
-                Err(system_error) if !embedded::is_available() => Err(system_error),
-                Err(_) => load(find_embedded(name)?),
+    let in_root = || -> Result<Loaded, TzDataError> {
+        let root = root.ok_or(TzDataError::NoDatabase)?;
+        load(find_in_dir(root, name)?)
+    };
+    match kind {
+        SourceKind::Embedded => load(find_embedded(name)?),
+        SourceKind::Dir | SourceKind::System => in_root(),
+        SourceKind::Auto => match in_root() {
+            Ok(loaded) => Ok(loaded),
+            Err(TzDataError::NotFound | TzDataError::NoDatabase) if embedded::is_available() => {
+                load(find_embedded(name)?)
             }
-        }
+            Err(system_error) => Err(system_error),
+        },
+    }
+}
+
+/// Remembers which canonical name a spelling resolved to, unless the map
+/// is full; a full map simply stops growing.
+fn remember_alias(
+    aliases: &mut HashMap<CacheKey, String>,
+    requested: CacheKey,
+    canonical: &str,
+    cap: usize,
+) {
+    if aliases.len() < cap || aliases.contains_key(&requested) {
+        aliases.insert(requested, canonical.to_string());
     }
 }
 
@@ -510,8 +587,8 @@ fn has_tzif_magic(root: &Path, path: &Path) -> bool {
 }
 
 /// Collects the zone names under a directory: an iterative walk, at most
-/// `MAX_ZONE_COMPONENTS` levels deep and `MAX_LIST_ENTRIES` entries wide.
-fn list_dir(root: &Path, max: usize, out: &mut BTreeSet<String>) {
+/// `MAX_ZONE_COMPONENTS` levels deep and `MAX_LIST_ENTRIES` entries in all.
+fn list_dir(root: &Path, out: &mut BTreeSet<String>) {
     let Ok(root) = fs::canonicalize(root) else {
         return;
     };
@@ -522,7 +599,7 @@ fn list_dir(root: &Path, max: usize, out: &mut BTreeSet<String>) {
             continue;
         };
         for entry in entries.take(MAX_DIR_ENTRIES) {
-            if budget == 0 || out.len() >= max {
+            if budget == 0 {
                 return;
             }
             budget = budget.saturating_sub(1);
@@ -560,14 +637,19 @@ fn list_dir(root: &Path, max: usize, out: &mut BTreeSet<String>) {
     }
 }
 
-/// Names of the zones a source offers, at most `max`.
+/// Names of the zones a source offers: the first `max` in byte order.
+///
+/// Every name the source has (at most `MAX_LIST_ENTRIES` directory entries
+/// and the whole embedded index) is collected before the list is cut, so
+/// which names a short list holds does not depend on the order in which
+/// the file system returns directory entries.
 pub(crate) fn list_zones(source: &TzSource, max: usize) -> Vec<String> {
     let mut found = BTreeSet::new();
     if let Some(root) = fs_root(source) {
-        list_dir(&root, max, &mut found);
+        list_dir(&root, &mut found);
     }
     if matches!(source, TzSource::Auto | TzSource::Embedded) {
-        found.extend(embedded::names(max).into_iter().map(str::to_string));
+        found.extend(embedded::names(usize::MAX).into_iter().map(str::to_string));
     }
     found.into_iter().take(max).collect()
 }
@@ -577,6 +659,8 @@ pub(crate) fn reset_cache() {
     let old = std::mem::take(&mut *write_lock(&CACHE));
     // Dropped after the lock is released.
     drop(old);
+    let old_aliases = std::mem::take(&mut *write_lock(&ALIASES));
+    drop(old_aliases);
     super::system::reset_detection();
 }
 
@@ -698,6 +782,8 @@ mod tests {
             "tzdata.zi",
             "leap-seconds.list",
             "Europe/x.TAB",
+            "Factory",
+            "factory",
             long.as_str(),
             long_component.as_str(),
         ] {
@@ -860,6 +946,109 @@ mod tests {
             assert_eq!(result.map(|_| ()), Err(TzDataError::NoDatabase));
             assert!(list_zones(&TzSource::Embedded, 10).is_empty());
         }
+    }
+
+    /// Review finding 5: `Auto` must not hide a damaged system file behind
+    /// the embedded data.
+    #[test]
+    fn auto_reports_a_damaged_system_file() {
+        let dir = TempDir::new("auto");
+        dir.write("Europe/Paris", b"TZif but not really");
+        dir.write("Asia/Tokyo", &sample());
+        let auto = |name: &str| {
+            load_zone_from(name, &SourceKind::Auto, Some(dir.path()), Some(dir.path()))
+        };
+        // The file is there and broken: that is the answer, with or
+        // without an embedded database.
+        assert!(matches!(
+            auto("Europe/Paris"),
+            Err(TzDataError::Malformed(_))
+        ));
+        dir.write("Big", &vec![0u8; MAX_TZIF_FILE + 1]);
+        assert_eq!(auto("Big").map(|_| ()), Err(TzDataError::TooLarge));
+        // A good system file wins.
+        assert_eq!(auto("Asia/Tokyo").unwrap().2, TzDataSource::System);
+        // Only "not there" falls back to the embedded database.
+        let missing = auto("Europe/London");
+        let nowhere = dir.path().join("does-not-exist");
+        let no_database = load_zone_from(
+            "Europe/London",
+            &SourceKind::Auto,
+            Some(&nowhere),
+            Some(&nowhere),
+        );
+        if embedded::is_available() {
+            assert_eq!(missing.unwrap().2, TzDataSource::Embedded);
+            assert_eq!(no_database.unwrap().2, TzDataSource::Embedded);
+        } else {
+            assert_eq!(missing.map(|_| ()), Err(TzDataError::NotFound));
+            assert_eq!(no_database.map(|_| ()), Err(TzDataError::NoDatabase));
+        }
+    }
+
+    /// Review finding 6: another spelling is resolved through the
+    /// directory once, then answered from the alias map.
+    #[test]
+    fn other_spellings_are_remembered() {
+        let dir = TempDir::new("alias");
+        dir.write("Europe/Paris", &sample());
+        let source = TzSource::Dir(dir.path().to_path_buf());
+        let key = |name: &str| CacheKey {
+            kind: SourceKind::Dir,
+            dir: Some(dir.path().to_path_buf()),
+            name: name.to_string(),
+        };
+        assert!(!read_lock(&ALIASES).contains_key(&key("europe/PARIS")));
+        let (name, first, _) = load_zone("europe/PARIS", &source).unwrap();
+        assert_eq!(&*name, "Europe/Paris");
+        assert_eq!(
+            read_lock(&ALIASES)
+                .get(&key("europe/PARIS"))
+                .map(String::as_str),
+            Some("Europe/Paris")
+        );
+        // The canonical spelling needs no alias.
+        assert!(!read_lock(&ALIASES).contains_key(&key("Europe/Paris")));
+        // The remembered spelling is answered without the directory: the
+        // file is gone, the answer is the cached zone.
+        std::fs::remove_file(dir.path().join("Europe/Paris")).unwrap();
+        let (name, again, _) = load_zone("europe/PARIS", &source).unwrap();
+        assert_eq!(&*name, "Europe/Paris");
+        assert!(Arc::ptr_eq(&first, &again));
+        // A spelling that was never resolved still goes to the directory.
+        assert_eq!(
+            load_zone("EUROPE/paris", &source).map(|_| ()),
+            Err(TzDataError::NotFound)
+        );
+    }
+
+    #[test]
+    fn alias_map_is_capped() {
+        let key = |i: usize| CacheKey {
+            kind: SourceKind::Dir,
+            dir: None,
+            name: format!("zone{i}"),
+        };
+        let mut aliases = HashMap::new();
+        for i in 0..10 {
+            remember_alias(&mut aliases, key(i), "Zone", 4);
+        }
+        assert_eq!(aliases.len(), 4);
+        remember_alias(&mut aliases, key(0), "Other", 4);
+        assert_eq!(aliases.get(&key(0)).map(String::as_str), Some("Other"));
+    }
+
+    /// Suspected finding S4: a short list holds the first names in order,
+    /// whatever order the directory is read in.
+    #[test]
+    fn short_lists_are_the_first_names_in_order() {
+        let dir = TempDir::new("order");
+        for name in ["Zulu", "Mike", "Alpha", "Echo/One", "Bravo"] {
+            dir.write(name, &sample());
+        }
+        let source = TzSource::Dir(dir.path().to_path_buf());
+        assert_eq!(list_zones(&source, 2), vec!["Alpha", "Bravo"]);
+        assert_eq!(list_zones(&source, 3), vec!["Alpha", "Bravo", "Echo/One"]);
     }
 
     #[test]

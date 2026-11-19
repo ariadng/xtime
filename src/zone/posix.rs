@@ -390,11 +390,6 @@ impl PosixTz {
         best
     }
 
-    /// `true` when the rule has a daylight saving part.
-    pub(crate) fn has_dst(&self) -> bool {
-        self.dst.is_some()
-    }
-
     /// The standard-time offset and abbreviation.
     pub(crate) fn standard(&self) -> (i32, &str) {
         (self.std_utoff, self.std_abbr.as_str())
@@ -422,7 +417,7 @@ mod tests {
             (info.utoff, info.is_dst, info.abbr),
             (-18_000, false, "EST")
         );
-        assert!(!z.has_dst());
+        assert!(z.dst.is_none());
         assert_eq!(z.next_transition_after(0), None);
         assert_eq!(tz("<+0530>-5:30").offset_at(0).utoff, 19_800);
         assert_eq!(tz("<+0530>-5:30").offset_at(0).abbr, "+0530");

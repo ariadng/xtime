@@ -158,12 +158,6 @@ pub(crate) fn from_fields(p: &ParsedFields, cp: &CreateParams<'_>) -> Result<Dat
         f.second = Some(59);
     }
     let week = week_fields(&f, &loc)?;
-    // A weekday is 1..=7 wherever it appears; 0 is not "no weekday".
-    if let Some(weekday) = week.weekday {
-        if !(1..=7).contains(&weekday) {
-            return Err(Error::out_of_range("weekday", weekday));
-        }
-    }
 
     let contains_ordinal = f.ordinal.is_some();
     let contains_gregor = f.year.is_some() || f.month.is_some() || f.day.is_some();
@@ -292,6 +286,15 @@ pub(crate) fn from_fields(p: &ParsedFields, cp: &CreateParams<'_>) -> Result<Dat
         validate_time(h, mi, s, ms)?;
         (year, month, day, [h, mi, s, ms])
     };
+    // A weekday of 0 is not "no weekday" (Luxon tests truthiness and
+    // ignores it). The check comes after the validators above, in Luxon's
+    // order: a bad day, week number or time is reported first. In a week
+    // date `validate_week` has checked the weekday already; next to a
+    // calendar date any other value that is not the weekday of that date,
+    // in range or not, is "mismatched weekday" below, as in Luxon.
+    if !use_week_data && week.weekday == Some(0) {
+        return Err(Error::out_of_range("weekday", 0));
+    }
     let [hour, minute, second, millisecond] = time;
     let local_ms = local_ms_from_raw(&RawFields {
         year,
@@ -397,6 +400,12 @@ fn at_or_utc(ts: i64, zone: TimeZone, loc: LocaleConfig) -> DateTime {
 }
 
 impl DateTime {
+    /// [`DateTime::now`] against an explicit settings snapshot.
+    pub(super) fn now_in(ctx: &Ctx) -> DateTime {
+        let loc = LocaleConfig::from_ctx(ctx);
+        at_or_utc(ctx.now(), ctx.default_zone.clone(), loc)
+    }
+
     /// Luxon `DateTime.now()`: the current instant in the default zone.
     ///
     /// A custom default zone that reports an out-of-range offset is
@@ -412,9 +421,7 @@ impl DateTime {
     /// assert_eq!((now.year(), now.month(), now.day(), now.hour()), (2020, 7, 15, 12));
     /// ```
     pub fn now() -> DateTime {
-        let ctx = ctx();
-        let loc = LocaleConfig::from_ctx(&ctx);
-        at_or_utc(ctx.now(), ctx.default_zone.clone(), loc)
+        DateTime::now_in(&ctx())
     }
 
     /// The current instant in UTC (extension).
@@ -595,6 +602,11 @@ impl DateTime {
     /// Luxon `DateTime.fromJSDate`, for `std::time::SystemTime`. A time
     /// outside the representable range gives `InvalidInput`.
     ///
+    /// A `SystemTime` has nanoseconds; the millisecond is the one the
+    /// instant lies in, before the epoch too: the value is floored, never
+    /// rounded toward the epoch. One nanosecond before the epoch is
+    /// millisecond −1, like `to_unix_integer` floors seconds.
+    ///
     /// ```
     /// use std::time::{Duration, UNIX_EPOCH};
     /// use xtime::DateTime;
@@ -602,6 +614,8 @@ impl DateTime {
     /// assert_eq!(dt.to_millis(), 1500);
     /// let dt = DateTime::from_system_time(UNIX_EPOCH - Duration::from_millis(1500)).unwrap();
     /// assert_eq!(dt.to_millis(), -1500);
+    /// let dt = DateTime::from_system_time(UNIX_EPOCH - Duration::from_nanos(1)).unwrap();
+    /// assert_eq!(dt.to_millis(), -1);
     /// ```
     pub fn from_system_time(t: SystemTime) -> Result<DateTime> {
         DateTime::from_system_time_with(t, &DateTimeOptions::default())
@@ -618,7 +632,9 @@ impl DateTime {
     pub fn from_system_time_with(t: SystemTime, opts: &DateTimeOptions) -> Result<DateTime> {
         let ms = match t.duration_since(UNIX_EPOCH) {
             Ok(after) => i64::try_from(after.as_millis()).ok(),
-            Err(before) => i64::try_from(before.duration().as_millis())
+            // Floor: a part of a millisecond before the epoch belongs to
+            // the millisecond below.
+            Err(before) => i64::try_from(before.duration().as_nanos().div_ceil(1_000_000))
                 .ok()
                 .and_then(i64::checked_neg),
         }

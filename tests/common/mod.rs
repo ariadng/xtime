@@ -7,15 +7,27 @@
 //! mod common;
 //! ```
 //!
-//! - [`fixed_ctx`] pins the clock, the default zone, the locale and the tz
+//! - [`zoned_ctx`] pins the clock, the default zone, the locale and the tz
 //!   source for the current thread, so tests are deterministic and still
 //!   run in parallel.
-//! - [`tz_or_skip!`] returns early from a test when no IANA zone data is
-//!   available (built without `embedded-tzdb`).
+//! - [`zones_or_skip!`] returns early from a test when no IANA zone data
+//!   is available at all: built without `embedded-tzdb` on a machine that
+//!   has no system zoneinfo directory either.
+//! - [`test_tz_source`] is the source both of them use: the embedded
+//!   database, or the system files when nothing is embedded. So a build
+//!   without `embedded-tzdb` still runs the real-zone tests wherever
+//!   tzdata is installed, through the system-file path of the library.
+//! - [`fixed_ctx`] and [`tz_or_skip!`] are the older, embedded-only pair:
+//!   `TzSource::Embedded` always, and a skip whenever the database is not
+//!   compiled in. Tests that pin `TzSource::Embedded` themselves, or that
+//!   need the old alias names only the embedded database is sure to have,
+//!   use these.
 //! - [`Rng`] is a fixed-seed SplitMix64 generator for property tests.
 #![allow(dead_code, unused_macros)]
 
-use xtime::{Error, ErrorKind, IanaZone, Settings, SettingsGuard, SettingsOverride, TzSource};
+use xtime::{
+    Error, ErrorKind, IanaZone, Settings, SettingsGuard, SettingsOverride, TzDataSource, TzSource,
+};
 
 /// The pinned "now" of the research report: 2020-07-15T12:34:56.789Z.
 pub const FIXED_NOW: i64 = 1_594_816_496_789;
@@ -29,17 +41,86 @@ pub const DEFAULT_SEED: u64 = 0x5EED_2026_1100_0001;
 /// Default number of iterations of a property test.
 pub const DEFAULT_ITERS: usize = 20_000;
 
+/// `true` when the default test zone resolves from `source`.
+fn resolves_in(source: TzSource) -> bool {
+    let _scope = Settings::scoped(SettingsOverride::new().tz_source(source));
+    IanaZone::is_valid_zone(DEFAULT_ZONE)
+}
+
+/// The tz source the tests run against: `TzSource::Embedded` when the
+/// embedded database is compiled in; otherwise `TzSource::System` when the
+/// machine has zone files; otherwise `TzSource::Embedded` again (which
+/// then has no zones, and `tz_or_skip!` skips).
+///
+/// The embedded source stays the first choice because it is hermetic: the
+/// expected values of the tests belong to one tzdata version.
+pub fn test_tz_source() -> TzSource {
+    if !resolves_in(TzSource::Embedded) && resolves_in(TzSource::System) {
+        TzSource::System
+    } else {
+        TzSource::Embedded
+    }
+}
+
+/// Where the zones of [`test_tz_source`] come from, as
+/// `IanaZone::source` reports it.
+pub fn test_tz_data_source() -> TzDataSource {
+    match test_tz_source() {
+        TzSource::System => TzDataSource::System,
+        _ => TzDataSource::Embedded,
+    }
+}
+
+/// `true` when the old spellings of the database (`Asia/Calcutta`,
+/// `US/Eastern`, `Zulu`) resolve from [`test_tz_source`]. The embedded
+/// database always has them; a system may install them separately
+/// (`tzdata-legacy`) or not at all.
+pub fn backward_names_available() -> bool {
+    let _scope = Settings::scoped(SettingsOverride::new().tz_source(test_tz_source()));
+    ["Asia/Calcutta", "US/Eastern", "Zulu"]
+        .iter()
+        .all(|name| IanaZone::is_valid_zone(name))
+}
+
 /// Pins, for the current thread and until the guard drops:
 /// clock = [`FIXED_NOW`], default zone = `America/New_York`, locale =
-/// `en-US` (no default locale), `TzSource::Embedded`, and every other
-/// setting at its built-in default.
+/// `en-US` (no default locale), the tz source of [`test_tz_source`], and
+/// every other setting at its built-in default.
 ///
 /// When no IANA zone data is available the default zone is UTC instead;
-/// tests that need New York start with `tz_or_skip!()`.
+/// tests that need New York start with `zones_or_skip!()`.
+pub fn zoned_ctx() -> SettingsGuard {
+    pinned_ctx(test_tz_source())
+}
+
+/// `true` when IANA zones resolve from [`test_tz_source`]: from the
+/// embedded database, or else from the system files.
+pub fn zones_available() -> bool {
+    resolves_in(test_tz_source())
+}
+
+/// Returns from the current test, printing `skipped: no zone data`, when
+/// IANA zones resolve neither from the embedded database nor from the
+/// system files.
+macro_rules! zones_or_skip {
+    () => {
+        if !$crate::common::zones_available() {
+            println!("skipped: no zone data");
+            return;
+        }
+    };
+}
+
+/// Like [`zoned_ctx`] with `TzSource::Embedded` whatever is installed.
+///
+/// When the embedded database is not compiled in the default zone is UTC
+/// instead; tests that need New York start with `tz_or_skip!()`.
 pub fn fixed_ctx() -> SettingsGuard {
-    let base = SettingsOverride::builtin()
-        .now(FIXED_NOW)
-        .tz_source(TzSource::Embedded);
+    pinned_ctx(TzSource::Embedded)
+}
+
+fn pinned_ctx(source: TzSource) -> SettingsGuard {
+    let base = SettingsOverride::builtin().now(FIXED_NOW).tz_source(source);
     let overrides = match base.clone().zone(DEFAULT_ZONE) {
         Ok(with_zone) => with_zone,
         Err(_) => base.zone("utc").expect("UTC always resolves"),
@@ -49,9 +130,19 @@ pub fn fixed_ctx() -> SettingsGuard {
 
 /// Like [`fixed_ctx`] with UTC as the default zone. Needs no zone data.
 pub fn fixed_ctx_utc() -> SettingsGuard {
+    pinned_ctx_utc(TzSource::Embedded)
+}
+
+/// Like [`zoned_ctx`] with UTC as the default zone. Needs no zone data;
+/// named zones resolve from [`test_tz_source`].
+pub fn zoned_ctx_utc() -> SettingsGuard {
+    pinned_ctx_utc(test_tz_source())
+}
+
+fn pinned_ctx_utc(source: TzSource) -> SettingsGuard {
     let overrides = SettingsOverride::builtin()
         .now(FIXED_NOW)
-        .tz_source(TzSource::Embedded)
+        .tz_source(source)
         .zone("utc")
         .expect("UTC always resolves");
     Settings::scoped(overrides)
@@ -59,12 +150,12 @@ pub fn fixed_ctx_utc() -> SettingsGuard {
 
 /// `true` when IANA zones resolve from the embedded database.
 pub fn tz_available() -> bool {
-    let _scope = Settings::scoped(SettingsOverride::new().tz_source(TzSource::Embedded));
-    IanaZone::is_valid_zone(DEFAULT_ZONE)
+    resolves_in(TzSource::Embedded)
 }
 
-/// Returns from the current test, printing `skipped: no tzdb`, when no IANA
-/// zone data is available.
+/// Returns from the current test, printing `skipped: no tzdb`, when the
+/// embedded database is not compiled in. Prefer [`zones_or_skip!`], which
+/// also runs on the system files.
 macro_rules! tz_or_skip {
     () => {
         if !$crate::common::tz_available() {

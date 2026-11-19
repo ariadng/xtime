@@ -1,6 +1,9 @@
 //! DST behaviour against custom zones that model real rules, and the same
-//! expectations against the real IANA zones (skipped until zone data is
-//! available).
+//! expectations against the real IANA zones (skipped when neither the
+//! embedded database nor system zone files are available).
+//!
+//! Luxon values quoted here are those of the project's reference, Luxon
+//! `master` at commit f427515 (later than the 3.7.2 release, unreleased).
 
 #[macro_use]
 mod common;
@@ -14,14 +17,14 @@ use xtime::{
 
 #[test]
 fn model_new_york() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     new_york_rows(&us_eastern());
 }
 
 #[test]
 fn real_new_york() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     new_york_rows(&TimeZone::iana("America/New_York").unwrap());
 }
 
@@ -60,14 +63,14 @@ fn lord_howe_rows(zone: &TimeZone) {
 
 #[test]
 fn model_lord_howe() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     lord_howe_rows(&lord_howe_2021());
 }
 
 #[test]
 fn real_lord_howe() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     lord_howe_rows(&TimeZone::iana("Australia/Lord_Howe").unwrap());
 }
 
@@ -110,14 +113,14 @@ fn apia_rows(zone: &TimeZone) {
 
 #[test]
 fn model_apia() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     apia_rows(&apia_2011());
 }
 
 #[test]
 fn real_apia() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     apia_rows(&TimeZone::iana("Pacific/Apia").unwrap());
 }
 
@@ -138,21 +141,21 @@ fn sao_paulo_rows(zone: &TimeZone) {
 
 #[test]
 fn model_sao_paulo() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     sao_paulo_rows(&sao_paulo_2017());
 }
 
 #[test]
 fn real_sao_paulo() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     sao_paulo_rows(&TimeZone::iana("America/Sao_Paulo").unwrap());
 }
 
 #[test]
 fn real_zones_misc() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let ny = TimeZone::iana("America/New_York").unwrap();
     let paris = TimeZone::iana("Europe/Paris").unwrap();
     let berlin = TimeZone::iana("Europe/Berlin").unwrap();
@@ -270,7 +273,7 @@ fn real_zones_misc() {
 
 #[test]
 fn nonsense_zones_never_panic() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let base = DateTime::utc(2017, 5, 15, 9, 10, 23, 0).unwrap();
     for seed in [0, 1, 7, 3600, 360_000, i32::MAX, i32::MIN, -1] {
         let zone = TimeZone::custom(Arc::new(Garbage(seed)));

@@ -86,6 +86,10 @@ pub(crate) fn parse_data_to_date_time(
 /// is used as the offset guess, and the zone must really have that offset
 /// at that wall time: the result has exactly that offset and the wall
 /// time of the text. Anything else is an "offset mismatch" error.
+/// The reason of the error for an offset the zone of the text does not
+/// have at that time.
+pub(super) const OFFSET_MISMATCH: &str = "offset mismatch";
+
 pub(super) fn build(
     parsed: Option<ParsedFields>,
     cp: &CreateParams<'_>,
@@ -103,7 +107,7 @@ pub(super) fn build(
         // of the text cannot be right for it either.
         if inst.offset_seconds() != expected || inst.was_hole() {
             return Err(Error::custom(
-                "offset mismatch",
+                OFFSET_MISMATCH,
                 Some(format!(
                     "the offset of the input does not match the zone \"{}\" at that time",
                     crate::error::echo(&inst.zone_name())

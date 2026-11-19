@@ -133,13 +133,28 @@ impl DateTimeOptions {
     /// A specifier that cannot be resolved is remembered and reported as
     /// `Err` by the call that uses these options.
     ///
+    /// The zone is resolved here, once, with the settings in effect now
+    /// (the tz source for a zone name). The one exception is the
+    /// specifier `"default"`: it means the default zone at the time the
+    /// options are used, exactly like options with no zone at all, so
+    /// options built outside a [`Settings::scoped`](crate::Settings::scoped)
+    /// scope follow the default zone of the scope they are used in.
+    ///
     /// ```
-    /// let _ = xtime::DateTimeOptions::new().zone("UTC+5:30");
-    /// let _ = xtime::DateTimeOptions::new().zone(120);
+    /// use xtime::{DateTime, DateTimeOptions, Settings, SettingsOverride};
+    /// let _ = DateTimeOptions::new().zone("UTC+5:30");
+    /// let _ = DateTimeOptions::new().zone(120);
+    /// let opts = DateTimeOptions::new().zone("default");
+    /// let _guard = Settings::scoped(SettingsOverride::new().zone("UTC+2").unwrap());
+    /// assert_eq!(DateTime::from_millis_with(0, &opts).unwrap().zone_name(), "UTC+2");
     /// ```
     #[must_use]
     pub fn zone(mut self, zone: impl ToZone) -> Self {
-        self.zone = Some(zone.to_zone());
+        self.zone = if zone.__is_default_spec() {
+            None
+        } else {
+            Some(zone.to_zone())
+        };
         self
     }
 
@@ -276,20 +291,62 @@ impl DateTimeOptions {
 /// What to do with a local time that occurs twice (clocks moved back) or
 /// not at all (clocks moved forward).
 ///
+/// The rule comes from the options of the call where the call has options
+/// ([`DateTimeOptions::disambiguation`]), else from the settings
+/// (`Settings::set_default_disambiguation`, `SettingsOverride::disambiguation`).
+///
+/// # Where it applies
+///
+/// **Creating a value from local fields** (`DateTime::local`,
+/// `from_object`, and every parser reading text without an offset): the
+/// rule decides as the variants say.
+///
+/// **Moving an existing value** (`set`, `set_checked`, `plus`, `minus`,
+/// `set_zone_keep_local`; these have no options, so the setting is used).
+/// The value already has an offset, and Luxon's rule is to keep it:
+///
+/// - If the new local time occurs twice and one occurrence has the offset
+///   the value had, that one is the result, under every rule. Nothing was
+///   chosen, so `Reject` does not refuse it and `Later` does not move it.
+///   (An hour added to 01:30 EDT in an autumn night stays what it is.)
+/// - If it occurs twice and neither occurrence has that offset:
+///   `Earlier` and `LuxonCompat` give what Luxon gives (the occurrence
+///   its `fixOffset` lands on, which for `set` and `plus` depends on the
+///   old offset and is not always the earlier one), `Later` gives the
+///   later instant, `Reject` gives `AmbiguousTime`.
+/// - If it does not exist: `Reject` gives `NonexistentTime`; the others
+///   move forward by the length of the gap.
+///
+/// **`start_of` and `end_of`** name one definite instant, the first and
+/// the last of a unit, so there is nothing to choose: for a year, quarter,
+/// month, week or day the result is the first instant the zone shows that
+/// date at (the earlier one of a repeated midnight, the instant of the
+/// jump for a skipped one), under `Earlier`, `Later` and `Reject` alike.
+/// Under `LuxonCompat` they are Luxon's own `startOf` and `endOf`, which
+/// keep the current offset. See `DateTime::start_of`.
+///
+/// **`has_same`, `diff`, `until` and the internal steps of `end_of`** never
+/// fail because of this setting.
+///
 /// ```
 /// assert_eq!(xtime::Disambiguation::default(), xtime::Disambiguation::Earlier);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[non_exhaustive]
 pub enum Disambiguation {
-    /// The earlier instant of an overlap; a gap moves forward. The default.
+    /// Creating: the earlier instant of an overlap; a gap moves forward.
+    /// Moving a value: Luxon's rule (see above). The default.
     #[default]
     Earlier,
-    /// The later instant of an overlap; a gap moves forward.
+    /// Creating: the later instant of an overlap; a gap moves forward.
+    /// Moving a value: the later instant when the offset cannot be kept.
     Later,
-    /// Return `AmbiguousTime` or `NonexistentTime` instead of choosing.
+    /// Return `AmbiguousTime` or `NonexistentTime` instead of choosing,
+    /// when creating a value and when moving one to a local time whose
+    /// offset cannot be kept.
     Reject,
-    /// Luxon's rule, which depends on the current time.
+    /// Luxon's rule everywhere. When creating a value it depends on the
+    /// current time.
     LuxonCompat,
 }
 
