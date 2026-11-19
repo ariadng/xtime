@@ -24,8 +24,8 @@ use xtime::{
 #[test]
 #[rustfmt::skip]
 fn to_relative_defaults() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o()), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o()), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o()), "in 1 day");
@@ -74,8 +74,8 @@ fn to_relative_defaults() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_00() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().round(false)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().round(false)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().round(false)), "in 1.5 days");
@@ -95,8 +95,8 @@ fn to_relative_options_00() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_01() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Hour)), "in 24 hours");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Hour)), "48 hours ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Hour)), "in 36 hours");
@@ -116,8 +116,8 @@ fn to_relative_options_01() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_02() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Week)), "in 0 weeks");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Week)), "0 weeks ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Week)), "in 0 weeks");
@@ -137,8 +137,8 @@ fn to_relative_options_02() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_03() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Quarter)), "in 0 quarters");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Quarter)), "0 quarters ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Quarter)), "in 0 quarters");
@@ -158,8 +158,8 @@ fn to_relative_options_03() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_04() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Second)), "in 86400 seconds");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Second)), "172800 seconds ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Second)), "in 129600 seconds");
@@ -179,8 +179,8 @@ fn to_relative_options_04() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_05() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Minute)), "in 1440 minutes");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Minute)), "2880 minutes ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Minute)), "in 2160 minutes");
@@ -200,8 +200,8 @@ fn to_relative_options_05() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_06() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Day)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Day)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Day)), "in 1 day");
@@ -221,8 +221,8 @@ fn to_relative_options_06() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_07() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Month)), "in 0 months");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Month)), "0 months ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Month)), "in 0 months");
@@ -242,8 +242,8 @@ fn to_relative_options_07() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_08() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Year)), "in 0 years");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Year)), "0 years ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Year)), "in 0 years");
@@ -263,8 +263,8 @@ fn to_relative_options_08() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_09() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Short)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Short)), "in 1 day");
@@ -284,8 +284,8 @@ fn to_relative_options_09() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_10() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Narrow)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Narrow)), "in 1 day");
@@ -305,8 +305,8 @@ fn to_relative_options_10() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_11() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().rounding(Rounding::Round)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().rounding(Rounding::Round)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().rounding(Rounding::Round)), "in 2 days");
@@ -326,8 +326,8 @@ fn to_relative_options_11() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_12() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().rounding(Rounding::Expand)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().rounding(Rounding::Expand)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().rounding(Rounding::Expand)), "in 2 days");
@@ -347,8 +347,8 @@ fn to_relative_options_12() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_13() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().rounding(Rounding::Floor)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().rounding(Rounding::Floor)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().rounding(Rounding::Floor)), "in 1 day");
@@ -368,8 +368,8 @@ fn to_relative_options_13() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_14() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().rounding(Rounding::Ceil)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().rounding(Rounding::Ceil)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().rounding(Rounding::Ceil)), "in 2 days");
@@ -389,8 +389,8 @@ fn to_relative_options_14() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_15() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().padding(60000)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().padding(60000)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().padding(60000)), "in 1 day");
@@ -410,8 +410,8 @@ fn to_relative_options_15() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_16() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().padding(86400000)), "in 2 days");
     eq(rel(DurationObject::new().days(-2), &o().padding(86400000)), "3 days ago");
     eq(rel(DurationObject::new().hours(36), &o().padding(86400000)), "in 2 days");
@@ -431,8 +431,8 @@ fn to_relative_options_16() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_17() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().units([Unit::Day, Unit::Hour])), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().units([Unit::Day, Unit::Hour])), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().units([Unit::Day, Unit::Hour])), "in 1 day");
@@ -452,8 +452,8 @@ fn to_relative_options_17() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_18() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().units([Unit::Week, Unit::Day])), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().units([Unit::Week, Unit::Day])), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().units([Unit::Week, Unit::Day])), "in 1 day");
@@ -473,8 +473,8 @@ fn to_relative_options_18() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_19() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().units([Unit::Hour])), "in 24 hours");
     eq(rel(DurationObject::new().days(-2), &o().units([Unit::Hour])), "48 hours ago");
     eq(rel(DurationObject::new().hours(36), &o().units([Unit::Hour])), "in 36 hours");
@@ -494,8 +494,8 @@ fn to_relative_options_19() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_20() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().units([Unit::Year, Unit::Quarter, Unit::Month, Unit::Week])), "in 0 weeks");
     eq(rel(DurationObject::new().days(-2), &o().units([Unit::Year, Unit::Quarter, Unit::Month, Unit::Week])), "0 weeks ago");
     eq(rel(DurationObject::new().hours(36), &o().units([Unit::Year, Unit::Quarter, Unit::Month, Unit::Week])), "in 0 weeks");
@@ -515,8 +515,8 @@ fn to_relative_options_20() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_21() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Hour).round(false)), "in 24 hours");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Hour).round(false)), "48 hours ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Hour).round(false)), "in 36 hours");
@@ -536,8 +536,8 @@ fn to_relative_options_21() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_22() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().round(false).rounding(Rounding::Round)), "in 1 day");
     eq(rel(DurationObject::new().days(-2), &o().round(false).rounding(Rounding::Round)), "2 days ago");
     eq(rel(DurationObject::new().hours(36), &o().round(false).rounding(Rounding::Round)), "in 1.5 days");
@@ -557,8 +557,8 @@ fn to_relative_options_22() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_23() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().unit(Unit::Week).round(false).rounding(Rounding::Ceil)), "in 0.15 weeks");
     eq(rel(DurationObject::new().days(-2), &o().unit(Unit::Week).round(false).rounding(Rounding::Ceil)), "0.28 weeks ago");
     eq(rel(DurationObject::new().hours(36), &o().unit(Unit::Week).round(false).rounding(Rounding::Ceil)), "in 0.22 weeks");
@@ -578,8 +578,8 @@ fn to_relative_options_23() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_24() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).unit(Unit::Week)), "in 0 wk.");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Short).unit(Unit::Week)), "0 wk. ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Short).unit(Unit::Week)), "in 0 wk.");
@@ -599,8 +599,8 @@ fn to_relative_options_24() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_25() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).unit(Unit::Quarter)), "in 0 qtr.");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Narrow).unit(Unit::Quarter)), "0 qtr. ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Narrow).unit(Unit::Quarter)), "in 0 qtr.");
@@ -620,8 +620,8 @@ fn to_relative_options_25() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_26() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).unit(Unit::Month)), "in 0 mo.");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Short).unit(Unit::Month)), "0 mo. ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Short).unit(Unit::Month)), "in 0 mo.");
@@ -641,8 +641,8 @@ fn to_relative_options_26() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_27() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).unit(Unit::Year)), "in 0 yr.");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Short).unit(Unit::Year)), "0 yr. ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Short).unit(Unit::Year)), "in 0 yr.");
@@ -662,8 +662,8 @@ fn to_relative_options_27() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_28() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).unit(Unit::Minute)), "in 1440 min.");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Narrow).unit(Unit::Minute)), "2880 min. ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Narrow).unit(Unit::Minute)), "in 2160 min.");
@@ -683,8 +683,8 @@ fn to_relative_options_28() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_options_29() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).unit(Unit::Second)), "in 86400 sec.");
     eq(rel(DurationObject::new().days(-2), &o().style(RelativeStyle::Short).unit(Unit::Second)), "172800 sec. ago");
     eq(rel(DurationObject::new().hours(36), &o().style(RelativeStyle::Short).unit(Unit::Second)), "in 129600 sec.");
@@ -704,8 +704,8 @@ fn to_relative_options_29() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_calendar_defaults() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o()), "tomorrow");
     eq(cal(DurationObject::new().days(-1), &o()), "yesterday");
     eq(cal(DurationObject::new().milliseconds(0), &o()), "today");
@@ -737,8 +737,8 @@ fn to_relative_calendar_defaults() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_calendar_options() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(7), &o().unit(Unit::Week)), "next week");
     eq(cal(DurationObject::new().days(1), &o().unit(Unit::Week)), "this week");
     eq(cal(DurationObject::new().days(-7), &o().unit(Unit::Week)), "last week");
@@ -773,8 +773,8 @@ fn to_relative_calendar_options() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_en_gb() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("en-GB")), "in 1 day");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("en-GB")), "in 1 day");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("en-GB")), "in 1 day");
@@ -838,8 +838,8 @@ fn to_relative_en_gb() {
 #[test]
 #[rustfmt::skip]
 fn to_relative_calendar_en_gb() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("en-GB")), "tomorrow");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("en-GB")), "tomorrow");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("en-GB")), "tomorrow");
@@ -889,8 +889,8 @@ fn to_relative_calendar_en_gb() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_de() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("de")), "in 1 Tag");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("de")), "in 1 Tag");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("de")), "in 1 Tag");
@@ -955,8 +955,8 @@ fn to_relative_de() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_de() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("de")), "morgen");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("de")), "morgen");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("de")), "morgen");
@@ -1006,8 +1006,8 @@ fn to_relative_calendar_de() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_fr() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("fr")), "dans 1 jour");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("fr")), "dans 1 j");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("fr")), "+1 j");
@@ -1072,8 +1072,8 @@ fn to_relative_fr() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_fr() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("fr")), "demain");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("fr")), "demain");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("fr")), "demain");
@@ -1123,8 +1123,8 @@ fn to_relative_calendar_fr() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_es() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("es")), "dentro de 1 día");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("es")), "dentro de 1 d");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("es")), "dentro de 1 d");
@@ -1189,8 +1189,8 @@ fn to_relative_es() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_es() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("es")), "mañana");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("es")), "mañana");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("es")), "mañana");
@@ -1240,8 +1240,8 @@ fn to_relative_calendar_es() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_it() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("it")), "tra 1 giorno");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("it")), "tra 1 g");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("it")), "tra 1 g");
@@ -1306,8 +1306,8 @@ fn to_relative_it() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_it() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("it")), "domani");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("it")), "domani");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("it")), "domani");
@@ -1357,8 +1357,8 @@ fn to_relative_calendar_it() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_pt_br() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("pt-BR")), "em 1 dia");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("pt-BR")), "em 1 dia");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("pt-BR")), "em 1 dia");
@@ -1423,8 +1423,8 @@ fn to_relative_pt_br() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_pt_br() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("pt-BR")), "amanhã");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("pt-BR")), "amanhã");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("pt-BR")), "amanhã");
@@ -1474,8 +1474,8 @@ fn to_relative_calendar_pt_br() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_nl() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("nl")), "over 1 dag");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("nl")), "over 1 dag");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("nl")), "over 1 dag");
@@ -1540,8 +1540,8 @@ fn to_relative_nl() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_nl() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("nl")), "morgen");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("nl")), "morgen");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("nl")), "morgen");
@@ -1591,8 +1591,8 @@ fn to_relative_calendar_nl() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_ru() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("ru")), "через 1 день");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("ru")), "через 1 дн.");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("ru")), "+1 дн.");
@@ -1657,8 +1657,8 @@ fn to_relative_ru() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_ru() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("ru")), "завтра");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("ru")), "завтра");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("ru")), "завтра");
@@ -1708,8 +1708,8 @@ fn to_relative_calendar_ru() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_ja() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(1), &o().locale("ja")), "1 日後");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("ja")), "1 日後");
     eq(rel(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("ja")), "1日後");
@@ -1774,8 +1774,8 @@ fn to_relative_ja() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_calendar_ja() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(cal(DurationObject::new().days(1), &o().locale("ja")), "明日");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Short).locale("ja")), "明日");
     eq(cal(DurationObject::new().days(1), &o().style(RelativeStyle::Narrow).locale("ja")), "明日");
@@ -1825,8 +1825,8 @@ fn to_relative_calendar_ja() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn to_relative_numbering_systems() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(rel(DurationObject::new().days(12), &o().numbering_system(NumberingSystem::Arab)), "in 12 days");
     eq(rel(DurationObject::new().days(12), &o().locale("en-GB").numbering_system(NumberingSystem::Arab)), "in ١٢ days");
     eq(rel(DurationObject::new().days(1500), &o().unit(Unit::Day).locale("de").numbering_system(NumberingSystem::Beng)), "in ১.৫০০ Tagen");

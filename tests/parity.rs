@@ -298,7 +298,7 @@ fn parity_matrix() {
         cases += 1;
         support::clear_skipped();
         let outcome = catch_unwind(AssertUnwindSafe(|| {
-            let _guard = common::fixed_ctx();
+            let _guard = common::zoned_ctx();
             case();
         }));
         let tally = tallies.entry(id).or_default();

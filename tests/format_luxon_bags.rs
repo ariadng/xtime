@@ -131,7 +131,7 @@ fn available(row: &Row<'_>) -> bool {
 
 #[test]
 fn bags_that_match_intl() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let mut bad = Vec::new();
     let mut checked = 0usize;
     for row in rows(VECTORS)
@@ -158,7 +158,7 @@ fn bags_that_match_intl() {
 
 #[test]
 fn bags_that_differ_are_pinned() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let mut bad = Vec::new();
     for row in rows(VECTORS).iter().filter(|r| available(r)) {
         let Some(pinned) = row.xtime else { continue };
@@ -198,7 +198,7 @@ fn match_rate_does_not_drop() {
 #[test]
 #[ignore = "development tool; needs XTIME_BAGS_IN and XTIME_BAGS_OUT"]
 fn regenerate() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let input = std::fs::read_to_string(std::env::var("XTIME_BAGS_IN").unwrap()).unwrap();
     let mut out = String::new();
     let (mut total, mut exact) = (0usize, 0usize);

@@ -24,7 +24,7 @@ fn has_locales() -> bool {
 /// stays in the past (`Math.round(-0.3)` is `-0`).
 #[test]
 fn f1_negative_zero_under_round_stays_in_the_past() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let base = DateTime::from_millis(1_594_816_496_789).unwrap();
     let o = RelativeOptions::new()
         .base(&base)
@@ -51,7 +51,7 @@ fn f1_negative_zero_under_round_stays_in_the_past() {
 /// asked for is exactly its tag, also when that tag has a region.
 #[test]
 fn f2_registered_week_settings_win_for_an_exact_tag() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut data = Locale::resolve("en-US").data().clone();
     data.tag = "tlh-QO".into();
     data.week = WeekSettings::new(3, 7, &[1]).unwrap(); // weeks start on Wednesday
@@ -81,7 +81,7 @@ fn f2_registered_week_settings_win_for_an_exact_tag() {
 /// Finding 3: the table of the review, row by row.
 #[test]
 fn f3_common_bags_print_what_intl_prints() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = sample();
     let n = NumWidth::Numeric;
     let show = |tag: &str, bag: FormatOptions| dt.set_locale(tag).to_locale_string(bag);
@@ -171,7 +171,7 @@ fn f3_common_bags_print_what_intl_prints() {
 /// Luxon's English fast path.
 #[test]
 fn f4_year_zero_is_one_bc() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let zero = DateTime::utc(0, 6, 15, 12, 0, 0, 0).unwrap();
     let bag = FormatOptions::new()
         .year(NumWidth::Numeric)
@@ -205,7 +205,7 @@ fn f4_year_zero_is_one_bc() {
 /// have keeps working with per-call overrides.
 #[test]
 fn f5_overrides_do_not_revalidate_the_stored_tag() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = sample().set_locale("en-GB-u-ca-islamic");
     assert_eq!(d.to_format("yyyy LLL"), "2014 Aug");
     let arab = FormatOverrides::new().numbering_system(NumberingSystem::Arab);
@@ -236,7 +236,7 @@ fn f5_overrides_do_not_revalidate_the_stored_tag() {
 /// locale puts an era.
 #[test]
 fn f6_calendar_era_placement_follows_the_locale() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = sample();
     let buddhist = FormatOverrides::new().output_calendar(Calendar::Buddhist);
     let show = |tag: &str, bag: FormatOptions, o: &FormatOverrides| {
@@ -279,7 +279,7 @@ fn f6_calendar_era_placement_follows_the_locale() {
 /// `to_locale_string`.
 #[test]
 fn f7_zone_name_digits_follow_the_numbering_system() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let deva = FormatOverrides::new().numbering_system(NumberingSystem::Deva);
     let fixed = DateTime::utc(2014, 8, 6, 2, 8, 50, 0)
         .unwrap()
@@ -313,7 +313,7 @@ fn f7_zone_name_digits_follow_the_numbering_system() {
 /// to the `en-US` pattern of that slot, not to another slot.
 #[test]
 fn f8_empty_preset_patterns_fall_back_per_slot() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut data = Locale::resolve("en-US").data().clone();
     data.tag = "tlr".into();
     data.patterns.time_with_seconds = "".into();
@@ -344,7 +344,7 @@ fn f8_empty_preset_patterns_fall_back_per_slot() {
 #[cfg(feature = "locales")]
 #[test]
 fn f10_language_specifics_live_in_the_locale_data() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let base = DateTime::utc(2020, 6, 15, 12, 0, 0, 0).unwrap();
     let o = RelativeOptions::new().base(&base);
     let two_back = base.minus(Duration::from_days(2)).unwrap();
@@ -417,7 +417,7 @@ fn f10_language_specifics_live_in_the_locale_data() {
 /// be registered under a tag with an extension.
 #[test]
 fn f12_extlang_tags_and_registration_tags() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(Locale::resolve("zh-yue").tag(), "zh-yue");
     assert_eq!(Locale::resolve("zh-cmn-Hans").tag(), "zh-cmn-Hans");
     assert_eq!(Locale::resolve("zh-cmn-Hans-CN").tag(), "zh-cmn-Hans-CN");
@@ -442,7 +442,7 @@ fn f12_extlang_tags_and_registration_tags() {
 /// locale where `parse_format_for_opts` returns `None`.
 #[test]
 fn f11_expand_format_and_parse_format_for_opts_on_a_bad_calendar() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let islamic = LocaleOptions::new().locale("en-GB-u-ca-islamic");
     assert_eq!(DateTime::expand_format("D", &islamic), "M/d/yyyyy");
     assert_eq!(
@@ -455,7 +455,7 @@ fn f11_expand_format_and_parse_format_for_opts_on_a_bad_calendar() {
 /// months follows the patterns of a registered locale.
 #[test]
 fn info_month_padding_follows_registered_patterns() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut data = Locale::resolve("en-GB").data().clone();
     data.tag = "tlp".into();
     data.date_skeletons = Vec::new().into();
@@ -478,7 +478,7 @@ fn info_month_padding_follows_registered_patterns() {
 /// Duration review, finding 6: `reconfigure` applies what it can.
 #[test]
 fn duration_reconfigure_applies_the_valid_options() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = Duration::from_hours(1);
     let o = DurationOptions::new()
         .locale("en-GB-u-ca-hebrew")
@@ -493,7 +493,7 @@ fn duration_reconfigure_applies_the_valid_options() {
 /// that has no skeleton tables.
 #[test]
 fn registered_locale_without_tables_uses_the_best_fit() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut data = Locale::resolve("en-GB").data().clone();
     data.tag = "tls".into();
     data.date_skeletons = Vec::new().into();

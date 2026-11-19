@@ -18,7 +18,7 @@ use xtime::{
 #[test]
 #[rustfmt::skip]
 fn research_edge_case_rows() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 13, 7, 4, 54);
     eq(dt.to_format("yyyyy"), "yyyyy");
     eq(utc(-44, 3, 15, 0, 0, 0, 0).to_format("y yy yyyy yyyyyy G GG GGGGG"), "-44 44 -0044 -000044 BC Before Christ B");
@@ -36,8 +36,8 @@ fn research_edge_case_rows() {
 
 #[test]
 fn research_row_11_local_mean_time() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     assert_eq!(
         ny(1800, 1, 1, 0, 0, 0, 0).to_iso(),
         "1800-01-01T00:00:00.000-04:56"
@@ -48,7 +48,7 @@ fn research_row_11_local_mean_time() {
 /// character boundary, and the output grows linearly with the format.
 #[test]
 fn long_format_strings_are_capped() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 13, 7, 4, 54);
 
     let exact = "d ".repeat(512);
@@ -90,7 +90,7 @@ fn long_format_strings_are_capped() {
 /// No format string makes a formatter panic, whatever it holds.
 #[test]
 fn hostile_format_strings() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let values = [
         utc(2014, 8, 6, 13, 7, 4, 54),
         utc(-271821, 4, 20, 0, 0, 0, 0),
@@ -142,7 +142,7 @@ fn hostile_format_strings() {
 /// next to them.
 #[test]
 fn every_writer_at_the_limits() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     for ms in [
         -8_640_000_000_000_000,
         -8_639_999_999_999_999,
@@ -201,7 +201,7 @@ fn every_writer_at_the_limits() {
 #[test]
 #[rustfmt::skip]
 fn relative_to_the_clock() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let now = DateTime::now();
     let plus = |d: DurationObject| now.plus(d).unwrap();
     eq(now.to_relative().unwrap(), "in 0 seconds");
@@ -225,8 +225,8 @@ fn relative_to_the_clock() {
 #[test]
 #[rustfmt::skip]
 fn display_debug_json() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let dt = ny(2017, 5, 15, 9, 10, 23, 0);
     eq(dt.to_string(), "2017-05-15T09:10:23.000-04:00");
     eq(format!("{dt}"), "2017-05-15T09:10:23.000-04:00");

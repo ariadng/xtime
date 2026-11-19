@@ -64,11 +64,12 @@ fn compare(text: &str, keep: impl Fn(i64) -> bool) -> (usize, usize, Vec<String>
 
 #[test]
 fn long_names_of_2024_match_icu() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     let (same, total, bad) = compare(VECTORS, |ms| ms >= Y2000);
     println!("long zone names of 2024: {same} of {total} match ICU");
-    assert!(total > 800, "only {total} rows");
+    // The system files may lack some old link names; the embedded data has all.
+    assert!(total > 700, "only {total} rows");
     // Measured: 99.3 %. The rest are metazones renamed since (Greenland,
     // Kazakhstan); every difference is printed.
     for line in &bad {
@@ -79,19 +80,20 @@ fn long_names_of_2024_match_icu() {
 
 #[test]
 fn long_names_of_1975_mostly_match_icu() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     let (same, total, _) = compare(VECTORS, |ms| ms < Y2000);
     println!("long zone names of 1975: {same} of {total} match ICU");
-    assert!(total > 800, "only {total} rows");
+    // The system files may lack some old link names; the embedded data has all.
+    assert!(total > 700, "only {total} rows");
     // Measured: 91 %. The rest are renamed metazones (see the file header).
     assert!(same * 100 >= total * 89, "{same} of {total}");
 }
 
 #[test]
 fn one_offset_two_names() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     // Europe/Lisbon used UTC+1 as standard time from 1992 to 1996 (Central
     // European Standard Time) and uses it as summer time now. A table keyed
     // on zone and offset alone can hold only one of the two names.
@@ -112,7 +114,7 @@ fn one_offset_two_names() {
 #[test]
 #[ignore = "development tool; needs XTIME_ZONES_IN"]
 fn measure_long_names() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let input = std::fs::read_to_string(std::env::var("XTIME_ZONES_IN").unwrap()).unwrap();
     let (same, total, bad) = compare(&input, |_| true);
     println!("MATCH {same} of {total}");

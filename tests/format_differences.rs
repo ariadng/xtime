@@ -28,8 +28,8 @@ use xtime::{
 #[test]
 #[rustfmt::skip]
 fn offset_names_come_from_tzdata_not_cldr() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let paris = in_zone("Europe/Paris", 2014, 8, 6, 13, 7, 4, 0);
     // Luxon: "GMT+2 | Central European Summer Time"
     eq(paris.to_format("ZZZZ | ZZZZZ"), "CEST | Central European Summer Time");
@@ -60,8 +60,8 @@ fn offset_names_come_from_tzdata_not_cldr() {
 #[cfg(feature = "locales")]
 #[rustfmt::skip]
 fn offset_names_are_not_translated() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let dt = ny(2014, 8, 6, 13, 7, 4, 0);
     eq(dt.set_locale("fr").to_format("ZZZZ | ZZZZZ"), "EDT | Eastern Daylight Time");
     eq(dt.set_locale("fr").to_locale_string(FormatOptions::DATETIME_HUGE), "mercredi 6 août 2014 à 13:07 Eastern Daylight Time");
@@ -78,7 +78,7 @@ fn offset_names_are_not_translated() {
 #[test]
 #[rustfmt::skip]
 fn extended_zone_of_a_non_hour_fixed_offset() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let o = IsoOptions::new().extended_zone(true);
     let dt = in_zone("UTC-4:30", 2016, 5, 25, 9, 24, 15, 123);
     eq(dt.to_iso_with(&o).unwrap(), "2016-05-25T09:24:15.123-04:30[-04:30]");
@@ -98,7 +98,7 @@ fn extended_zone_of_a_non_hour_fixed_offset() {
 #[test]
 #[rustfmt::skip]
 fn extreme_instants_outside_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let last = at_millis(8_640_000_000_000_000, "UTC+14");
     eq(last.to_format("yyyy-MM-dd HH:mm Z"), "275760-09-13 14:00 +14");
     eq(last.to_iso(), "+275760-09-13T14:00:00.000+14:00");
@@ -123,7 +123,7 @@ fn extreme_instants_outside_utc() {
 #[test]
 #[rustfmt::skip]
 fn plain_spaces_in_locale_strings() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 13, 7, 4, 0);
     // Luxon: "1:07\u{202f}PM"
     eq(dt.to_locale_string(FormatOptions::TIME_SIMPLE), "1:07 PM");
@@ -141,7 +141,7 @@ fn plain_spaces_in_locale_strings() {
 #[test]
 #[rustfmt::skip]
 fn macro_tokens_use_the_locale_of_the_value() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 13, 7, 4, 0);
     eq(dt.to_format("EEEE D"), "Wednesday 8/6/2014");
     eq(dt.set_locale("en-GB").to_format("EEEE D"), "Wednesday 06/08/2014");
@@ -158,7 +158,7 @@ fn macro_tokens_use_the_locale_of_the_value() {
 #[test]
 #[rustfmt::skip]
 fn iso8601_output_calendar_is_gregorian() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let o = FormatOverrides::new().output_calendar(Calendar::Iso8601);
     let dt = utc(2014, 8, 6, 13, 7, 4, 0);
     eq(dt.to_format_with("yyyy-MM-dd G", &o).unwrap(), "2014-08-06 AD");
@@ -173,7 +173,7 @@ fn iso8601_output_calendar_is_gregorian() {
 #[cfg(feature = "locales")]
 #[rustfmt::skip]
 fn calendar_eras_are_not_translated() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let o = FormatOverrides::new().locale("fr").output_calendar(Calendar::Buddhist);
     let dt = utc(2014, 8, 6, 13, 7, 4, 0);
     eq(dt.to_format_with("d MMMM y G", &o).unwrap(), "6 août 2557 BE");
@@ -185,7 +185,7 @@ fn calendar_eras_are_not_translated() {
 /// prints a broken string (`2014-08-0613:07:04.000-04:00`).
 #[test]
 fn iso_precision_must_be_a_calendar_or_time_unit() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 13, 7, 4, 0);
     for field in [
         DateField::Quarter,
@@ -217,7 +217,7 @@ fn iso_precision_must_be_a_calendar_or_time_unit() {
 /// `Intl.RelativeTimeFormat` throws for the unit.
 #[test]
 fn relative_time_has_no_millisecond_unit() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 13, 7, 4, 0);
     let o = RelativeOptions::new().unit(Unit::Millisecond);
     assert_eq!(
@@ -243,7 +243,7 @@ fn relative_time_has_no_millisecond_unit() {
 #[test]
 #[rustfmt::skip]
 fn relative_calendar_words_stop_at_days() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let now = DateTime::utc_now().set_locale("en-GB");
     eq(now.to_relative_calendar_with(&RelativeOptions::new().unit(Unit::Hour)).unwrap(), "in 0 hours");
     eq(now.to_relative_calendar_with(&RelativeOptions::new().unit(Unit::Day)).unwrap(), "today");
@@ -255,7 +255,7 @@ fn relative_calendar_words_stop_at_days() {
 #[test]
 #[rustfmt::skip]
 fn unknown_locales_fall_back() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 0, 0, 0, 0).set_locale("en-AU");
     assert_eq!(dt.locale(), "en-AU");
     eq(dt.to_locale_string(FormatOptions::DATE_SHORT), "8/6/2014");
@@ -318,7 +318,7 @@ impl Zone for Nameless {
 #[test]
 #[rustfmt::skip]
 fn custom_zones() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let zone = TimeZone::custom(Arc::new(MyZone));
     let dt = utc(2014, 8, 6, 17, 0, 0, 0).to_zone(&zone);
     eq(dt.to_locale_string(FormatOptions::DATETIME_FULL), "August 6, 2014 at 1:00 PM MYZ");
@@ -343,7 +343,7 @@ fn custom_zones() {
 #[test]
 #[rustfmt::skip]
 fn hour_cycles() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let midnight = utc(2014, 8, 6, 0, 4, 5, 0);
     let noon = utc(2014, 8, 6, 12, 4, 5, 0);
     let time = |dt: &DateTime, cycle: HourCycle| {
@@ -433,7 +433,7 @@ fn every_differing_bag_has_a_non_gregorian_calendar() {
 #[cfg(feature = "locales")]
 #[rustfmt::skip]
 fn calendar_patterns_and_names_beyond_the_era_position() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = utc(2014, 8, 6, 13, 7, 4, 0);
     let buddhist = |tag: &str| FormatOverrides::new().locale(tag).output_calendar(Calendar::Buddhist);
     let roc = |tag: &str| FormatOverrides::new().locale(tag).output_calendar(Calendar::Roc);
@@ -465,7 +465,7 @@ fn calendar_patterns_and_names_beyond_the_era_position() {
 #[test]
 #[rustfmt::skip]
 fn best_fit_without_skeleton_tables() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let mut data = Locale::resolve("en-US").data().clone();
     data.tag = "tlb".into();
     data.date_skeletons = Vec::new().into();

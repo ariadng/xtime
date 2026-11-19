@@ -24,8 +24,8 @@ use xtime::{
 #[test]
 #[rustfmt::skip]
 fn token_table_new_york() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(ny(2014, 8, 6, 13, 7, 4, 54).to_format("S"), "54");
     eq(ny(2014, 8, 6, 13, 7, 4, 54).to_format("SSS"), "054");
     eq(ny(2014, 8, 6, 13, 7, 4, 54).to_format("u"), "054");
@@ -93,8 +93,8 @@ fn token_table_new_york() {
 #[test]
 #[rustfmt::skip]
 fn macro_tokens_new_york() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(ny(2014, 8, 6, 13, 7, 4, 54).to_format("D"), "8/6/2014");
     eq(ny(2014, 8, 6, 13, 7, 4, 54).to_format("DD"), "Aug 6, 2014");
     eq(ny(2014, 8, 6, 13, 7, 4, 54).to_format("DDD"), "August 6, 2014");
@@ -121,7 +121,7 @@ fn macro_tokens_new_york() {
 #[test]
 #[rustfmt::skip]
 fn macro_tokens_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("D"), "8/6/2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("DD"), "Aug 6, 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("DDD"), "August 6, 2014");
@@ -148,7 +148,7 @@ fn macro_tokens_utc() {
 #[test]
 #[rustfmt::skip]
 fn token_table_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2009, 1, 5, 3, 4, 5, 6).to_format("S"), "6");
     eq(utc(2009, 1, 5, 3, 4, 5, 6).to_format("SSS"), "006");
     eq(utc(2009, 1, 5, 3, 4, 5, 6).to_format("u"), "006");
@@ -216,7 +216,7 @@ fn token_table_utc() {
 #[test]
 #[rustfmt::skip]
 fn unknown_runs_are_verbatim() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("yyyyy"), "yyyyy");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("SS"), "SS");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("sss"), "sss");
@@ -254,7 +254,7 @@ fn unknown_runs_are_verbatim() {
 #[test]
 #[rustfmt::skip]
 fn quoting() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("MMM d ''yy"), "Aug 6 '14");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("'it''s'"), "its");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("yyyy 'abc"), "2014 abc");
@@ -286,7 +286,7 @@ fn quoting() {
 #[test]
 #[rustfmt::skip]
 fn offsets_fixed_zones() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format("Z ZZ ZZZ ZZZZ ZZZZZ z"), "+0 +00:00 +0000 UTC UTC UTC");
     eq(in_zone("UTC+5:30", 2014, 8, 6, 13, 7, 4, 54).to_format("Z ZZ ZZZ ZZZZ ZZZZZ z"), "+5:30 +05:30 +0530 UTC+5:30 UTC+5:30 UTC+5:30");
     eq(in_zone("UTC-9", 2014, 8, 6, 13, 7, 4, 54).to_format("Z ZZ ZZZ ZZZZ ZZZZZ z"), "-9 -09:00 -0900 UTC-9 UTC-9 UTC-9");
@@ -301,8 +301,8 @@ fn offsets_fixed_zones() {
 #[test]
 #[rustfmt::skip]
 fn offsets_iana_zones() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(ny(2014, 8, 6, 13, 7, 4, 54).to_format("Z ZZ ZZZ ZZZZ ZZZZZ z"), "-4 -04:00 -0400 EDT Eastern Daylight Time America/New_York");
     eq(ny(2014, 1, 6, 13, 7, 4, 54).to_format("Z ZZ ZZZ ZZZZ ZZZZZ z"), "-5 -05:00 -0500 EST Eastern Standard Time America/New_York");
     eq(in_zone("Asia/Kolkata", 2014, 8, 6, 13, 0, 0, 0).to_format("Z ZZ ZZZ z"), "+5:30 +05:30 +0530 Asia/Kolkata");
@@ -323,7 +323,7 @@ fn offsets_iana_zones() {
 #[test]
 #[rustfmt::skip]
 fn hours_and_meridiems() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 0, 5, 9, 7).to_format("h hh a H HH m mm s ss S SSS u uu uuu"), "12 12 AM 0 00 5 05 9 09 7 007 007 00 0");
     eq(utc(2014, 8, 6, 1, 5, 9, 7).to_format("h hh a H HH m mm s ss S SSS u uu uuu"), "1 01 AM 1 01 5 05 9 09 7 007 007 00 0");
     eq(utc(2014, 8, 6, 11, 5, 9, 7).to_format("h hh a H HH m mm s ss S SSS u uu uuu"), "11 11 AM 11 11 5 05 9 09 7 007 007 00 0");
@@ -336,7 +336,7 @@ fn hours_and_meridiems() {
 #[test]
 #[rustfmt::skip]
 fn fractional_seconds() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 1, 2, 3, 0).to_format("S SSS u uu uuu"), "0 000 000 00 0");
     eq(utc(2014, 8, 6, 1, 2, 3, 1).to_format("S SSS u uu uuu"), "1 001 001 00 0");
     eq(utc(2014, 8, 6, 1, 2, 3, 9).to_format("S SSS u uu uuu"), "9 009 009 00 0");
@@ -352,7 +352,7 @@ fn fractional_seconds() {
 #[test]
 #[rustfmt::skip]
 fn years() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(-271821, 4, 21, 0, 0, 0, 0).to_format("y yy yyyy yyyyyy G GG GGGGG kk kkkk ii iiii"), "-271821 21 -271821 -271821 BC Before Christ B 21 -271821 21 -271821");
     eq(utc(-10000, 3, 15, 0, 0, 0, 0).to_format("y yy yyyy yyyyyy G GG GGGGG kk kkkk ii iiii"), "-10000 00 -10000 -010000 BC Before Christ B 00 -10000 00 -10000");
     eq(utc(-9999, 3, 15, 0, 0, 0, 0).to_format("y yy yyyy yyyyyy G GG GGGGG kk kkkk ii iiii"), "-9999 99 -9999 -009999 BC Before Christ B 99 -9999 99 -9999");
@@ -384,7 +384,7 @@ fn years() {
 #[test]
 #[rustfmt::skip]
 fn extreme_instants() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(at_millis(8640000000000000, "utc").to_format("yyyy-MM-dd HH:mm:ss.SSS x X y kkkk W c o q"), "275760-09-13 00:00:00.000 8640000000000000 8640000000000 275760 275760 37 6 257 3");
     eq(at_millis(-8640000000000000, "utc").to_format("yyyy-MM-dd HH:mm:ss.SSS x X y kkkk W c o q"), "-271821-04-20 00:00:00.000 -8640000000000000 -8640000000000 -271821 -271821 16 2 110 2");
     eq(at_millis(0, "utc").to_format("yyyy-MM-dd HH:mm:ss.SSS x X"), "1970-01-01 00:00:00.000 0 0");
@@ -397,7 +397,7 @@ fn extreme_instants() {
 #[test]
 #[rustfmt::skip]
 fn week_tokens() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 12, 31, 0, 0, 0, 0).to_format("kkkk kk W WW c E o ooo q qq"), "2015 15 1 01 3 3 365 365 4 04");
     eq(utc(2021, 1, 3, 0, 0, 0, 0).to_format("kkkk kk W WW c E o ooo q qq"), "2020 20 53 53 7 7 3 003 1 01");
     eq(utc(2005, 1, 1, 0, 0, 0, 0).to_format("kkkk kk W WW c E o ooo q qq"), "2004 04 53 53 6 6 1 001 1 01");
@@ -419,7 +419,7 @@ fn week_tokens() {
 #[test]
 #[rustfmt::skip]
 fn local_week_tokens_en_us() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 12, 31, 0, 0, 0, 0).set_locale("en-US").to_format("iiii ii n nn"), "2015 15 1 01");
     eq(utc(2021, 1, 3, 0, 0, 0, 0).set_locale("en-US").to_format("iiii ii n nn"), "2021 21 2 02");
     eq(utc(2005, 1, 1, 0, 0, 0, 0).set_locale("en-US").to_format("iiii ii n nn"), "2005 05 1 01");
@@ -441,7 +441,7 @@ fn local_week_tokens_en_us() {
 #[test]
 #[rustfmt::skip]
 fn local_week_tokens_en_gb() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 12, 31, 0, 0, 0, 0).set_locale("en-GB").to_format("iiii ii n nn"), "2015 15 1 01");
     eq(utc(2021, 1, 3, 0, 0, 0, 0).set_locale("en-GB").to_format("iiii ii n nn"), "2020 20 53 53");
     eq(utc(2005, 1, 1, 0, 0, 0, 0).set_locale("en-GB").to_format("iiii ii n nn"), "2004 04 53 53");
@@ -463,7 +463,7 @@ fn local_week_tokens_en_gb() {
 #[test]
 #[rustfmt::skip]
 fn ordinals_and_quarters() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 1, 1, 0, 0, 0, 0).to_format("o ooo q qq L LL M MM d dd"), "1 001 1 01 1 01 1 01 1 01");
     eq(utc(2014, 3, 31, 0, 0, 0, 0).to_format("o ooo q qq L LL M MM d dd"), "90 090 1 01 3 03 3 03 31 31");
     eq(utc(2014, 4, 1, 0, 0, 0, 0).to_format("o ooo q qq L LL M MM d dd"), "91 091 2 02 4 04 4 04 1 01");
@@ -478,7 +478,7 @@ fn ordinals_and_quarters() {
 #[test]
 #[rustfmt::skip]
 fn names_en() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 1, 1, 0, 0, 0, 0).to_format("L LL LLL LLLL LLLLL M MM MMM MMMM MMMMM"), "1 01 Jan January J 1 01 Jan January J");
     eq(utc(2014, 2, 1, 0, 0, 0, 0).to_format("L LL LLL LLLL LLLLL M MM MMM MMMM MMMMM"), "2 02 Feb February F 2 02 Feb February F");
     eq(utc(2014, 3, 1, 0, 0, 0, 0).to_format("L LL LLL LLLL LLLLL M MM MMM MMMM MMMMM"), "3 03 Mar March M 3 03 Mar March M");
@@ -504,7 +504,7 @@ fn names_en() {
 #[test]
 #[rustfmt::skip]
 fn numbering_systems() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format_with("yyyy-MM-dd", &FormatOverrides::new().numbering_system(NumberingSystem::Arab)).unwrap(), "٢٠١٤-٠٨-٠٦");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format_with("yyyy-MM-dd HH:mm:ss.SSS x o W q", &FormatOverrides::new().numbering_system(NumberingSystem::Beng)).unwrap(), "২০১৪-০৮-০৬ ১৩:০৭:০৪.০৫৪ ১৪০৭৩৩০৪২৪০৫৪ ২১৮ ৩২ ৩");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format_with("y M d h m s S", &FormatOverrides::new().numbering_system(NumberingSystem::Deva)).unwrap(), "२०१४ ८ ६ १ ७ ४ ५४");
@@ -526,7 +526,7 @@ fn numbering_systems() {
 #[test]
 #[rustfmt::skip]
 fn output_calendars() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format_with("y yy yyyy yyyyyy d dd L LL M MM MMM MMMM G GG GGGGG kkkk a EEE", &FormatOverrides::new().output_calendar(Calendar::Buddhist)).unwrap(), "2557 57 2557 2557 6 06 8 08 8 08 Aug August BE BE BE 2014 PM Wed");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).to_format_with("y yy yyyy yyyyyy d dd L LL M MM MMM MMMM G GG GGGGG kkkk a EEE", &FormatOverrides::new().output_calendar(Calendar::Roc)).unwrap(), "103 03 103 103 6 06 8 08 8 08 Aug August Minguo Minguo Minguo 2014 PM Wed");
     eq(utc(1900, 3, 5, 0, 0, 0, 0).to_format_with("y yy yyyy yyyyyy G GG GGGGG", &FormatOverrides::new().output_calendar(Calendar::Buddhist)).unwrap(), "2443 43 2443 2443 BE BE BE");
@@ -544,7 +544,7 @@ fn output_calendars() {
 #[test]
 #[rustfmt::skip]
 fn names_en_gb() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("en-GB").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "Wednesday Wednesday Wed Wed W W | August August Aug Aug A A | pm | AD Anno Domini A");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("en-GB").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "Thursday Thursday Thu Thu T T | March March Mar Mar M M | am | BC Before Christ B");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("en-GB").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "Sunday Sunday Sun Sun S S | December December Dec Dec D D | pm | AD Anno Domini A");
@@ -558,7 +558,7 @@ fn names_en_gb() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_de() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("de").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "Mittwoch Mittwoch Mi Mi. M M | August August Aug Aug. A A | PM | n. Chr. n. Chr. n. Chr.");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("de").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "Donnerstag Donnerstag Do Do. D D | März März Mär März M M | AM | v. Chr. v. Chr. v. Chr.");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("de").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "Sonntag Sonntag So So. S S | Dezember Dezember Dez Dez. D D | PM | n. Chr. n. Chr. n. Chr.");
@@ -572,7 +572,7 @@ fn names_de() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_fr() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("fr").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "mercredi mercredi mer. mer. M M | août août août août A A | PM | ap. J.-C. après Jésus-Christ ap. J.-C.");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("fr").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "jeudi jeudi jeu. jeu. J J | mars mars mars mars M M | AM | av. J.-C. avant Jésus-Christ av. J.-C.");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("fr").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "dimanche dimanche dim. dim. D D | décembre décembre déc. déc. D D | PM | ap. J.-C. après Jésus-Christ ap. J.-C.");
@@ -586,7 +586,7 @@ fn names_fr() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_es() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("es").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "miércoles miércoles mié mié X X | agosto agosto ago ago A A | p. m. | d. C. después de Cristo d. C.");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("es").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "jueves jueves jue jue J J | marzo marzo mar mar M M | a. m. | a. C. antes de Cristo a. C.");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("es").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "domingo domingo dom dom D D | diciembre diciembre dic dic D D | p. m. | d. C. después de Cristo d. C.");
@@ -600,7 +600,7 @@ fn names_es() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_it() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("it").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "mercoledì mercoledì mer mer M M | agosto agosto ago ago A A | PM | d.C. dopo Cristo dC");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("it").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "giovedì giovedì gio gio G G | marzo marzo mar mar M M | AM | a.C. avanti Cristo aC");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("it").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "domenica domenica dom dom D D | dicembre dicembre dic dic D D | PM | d.C. dopo Cristo dC");
@@ -614,7 +614,7 @@ fn names_it() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_pt_br() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("pt-BR").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "quarta-feira quarta-feira qua. qua. Q Q | agosto agosto ago. ago. A A | PM | d.C. depois de Cristo d.C.");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("pt-BR").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "quinta-feira quinta-feira qui. qui. Q Q | março março mar. mar. M M | AM | a.C. antes de Cristo a.C.");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("pt-BR").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "domingo domingo dom. dom. D D | dezembro dezembro dez. dez. D D | PM | d.C. depois de Cristo d.C.");
@@ -628,7 +628,7 @@ fn names_pt_br() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_nl() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("nl").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "woensdag woensdag wo wo W W | augustus augustus aug aug A A | p.m. | n.Chr. na Christus n.C.");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("nl").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "donderdag donderdag do do D D | maart maart mrt mrt M M | a.m. | v.Chr. voor Christus v.C.");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("nl").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "zondag zondag zo zo Z Z | december december dec dec D D | p.m. | n.Chr. na Christus n.C.");
@@ -642,7 +642,7 @@ fn names_nl() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_ru() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ru").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "среда среда ср ср С С | август августа авг. авг. А А | PM | н. э. от Рождества Христова н.э.");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("ru").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "четверг четверг чт чт Ч Ч | март марта март мар. М М | AM | до н. э. до Рождества Христова до н.э.");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("ru").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "воскресенье воскресенье вс вс В В | декабрь декабря дек. дек. Д Д | PM | н. э. от Рождества Христова н.э.");
@@ -656,7 +656,7 @@ fn names_ru() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn names_ja() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ja").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "水曜日 水曜日 水 水 水 水 | 8 8 8 8 8 8 | 午後 | 西暦 西暦 AD");
     eq(utc(-44, 3, 15, 9, 0, 0, 0).set_locale("ja").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "木曜日 木曜日 木 木 木 木 | 3 3 3 3 3 3 | 午前 | 紀元前 紀元前 BC");
     eq(utc(2021, 12, 26, 23, 0, 0, 0).set_locale("ja").to_format("cccc EEEE ccc EEE ccccc EEEEE | LLLL MMMM LLL MMM LLLLL MMMMM | a | G GG GGGGG"), "日曜日 日曜日 日 日 日 日 | 12 12 12 12 12 12 | 午後 | 西暦 西暦 AD");
@@ -669,7 +669,7 @@ fn names_ja() {
 #[test]
 #[rustfmt::skip]
 fn macro_tokens_en_gb() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("en-GB").to_format("D"), "06/08/2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("en-GB").to_format("DD"), "6 Aug 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("en-GB").to_format("DDD"), "6 August 2014");
@@ -717,7 +717,7 @@ fn macro_tokens_en_gb() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_de() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("de").to_format("D"), "6.8.2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("de").to_format("DD"), "6. Aug. 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("de").to_format("DDD"), "6. August 2014");
@@ -765,7 +765,7 @@ fn macro_tokens_de() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_fr() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("fr").to_format("D"), "06/08/2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("fr").to_format("DD"), "6 août 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("fr").to_format("DDD"), "6 août 2014");
@@ -813,7 +813,7 @@ fn macro_tokens_fr() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_es() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("es").to_format("D"), "6/8/2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("es").to_format("DD"), "6 ago 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("es").to_format("DDD"), "6 de agosto de 2014");
@@ -861,7 +861,7 @@ fn macro_tokens_es() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_it() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("it").to_format("D"), "06/08/2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("it").to_format("DD"), "6 ago 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("it").to_format("DDD"), "6 agosto 2014");
@@ -909,7 +909,7 @@ fn macro_tokens_it() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_pt_br() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("pt-BR").to_format("D"), "06/08/2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("pt-BR").to_format("DD"), "6 de ago. de 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("pt-BR").to_format("DDD"), "6 de agosto de 2014");
@@ -957,7 +957,7 @@ fn macro_tokens_pt_br() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_nl() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("nl").to_format("D"), "6-8-2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("nl").to_format("DD"), "6 aug 2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("nl").to_format("DDD"), "6 augustus 2014");
@@ -1005,7 +1005,7 @@ fn macro_tokens_nl() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_ru() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ru").to_format("D"), "06.08.2014");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ru").to_format("DD"), "6 авг. 2014 г.");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ru").to_format("DDD"), "6 августа 2014 г.");
@@ -1053,7 +1053,7 @@ fn macro_tokens_ru() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn macro_tokens_ja() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ja").to_format("D"), "2014/8/6");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ja").to_format("DD"), "2014年8月6日");
     eq(utc(2014, 8, 6, 13, 7, 4, 54).set_locale("ja").to_format("DDD"), "2014年8月6日");

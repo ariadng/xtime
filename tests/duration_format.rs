@@ -62,7 +62,7 @@ fn has_unit_data(tag: &str) -> bool {
 
 #[test]
 fn to_format_matches_luxon() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (input, fmt, floor, sign_mode, expected) in TO_FORMAT {
         let o = DurationFormatOptions {
             floor: *floor,
@@ -81,7 +81,7 @@ fn to_format_matches_luxon() {
 
 #[test]
 fn to_format_verified_list_of_the_research_report() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.9
     let d = dur(&[("years", 1.0), ("days", 6.0), ("seconds", 2.0)]);
     assert_eq!(d.to_format("y d s"), "1 6 2");
@@ -121,7 +121,7 @@ fn to_format_verified_list_of_the_research_report() {
 
 #[test]
 fn to_format_numbering_systems_match_icu() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.9: arab {hours: 1, minutes: 2} "hh:mm".
     let o = DurationOptions::new().numbering_system(NumberingSystem::Arab);
     let d = Duration::from_object_with(object(&[("hours", 1.0), ("minutes", 2.0)]), &o).unwrap();
@@ -152,7 +152,7 @@ fn to_format_numbering_systems_match_icu() {
 
 #[test]
 fn to_format_decimal_separator_follows_the_locale() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let no_floor = DurationFormatOptions {
         floor: false,
         ..Default::default()
@@ -176,7 +176,7 @@ fn to_format_decimal_separator_follows_the_locale() {
 
 #[test]
 fn to_format_long_and_odd_formats() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = Duration::from_hours(5);
     // Padding is as wide as the token.
     assert_eq!(d.to_format(&"h".repeat(50)), format!("{}5", "0".repeat(49)));
@@ -214,7 +214,7 @@ fn to_format_long_and_odd_formats() {
 
 #[test]
 fn to_human_matches_luxon_en_us() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // These hold with the locale tables and with the built-in English
     // fallback, which is the same CLDR text.
     for (input, list_style, unit_display, show_zeros, max_frac, expected) in TO_HUMAN {
@@ -236,7 +236,7 @@ fn to_human_matches_luxon_en_us() {
 
 #[test]
 fn to_human_verified_list_of_the_research_report() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.10
     let d = dur(&[
         ("months", 1.0),
@@ -272,7 +272,7 @@ fn to_human_verified_list_of_the_research_report() {
 
 #[test]
 fn to_human_numbering_systems() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let o = DurationOptions::new().numbering_system(NumberingSystem::Arab);
     let d = Duration::from_object_with(object(&[("hours", 1.0), ("minutes", 2.0)]), &o).unwrap();
     assert_eq!(d.to_human(), "\u{661} hour, \u{662} minutes");
@@ -285,7 +285,7 @@ fn to_human_numbering_systems() {
 
 #[test]
 fn to_human_uses_the_conversion_table_for_quarters() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let o = DurationOptions::new().conversion_accuracy(xtime::ConversionAccuracy::Longterm);
     let d = Duration::from_object_with(object(&[("quarters", 1.0), ("months", 1.0)]), &o).unwrap();
     assert_eq!(d.to_human(), "4 months");
@@ -299,7 +299,7 @@ fn to_human_uses_the_conversion_table_for_quarters() {
 
 #[test]
 fn to_human_en_gb() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     if !has_unit_data("en-GB") {
         println!("skipped: no en-GB unit and list patterns yet");
         return;
@@ -334,7 +334,7 @@ fn to_human_en_gb() {
 
 #[test]
 fn to_human_other_locales() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§4.10: fr {hours: 1, minutes: 2}.
     if has_unit_data("fr") {
         let d = dur_in(&[("hours", 1.0), ("minutes", 2.0)], "fr");
@@ -352,7 +352,7 @@ fn to_human_other_locales() {
 
 #[test]
 fn to_human_never_panics() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut rng = Rng::from_env();
     for _ in 0..iters().min(5000) {
         let mut pairs: Vec<(&str, f64)> = Vec::new();

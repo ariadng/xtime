@@ -1,6 +1,8 @@
 //! Sanity checks for every shipped locale, and spot checks of the generated
 //! locales against `Intl` of ICU 78 (research report R§3.11, R§4.10, R§6.2).
 
+#[macro_use]
+mod common;
 mod locale_support;
 
 use locale_support::{KNOWN_TOKENS, PRESETS, R_5_13, preset, preset_pattern};
@@ -268,10 +270,8 @@ fn every_preset_composes_and_renders() {
 ///   as the preset (zone names apart).
 #[test]
 fn every_preset_through_the_library_formatter() {
-    use xtime::{
-        DateTime, DateTimeOptions, FormatOptions, IanaZone, Settings, SettingsOverride, TzSource,
-    };
-    let _scope = Settings::scoped(SettingsOverride::builtin().tz_source(TzSource::Embedded));
+    use xtime::{DateTime, DateTimeOptions, FormatOptions, IanaZone, Settings, SettingsOverride};
+    let _scope = Settings::scoped(SettingsOverride::builtin().tz_source(common::test_tz_source()));
     if !IanaZone::is_valid_zone("America/New_York") {
         println!("skipped: no tzdb");
         return;

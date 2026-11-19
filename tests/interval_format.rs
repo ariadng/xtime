@@ -30,7 +30,7 @@ const NN: &str = "\u{202f}";
 
 #[test]
 fn iso_and_std_traits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let big = big();
     assert_eq!(
         big.to_string(),
@@ -69,7 +69,7 @@ fn iso_and_std_traits() {
 
 #[test]
 fn to_format() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let big = big();
     assert_eq!(big.to_format("yyyy-MM-dd"), "2017-01-01 – 2017-03-15");
     assert_eq!(
@@ -116,7 +116,7 @@ fn check(name: &str, interval: &Interval, expected: [&str; 13]) {
 
 #[test]
 fn locale_string_en_us_matches_intl() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Two times of one afternoon: the date once, AM/PM and zone once.
     check(
         "evening",
@@ -223,7 +223,7 @@ fn locale_string_en_us_matches_intl() {
 /// the locale's range patterns (`Nov 7 – 8, 2022`), as `Intl` does.
 #[test]
 fn locale_string_days_of_one_month() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     check(
         "days",
         &iv(&utc(2022, 11, 7, 9, 0, 0), &utc(2022, 11, 8, 9, 0, 0)),
@@ -248,8 +248,8 @@ fn locale_string_days_of_one_month() {
 /// The start's zone and locale are used for both endpoints.
 #[test]
 fn locale_string_uses_the_zone_of_the_start() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx_utc();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx_utc();
     let start = utc(2022, 11, 7, 17, 0, 0)
         .set_zone("America/New_York")
         .unwrap();
@@ -289,7 +289,7 @@ fn locale_string_uses_the_zone_of_the_start() {
 
 #[test]
 fn locale_string_other_locales() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let days = |tag: &str| {
         iv(
             &utc(2022, 11, 7, 9, 0, 0).set_locale(tag),
@@ -479,7 +479,7 @@ fn range_available(row: &RangeRow) -> bool {
 
 #[test]
 fn ranges_that_match_intl() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut bad = Vec::new();
     let mut checked = 0usize;
     for row in range_rows(RANGES).iter().filter(|r| range_available(r)) {
@@ -506,7 +506,7 @@ fn ranges_that_match_intl() {
 
 #[test]
 fn ranges_that_differ_are_pinned() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut bad = Vec::new();
     for row in range_rows(RANGES).iter().filter(|r| range_available(r)) {
         let Some(pinned) = &row.xtime else { continue };
@@ -532,7 +532,7 @@ fn ranges_that_differ_are_pinned() {
 #[test]
 #[ignore = "development tool; needs XTIME_RANGES_IN and XTIME_RANGES_OUT"]
 fn regenerate_ranges() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let input = std::fs::read_to_string(std::env::var("XTIME_RANGES_IN").unwrap()).unwrap();
     let mut out = String::new();
     let (mut total, mut exact) = (0usize, 0usize);

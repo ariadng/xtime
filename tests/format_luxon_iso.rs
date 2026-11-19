@@ -24,7 +24,7 @@ use xtime::{
 #[test]
 #[rustfmt::skip]
 fn to_iso_precision_format_offset_utc() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year)).unwrap(), "2016Z");
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year).extended_zone(true)).unwrap(), "2016+00:00[Etc/UTC]");
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year).include_offset(false)).unwrap(), "2016");
@@ -87,7 +87,7 @@ fn to_iso_precision_format_offset_utc() {
 #[test]
 #[rustfmt::skip]
 fn to_iso_precision_format_offset_fixed() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(in_zone("UTC-4:30", 2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year)).unwrap(), "2016-04:30");
     eq(in_zone("UTC-4:30", 2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year).include_offset(false)).unwrap(), "2016");
     eq(in_zone("UTC-4:30", 2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Month)).unwrap(), "2016-05-04:30");
@@ -122,8 +122,8 @@ fn to_iso_precision_format_offset_fixed() {
 #[test]
 #[rustfmt::skip]
 fn to_iso_precision_format_offset_new_york() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(ny(2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year)).unwrap(), "2016-04:00");
     eq(ny(2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year).extended_zone(true)).unwrap(), "2016-04:00[America/New_York]");
     eq(ny(2016, 5, 25, 9, 8, 7, 6).to_iso_with(&IsoOptions::new().precision(DateField::Year).include_offset(false)).unwrap(), "2016");
@@ -186,7 +186,7 @@ fn to_iso_precision_format_offset_new_york() {
 #[test]
 #[rustfmt::skip]
 fn to_iso_time_options() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_time_with(&IsoOptions::new().precision(DateField::Year)).unwrap(), "Z");
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_time_with(&IsoOptions::new().precision(DateField::Year).include_prefix(true)).unwrap(), "Z");
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_time_with(&IsoOptions::new().precision(DateField::Year).extended_zone(true)).unwrap(), "+00:00[Etc/UTC]");
@@ -305,7 +305,7 @@ fn to_iso_time_options() {
 #[test]
 #[rustfmt::skip]
 fn to_iso_date_options() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_date_with(&IsoOptions::new().precision(DateField::Year)).unwrap(), "2016");
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_date_with(&IsoOptions::new().precision(DateField::Month)).unwrap(), "2016-05");
     eq(utc(2016, 5, 25, 9, 8, 7, 6).to_iso_date_with(&IsoOptions::new().precision(DateField::Day)).unwrap(), "2016-05-25");
@@ -326,7 +326,7 @@ fn to_iso_date_options() {
 #[test]
 #[rustfmt::skip]
 fn suppress_seconds_and_milliseconds() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2016, 5, 25, 9, 8, 0, 0).to_iso_with(&IsoOptions::new()).unwrap(), "2016-05-25T09:08:00.000Z");
     eq(utc(2016, 5, 25, 9, 8, 0, 0).to_iso_time_with(&IsoOptions::new()).unwrap(), "09:08:00.000Z");
     eq(utc(2016, 5, 25, 9, 8, 0, 0).to_iso_with(&IsoOptions::new().precision(DateField::Second)).unwrap(), "2016-05-25T09:08:00Z");
@@ -573,7 +573,7 @@ fn suppress_seconds_and_milliseconds() {
 #[test]
 #[rustfmt::skip]
 fn iso_years() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(-271821, 4, 21, 0, 0, 0, 0).to_iso(), "-271821-04-21T00:00:00.000Z");
     eq(utc(-271821, 4, 21, 0, 0, 0, 0).to_iso_date(), "-271821-04-21");
     eq(utc(-271821, 4, 21, 0, 0, 0, 0).to_sql(), "-271821-04-21 00:00:00.000 Z");
@@ -710,7 +710,7 @@ fn iso_years() {
 #[test]
 #[rustfmt::skip]
 fn extreme_instants() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(at_millis(8640000000000000, "utc").to_iso(), "+275760-09-13T00:00:00.000Z");
     eq(at_millis(8640000000000000, "utc").to_sql(), "+275760-09-13 00:00:00.000 Z");
     eq(at_millis(8640000000000000, "utc").to_rfc2822(), "Sat, 13 Sep 275760 00:00:00 +0000");
@@ -759,7 +759,7 @@ fn extreme_instants() {
 #[test]
 #[rustfmt::skip]
 fn technical_formats_fixed_zones() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 7, 13, 0, 0, 0, 0).to_iso(), "2014-07-13T00:00:00.000Z");
     eq(utc(2014, 7, 13, 0, 0, 0, 0).to_iso_date(), "2014-07-13");
     eq(utc(2014, 7, 13, 0, 0, 0, 0).to_iso_time(), "00:00:00.000Z");
@@ -958,8 +958,8 @@ fn technical_formats_fixed_zones() {
 #[test]
 #[rustfmt::skip]
 fn technical_formats_iana_zones() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     eq(ny(2014, 7, 13, 0, 0, 0, 0).to_iso(), "2014-07-13T00:00:00.000-04:00");
     eq(ny(2014, 7, 13, 0, 0, 0, 0).to_iso_date(), "2014-07-13");
     eq(ny(2014, 7, 13, 0, 0, 0, 0).to_iso_time(), "00:00:00.000-04:00");
@@ -1167,7 +1167,7 @@ fn technical_formats_iana_zones() {
 #[rustfmt::skip]
 #[cfg(feature = "locales")]
 fn technical_formats_ignore_the_locale() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2017, 5, 15, 9, 10, 23, 0).set_locale("fr").to_iso(), "2017-05-15T09:10:23.000Z");
     eq(utc(2017, 5, 15, 9, 10, 23, 0).set_locale("fr").to_iso_date(), "2017-05-15");
     eq(utc(2017, 5, 15, 9, 10, 23, 0).set_locale("fr").to_iso_time(), "09:10:23.000Z");
@@ -1220,7 +1220,7 @@ fn technical_formats_ignore_the_locale() {
 #[test]
 #[rustfmt::skip]
 fn iso_week_dates() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     eq(utc(2014, 12, 31, 0, 0, 0, 0).to_iso_week_date(), "2015-W01-3");
     eq(utc(2021, 1, 3, 0, 0, 0, 0).to_iso_week_date(), "2020-W53-7");
     eq(utc(2005, 1, 1, 0, 0, 0, 0).to_iso_week_date(), "2004-W53-6");

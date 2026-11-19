@@ -792,7 +792,7 @@ fn needs(id: &str) -> (bool, bool) {
 
 #[test]
 fn audit_edge_cases() {
-    let have_tz = common::tz_available();
+    let have_tz = common::zones_available();
     let have_locales = xtime::Locale::is_available("fr");
     let (mut same, mut partial, mut deviations, mut skipped, mut unavailable) =
         (0usize, 0usize, 0usize, 0usize, 0usize);
@@ -809,7 +809,7 @@ fn audit_edge_cases() {
             continue;
         }
         let outcome = {
-            let _guard = common::fixed_ctx();
+            let _guard = common::zoned_ctx();
             run(id)
         };
         match outcome {
@@ -864,11 +864,11 @@ fn audit_edge_cases() {
 /// audit on purpose.
 #[test]
 fn audit_deviations_are_pinned() {
-    if !common::tz_available() || !xtime::Locale::is_available("fr") {
+    if !common::zones_available() || !xtime::Locale::is_available("fr") {
         println!("skipped: needs zone data and the optional locales");
         return;
     }
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let pinned: &[(&str, &str)] = &[
         ("E048", "365.2425"),
         ("E049", "365"),

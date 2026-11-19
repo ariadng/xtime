@@ -45,8 +45,8 @@ fn dur(o: DurationObject) -> Duration {
 /// colon on master; the release prints `-04:00`.
 #[test]
 fn d2_basic_format_offsets() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     let ny = DateTime::from_iso_with(
         "2016-05-25T09:08:07",
         &DateTimeOptions::new().zone("America/New_York"),
@@ -80,7 +80,7 @@ fn d2_basic_format_offsets() {
 /// ignores them silently (and answers 2014-08-03 below).
 #[test]
 fn d3_reconfigure_week_settings() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let weeks = WeekSettings::new(3, 1, &[1, 2]).unwrap();
     let dt = u("2014-08-06")
         .reconfigure(&LocaleOptions::new().week_settings(weeks))
@@ -101,7 +101,7 @@ fn d3_reconfigure_week_settings() {
 /// missing parts.
 #[test]
 fn d5_interval_end_inherits_from_the_start() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let i = |text: &str| Interval::from_iso_with(text, &utc()).map(|i| i.to_iso());
     // 3.7.2: 2008-02-15T00:00:00.000Z/2020-07-14T17:00:00.000Z.
     assert_eq!(
@@ -131,7 +131,7 @@ fn d5_interval_end_inherits_from_the_start() {
 /// master; the release always answers `true`.
 #[test]
 fn d6_has_same_on_an_empty_interval() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let at = |zone: &str| {
         DateTime::from_iso_with(
             "2023-01-01T10:15:00.000+00:00",
@@ -147,7 +147,7 @@ fn d6_has_same_on_an_empty_interval() {
 /// built on it.
 #[test]
 fn d7_d8_d11_shift_to_and_its_consumers() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let o = DurationObject::new;
     let ymh = Unit::Year | Unit::Month | Unit::Hour;
     // 3.7.2: {years: 1, months: 1, hours: 144}.
@@ -220,7 +220,7 @@ fn d7_d8_d11_shift_to_and_its_consumers() {
 /// D9 (L213) and D10 (L214): `normalize` and `rescale`.
 #[test]
 fn d9_d10_normalize_and_rescale() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let o = DurationObject::new;
     // 3.7.2: {minutes: 0, seconds: 59.5}.
     let n = dur(o().minutes(1).seconds(-0.5)).normalize();
@@ -236,7 +236,7 @@ fn d9_d10_normalize_and_rescale() {
 /// on master; the release prints `String(v)`.
 #[test]
 fn d12_iso_duration_numbers() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let o = DurationObject::new;
     // 3.7.2: "P1e-7Y".
     assert_eq!(dur(o().years(1e-7)).to_iso(), "P0.0000001Y");
@@ -254,7 +254,7 @@ fn d12_iso_duration_numbers() {
 /// is zero; the release prints `0:30`.
 #[test]
 fn d13_negative_largest_only_on_zero() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let o = DurationFormatOptions::new().sign_mode(SignMode::NegativeLargestOnly);
     assert_eq!(
         dur(DurationObject::new().seconds(-30)).to_format_with("m:ss", o),
@@ -266,7 +266,7 @@ fn d13_negative_largest_only_on_zero() {
 /// accepts `13 PM` (as 13:00) and `00 AM`.
 #[test]
 fn d15_twelve_hour_validation() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let e = DateTime::from_format_with("13:07 PM", "h:mm a", &utc()).unwrap_err();
     assert_eq!(
         e.reason(),
@@ -283,8 +283,8 @@ fn d15_twelve_hour_validation() {
 /// spellings of one zone are different zones there.
 #[test]
 fn d18_iana_names_are_canonical() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     let lower = IanaZone::create("america/new_york").unwrap();
     // 3.7.2: "america/new_york".
     assert_eq!(lower.name(), "America/New_York");
@@ -304,8 +304,8 @@ fn d18_iana_names_are_canonical() {
 /// DateTime is the same on both.
 #[test]
 fn d1_was_hole_is_an_addition() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     let gap = DateTime::local(2017, 3, 12, 2, 30, 0, 0).unwrap();
     assert_eq!(gap.to_iso(), "2017-03-12T03:30:00.000-04:00"); // both builds
     assert!(gap.was_hole()); // 3.7.2: no such getter
@@ -314,7 +314,7 @@ fn d1_was_hole_is_an_addition() {
 /// D4 (L031): the release prints `[object Object]` in the explanation.
 #[test]
 fn d4_http_explanation() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let e = DateTime::from_http("garbage").unwrap_err();
     assert_eq!(
         e.explanation().as_deref(),
@@ -325,7 +325,7 @@ fn d4_http_explanation() {
 /// D14 (L223): quarters in `toHuman` throw a `RangeError` on the release.
 #[test]
 fn d14_to_human_with_quarters() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     assert_eq!(
         dur(DurationObject::new().quarters(1)).to_human(),
         "3 months"
@@ -339,7 +339,7 @@ fn d14_to_human_with_quarters() {
 /// unparsable.
 #[test]
 fn d16_white_space_inside_names() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     for text in [
         "Anno Domini 2014",
         "Anno\tDomini 2014",
@@ -353,7 +353,7 @@ fn d16_white_space_inside_names() {
 /// D17 (L030, L402): the obsolete zone `UT` is invalid on the release.
 #[test]
 fn d17_rfc2822_ut() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let dt = DateTime::from_rfc2822_with("Tue, 01 Nov 2016 13:23:12 UT", &utc()).unwrap();
     assert_eq!(dt.to_iso(), "2016-11-01T13:23:12.000Z");
     // `GMT` works on both.
@@ -364,8 +364,8 @@ fn d17_rfc2822_ut() {
 /// D18 (L285): `IANAZone.normalizeZone` does not exist on the release.
 #[test]
 fn d18_normalize_zone_is_an_addition() {
-    tz_or_skip!();
-    let _guard = common::fixed_ctx();
+    zones_or_skip!();
+    let _guard = common::zoned_ctx();
     assert_eq!(
         IanaZone::normalize_zone("america/new_york").as_deref(),
         Some("America/New_York")
@@ -378,7 +378,7 @@ fn d18_normalize_zone_is_an_addition() {
 /// minutes behave the same on both builds.
 #[test]
 fn d19_fixed_offsets_are_whole_minutes() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let zone = FixedOffsetZone::instance(330).unwrap();
     assert_eq!(zone.name(), "UTC+5:30");
     let dt = DateTime::utc(2020, 1, 1, 12, 0, 0, 0)
