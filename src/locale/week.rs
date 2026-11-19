@@ -173,6 +173,55 @@ static WEEKEND: [(&str, u8); 20] = [
 ];
 // END GENERATED
 
+/// The likely region of each language ICU 78.3 has locale data for
+/// (`new Intl.Locale(language).maximize().region`), sorted by language. A
+/// tag without a region, such as `he` or `sv`, takes its week data from
+/// this region, as `Intl.Locale#getWeekInfo` does.
+#[rustfmt::skip]
+static LIKELY_REGION: [(&str, &str); 243] = [
+    ("af", "ZA"), ("agq", "CM"), ("ak", "GH"), ("am", "ET"), ("ar", "EG"), ("ars", "SA"),
+    ("as", "IN"), ("asa", "TZ"), ("ast", "ES"), ("az", "AZ"), ("ba", "RU"), ("bas", "CM"),
+    ("be", "BY"), ("bem", "ZM"), ("bez", "TZ"), ("bg", "BG"), ("bgc", "IN"), ("bho", "IN"),
+    ("blo", "BJ"), ("bm", "ML"), ("bn", "BD"), ("bo", "CN"), ("br", "FR"), ("brx", "IN"),
+    ("bs", "BA"), ("bua", "RU"), ("ca", "ES"), ("ccp", "BD"), ("ce", "RU"), ("ceb", "PH"),
+    ("cgg", "UG"), ("chr", "US"), ("ckb", "IQ"), ("cs", "CZ"), ("csw", "CA"), ("cv", "RU"),
+    ("cy", "GB"), ("da", "DK"), ("dav", "KE"), ("de", "DE"), ("dje", "NE"), ("doi", "IN"),
+    ("dsb", "DE"), ("dua", "CM"), ("dyo", "SN"), ("dz", "BT"), ("ebu", "KE"), ("ee", "GH"),
+    ("el", "GR"), ("en", "US"), ("es", "ES"), ("et", "EE"), ("eu", "ES"), ("ewo", "CM"),
+    ("fa", "IR"), ("ff", "SN"), ("fi", "FI"), ("fil", "PH"), ("fo", "FO"), ("fr", "FR"),
+    ("fur", "IT"), ("fy", "NL"), ("ga", "IE"), ("gaa", "GH"), ("gd", "GB"), ("gl", "ES"),
+    ("gsw", "CH"), ("gu", "IN"), ("guz", "KE"), ("gv", "IM"), ("ha", "NG"), ("haw", "US"),
+    ("he", "IL"), ("hi", "IN"), ("hr", "HR"), ("hsb", "DE"), ("hu", "HU"), ("hy", "AM"),
+    ("id", "ID"), ("ie", "EE"), ("ig", "NG"), ("ii", "CN"), ("is", "IS"), ("it", "IT"),
+    ("ja", "JP"), ("jgo", "CM"), ("jmc", "TZ"), ("jv", "ID"), ("ka", "GE"), ("kab", "DZ"),
+    ("kam", "KE"), ("kde", "TZ"), ("kea", "CV"), ("kgp", "BR"), ("khq", "ML"), ("ki", "KE"),
+    ("kk", "KZ"), ("kkj", "CM"), ("kl", "GL"), ("kln", "KE"), ("km", "KH"), ("kn", "IN"),
+    ("ko", "KR"), ("kok", "IN"), ("ks", "IN"), ("ksb", "TZ"), ("ksf", "CM"), ("ksh", "DE"),
+    ("ku", "TR"), ("kw", "GB"), ("kxv", "IN"), ("ky", "KG"), ("lag", "TZ"), ("lb", "LU"),
+    ("lg", "UG"), ("lij", "IT"), ("lkt", "US"), ("lmo", "IT"), ("ln", "CD"), ("lo", "LA"),
+    ("lrc", "IR"), ("lt", "LT"), ("lu", "CD"), ("luo", "KE"), ("luy", "KE"), ("lv", "LV"),
+    ("mai", "IN"), ("mas", "KE"), ("mer", "KE"), ("mfe", "MU"), ("mg", "MG"), ("mgh", "MZ"),
+    ("mgo", "CM"), ("mi", "NZ"), ("mk", "MK"), ("ml", "IN"), ("mn", "MN"), ("mni", "IN"),
+    ("mr", "IN"), ("ms", "MY"), ("mt", "MT"), ("mua", "CM"), ("my", "MM"), ("mzn", "IR"),
+    ("naq", "NA"), ("nb", "NO"), ("nd", "ZW"), ("nds", "DE"), ("ne", "NP"), ("nl", "NL"),
+    ("nmg", "CM"), ("nn", "NO"), ("nnh", "CM"), ("no", "NO"), ("nqo", "GN"), ("nso", "ZA"),
+    ("nus", "SS"), ("nyn", "UG"), ("oc", "FR"), ("om", "ET"), ("or", "IN"), ("os", "GE"),
+    ("pa", "IN"), ("pcm", "NG"), ("pl", "PL"), ("pms", "IT"), ("prg", "PL"), ("ps", "AF"),
+    ("pt", "BR"), ("qu", "PE"), ("raj", "IN"), ("rm", "CH"), ("rn", "BI"), ("ro", "RO"),
+    ("rof", "TZ"), ("ru", "RU"), ("rw", "RW"), ("rwk", "TZ"), ("sa", "IN"), ("sah", "RU"),
+    ("saq", "KE"), ("sat", "IN"), ("sbp", "TZ"), ("sc", "IT"), ("scn", "IT"), ("sd", "PK"),
+    ("se", "NO"), ("seh", "MZ"), ("ses", "ML"), ("sg", "CF"), ("shi", "MA"), ("shn", "MM"),
+    ("si", "LK"), ("sk", "SK"), ("sl", "SI"), ("smn", "FI"), ("sn", "ZW"), ("so", "SO"),
+    ("sq", "AL"), ("sr", "RS"), ("st", "ZA"), ("su", "ID"), ("sv", "SE"), ("sw", "TZ"),
+    ("syr", "IQ"), ("szl", "PL"), ("ta", "IN"), ("te", "IN"), ("teo", "UG"), ("tg", "TJ"),
+    ("th", "TH"), ("ti", "ET"), ("tk", "TM"), ("tn", "ZA"), ("to", "TO"), ("tr", "TR"),
+    ("tt", "RU"), ("twq", "NE"), ("tyv", "RU"), ("tzm", "MA"), ("ug", "CN"), ("uk", "UA"),
+    ("ur", "PK"), ("uz", "UZ"), ("vai", "LR"), ("vec", "IT"), ("vi", "VN"), ("vmw", "MZ"),
+    ("vun", "TZ"), ("wae", "CH"), ("wo", "SN"), ("xh", "ZA"), ("xnr", "IN"), ("xog", "UG"),
+    ("yav", "CM"), ("yi", "UA"), ("yo", "NG"), ("yrl", "BR"), ("yue", "HK"), ("za", "CN"),
+    ("zgh", "MA"), ("zh", "CN"), ("zu", "ZA"),
+];
+
 /// Weekend mask of Saturday and Sunday.
 const SATURDAY_SUNDAY: u8 = 0b110_0000;
 
@@ -206,6 +255,23 @@ pub(crate) fn week_settings_for_region(region: Option<&str>) -> WeekSettings {
         find(&MINIMAL_DAYS, key).unwrap_or(1),
         find(&WEEKEND, key).unwrap_or(SATURDAY_SUNDAY),
     )
+}
+
+/// Week settings of a tag that has a language and no region: those of the
+/// language's likely region, or the world default for a language that has
+/// none.
+pub(crate) fn week_settings_for_language(language: &str) -> WeekSettings {
+    let found = LIKELY_REGION
+        .binary_search_by(|(name, _)| {
+            name.bytes()
+                .cmp(language.bytes().map(|b| b.to_ascii_lowercase()))
+        })
+        .ok()
+        .and_then(|at| LIKELY_REGION.get(at));
+    match found {
+        Some((_, region)) => week_settings_for_region(Some(region)),
+        None => week_settings_for_region(Some("001")),
+    }
 }
 
 #[cfg(test)]
@@ -257,6 +323,26 @@ mod tests {
             assert_eq!(week(region), (1, 1, vec![6, 7]), "{region:?}");
         }
         assert_eq!(week(&"US".repeat(4000)), (1, 1, vec![6, 7]));
+    }
+
+    #[test]
+    fn languages_use_their_likely_region() {
+        let week = |language: &str| {
+            let w = week_settings_for_language(language);
+            (w.first_day(), w.minimal_days(), w.weekend())
+        };
+        // `new Intl.Locale(tag).getWeekInfo()` of ICU 78.3.
+        assert_eq!(week("he"), (7, 1, vec![5, 6]));
+        assert_eq!(week("ar"), (6, 1, vec![5, 6]));
+        assert_eq!(week("sv"), (1, 4, vec![6, 7]));
+        assert_eq!(week("hi"), (7, 1, vec![7]));
+        assert_eq!(week("fa"), (6, 1, vec![5]));
+        assert_eq!(week("zh"), (1, 1, vec![6, 7]));
+        assert_eq!(week("SV"), (1, 4, vec![6, 7]));
+        // No likely region: the world default.
+        assert_eq!(week("tlh"), (1, 1, vec![6, 7]));
+        assert_eq!(week(""), (1, 1, vec![6, 7]));
+        assert!(LIKELY_REGION.windows(2).all(|pair| pair[0].0 < pair[1].0));
     }
 
     #[test]
