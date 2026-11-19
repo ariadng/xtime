@@ -1,16 +1,21 @@
-//! Parity with Luxon 3.7.2, checked against `docs/parity.md`.
+//! Parity with Luxon, checked against `docs/parity.md`.
 //!
-//! `docs/parity.md` has one row per inventory item (L001–L422 of
-//! `docs/research/luxon-research.md`) with a status. The modules under
-//! `tests/parity/` hold at least one case for every item whose status is not
-//! `N`. Each case calls the mapped xtime API and asserts a value produced by
-//! real Luxon 3.7.2 (Node 22, ICU 78), or, for adapted items, the Rust form
-//! of the same behaviour (for example `Err` with Luxon's reason string).
+//! The reference is moment/luxon **master at commit f427515**, which is
+//! later than the published 3.7.2 release and unreleased (it still reports
+//! version 3.7.2). `docs/parity.md` has one row per inventory item
+//! (L001–L422 of `docs/research/luxon-research.md`) with a status, and a
+//! mark for the rows on which that commit and the published release differ.
+//! The modules under `tests/parity/` hold at least one case for every item
+//! whose status is not `N`. Each case calls the mapped xtime API and
+//! asserts a value produced by that Luxon build (Node 22, ICU 78), or, for
+//! adapted items, the Rust form of the same behaviour (for example `Err`
+//! with Luxon's reason string).
 //!
 //! The single test below reads the matrix, runs every case, and computes the
-//! three scores from the statuses, so the matrix and the tests cannot drift
+//! scores from the statuses, so the matrix and the tests cannot drift
 //! apart. Run it with `cargo test --test parity -- --nocapture` to see the
-//! scores.
+//! scores. `tests/parity_published.rs` holds the evidence for the marks of
+//! the "3.7.2" column.
 
 #[macro_use]
 mod common;
@@ -142,10 +147,34 @@ fn planned_class(id: usize) -> char {
     }
 }
 
+/// How a row stands against the published 3.7.2 release (the "3.7.2"
+/// column of the matrix).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Published {
+    /// The two Luxon builds agree on this row.
+    Same,
+    /// `a`: xtime gives the release's answer wherever the release has a
+    /// valid one, and only adds behaviour where the release throws, is
+    /// invalid, prints garbage or lacks the API. Keeps its score.
+    Addition,
+    /// `b`: for input both builds accept, xtime gives master's answer and
+    /// the release another valid one. Counts at most 0.5.
+    Differs,
+}
+
 struct Row {
     status: Status,
+    published: Published,
     note: String,
 }
+
+/// The rows the audit (`docs/research/luxon-research-audit.md`, section 1)
+/// lists as touched by the differences D1–D19 and for which a difference
+/// can be observed. Each must carry a mark; no other row may.
+const AUDIT_AFFECTED: &[usize] = &[
+    30, 31, 41, 81, 115, 121, 141, 142, 151, 170, 174, 210, 211, 213, 214, 217, 219, 221, 222, 223,
+    231, 246, 266, 268, 270, 282, 285, 287, 289, 291, 294, 372, 374, 375, 379, 394, 402, 409, 410,
+];
 
 fn parse_id(text: &str) -> Option<usize> {
     let digits = text.strip_prefix('L')?;
@@ -155,7 +184,8 @@ fn parse_id(text: &str) -> Option<usize> {
     digits.parse().ok()
 }
 
-/// Reads the table of `docs/parity.md`: `| ID | Status | Luxon | xtime API | Note |`.
+/// Reads the table of `docs/parity.md`:
+/// `| ID | Status | 3.7.2 | Luxon | xtime API | Note |`.
 fn parse_matrix(problems: &mut Vec<String>) -> BTreeMap<usize, Row> {
     let mut rows = BTreeMap::new();
     let mut last = 0usize;
@@ -165,9 +195,9 @@ fn parse_matrix(problems: &mut Vec<String>) -> BTreeMap<usize, Row> {
             continue;
         }
         let cells: Vec<&str> = line.trim_matches('|').split('|').map(str::trim).collect();
-        if cells.len() != 5 {
+        if cells.len() != 6 {
             problems.push(format!(
-                "matrix row with {} cells instead of 5: {line}",
+                "matrix row with {} cells instead of 6: {line}",
                 cells.len()
             ));
             continue;
@@ -188,12 +218,34 @@ fn parse_matrix(problems: &mut Vec<String>) -> BTreeMap<usize, Row> {
             problems.push(format!("{}: rows are not in ascending order", cells[0]));
         }
         last = id;
-        if cells[2].is_empty() || (cells[3].is_empty() && status != Status::N) {
+        let published = match cells[2] {
+            "" => Published::Same,
+            "a" => Published::Addition,
+            "b" => Published::Differs,
+            other => {
+                problems.push(format!("{}: unknown 3.7.2 mark {other:?}", cells[0]));
+                continue;
+            }
+        };
+        if cells[3].is_empty() || (cells[4].is_empty() && status != Status::N) {
             problems.push(format!("{}: the Luxon or xtime column is empty", cells[0]));
+        }
+        if (published != Published::Same) != AUDIT_AFFECTED.contains(&id) {
+            problems.push(format!(
+                "{}: the 3.7.2 mark and the audit's list of affected rows disagree",
+                cells[0]
+            ));
+        }
+        if published != Published::Same && !cells[5].contains("3.7.2: ") {
+            problems.push(format!(
+                "{}: a marked row must say in its note what the published release does",
+                cells[0]
+            ));
         }
         let row = Row {
             status,
-            note: cells[4].to_string(),
+            published,
+            note: cells[5].to_string(),
         };
         if rows.insert(id, row).is_some() {
             problems.push(format!("{}: listed more than once", cells[0]));
@@ -262,12 +314,25 @@ fn parity_matrix() {
     }
 
     // Every item that is claimed must be exercised, and every status that
-    // is not plain "full" must say what differs.
+    // is not plain "full" must say what differs. A case that skipped itself
+    // (no zone data, no optional locales) counts as a case only in a build
+    // that really lacks that feature: with both features compiled in, a
+    // row needs a case that ran.
+    let full_build = cfg!(all(feature = "embedded-tzdb", feature = "locales"));
     for (id, row) in &rows {
         let tally = tallies.get(id).copied().unwrap_or_default();
-        let total = tally.passed + tally.failed + tally.skipped;
+        let ran = tally.passed + tally.failed;
+        let total = if full_build { ran } else { ran + tally.skipped };
         if row.status != Status::N && total == 0 {
-            problems.push(format!("L{id:03}: status {:?} but no case", row.status));
+            problems.push(format!(
+                "L{id:03}: status {:?} but no case{}",
+                row.status,
+                if tally.skipped > 0 {
+                    " that ran (its cases skipped themselves in a full build)"
+                } else {
+                    ""
+                }
+            ));
         }
         if row.status.class() != planned_class(*id) && row.note.is_empty() {
             problems.push(format!(
@@ -295,9 +360,31 @@ fn parity_matrix() {
     }
     let count = |s: Status| counts.get(&s).copied().unwrap_or(0);
     let [nominal, conservative, strict] = points.map(|p| percent(p, ITEMS));
+    // Fourth reading, against the published 3.7.2 release: a row on which
+    // xtime follows master and the release returns another valid answer
+    // counts at most 0.5. It is computed on the nominal weights (so that
+    // it shows the effect of the Luxon build alone) and on the strict
+    // weights (everything at once).
+    let mut published_points = [0.0f64; 2];
+    let mut marks = [0usize; 2];
+    for row in rows.values() {
+        let [nominal_weight, _, strict_weight] = row.status.weights();
+        let cap = match row.published {
+            Published::Differs => 0.5,
+            _ => 1.0,
+        };
+        published_points[0] += nominal_weight.min(cap);
+        published_points[1] += strict_weight.min(cap);
+        match row.published {
+            Published::Addition => marks[0] += 1,
+            Published::Differs => marks[1] += 1,
+            Published::Same => {}
+        }
+    }
+    let [published, published_strict] = published_points.map(|p| percent(p, ITEMS));
 
     println!();
-    println!("Parity with Luxon 3.7.2 ({ITEMS} inventory items, {cases} cases)");
+    println!("Parity with Luxon master f427515 ({ITEMS} inventory items, {cases} cases)");
     println!(
         "  {:<28} {:>5} {:>3} {:>3} {:>3} {:>3} {:>3} {:>3} {:>8} {:>6}",
         "group", "items", "F", "A", "V", "D", "P", "N", "strict", "cases"
@@ -333,6 +420,11 @@ fn parity_matrix() {
     println!("  nominal      (D and V count 1):    {nominal:.1}%");
     println!("  conservative (D counts 0.5):       {conservative:.1}%");
     println!("  strict       (D and V count 0.5):  {strict:.1}%");
+    println!(
+        "  published    (nominal; the {} rows that follow master count 0.5): {published:.1}%",
+        marks[1]
+    );
+    println!("  published and strict together:     {published_strict:.1}%");
     if skipped_cases > 0 {
         println!(
             "  {skipped_cases} cases skipped: zone data or optional locales are not in this build"
@@ -340,6 +432,7 @@ fn parity_matrix() {
     }
     println!(
         "PARITY nominal={nominal:.1}% conservative={conservative:.1}% strict={strict:.1}% \
+         published={published:.1}% published_strict={published_strict:.1}% \
          full={} adapted={} validity={} data={} partial={} none={} cases={cases}",
         count(Status::F),
         count(Status::A),
@@ -354,6 +447,17 @@ fn parity_matrix() {
         format!("| Nominal | D and V count in full | {nominal:.1}% |"),
         format!("| Conservative | D counts half | {conservative:.1}% |"),
         format!("| Strict | D and V count half | {strict:.1}% |"),
+        format!(
+            "| Against the published 3.7.2 release | Nominal, and the {} rows marked `b` count half | {published:.1}% |",
+            marks[1]
+        ),
+        format!(
+            "| Published and strict together | Strict, and the rows marked `b` count half | {published_strict:.1}% |"
+        ),
+        format!(
+            "Marks against the published release: {} rows `a`, {} rows `b`.",
+            marks[0], marks[1]
+        ),
         format!(
             "Counts: {} full, {} adapted, {} validity model, {} data-limited, {} partial, {} not offered.",
             count(Status::F),
@@ -375,6 +479,11 @@ fn parity_matrix() {
     if strict < 90.0 {
         problems.push(format!(
             "the strict score {strict:.1}% is below the 90% floor"
+        ));
+    }
+    if published < 90.0 {
+        problems.push(format!(
+            "the score against the published release {published:.1}% is below the 90% floor"
         ));
     }
     assert!(

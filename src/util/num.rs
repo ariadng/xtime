@@ -183,9 +183,17 @@ pub(crate) fn js_to_fixed_trimmed(v: f64) -> String {
 }
 
 /// JavaScript `Math.round`: nearest integer, ties toward positive infinity.
+/// A result of zero keeps the sign of `x`, as in JavaScript
+/// (`Math.round(-0.3)` is `-0`); `to_relative` reads past or future from
+/// that sign.
 pub(crate) fn js_round(x: f64) -> f64 {
     let floor = x.floor();
-    if x - floor >= 0.5 { floor + 1.0 } else { floor }
+    let rounded = if x - floor >= 0.5 { floor + 1.0 } else { floor };
+    if rounded == 0.0 {
+        rounded.copysign(x)
+    } else {
+        rounded
+    }
 }
 
 /// Luxon `roundTo(number, digits, rounding)`.
@@ -429,6 +437,13 @@ mod tests {
         assert_eq!(js_round(-2.5), -2.0);
         assert_eq!(js_round(0.49999999999999994), 0.0);
         assert_eq!(js_round(-0.6), -1.0);
+        // Math.round(-0.3) and Math.round(-0.5) are -0; Math.round(0.3) is +0.
+        assert!(js_round(-0.3) == 0.0 && js_round(-0.3).is_sign_negative());
+        assert!(js_round(-0.5) == 0.0 && js_round(-0.5).is_sign_negative());
+        assert!(js_round(-0.0).is_sign_negative());
+        assert!(js_round(0.3) == 0.0 && js_round(0.3).is_sign_positive());
+        assert!(js_round(0.0).is_sign_positive());
+        assert!(round_to(-0.004, 2, Rounding::Round).is_sign_negative());
         assert_eq!(round_to(1.2345, 3, Rounding::Round), 1.235);
         assert_eq!(round_to(1.0005, 3, Rounding::Round), 1.001);
         // 0.5005 * 1000 is 500.49999999999994 in binary, as in JavaScript.

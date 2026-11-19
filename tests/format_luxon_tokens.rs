@@ -1,9 +1,13 @@
 //! `to_format`: the token table, macro tokens, quoting, numbering systems, output calendars and locale names.
 //!
 //! Generated at development time: every expected value is the output of
-//! Luxon 3.7.2 (Node 22, ICU 78) for the same call. See
+//! Luxon master f427515 (Node 22, ICU 78) for the same call. See
 //! `tests/format_support/mod.rs`. Cases where xtime differs on purpose are
 //! not here; they are in `tests/format_differences.rs`.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 #![allow(unused_imports)]
 
 #[macro_use]

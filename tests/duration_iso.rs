@@ -2,7 +2,11 @@
 //! `from_iso_time` (R§4.7, R§4.8, R§5.10).
 //!
 //! Every expected value in the tables at the end of this file is the output
-//! of Luxon 3.7.2 for the same input.
+//! of Luxon master f427515 for the same input.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;

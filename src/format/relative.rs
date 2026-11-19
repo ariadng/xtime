@@ -40,32 +40,18 @@ fn plural_form(forms: &PluralForms, category: PluralCategory) -> &str {
     specific.unwrap_or(&forms.other)
 }
 
-/// The words of the built-in locales for "in two days" and "two days ago"
-/// (the same in every style). `RelativeData::auto` holds −1, 0 and +1 only.
-const TWO_DAYS: [(&str, &str, &str); 8] = [
-    ("de", "vorgestern", "übermorgen"),
-    ("es", "anteayer", "pasado mañana"),
-    ("fr", "avant-hier", "après-demain"),
-    ("it", "l’altro ieri", "dopodomani"),
-    ("ja", "一昨日", "明後日"),
-    ("nl", "eergisteren", "overmorgen"),
-    ("pt", "anteontem", "depois de amanhã"),
-    ("ru", "позавчера", "послезавтра"),
-];
-
-/// The word for a difference of −2 or +2 days in the language of `tag`.
-fn two_days_word(tag: &str, count: f64) -> Option<&'static str> {
-    let language = tag.split('-').next().unwrap_or(tag);
-    let (_, before, after) = TWO_DAYS
-        .iter()
-        .find(|(lang, _, _)| language.eq_ignore_ascii_case(lang))?;
-    if count == -2.0 {
-        Some(before)
+/// The locale's word for a difference of −2 or +2 days in a style
+/// (`LocaleData::two_day_words`; `RelativeData::auto` holds −1, 0 and +1
+/// only).
+fn two_days_word(data: &crate::locale::LocaleData, style: usize, count: f64) -> Option<&str> {
+    let which = if count == -2.0 {
+        0
     } else if count == 2.0 {
-        Some(after)
+        1
     } else {
-        None
-    }
+        return None;
+    };
+    data.two_day_words.get(style)?.get(which)?.as_deref()
 }
 
 /// A non-negative number as `Intl.RelativeTimeFormat` prints it: at most
@@ -160,7 +146,7 @@ fn format_relative(
             return Ok(word.to_string());
         }
         if unit == Unit::Day && has_patterns(&data.relative) {
-            if let Some(word) = two_days_word(&data.tag, count) {
+            if let Some(word) = two_days_word(data, s, count) {
                 return Ok(word.to_string());
             }
         }

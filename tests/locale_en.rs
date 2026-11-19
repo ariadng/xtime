@@ -1,5 +1,9 @@
 //! `en-US` and `en-GB` locale data against the values of the research
-//! report (real Luxon 3.7.2 on ICU 78).
+//! report (real Luxon master f427515 on ICU 78).
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 mod locale_support;
 

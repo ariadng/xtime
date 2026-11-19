@@ -1,7 +1,11 @@
 //! Duration `to_format` and `to_human` (R§4.9, R§4.10).
 //!
 //! Every expected value in the tables at the end of this file is the output
-//! of Luxon 3.7.2 (Node 22, full ICU) for the same input.
+//! of Luxon master f427515 (Node 22, full ICU) for the same input.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -2410,3 +2414,100 @@ const TO_HUMAN: &[HumanCase] = &[
         "-1 minute",
     ),
 ];
+
+// ---------------------------------------------------------------------
+// Review findings (docs/review/duration-interval-info.md)
+
+/// Finding 7: in the `arab` numbering system French writes U+200F before
+/// the plus sign; the other locales write U+061C (as before the minus).
+#[test]
+fn arab_plus_sign_follows_the_locale() {
+    let all = DurationFormatOptions::new().sign_mode(SignMode::All);
+    let one = |tag: &str| {
+        let o = DurationOptions::new()
+            .locale(tag)
+            .numbering_system(NumberingSystem::Arab);
+        Duration::from_object_with(DurationObject::new().hours(1), &o).unwrap()
+    };
+    assert_eq!(one("en-US").to_format_with("h", all), "\u{61c}+١");
+    assert_eq!(one("en-US").negate().to_format_with("h", all), "\u{61c}-١");
+    if Locale::is_available("fr") {
+        assert_eq!(one("fr").to_format_with("h", all), "\u{200f}+١");
+        assert_eq!(one("fr").negate().to_format_with("h", all), "\u{61c}-١");
+        assert_eq!(one("de").to_format_with("h", all), "\u{61c}+١");
+        assert_eq!(one("ru").to_format_with("h", all), "\u{61c}+١");
+    }
+    // A registered locale that leaves the signs empty gets the default.
+    let mut data = Locale::resolve("en-US").data().clone();
+    data.tag = "tlw".into();
+    data.arab_signs = ["".into(), "".into()];
+    Locale::register(data).unwrap();
+    assert_eq!(one("tlw").to_format_with("h", all), "\u{61c}+١");
+}
+
+/// Finding 8: `DurationFormatOptions` has the builder style of the other
+/// option types, and the struct literal still works.
+#[test]
+fn format_options_builders() {
+    const O: DurationFormatOptions = DurationFormatOptions::new()
+        .floor(false)
+        .sign_mode(SignMode::NegativeLargestOnly);
+    assert_eq!(
+        O,
+        DurationFormatOptions {
+            floor: false,
+            sign_mode: SignMode::NegativeLargestOnly
+        }
+    );
+    assert_eq!(
+        DurationFormatOptions::new(),
+        DurationFormatOptions::default()
+    );
+    let d = Duration::from_object(DurationObject::new().minutes(-1).seconds(-30.5)).unwrap();
+    assert_eq!(d.to_format_with("m:ss", O), "-1:30.5");
+}
+
+/// Finding 2: an opposite-sign remainder smaller than one unit is kept, in
+/// `shift_to` and in `normalize` (Luxon master does the same).
+#[test]
+fn sign_of_a_small_opposite_remainder_is_kept() {
+    let d = Duration::from_object(DurationObject::new().quarters(-17).minutes(11559)).unwrap();
+    let s = d.shift_to(Unit::Day | Unit::Hour);
+    assert_eq!((s.days(), s.hours()), (-1539.0, 0.65));
+    let d = Duration::from_object(DurationObject::new().minutes(1).seconds(-0.5)).unwrap();
+    let n = d.normalize();
+    assert_eq!((n.minutes(), n.seconds()), (1.0, -0.5));
+}
+
+/// Finding 1: the reference is Luxon master at commit f427515. These are
+/// the values of that commit; the published 3.7.2 release returns the
+/// values in the comments (`docs/plan/deviations.md`, "Luxon master").
+#[test]
+fn values_follow_luxon_master_not_the_published_release() {
+    let weeks = Duration::from_object(DurationObject::new().weeks(66)).unwrap();
+    let s = weeks.shift_to(Unit::Year | Unit::Second);
+    // 3.7.2: {years: 1, seconds: 8380800}.
+    assert_eq!((s.years(), s.seconds()), (1.0, 8_467_200.0));
+    let d = Duration::from_object(DurationObject::new().days(1.1)).unwrap();
+    // 3.7.2: 2.4000000000000004.
+    assert_eq!(
+        d.shift_to(Unit::Day | Unit::Hour).hours(),
+        2.400000000000002
+    );
+    let q = Duration::from_object(DurationObject::new().quarters(2).months(1)).unwrap();
+    // 3.7.2 throws a RangeError.
+    assert_eq!(q.to_human(), "7 months");
+    let tiny = Duration::from_object(DurationObject::new().hours(1e-7)).unwrap();
+    // 3.7.2: "PT1e-7H".
+    assert_eq!(tiny.to_iso(), "PT0.0000001H");
+    let neg = Duration::from_object(DurationObject::new().hours(0).minutes(-30)).unwrap();
+    let largest = DurationFormatOptions::new().sign_mode(SignMode::NegativeLargestOnly);
+    // 3.7.2: "0:30".
+    assert_eq!(neg.to_format_with("h:mm", largest), "-0:30");
+    let days = Duration::from_object(DurationObject::new().days(400)).unwrap();
+    // 3.7.2: {years: 1, months: 2, weeks: 1, days: 1}.
+    assert_eq!(
+        days.rescale().to_object(),
+        DurationObject::new().years(1).months(1).days(5)
+    );
+}

@@ -36,21 +36,37 @@ pub(crate) fn intl_zone_name(
                 OffsetNameFormat::Short => write!(out, "{magnitude}"),
                 OffsetNameFormat::Long => write!(out, "{magnitude:02}:00"),
             };
-            return out;
+            return localize_digits(&out, loc);
         }
     }
-    dt.zone()
+    let name = dt
+        .zone()
         .offset_name(dt.ts(), format, &loc.locale)
-        .unwrap_or_default()
+        .unwrap_or_default();
+    localize_digits(&name, loc)
 }
 
-/// The typed parts of `dt` formatted with an option bag in a locale.
-pub(crate) fn format_parts(
-    dt: &DateTime,
-    fmt: &FormatOptions,
-    loc: &LocaleConfig,
-) -> Vec<FormatPart> {
-    let mode = Mode {
+/// `text` with its ASCII digits in the numbering system of `loc`
+/// (`GMT-११` with `deva`), as `Intl` writes the digits of an offset name.
+fn localize_digits(text: &str, loc: &LocaleConfig) -> String {
+    let digits = loc.digits();
+    if digits.first() == Some(&'0') {
+        return text.to_string();
+    }
+    text.chars()
+        .map(|c| match c.to_digit(10) {
+            Some(d) if c.is_ascii_digit() => digits
+                .get(usize::try_from(d).unwrap_or(0))
+                .copied()
+                .unwrap_or(c),
+            _ => c,
+        })
+        .collect()
+}
+
+/// The mode of `to_locale_string` for an option bag.
+fn intl_mode(fmt: &FormatOptions) -> Mode {
+    Mode {
         allow_z: false,
         intl: true,
         // `hour12` wins over `hour_cycle`, as in `Intl`.
@@ -59,7 +75,40 @@ pub(crate) fn format_parts(
         } else {
             fmt.hour_cycle
         },
-    };
+    }
+}
+
+/// The text of `dt` under a stored pattern (a piece of a range pattern),
+/// formatted the way the option bag `fmt` is. Literal text is copied as
+/// it is.
+pub(crate) fn format_pattern(
+    dt: &DateTime,
+    pattern: &str,
+    fmt: &FormatOptions,
+    loc: &LocaleConfig,
+) -> String {
+    let mode = intl_mode(fmt);
+    let mut out = String::new();
+    for item in super::presets::items_of(pattern) {
+        match item {
+            Item::Lit(text) => out.push_str(&text),
+            Item::Field { token, .. } => {
+                if !write_token(&mut out, dt, &token, loc, mode) {
+                    out.push_str(&token);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The typed parts of `dt` formatted with an option bag in a locale.
+pub(crate) fn format_parts(
+    dt: &DateTime,
+    fmt: &FormatOptions,
+    loc: &LocaleConfig,
+) -> Vec<FormatPart> {
+    let mode = intl_mode(fmt);
     let items = pattern_items(fmt, loc);
     let mut parts: Vec<FormatPart> = Vec::with_capacity(items.len());
     for item in &items {
@@ -83,9 +132,15 @@ pub(crate) fn format_parts(
     parts
 }
 
-/// The parts joined into one string.
-fn join(parts: &[FormatPart]) -> String {
-    parts.iter().map(|part| part.value.as_str()).collect()
+/// The parts joined into one string, as `Intl.DateTimeFormat#format`
+/// prints it: V8 writes a plain space where the parts have a narrow
+/// no-break space (U+202F, inside the Spanish `a. m.` for example).
+pub(crate) fn join(parts: &[FormatPart]) -> String {
+    parts
+        .iter()
+        .flat_map(|part| part.value.chars())
+        .map(|c| if c == '\u{202f}' { ' ' } else { c })
+        .collect()
 }
 
 impl DateTime {
@@ -93,17 +148,37 @@ impl DateTime {
     /// the value's locale, for example
     /// `dt.to_locale_string(FormatOptions::DATE_FULL)`.
     ///
+    /// What is exact and what is an approximation:
+    ///
     /// - The 22 presets print what `Intl.DateTimeFormat` prints for the
-    ///   built-in locales. Any other option bag is fitted to the closest
-    ///   preset pattern of the locale: fields that were not asked for are
-    ///   removed and the others are set to the requested width.
+    ///   built-in locales (Gregorian calendar; zone names apart).
+    /// - Every other option bag is split into its date fields and its time
+    ///   fields. Each half is looked up in the locale's skeleton tables
+    ///   ([`crate::LocaleData::date_skeletons`],
+    ///   [`crate::LocaleData::time_skeletons`]), which the built-in locales
+    ///   carry for every combination of era, year, month, day and weekday
+    ///   and of hour, minute, second, hour cycle and zone name that `Intl`
+    ///   (ICU 78) answers with a plain pattern. Those print what `Intl`
+    ///   prints: `13 Uhr`, `6.8.`, `2014年`, `Wed 6 Aug`.
+    /// - A request that is in no table (always the case for a registered
+    ///   locale without tables) is fitted to the closest preset pattern:
+    ///   fields that were not asked for are removed and the others are
+    ///   set to the requested width. That is an approximation of ICU's
+    ///   skeleton matching, not a copy of it.
+    /// - `tests/format_vectors/bags.tsv` lists, for a sample of several
+    ///   thousand bags, what `Intl` prints and where xtime prints
+    ///   something else (mostly zone names, and the era names and
+    ///   patterns of the Buddhist and Minguo calendars).
     /// - An option bag without any date or time field prints a numeric
     ///   date.
-    /// - Digits follow the numbering system; the Buddhist and Minguo
-    ///   output calendars change the year and add their era.
+    /// - Digits follow the numbering system, also inside a zone name such
+    ///   as `GMT+5:30`; the Buddhist and Minguo output calendars change the
+    ///   year and add their era (named in English in every locale).
     /// - Zone names are those of [`DateTime::offset_name_short`] and
     ///   [`DateTime::offset_name_long`], except that a fixed offset of
     ///   whole hours prints as `GMT+3`, as in Luxon.
+    /// - Spaces are plain spaces, also where the locale data has a narrow
+    ///   no-break space (as `Intl.DateTimeFormat#format` in V8).
     ///
     /// ```
     /// use xtime::{DateTime, FormatOptions};

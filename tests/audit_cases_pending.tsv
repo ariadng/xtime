@@ -1,0 +1,149 @@
+# README: edge cases of docs/research/luxon-research-audit.md (section 4) that no test covers yet. They belong to DateTime core, zones, settings, parsing and validity; the Duration, Interval, Info and formatting rows are in tests/audit_vectors/cases.tsv and run in tests/audit_cases.rs. Columns: id, area, build, deps, expression, expected (master f427515), expected on the published 3.7.2 tag when the builds differ. To adopt a row: move it to tests/audit_vectors/cases.tsv (or extend COVERED_IDS in tests/audit_vectors/extract.py) and add its case to tests/audit_cases.rs.
+E001	DateTime	both	-	D.fromObject({year:50,hour:24},Uo)	0050-01-01T00:00:00.000Z	
+E002	DateTime	both	-	D.fromObject({year:2050,hour:24},Uo)	2050-01-02T00:00:00.000Z	
+E003	DateTime	both	-	D.fromISO("0050-01-01T24:00",Uo)	0050-01-01T00:00:00.000Z	
+E004	DateTime	both	-	D.utc(50,5,25).set({hour:25})	0050-05-25T01:00:00.000Z	
+E005	DateTime	both	-	D.utc(2050,5,25).set({hour:25})	2050-05-26T01:00:00.000Z	
+E006	DateTime	both	-	D.utc(99,12,31,23).set({minute:75})	0099-12-31T00:15:00.000Z	
+E007	DateTime	both	-	D.utc(50,5,25).set({day:0})	0050-04-30T00:00:00.000Z	
+E008	DateTime	both	-	D.utc(99,12,1).set({day:32})	0100-01-01T00:00:00.000Z	
+E009	DateTime	both	-	[D.utc(2020,7,15).set({ordinal:0}), D.utc(2020,7,15).set({weekNumber:-60}), D.utc(2020,7,15).set({weekNumber:0})]	[INVALID(invalid input / undefined), INVALID(invalid input / undefined), 2019-12-25T00:00:00.000Z]	
+E010	DateTime	both	-	[D.utc(2021,7,15).set({ordinal:366}), D.utc(2021,7,15).set({ordinal:1000})]	[2022-01-01T00:00:00.000Z, 2023-09-27T00:00:00.000Z]	
+E011	DateTime	both	-	[D.fromMillis(-1.5,Uo).toISO(), D.fromMillis(-1.5,Uo).toMillis(), D.fromMillis(-1.5,Uo).millisecond]	["1969-12-31T23:59:59.999Z", -1.5, 999]	
+E012	DateTime	both	-	[D.fromMillis(1.5,Uo).toMillis(), D.fromSeconds(1.0005,Uo).toMillis(), D.fromSeconds(-1.9999,Uo).toISO()]	[1.5, 1000.5, "1969-12-31T23:59:58.001Z"]	
+E013	DateTime	both	-	[D.utc(2020,1,1).plus(0.5).toMillis(), D.fromMillis(1.5,Uo).plus(1).toMillis(), D.fromMillis(2.7,Uo).toJSDate().getTime(), D.fromMillis(1.5,Uo).equals(D.fromMillis(1,Uo))]	[1577836800000.5, 2, 2, false]	
+E014	DateTime	both	-	D.utc(2020,1,1).plus({day:1, days:2}).toISODate()	"2020-01-03"	
+E015	DateTime	both	-	D.utc(2020,1,1).plus(Du.invalid("x"))	THROWS InvalidArgumentError: Invalid unit value NaN	
+E016	DateTime	both	-	D.utc(2020,1,1).plus(null)	THROWS InvalidArgumentError: Duration.fromObject: argument expected to be an object, got null	
+E017	DateTime	both	-	[D.min(D.utc(2020), D.invalid("x")).isValid, D.min(D.invalid("x"), D.utc(2020)).isValid, D.max(D.utc(2020), D.invalid("x")).isValid, D.min(D.invalid("x"), D.utc(2020), D.utc(2019)).toISO()]	[false, true, false, "2019-01-01T00:00:00.000Z"]	
+E018	DateTime	both	-	D.fromObject({weekday:0},Uo)	2020-07-15T12:34:56.789Z	
+E019	DateTime	both	-	[D.fromObject({weekYear:0},Uo), D.fromObject({weekYear:0, weekday:1},Uo), D.fromObject({weekNumber:0},Uo)]	[2020-07-15T12:34:56.789Z, 0000-01-03T00:00:00.000Z, 2020-07-15T12:34:56.789Z]	
+E020	DateTime	both	-	D.utc(2020,7,15).set({year:2000, weekday:1})	2020-07-13T00:00:00.000Z	
+E021	DateTime	both	-	D.utc(2017,5,25).set({weekNumber:0,year:2018})	2016-12-29T00:00:00.000Z	
+E022	DateTime	both	-	[D.local("2017").invalidExplanation, D.utc(2017,"5").invalidReason]	["you specified 2017 (of type string) as a year, which is invalid", "unit out of range"]	
+E023	DateTime	both	-	D.utc(2017,5,25,{zone:"Asia/Tokyo"}).zoneName	"UTC"	
+E024	DateTime	both	-	D.fromISO("2017-03-12T12:00",NYo).toRelative({base:D.fromISO("2017-03-11T12:00",NYo)})	"in 1 day"	
+E025	DateTime	both	-	[D.utc(2016,5,25,9,8,7,6).toISO({precision:"weekday"}), D.utc(2016,5,25,9,8,7,6).toISO({format:"bogus"}), D.utc(2016,5,25,9,8,7,6).toISODate({precision:"hour"})]	["2016-05-2509:08:07.006Z", "20160525T090807.006Z", "2016-05-25"]	
+E026	DateTime	both	-	D.utc(2016,5,25,9,8,7,6).toISO({precision:"bogus"})	THROWS InvalidUnitError: Invalid unit bogus	
+E027	DateTime	both	-	D.utc(2016,5,25,9,8,0).toISO({precision:"second", suppressSeconds:true})	"2016-05-25T09:08Z"	
+E028	DateTime	both	-	D.utc(2016,5,25,9,8,7).toISOTime({precision:"day", includePrefix:true})	"Z"	
+E029	DateTime	both	-	[D.utc(-5,1,1).toISOWeekDate(), D.utc(12345,1,1).toISOWeekDate(), D.utc(-10,7,13).toRFC2822()]	["-0006-W52-7", "12345-W01-1", "Fri, 13 Jul -0010 00:00:00 +0000"]	
+E030	DateTime	differ	-	[D.utc(2020,1,1,12).toUTC(0.5).invalidReason, D.utc(2020,1,1,12).toUTC(0.5).invalidExplanation, D.utc(2020,1,1,12).toUTC(5).zoneName]	["unsupported zone", "the zone \"UTC+0\" is not supported", "UTC+0:5"]	[null, null, "UTC+0:5"]
+E031	DateTime	both	ICU/tzdata	[D.utc(2014,8,6,13,7).toUTC(60).toLocaleString(D.TIME_WITH_SHORT_OFFSET), D.utc(2014,8,6,13,7).toUTC(15*60).toLocaleString(D.TIME_WITH_SHORT_OFFSET), D.utc(2014,8,6,13,7).toUTC(-13*60).toLocaleString(D.TIME_WITH_SHORT_OFFSET), D.utc(2014,8,6,13,7).toUTC(330).toLocaleString(D.TIME_WITH_SHORT_OFFSET)]	["2:07:00 PM GMT+1", "4:07:00<U+202F>AM UTC+15", "12:07:00<U+202F>AM UTC-13", "6:37:00<U+202F>PM UTC+5:30"]	
+E032	DateTime	both	ICU/tzdata	[D.utc(2020,1,4).toRelative({base:D.utc(2020,1,1), numberingSystem:"arab"}), D.utc(2020,1,4).toRelative({base:D.utc(2020,1,1), locale:"en-US-u-nu-arab"})]	["in 3 days", "in ٣ days"]	
+E033	DateTime	both	-	D.utc(2020,1,2).toRelative({base:D.utc(2020,1,1), unit:"day"})	THROWS TypeError: Cannot read properties of undefined (reading '0')	
+E034	DateTime	both	-	D.utc(2020,1,1).toRelative({base:D.utc(2020,1,1), padding:3600000})	"in 1 hour"	
+E035	DateTime	both	-	[D.utc(2020,7,15,5,30).toRelative({round:null, base:D.utc(2020,7,15)}), D.utc(2020,7,15,5,30).toRelative({round:undefined, base:D.utc(2020,7,15)})]	["in 5.5 hours", "in 5 hours"]	
+E036	DateTime	both	-	D.utc(2020,7,15,5,30).toRelative({rounding:null, base:D.utc(2020,7,15)})	THROWS RangeError: Value rounding null is out of range	
+E037	DateTime	differ	-	(d=>[d.toISO(), d.wasHole])(D.fromISO("2017-03-11T02:30",NYo).plus({days:1, hours:-1}))	["2017-03-12T01:30:00.000-05:00", true]	["2017-03-12T01:30:00.000-05:00", undefined]
+E038	DateTime	differ	-	(d=>[d.toISO(), d.wasHole])(D.fromISO("2017-03-11T02:30",NYo).plus({days:1, minutes:-30}))	["2017-03-12T03:00:00.000-04:00", true]	["2017-03-12T03:00:00.000-04:00", undefined]
+E039	DateTime	both	ICU/tzdata	[D.local(2020,1,15,{zone:"Africa/Casablanca"}).isInDST, D.local(2020,4,25,{zone:"Africa/Casablanca"}).isInDST]	[true, false]	
+E040	DateTime	both	-	[D.fromISO("2017-11-05T01:30",{zone:"Pacific/Honolulu"}).setZone("America/New_York",{keepLocalTime:true}).toISO(), D.fromISO("2017-11-05T01:30",To).setZone("America/New_York",{keepLocalTime:true}).toISO()]	["2017-11-05T01:30:00.000-05:00", "2017-11-05T01:30:00.000-04:00"]	
+E041	DateTime	both	-	D.fromISO("2021-01-04",{zone:"utc",locale:"en-US"}).startOf("week",{useLocaleWeeks:true})	2021-01-03T00:00:00.000Z	
+E042	DateTime	both	-	[D.fromMillis(-8.64e15), D.fromMillis(-8.64e15,Uo), D.fromMillis(8.64e15)]	[INVALID(invalid input / undefined), -271821-04-20T00:00:00.000Z, +275760-09-12T20:00:00.000-04:00]	
+E043	DateTime	both	-	(Settings.now = () => Date.UTC(2020,1,10,12), D.fromObject({day:31},Uo))	INVALID(unit out of range / you specified 31 (of type number) as a day, which is invalid)	
+E044	DateTime	both	-	[D.fromObject({month:13},To).zone.name, D.fromMillis(NaN,To).zone.name, D.fromMillis(NaN).invalidExplanation, D.fromJSDate(new Date(NaN)).invalidExplanation]	["America/New_York", "Asia/Tokyo", undefined, null]	
+E045	DateTime	both	-	[D.invalid("x").daysInMonth, D.invalid("x").daysInYear, D.invalid("x").isInLeapYear]	[undefined, NaN, false]	
+E046	DateTime	both	-	D.fromMillis(0,{zone:{offset:()=>60}}).invalidReason	"unsupported zone"	
+E047	DateTime	both	-	D.fromMillis(0,{zone:{offset:()=>60, isValid:true}}).toISO()	"1970-01-01T01:00:00.000+01:00"	
+E153	Zones/Settings/Info	both	-	[nz("UTC+0:30").offset(0), nz("utc-00:30").offset(0), nz("utc-00:30").name, nz("UTC-0").offset(0), nz("UTC+0")===FixedOffsetZone.utcInstance, nz(0)===FixedOffsetZone.utcInstance]	[30, -30, "UTC-0:30", -0, false, true]	
+E154	Zones/Settings/Info	both	-	[nz("UTC+5:07").name, nz("utc+5:7").isValid, nz("UTC +3").isValid, nz("UTC+3:30:00").isValid]	["UTC+5:7", false, false, false]	
+E155	Zones/Settings/Info	both	-	[nz("UTC+24").offset(0), nz("UTC+99").offset(0), nz("UTC+1:60").offset(0), nz("UTC+1:99").offset(0), nz("UTC+100").isValid]	[1440, 5940, 120, 159, false]	
+E156	Zones/Settings/Info	both	ICU/tzdata	[nz("Etc/GMT+12").offset(0), nz("Etc/GMT-14").offset(0), nz("Etc/GMT+13").isValid, nz("Etc/GMT-15").isValid]	[-720, 840, false, false]	
+E157	Zones/Settings/Info	differ	-	[nz(""), nz(1.5), nz(NaN), nz(3).name, nz(true).type, nz({offset:1}).type]	[Zone(iana "" valid=false), Zone(fixed "UTC+0:1" valid=false), Zone(fixed "UTC-NaN" valid=false), "UTC+0:3", "invalid", "invalid"]	[Zone(iana "" valid=false), Zone(fixed "UTC+0:1" valid=true), Zone(fixed "UTC-NaN" valid=true), "UTC+0:3", "invalid", "invalid"]
+E158	Zones/Settings/Info	both	-	[-30,-330,307,5.5].map(o=>["narrow","short","techie"].map(f=>FixedOffsetZone.instance(o).formatOffset(0,f)).join(" "))	["-0:30 -00:30 -0030", "-5:30 -05:30 -0530", "+5:7 +05:07 +0507", "+0:5 +00:05 +0005"]	
+E159	Zones/Settings/Info	both	-	FixedOffsetZone.instance(60).formatOffset(0,"long")	THROWS RangeError: Value format long is out of range for property format	
+E160	Zones/Settings/Info	differ	-	[-30,330,180,5.5].map(o=>[FixedOffsetZone.instance(o).name, FixedOffsetZone.instance(o).ianaName, FixedOffsetZone.instance(o).isValid])	[["UTC-0:30", "Etc/GMT+0:30", true], ["UTC+5:30", "Etc/GMT-5:30", true], ["UTC+3", "Etc/GMT-3", true], ["UTC+0:5", "Etc/GMT-0:5", false]]	[["UTC-0:30", "Etc/GMT+0:30", true], ["UTC+5:30", "Etc/GMT-5:30", true], ["UTC+3", "Etc/GMT-3", true], ["UTC+0:5", "Etc/GMT-0:5", true]]
+E161	Zones/Settings/Info	both	ICU/tzdata	["America/New_York","Europe/Amsterdam","Europe/Paris","Europe/London","Asia/Kolkata"].map(n=>IANAZone.create(n).offset(Date.UTC(1800,0,1)))	[-296.03333333333336, 17.5, 9.35, -1.25, 353.46666666666664]	
+E162	Zones/Settings/Info	both	ICU/tzdata	[IANAZone.create("America/New_York").offset(Date.UTC(1883,10,18,16)), IANAZone.create("America/New_York").offset(Date.UTC(1883,10,18,17))]	[-296.03333333333336, -300]	
+E163	Zones/Settings/Info	both	ICU/tzdata	[SystemZone.instance.offset(Date.UTC(1800,0,1)), D.fromObject({year:1800},{zone:"system"}).toMillis() - D.fromObject({year:1800},NYo).toMillis()]	[-296, -2000]	
+E164	Zones/Settings/Info	differ	ICU/tzdata	["utc","etc/gmt","Asia/Kolkata","US/Eastern","CET"].map(n=>[IANAZone.create(n).name, IANAZone.normalizeZone && IANAZone.normalizeZone(n)])	[["UTC", "UTC"], ["etc/gmt", "UTC"], ["Asia/Kolkata", "Asia/Calcutta"], ["US/Eastern", "America/New_York"], ["CET", "Europe/Brussels"]]	[["utc", undefined], ["etc/gmt", undefined], ["Asia/Kolkata", undefined], ["US/Eastern", undefined], ["CET", undefined]]
+E165	Zones/Settings/Info	differ	-	[IANAZone.create("utc")===IANAZone.create("UTC"), IANAZone.create("Asia/Calcutta").equals(IANAZone.create("Asia/Kolkata")), IANAZone.create("america/new_york").equals(IANAZone.create("America/New_York"))]	[false, false, true]	[false, false, false]
+E166	Zones/Settings/Info	both	-	IANAZone.create("blorp").offsetName(0,{format:"short",locale:"en-US"})	THROWS RangeError: Invalid time zone specified: blorp	
+E167	Zones/Settings/Info	both	-	IANAZone.create("America/New_York").offsetName(0,{locale:"en-US"})	null	
+E168	Zones/Settings/Info	both	ICU/tzdata	["short","long"].map(f=>IANAZone.create("America/New_York").offsetName(Date.UTC(2020,6,1),{format:f,locale:"fr"}))	["UTC−4", "heure d’été de l’Est nord-américain"]	
+E169	Zones/Settings/Info	both	-	[Info.hasDST("blorp"), Info.hasDST(60), Info.hasDST("Asia/Tokyo")]	[true, false, false]	
+E170	Zones/Settings/Info	both	-	Info.hasDST(null)	THROWS TypeError: Cannot read properties of null (reading 'isUniversal')	
+E171	Zones/Settings/Info	both	ICU/tzdata	(Settings.now=()=>Date.UTC(2010,5,1), Info.hasDST("America/Sao_Paulo"))	true	
+E172	Zones/Settings/Info	both	-	(Settings.defaultZone="blorp", [Settings.defaultZone.isValid, D.local().invalidReason])	[false, "unsupported zone"]	
+E173	Zones/Settings/Info	both	-	(Settings.defaultZone="utc+3", Settings.defaultZone===Settings.defaultZone)	false	
+E174	Zones/Settings/Info	both	-	[2050,100,-1,"70",60.5,null].map(v=>(Settings.twoDigitCutoffYear=v, Settings.twoDigitCutoffYear))	[50, 0, -1, 70, 60.5, 0]	
+E175	Zones/Settings/Info	both	-	[["59","60","61","00","99"].map(y=>D.fromFormat(y,"yy",Uo).year), (Settings.twoDigitCutoffYear=0, ["00","01","99"].map(y=>D.fromFormat(y,"yy",Uo).year))]	[[2059, 2060, 1961, 2000, 1999], [2000, 1901, 1999]]	
+E176	Zones/Settings/Info	both	-	(Settings.defaultWeekSettings={firstDay:1,minimalDays:0,weekend:[6]})	THROWS InvalidArgumentError: Invalid week settings	
+E177	Zones/Settings/Info	both	-	(Settings.defaultWeekSettings="", 1)	THROWS InvalidArgumentError: Week settings must be an object	
+E178	Zones/Settings/Info	both	-	(Settings.defaultWeekSettings={firstDay:1,minimalDays:7,weekend:[]}, Settings.defaultWeekSettings)	{"firstDay":1,"minimalDays":7,"weekend":[]}	
+E179	Zones/Settings/Info	both	-	D.local(2022,1,1,{locale:"en-US",weekSettings:{firstDay:9,minimalDays:1,weekend:[1]}})	THROWS InvalidArgumentError: Invalid week settings	
+E187	Zones/Settings/Info	both	ICU/tzdata	["en-US-u-ca-islamic","en-US-u-nu-arab"].map(l=>{const x=Locale.create(l); return [x.numberingSystem,x.outputCalendar,x.intl]})	[["latn", "islamic", "en-US-u-ca-islamic-ca-islamic-nu-latn"], ["arab", "gregory", "en-US-u-nu-arab-ca-gregory-nu-arab"]]	
+E188	Zones/Settings/Info	both	-	["EN","EN-US","en-US-x-foo","en-US-u-ca-gregory","en-GB"].map(l=>Locale.create(l).isEnglish())	[false, true, true, false, false]	
+E189	Zones/Settings/Info	both	ICU/tzdata	[D.fromMillis(0,{zone:"utc",locale:"en-US-u-nu-arab",numberingSystem:"latn"}).toLocaleString(), Info.months("numeric",{locale:"en-US-u-nu-arab",numberingSystem:"latn"})[0]]	["١/١/١٩٧٠", "١"]	
+E190	Zones/Settings/Info	both	-	[D.fromMillis(0,{locale:"not a locale"}).isValid]	[true]	
+E191	Zones/Settings/Info	both	-	D.fromMillis(0,{locale:"not a locale"}).toFormat("MMM")	THROWS RangeError: Incorrect locale information provided	
+E192	Zones/Settings/Info	both	ICU/tzdata	["utc+3","utc-13","utc+14","utc+15"].map(z=>D.fromMillis(Date.UTC(2014,7,6,13,7),{zone:z,locale:"en-US"}).toLocaleString(D.DATETIME_FULL))	["August 6, 2014 at 4:07 PM GMT+3", "August 6, 2014 at 12:07<U+202F>AM UTC-13", "August 7, 2014 at 3:07 AM GMT+14", "August 7, 2014 at 4:07<U+202F>AM UTC+15"]	
+E193	Zones/Settings/Info	both	-	[D.fromMillis(0,{zone:"UTC-0"}).toISO(), D.fromMillis(0,{zone:IANAZone.create("UTC")}).toISO(), D.fromMillis(0,{zone:"utc+99"}).toISO()]	["1970-01-01T00:00:00.000Z", "1970-01-01T00:00:00.000+00:00", "1970-01-05T03:00:00.000+99:00"]	
+E194	Zones/Settings/Info	both	-	(Settings.now=()=>Date.UTC(2017,0,15), [D.local(2017,11,5,1,30,NYo).offset, (Settings.now=()=>Date.UTC(2017,6,15), D.local(2017,11,5,1,30,NYo).offset), (Settings.resetCaches(), D.local(2017,11,5,1,30,NYo).offset)])	[-300, -300, -240]	
+E195	Zones/Settings/Info	both	-	(Settings.now = 5, D.now())	THROWS TypeError: Settings.now is not a function	
+E196	Format/Parse	both	-	D.fromISO("092415")	INVALID(unit out of range / you specified 15 (of type number) as a month, which is invalid)	
+E197	Format/Parse	both	-	[D.fromISO("-000000-01-01",Uo), D.fromISO("+10000-01-01",Uo).invalidReason]	[0000-01-01T00:00:00.000Z, "unparsable"]	
+E198	Format/Parse	both	-	[D.fromISO("2016-05-25T09:24:15-00",{setZone:true}).zoneName, D.fromISO("2016-05-25T09:24:15-00:30",{setZone:true}).zoneName]	["UTC", "UTC-0:30"]	
+E199	Format/Parse	both	-	[D.fromISO("2016-05-25T24:00:00.001",Uo).invalidReason, D.fromISO("2016-W21-0",Uo).invalidExplanation]	["unit out of range", "you specified 0 (of type number) as a weekday, which is invalid"]	
+E200	Format/Parse	both	-	D.fromISO("2016-05-14T10:23:54+01:00[Europe/Paris]",{setZone:true})	2016-05-14T10:23:54.000+02:00	
+E201	Format/Parse	both	-	D.fromISO("09:24[Europe/Paris]",{setZone:true})	2020-07-15T09:24:00.000+02:00	
+E202	Format/Parse	both	-	[D.fromISO("2016-05-25T09:24+99:99",{setZone:true}).zoneName]	["UTC+100:39"]	
+E203	Format/Parse	both	-	D.fromRFC2822("Tue, 01 Nov 2016 (c1) 13:23:12 (c2 (nested)) +0630",{setZone:true}).invalidReason	"unparsable"	
+E204	Format/Parse	both	-	[D.fromRFC2822("Tue, 01 Nov 2016 13:23:12 UTC").invalidReason, D.fromRFC2822("1 Nov 016 13:23:12 PST",{setZone:true}).toISO()]	["unparsable", "0016-11-01T13:23:12.000-08:00"]	
+E205	Format/Parse	differ	-	D.fromRFC2822("Tue, 01 Nov 2016 13:23:12 UT",Uo)	2016-11-01T13:23:12.000Z	INVALID(mismatched weekday / you can't specify both a weekday of 2 and a date of null)
+E206	Format/Parse	both	-	D.fromRFC2822("Tue, 01 Nov 2016 24:00:00 +0000").invalidExplanation	"you can't specify both a weekday of 2 and a date of 2016-11-02T00:00:00.000Z"	
+E207	Format/Parse	both	-	[D.fromHTTP("Sunday, 06-Nov-59 08:49:37 GMT").invalidExplanation, D.fromHTTP("Sun Nov 6 08:49:37 1994").invalidReason]	["you can't specify both a weekday of 7 and a date of 2059-11-06T08:49:37.000Z", "unparsable"]	
+E208	Format/Parse	differ	-	D.fromHTTP("garbage").invalidExplanation	"the input \"garbage\" can't be parsed as HTTP"	"the input \"[object Object]\" can't be parsed as HTTP"
+E209	Format/Parse	both	-	[D.fromSQL("2017-05-15 09:12:34.342  +06:00",Uo).invalidReason, D.fromSQL("2017-05-15 09:12:34 EST",{setZone:true}).toISO()]	["unparsable", "2017-05-15T09:12:34.000-05:00"]	
+E210	Format/Parse	both	-	D.fromFormatExplain("2014 3","yyyy q").result	{"year":2014,"quarter":3,"month":7}	
+E211	Format/Parse	differ	-	[D.fromFormat("00 AM","hh a",Uo), D.fromFormat("13:07 PM","h:mm a",Uo), D.fromFormat("13:07","h:mm",Uo)]	[INVALID(the 12-hour value "0" is not in the [1, 12] range / null), INVALID(the 12-hour value "13" is not in the [1, 12] range / null), 2020-07-15T13:07:00.000Z]	[2020-07-15T00:00:00.000Z, 2020-07-15T13:07:00.000Z, 2020-07-15T13:07:00.000Z]
+E212	Format/Parse	both	-	D.fromFormat("04.0123","ss.u",Uo)	2020-07-15T12:34:04.012Z	
+E213	Format/Parse	both	-	D.fromFormat("１９８２","yyyy",{numberingSystem:"fullwide",zone:"utc"})	0012-01-01T00:00:00.000Z	
+E214	Format/Parse	both	-	D.fromFormat("|九八二","yyyy",{numberingSystem:"hanidec",zone:"utc"})	-001982-01-01T00:00:00.000Z	
+E215	Format/Parse	both	-	[D.fromFormat("+٠٥:٣٠","ZZ",{numberingSystem:"arab",setZone:true,zone:"utc"}), D.fromFormat("٠٤.٥","ss.u",{numberingSystem:"arab",zone:"utc"}), D.fromFormat("٠٤.٥","ss.uuu",{numberingSystem:"arab",zone:"utc"})]	[2020-07-15T12:34:56.789Z, 2020-07-15T12:34:04.000Z, 2020-07-15T12:34:04.500Z]	
+E216	Format/Parse	both	-	[D.fromFormat("13:07 Foo.Bar","HH:mm z",{setZone:true}).invalidReason, D.fromFormat("13:07 Foo5","HH:mm z",{setZone:true}).invalidReason, D.fromFormat("13:07 Etc/GMT-5","HH:mm z",{setZone:true}).invalidReason]	["unsupported zone", "unparsable", "unparsable"]	
+E217	Format/Parse	both	-	D.fromFormat("2014-11-02 01:30 America/New_York -0500","yyyy-MM-dd HH:mm z ZZZ",{setZone:true})	2014-11-02T01:30:00.000-05:00	
+E218	Format/Parse	both	-	D.fromFormat("2014-11-02 01:30 America/New_York -0400","yyyy-MM-dd HH:mm z ZZZ",{setZone:true})	2014-11-02T01:30:00.000-04:00	
+E219	Format/Parse	both	-	D.fromFormat("2014 08 218","yyyy MM ooo",Uo)	THROWS ConflictingSpecificationError: Can't mix ordinal dates with month/day	
+E220	Format/Parse	both	ICU/tzdata	[D.fromFormat("8/6/2014,1:07 PM","f",Uo).invalidReason, D.fromFormat("August 6, 2014 at 1:07 PM +0000","fff",Uo).toISO(), D.fromFormat("1:07\tPM","t",Uo).isValid, D.fromFormat("1:07\nPM","t",Uo).isValid, D.fromFormat("1:07\u202fPM","t",Uo).isValid]	["unparsable", "2014-08-06T13:07:00.000Z", true, false, true]	
+E221	Format/Parse	differ	-	[D.fromFormat("Anno\u202fDomini 2014","GG yyyy",Uo).isValid, D.fromFormat("Anno\tDomini 2014","GG yyyy",Uo).isValid, D.fromFormat("Anno\u00a0Domini 2014","GG yyyy",Uo).isValid]	[true, true, true]	[false, false, true]
+E222	Format/Parse	both	-	[D.fromFormat("x","'x'",Uo).invalidReason, D.fromFormat("PM","a",Uo).invalidReason, D.fromFormat("A","GGGGG",Uo).invalidReason]	["unparsable", "unparsable", "unparsable"]	
+E223	Format/Parse	both	-	D.fromFormat(null,"yyyy")	THROWS TypeError: Cannot read properties of null (reading 'match')	
+E224	Format/Parse	both	-	D.fromISO(null).invalidExplanation	"the input \"null\" can't be parsed as ISO 8601"	
+E236	Format/Parse	differ	-	[ny("2016-05-25T09:08:07").toISO({format:"basic"}), ny("2016-05-25T09:08:07").toISOTime({format:"basic"})]	["20160525T090807.000-0400", "090807.000-0400"]	["20160525T090807.000-04:00", "090807.000-04:00"]
+E237	Validity/Math	differ	ICU/tzdata	(d=>[d.toISO(), d.wasHole])(D.fromISO("2020-10-04T02:15",LHo))	["2020-10-04T02:45:00.000+11:00", true]	["2020-10-04T02:45:00.000+11:00", undefined]
+E238	Validity/Math	both	ICU/tzdata	[D.fromISO("2020-04-05T01:45",LHo).getPossibleOffsets().map(x=>x.toISO()), D.fromISO("2020-04-05T01:45",LHo).toISO(), D.fromISO("2020-04-05T00:45",LHo).plus({hours:2}).toISO()]	[["2020-04-05T01:45:00.000+11:00", "2020-04-05T01:45:00.000+10:30"], "2020-04-05T01:45:00.000+10:30", "2020-04-05T02:15:00.000+10:30"]	
+E239	Validity/Math	both	ICU/tzdata, now=Jan	D.fromISO("2020-04-05T01:45",LHo)	2020-04-05T01:45:00.000+11:00	
+E240	Validity/Math	both	ICU/tzdata	[D.fromISO("2020-04-05T02:30",{zone:"Australia/Sydney"})]	[2020-04-05T02:30:00.000+10:00]	
+E241	Validity/Math	both	ICU/tzdata, now=Jan	[D.fromISO("2020-04-05T02:30",{zone:"Australia/Sydney"})]	[2020-04-05T02:30:00.000+11:00]	
+E242	Validity/Math	differ	ICU/tzdata	(d=>[d.toISO(), d.wasHole])(D.fromISO("2020-03-29T01:30",{zone:"Antarctica/Troll"}))	["2020-03-29T03:30:00.000+02:00", true]	["2020-03-29T03:30:00.000+02:00", undefined]
+E243	Validity/Math	both	ICU/tzdata	[D.fromISO("2020-10-25T02:30",{zone:"Antarctica/Troll"}), D.fromISO("2020-10-25T02:30",{zone:"Antarctica/Troll"}).getPossibleOffsets().map(x=>x.offset)]	[2020-10-25T02:30:00.000+02:00, [120, 0]]	
+E244	Validity/Math	both	ICU/tzdata, now=Jan	D.fromISO("2020-10-25T02:30",{zone:"Antarctica/Troll"})	2020-10-25T02:30:00.000+00:00	
+E245	Validity/Math	both	ICU/tzdata	D.fromISO("2011-12-30T12:00",{zone:"Pacific/Apia"})	2011-12-31T12:00:00.000+14:00	
+E246	Validity/Math	both	ICU/tzdata	D.fromISO("2017-10-15T12:00",{zone:"America/Sao_Paulo"}).endOf("day")	2017-10-15T23:59:59.999-02:00	
+E247	Validity/Math	both	-	[ny("2017-11-06").diff(ny("2017-11-05"),"hours").toObject(), ny("2017-11-06").diff(ny("2017-11-05"),["days","hours"]).toObject()]	[{"hours":25}, {"days":1,"hours":0}]	
+E248	Validity/Math	both	-	ny("2017-03-11T01:30").plus({days:1,hours:1})	2017-03-12T03:30:00.000-04:00	
+E249	Validity/Math	both	-	[u("2021-03-01").diff(u("2020-02-29"),"years").toObject(), u("2020-03-01").diff(u("2020-01-31"),"months").toObject(), u("2017-01-02T01:00").diff(u("2017-01-01T23:00"),"days").toObject()]	[{"years":1.0027397260273974}, {"months":1.032258064516129}, {"days":0.08333333333333333}]	
+E250	Validity/Math	both	-	[u("2017-01-03").diff(u("2017-01-01"),"days").toObject(), u("2017-01-01").diff(u("2017-01-01"),"days").toObject(), u("2017-01-03T12:00").diff(u("2017-01-01"),"days").toObject()]	[{"days":2}, {"days":0}, {"days":2.5}]	
+E251	Validity/Math	both	-	D.utc(2017,3,1).diff(D.utc(2017,1,1),[])	THROWS InvalidUnitError: Invalid unit undefined	
+E252	Validity/Math	both	-	[D.utc(0,2,29).plus({years:1}), D.utc(-4,2,29), D.utc(-1,2,29).invalidReason]	[0001-02-28T00:00:00.000Z, -000004-02-29T00:00:00.000Z, "unit out of range"]	
+E253	Validity/Math	both	-	u("0099-12-31").plus({day:61})	0100-03-02T00:00:00.000Z	
+E254	Validity/Math	both	-	D.utc(275760,9,12).plus({days:2,hours:-24})	INVALID(invalid input / undefined)	
+E255	Validity/Math	both	ICU/tzdata	[D.fromMillis(8.64e15,To), D.fromMillis(8.64e15-9*3600e3,To), D.fromMillis(8.64e15-9*3600e3+1,To).isValid, D.fromMillis(8.64e15,{zone:"UTC+5"}).isValid]	[INVALID(invalid input / undefined), +275760-09-13T00:00:00.000+09:00, false, false]	
+E256	Validity/Math	both	-	[D.fromMillis(8.64e15,Uo).startOf("month"), D.fromMillis(8.64e15,Uo).endOf("day")]	[+275760-09-01T00:00:00.000Z, INVALID(invalid input / undefined)]	
+E257	Validity/Math	both	-	D.fromMillis(8.64e15,Uo).diff(D.fromMillis(-8.64e15,Uo),"years")	THROWS InvalidArgumentError: Invalid unit value NaN	
+E258	Validity/Math	both	-	(()=>{Settings.throwOnInvalid=true;return D.utc(2017).plus({years:1e9})})()	INVALID(invalid input / undefined)	
+E259	Validity/Math	both	-	(()=>{Settings.throwOnInvalid=true;return D.fromObject({year:275761},Uo)})()	THROWS InvalidDateTimeError: Invalid DateTime: invalid input	
+E260	Validity/Math	both	-	(()=>{Settings.throwOnInvalid=true;return [D.fromMillis(0,{zone:"bogus"}).invalidReason, D.utc(275760,9,14).invalidReason]})()	["unsupported zone", "invalid input"]	
+E261	Validity/Math	both	-	(()=>{Settings.throwOnInvalid=true;return D.fromMillis(9e15)})()	THROWS InvalidDateTimeError: Invalid DateTime: Timestamp out of range	
+E262	Validity/Math	both	-	[D.fromObject({year:2017,month:1,day:5,weekday:0},Uo), D.fromObject({year:2017,month:1,day:5,weekday:"4"},Uo).invalidReason, D.fromObject({year:" "},Uo)]	[2017-01-05T00:00:00.000Z, "mismatched weekday", 0000-01-01T00:00:00.000Z]	
+E263	Validity/Math	both	-	[D.utc(2017,1,31).set({month:14}), D.utc(2017,1,31).set({month:1.5}), D.utc(2017,5,25).set({month:0.5,day:10}), D.utc(2017,5,25).set({ordinal:400})]	[2018-02-28T00:00:00.000Z, INVALID(invalid input / undefined), 2017-01-10T00:00:00.000Z, 2018-02-04T00:00:00.000Z]	
+E264	Validity/Math	both	-	D.utc(2017,5,25).set({hour:"abc"})	THROWS InvalidArgumentError: Invalid unit value abc	
+E265	Validity/Math	both	ICU/tzdata	[D.fromISO("2023-01-02",{zone:"utc",locale:"en-US"}).startOf("week",{useLocaleWeeks:true}), D.fromISO("2014-08-05",{zone:"utc",locale:"en-US",weekSettings:{firstDay:3,minimalDays:4,weekend:[6,7]}}).startOf("week",{useLocaleWeeks:true}), D.fromISO("2022-12-31T13:00:00Z",{setZone:true,locale:"de-DE"}).endOf("week",{useLocaleWeeks:true})]	[2023-01-01T00:00:00.000Z, 2014-07-30T00:00:00.000Z, 2023-01-01T23:59:59.999Z]	
+E266	Validity/Math	both	ICU/tzdata	[(a=>a.hasSame(a.setZone("Asia/Tokyo"),"day"))(ny("2017-05-15T23:00")), (x=>[x[0].hasSame(x[1],"week",{useLocaleWeeks:true}), x[1].hasSame(x[0],"week",{useLocaleWeeks:true})])([D.fromISO("2023-06-11T03:00:00Z",{setZone:true,locale:"en-US"}),D.fromISO("2023-06-14T03:00:00Z",{setZone:true,locale:"de-DE"})])]	[false, [true, false]]	
+E267	Validity/Math	both	-	[D.invalid("x").startOf("fortnight").isValid, D.invalid("x").plus("junk").isValid, D.invalid("x").set({blorp:1}).isValid]	[false, false, false]	
+E268	Validity/Math	both	ICU/tzdata	ny("1883-11-18T12:01").getPossibleOffsets().map(x=>x.offset)	[-296.03333333333336, -300]	
+E269	Validity/Math	both	-	D.utc(2017,1,31).plus({months:1.5})	2017-03-15T00:00:00.000Z	
+E270	Validity/Math	differ	-	D.local(2017,3,12,2,30,NYo).wasHole	true	undefined
+E271	Validity/Math	both	-	D.fromObject({month:13},{zone:"Asia/Tokyo"}).zone.name	"America/New_York"	

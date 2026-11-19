@@ -1,8 +1,12 @@
-//! Formatting output that differs from Luxon 3.7.2 on purpose, and edge
+//! Formatting output that differs from Luxon master f427515 on purpose, and edge
 //! cases the generated `format_luxon_*` tests do not reach.
 //!
 //! Each test names what Luxon prints for the same call (checked against
-//! Luxon 3.7.2 on Node 22, ICU 78) and why xtime prints something else.
+//! Luxon master f427515 on Node 22, ICU 78) and why xtime prints something else.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -366,5 +370,119 @@ fn hour_cycles() {
         f.hour12 = Some(true);
     });
     eq(midnight.to_locale_string(forced), "12:04 AM");
+    done();
+}
+
+// ---------------------------------------------------------------------
+// Option bags that are not presets (review finding 3 and 6)
+
+/// The differing bags, by class.
+///
+/// `tests/format_vectors/bags.tsv` samples 4 000 calls of
+/// `to_locale_string` with option bags that are not presets (the common
+/// single fields, pairs and triples in every locale, the Buddhist and
+/// Minguo calendars, and 1 500 random bags; made by
+/// `tests/format_vectors/gen.mjs`). Every row where xtime does not print
+/// what Luxon prints carries xtime's output and is asserted by
+/// `bags_that_differ_are_pinned` in `tests/format_luxon_bags.rs`.
+///
+/// This test pins what kind of rows those are: all of them have a
+/// Buddhist or Minguo output calendar. With the Gregorian calendar (or
+/// none) the sample has no difference at all, in any locale.
+#[test]
+fn every_differing_bag_has_a_non_gregorian_calendar() {
+    let vectors = include_str!("format_vectors/bags.tsv");
+    let (mut gregorian, mut other, mut differing) = (0usize, 0usize, 0usize);
+    for line in vectors.lines().filter(|l| !l.is_empty()) {
+        let cols: Vec<&str> = line.split('\t').collect();
+        let (calendar, pinned) = (cols[1], cols.get(5).copied().unwrap_or(""));
+        if calendar.is_empty() {
+            gregorian += 1;
+            assert!(pinned.is_empty(), "a Gregorian bag differs: {line}");
+        } else {
+            other += 1;
+            if !pinned.is_empty() {
+                differing += 1;
+            }
+        }
+    }
+    assert_eq!((gregorian, other), (3720, 280));
+    // 127 of the 280 calendar rows differ: the era names (below), and the
+    // patterns of ICU's generic calendar where they are not the Gregorian
+    // ones with an era added.
+    assert_eq!(differing, 127);
+}
+
+/// Review finding 6, what is left after the era was put where the locale
+/// puts it.
+///
+/// - Era names are English in every locale (`BE`, `Minguo`, `B.R.O.C.`).
+///   Luxon: French `E. B.` and `RdC`, Japanese `仏暦` and `民国`, German
+///   `BROC`, Dutch `voor R.O.C.`.
+/// - ICU has separate patterns for the non-Gregorian calendars. xtime uses
+///   the locale's Gregorian pattern with an era, which is the same in most
+///   cases and not in these: German and Italian numeric dates are not
+///   padded there (`6.8.2557 BE`, here `06.08.2557 BE`), Dutch uses `-`
+///   (`6-8-2557 BE`, here `6/8/2557 BE`), and `en-GB` pads the hour of a
+///   time next to such a date and the month number of the token `L`.
+/// - Before 1582-10-15 ICU's Buddhist and Minguo calendars follow the
+///   Julian calendar, so Luxon's day, month and year differ from the
+///   Gregorian ones. xtime is proleptic Gregorian in every calendar: only
+///   the year number and the era change.
+#[test]
+#[cfg(feature = "locales")]
+#[rustfmt::skip]
+fn calendar_patterns_and_names_beyond_the_era_position() {
+    let _guard = common::fixed_ctx();
+    let dt = utc(2014, 8, 6, 13, 7, 4, 0);
+    let buddhist = |tag: &str| FormatOverrides::new().locale(tag).output_calendar(Calendar::Buddhist);
+    let roc = |tag: &str| FormatOverrides::new().locale(tag).output_calendar(Calendar::Roc);
+    // The era is where the locale puts an era (this was `2557 BE年8月6日`).
+    // Luxon: "仏暦2557年8月6日"
+    eq(dt.to_locale_string_with(FormatOptions::DATE_FULL, &buddhist("ja")).unwrap(), "BE2557年8月6日");
+    // Luxon: "BE2557/8/6"
+    eq(dt.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("ja")).unwrap(), "BE2557/8/6");
+    // Luxon: "6 августа 2557 г. BE" (this was "6 августа 2557 BE г.")
+    eq(dt.to_locale_string_with(FormatOptions::DATE_FULL, &buddhist("ru")).unwrap(), "6 августа 2557 г. BE");
+    // Luxon: "6.8.2557 BE"
+    eq(dt.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("de")).unwrap(), "06.08.2557 BE");
+    // Luxon: "6-8-2557 BE"
+    eq(dt.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("nl")).unwrap(), "6/8/2557 BE");
+    // Luxon: "6 août 103 RdC"
+    eq(dt.to_locale_string_with(FormatOptions::DATE_FULL, &roc("fr")).unwrap(), "6 août 103 Minguo");
+    // Julian before 1582-10-15 in ICU: Luxon prints the 4th of October
+    // 2125 BE as "24/09/2125 BE" (ten days earlier).
+    let old = utc(1582, 10, 4, 12, 0, 0, 0);
+    eq(old.to_locale_string_with(FormatOptions::DATE_SHORT, &buddhist("en-GB")).unwrap(), "04/10/2125 BE");
+    eq(old.to_format_with("d L y G", &buddhist("en-GB")).unwrap(), "4 10 2125 BE");
+    done();
+}
+
+/// A registered locale without skeleton tables gets the best fit of
+/// `to_locale_string`: the closest preset pattern with the fields that
+/// were not asked for removed. That is an approximation; the built-in
+/// locales do not use it for any combination `Intl` answers plainly.
+#[test]
+#[rustfmt::skip]
+fn best_fit_without_skeleton_tables() {
+    let _guard = common::fixed_ctx();
+    let mut data = Locale::resolve("en-US").data().clone();
+    data.tag = "tlb".into();
+    data.date_skeletons = Vec::new().into();
+    data.time_skeletons = Vec::new().into();
+    Locale::register(data).unwrap();
+    let dt = utc(2014, 8, 6, 13, 7, 4, 0).set_locale("tlb");
+    let n = NumWidth::Numeric;
+    // Intl (en-US): "Wed 1:07 PM"; the best fit glues with the date-time join.
+    eq(dt.to_locale_string(FormatOptions::TIME_SIMPLE.weekday(xtime::TextWidth::Short)), "Wed, 1:07 PM");
+    // Intl (en-US): "2014 (day: 6)"; the best fit keeps both fields.
+    eq(dt.to_locale_string(FormatOptions::new().year(n).day(n)), "6/2014");
+    // Intl (en-US): "1 PM (second: 4)".
+    eq(dt.to_locale_string(FormatOptions::new().hour(n).second(n)), "1:4 PM");
+    // The same calls with the built-in data print what Intl prints.
+    let en = utc(2014, 8, 6, 13, 7, 4, 0);
+    eq(en.to_locale_string(FormatOptions::TIME_SIMPLE.weekday(xtime::TextWidth::Short)), "Wed 1:07 PM");
+    eq(en.to_locale_string(FormatOptions::new().year(n).day(n)), "2014 (day: 6)");
+    eq(en.to_locale_string(FormatOptions::new().hour(n).second(n)), "1 PM (second: 4)");
     done();
 }

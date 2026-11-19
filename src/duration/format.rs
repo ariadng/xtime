@@ -11,10 +11,18 @@ use crate::util::num::{SignDisplay, format_decimal};
 
 /// Options of [`Duration::to_format_with`].
 ///
+/// The fields are public and the struct can be written as a literal, as
+/// before; the builder methods are the style of the other option types
+/// (`HumanOptions`, `DurationOptions`) and work in a `const`.
+///
 /// ```
-/// let o = xtime::DurationFormatOptions::default();
+/// use xtime::{DurationFormatOptions, SignMode};
+/// let o = DurationFormatOptions::default();
 /// assert!(o.floor);
-/// assert_eq!(o.sign_mode, xtime::SignMode::Negative);
+/// assert_eq!(o.sign_mode, SignMode::Negative);
+/// const SIGNED: DurationFormatOptions =
+///     DurationFormatOptions::new().floor(false).sign_mode(SignMode::All);
+/// assert_eq!(SIGNED, DurationFormatOptions { floor: false, sign_mode: SignMode::All });
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct DurationFormatOptions {
@@ -24,12 +32,46 @@ pub struct DurationFormatOptions {
     pub sign_mode: SignMode,
 }
 
-impl Default for DurationFormatOptions {
-    fn default() -> Self {
+impl DurationFormatOptions {
+    /// Luxon's defaults: floored values, a minus sign on negative units.
+    ///
+    /// ```
+    /// assert_eq!(xtime::DurationFormatOptions::new(), xtime::DurationFormatOptions::default());
+    /// ```
+    pub const fn new() -> Self {
         DurationFormatOptions {
             floor: true,
             sign_mode: SignMode::Negative,
         }
+    }
+
+    /// Sets whether every value is floored before printing.
+    ///
+    /// ```
+    /// let o = xtime::DurationFormatOptions::new().floor(false);
+    /// assert_eq!(xtime::Duration::from_minutes(90).to_format_with("h", o), "1.5");
+    /// ```
+    pub const fn floor(mut self, floor: bool) -> Self {
+        self.floor = floor;
+        self
+    }
+
+    /// Sets where signs are shown.
+    ///
+    /// ```
+    /// use xtime::{Duration, DurationFormatOptions, SignMode};
+    /// let o = DurationFormatOptions::new().sign_mode(SignMode::All);
+    /// assert_eq!(Duration::from_minutes(90).to_format_with("h:mm", o), "+1:+30");
+    /// ```
+    pub const fn sign_mode(mut self, sign_mode: SignMode) -> Self {
+        self.sign_mode = sign_mode;
+        self
+    }
+}
+
+impl Default for DurationFormatOptions {
+    fn default() -> Self {
+        DurationFormatOptions::new()
     }
 }
 
@@ -55,8 +97,9 @@ pub enum SignMode {
 /// characters of the locale configuration.
 ///
 /// The two Arabic numbering systems bring their own decimal separator and
-/// wrap the sign in a direction mark, as ICU does; every other system uses
-/// the decimal separator of the locale and plain `-` / `+`.
+/// wrap the sign in a direction mark, as ICU does (for `arab` the mark is
+/// the locale's, `LocaleData::arab_signs`); every other system uses the
+/// decimal separator of the locale and plain `-` / `+`.
 pub(super) fn write_number(
     out: &mut String,
     v: f64,
@@ -65,11 +108,34 @@ pub(super) fn write_number(
     sign: SignDisplay,
     loc: &LocaleConfig,
 ) {
-    let (decimal, minus, plus) = match loc.numbering_system() {
-        NumberingSystem::Arab => ('\u{66b}', "\u{61c}-", "\u{61c}+"),
-        NumberingSystem::Arabext => ('\u{66b}', "\u{200e}-\u{200e}", "\u{200e}+\u{200e}"),
-        _ => (loc.data().decimal_separator, "-", "+"),
+    // The signs of the `arab` system depend on the locale (French writes
+    // U+200F before the plus sign, the others U+061C): `arab_signs`.
+    let [arab_minus, arab_plus] = &loc.data().arab_signs;
+    let or_default = |own: &'_ str, default: &'static str| -> String {
+        if own.is_empty() {
+            default.to_string()
+        } else {
+            own.to_string()
+        }
     };
+    let (decimal, minus, plus): (char, String, String) = match loc.numbering_system() {
+        NumberingSystem::Arab => (
+            '\u{66b}',
+            or_default(arab_minus, "\u{61c}-"),
+            or_default(arab_plus, "\u{61c}+"),
+        ),
+        NumberingSystem::Arabext => (
+            '\u{66b}',
+            "\u{200e}-\u{200e}".to_string(),
+            "\u{200e}+\u{200e}".to_string(),
+        ),
+        _ => (
+            loc.data().decimal_separator,
+            "-".to_string(),
+            "+".to_string(),
+        ),
+    };
+    let (minus, plus) = (minus.as_str(), plus.as_str());
     let negative = v.is_sign_negative();
     match sign {
         SignDisplay::Auto => {

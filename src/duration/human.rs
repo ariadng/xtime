@@ -281,6 +281,13 @@ impl Duration {
     /// let narrow = HumanOptions::new().unit_display(UnitDisplay::Narrow);
     /// assert_eq!(d.to_human_with(&narrow), "1m, 0w, 5h, 6m");
     /// ```
+    ///
+    /// Known differences from `Intl` at the edges of the number range: for
+    /// a value of 1e19 or more, ICU picks the plural form from an
+    /// overflowed integer (French `…an` where the rule says `…ans`); xtime
+    /// applies the rule to the value. And for values with more than 15
+    /// significant digits the review found four cases in 4 000 where the
+    /// last fraction digit differs from ICU.
     pub fn to_human_with(&self, o: &HumanOptions) -> String {
         let loc = self.loc();
         let data = loc.data();

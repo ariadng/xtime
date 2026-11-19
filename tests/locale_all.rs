@@ -252,6 +252,124 @@ fn every_preset_composes_and_renders() {
     }
 }
 
+/// The 22 presets through the library formatter (`to_locale_string`), not
+/// through the reference composition of `locale_support`: this is the
+/// test of `format::presets::pattern_items`, the function that turns an
+/// option bag into fields.
+///
+/// - The shape checks of `every_preset_composes_and_renders` hold for the
+///   library output.
+/// - The library output equals the reference composition, except for the
+///   presets the generated locale files list as composed differently
+///   (the long-zone times of Spanish and Japanese), where the library
+///   follows the skeleton table, as `Intl` does.
+/// - The token pattern of every stored preset is all the library needs:
+///   formatting the stored pattern with `to_format` gives the same text
+///   as the preset (zone names apart).
+#[test]
+fn every_preset_through_the_library_formatter() {
+    use xtime::{
+        DateTime, DateTimeOptions, FormatOptions, IanaZone, Settings, SettingsOverride, TzSource,
+    };
+    let _scope = Settings::scoped(SettingsOverride::builtin().tz_source(TzSource::Embedded));
+    if !IanaZone::is_valid_zone("America/New_York") {
+        println!("skipped: no tzdb");
+        return;
+    }
+    let constant = |name: &str| -> FormatOptions {
+        match name {
+            "DATE_SHORT" => FormatOptions::DATE_SHORT,
+            "DATE_MED" => FormatOptions::DATE_MED,
+            "DATE_MED_WITH_WEEKDAY" => FormatOptions::DATE_MED_WITH_WEEKDAY,
+            "DATE_FULL" => FormatOptions::DATE_FULL,
+            "DATE_HUGE" => FormatOptions::DATE_HUGE,
+            "TIME_SIMPLE" => FormatOptions::TIME_SIMPLE,
+            "TIME_WITH_SECONDS" => FormatOptions::TIME_WITH_SECONDS,
+            "TIME_WITH_SHORT_OFFSET" => FormatOptions::TIME_WITH_SHORT_OFFSET,
+            "TIME_WITH_LONG_OFFSET" => FormatOptions::TIME_WITH_LONG_OFFSET,
+            "TIME_24_SIMPLE" => FormatOptions::TIME_24_SIMPLE,
+            "TIME_24_WITH_SECONDS" => FormatOptions::TIME_24_WITH_SECONDS,
+            "TIME_24_WITH_SHORT_OFFSET" => FormatOptions::TIME_24_WITH_SHORT_OFFSET,
+            "TIME_24_WITH_LONG_OFFSET" => FormatOptions::TIME_24_WITH_LONG_OFFSET,
+            "DATETIME_SHORT" => FormatOptions::DATETIME_SHORT,
+            "DATETIME_SHORT_WITH_SECONDS" => FormatOptions::DATETIME_SHORT_WITH_SECONDS,
+            "DATETIME_MED" => FormatOptions::DATETIME_MED,
+            "DATETIME_MED_WITH_SECONDS" => FormatOptions::DATETIME_MED_WITH_SECONDS,
+            "DATETIME_MED_WITH_WEEKDAY" => FormatOptions::DATETIME_MED_WITH_WEEKDAY,
+            "DATETIME_FULL" => FormatOptions::DATETIME_FULL,
+            "DATETIME_FULL_WITH_SECONDS" => FormatOptions::DATETIME_FULL_WITH_SECONDS,
+            "DATETIME_HUGE" => FormatOptions::DATETIME_HUGE,
+            "DATETIME_HUGE_WITH_SECONDS" => FormatOptions::DATETIME_HUGE_WITH_SECONDS,
+            other => panic!("unknown preset {other}"),
+        }
+    };
+    let ny = DateTimeOptions::new().zone("America/New_York");
+    let mut compared = 0;
+    for tag in shipped() {
+        let d = data(tag);
+        for sample in [R_5_13, locale_support::ONE_DIGIT] {
+            let dt = DateTime::from_object_with(
+                xtime::DateObject::ymd(
+                    i64::from(sample.year),
+                    sample.month as i64,
+                    i64::from(sample.day),
+                )
+                .hms(
+                    i64::from(sample.hour),
+                    i64::from(sample.minute),
+                    i64::from(sample.second),
+                ),
+                &ny,
+            )
+            .unwrap()
+            .set_locale(tag);
+            for name in PRESETS {
+                let text = dt.to_locale_string(constant(name));
+                assert!(
+                    !text.is_empty() && !text.contains('\''),
+                    "{tag} {name}: {text}"
+                );
+                if sample.year == 1983 {
+                    let has_date = text.contains("1983") && text.contains("14");
+                    assert_eq!(has_date, !name.starts_with("TIME"), "{tag} {name}: {text}");
+                    assert_eq!(
+                        text.contains("30"),
+                        !name.starts_with("DATE_"),
+                        "{tag} {name}: {text}"
+                    );
+                    assert_eq!(
+                        text.contains("23"),
+                        name.contains("SECONDS") || name.contains("OFFSET"),
+                        "{tag} {name}: {text}"
+                    );
+                    assert_eq!(
+                        text.contains("EDT"),
+                        name.contains("SHORT_OFFSET") || name.starts_with("DATETIME_FULL"),
+                        "{tag} {name}: {text}"
+                    );
+                    assert_eq!(
+                        text.contains("Eastern Daylight Time"),
+                        name.contains("LONG_OFFSET") || name.starts_with("DATETIME_HUGE"),
+                        "{tag} {name}: {text}"
+                    );
+                }
+                // The reference composition prints the stored meridiems
+                // as they are; `to_locale_string` writes U+202F as a space.
+                let reference = preset(&d, name, sample).replace('\u{202f}', " ");
+                let full_time =
+                    name.contains("LONG_OFFSET") || name == "DATETIME_HUGE_WITH_SECONDS";
+                if full_time && matches!(tag, "es" | "ja") {
+                    assert_ne!(text, reference, "{tag} {name}");
+                } else {
+                    assert_eq!(text, reference, "{tag} {name}");
+                }
+                compared += 1;
+            }
+        }
+    }
+    assert_eq!(compared, shipped().len() * PRESETS.len() * 2);
+}
+
 #[test]
 fn relative_unit_and_list_patterns_are_well_formed() {
     for tag in shipped() {

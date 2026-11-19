@@ -1,6 +1,10 @@
 //! `Interval`: constructors, measures, predicates, set operations and
-//! splitting. Expected values are what real Luxon 3.7.2 returns (R 4B,
+//! splitting. Expected values are what real Luxon master f427515 returns (R 4B,
 //! R 7.8 and runs of the same expressions).
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
@@ -1251,4 +1255,98 @@ fn divide_equally() {
         ErrorKind::InvalidArgument,
     );
     assert_eq!(e.reason(), "Invalid unit value NaN");
+}
+
+// ---------------------------------------------------------------------
+// Review findings (docs/review/duration-interval-info.md)
+
+/// Finding 8: `SplitBy` reports a size hint.
+#[test]
+fn split_by_size_hint() {
+    let day = iv(&jan(1), &jan(2));
+    let mut hours = day.split_by(Duration::from_hours(1)).unwrap();
+    // At least one piece; at most one per millisecond of the interval.
+    assert_eq!(hours.size_hint(), (1, Some(86_400_000)));
+    hours.next();
+    assert_eq!(hours.size_hint(), (1, Some(82_800_000)));
+    assert_eq!(hours.by_ref().count(), 23);
+    assert_eq!(hours.size_hint(), (0, Some(0)));
+
+    let mut parts = day.divide_equally(4).unwrap();
+    assert_eq!(parts.size_hint(), (1, Some(4)));
+    parts.next();
+    assert_eq!(parts.size_hint(), (1, Some(3)));
+    assert_eq!(parts.by_ref().count(), 3);
+    assert_eq!(parts.size_hint(), (0, Some(0)));
+
+    let empty = iv(&jan(1), &jan(1));
+    assert_eq!(
+        empty.split_by(Duration::from_hours(1)).unwrap().size_hint(),
+        (0, Some(0))
+    );
+    assert_eq!(
+        day.split_by(Duration::from_hours(0)).unwrap().size_hint(),
+        (0, Some(0))
+    );
+    // The hint is honest for a split that would have 1.7e13 pieces.
+    let long = iv(&ymd(1500, 1, 1), &ymd(2040, 1, 1));
+    let (low, high) = long.split_by(1i64).unwrap().size_hint();
+    assert_eq!(low, 1);
+    assert!(high.unwrap() > 10_000_000_000_000);
+}
+
+/// Finding 5: piece boundaries are whole milliseconds. Luxon keeps the
+/// fraction (`0:0.5, 0.5:1, 1:1.5, 1.5:2` for the first case, four pieces
+/// for the second, ends at 3.33 and 6.67 for the third).
+#[test]
+fn fractional_millisecond_pieces_are_cut() {
+    let start = jan(1);
+    let two = Interval::after(&start, 2i64).unwrap();
+    let ends: Vec<(i64, i64)> = two
+        .divide_equally(4)
+        .unwrap()
+        .map(|p| {
+            (
+                p.start().to_millis() - start.to_millis(),
+                p.end().to_millis() - start.to_millis(),
+            )
+        })
+        .collect();
+    assert_eq!(ends, [(0, 0), (0, 1), (1, 1), (1, 2)]);
+    let e = two
+        .split_by(DurationObject::new().milliseconds(0.6))
+        .map(|it| it.count())
+        .unwrap_err();
+    assert_eq!(e.kind(), ErrorKind::InvalidArgument);
+    assert_eq!(e.reason(), "the duration does not advance the interval");
+    let ten = Interval::after(&start, 10i64).unwrap();
+    let ends: Vec<i64> = ten
+        .divide_equally(3)
+        .unwrap()
+        .map(|p| p.end().to_millis() - start.to_millis())
+        .collect();
+    assert_eq!(ends, [3, 6, 10]);
+    // A step with a fraction above one millisecond is cut at each boundary.
+    let ends: Vec<i64> = ten
+        .split_by(DurationObject::new().milliseconds(2.5))
+        .unwrap()
+        .map(|p| p.end().to_millis() - start.to_millis())
+        .collect();
+    assert_eq!(ends, [2, 5, 7, 10]);
+}
+
+/// Finding 1: values of Luxon master (f427515); the published 3.7.2
+/// release answers `true` for an empty interval whatever its endpoints.
+#[test]
+fn has_same_on_an_empty_interval_compares_the_endpoints() {
+    let a = DateTime::from_iso_with(
+        "2023-01-01T10:15:00.000+00:00",
+        &xtime::DateTimeOptions::new().zone("UTC+2"),
+    )
+    .unwrap();
+    let b = a.set_zone("UTC+1").unwrap();
+    let empty = iv(&a, &b);
+    assert!(empty.is_empty());
+    assert!(!empty.has_same(Unit::Hour));
+    assert!(empty.has_same(Unit::Day));
 }

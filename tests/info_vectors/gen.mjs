@@ -1,4 +1,12 @@
-// Vectors for `Info`, produced by real Luxon 3.7.2.
+// Vectors for `Info`, produced by real Luxon.
+//
+// Reference build: moment/luxon master at commit f427515 ("Rewrite
+// Duration#shiftTo and normalize..."), which is later than the published
+// 3.7.2 release and unreleased; its `VERSION` still says "3.7.2". The
+// checked-in vectors are the answers of that commit. Regenerate them from a
+// checkout of exactly that commit:
+//
+//   git clone https://github.com/moment/luxon && git -C luxon checkout f427515
 //
 // Development-time tool only: nothing in `cargo build` or `cargo test` runs it.
 // The test reads the checked-in `luxon.tsv`.

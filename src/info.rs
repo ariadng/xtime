@@ -3,8 +3,9 @@
 
 use crate::datetime::DateTime;
 use crate::error::Result;
+use crate::format::presets::{Item, pattern_items};
 use crate::locale::{LocaleConfig, Widths};
-use crate::options::{LocaleOptions, MonthWidth, TextWidth};
+use crate::options::{FormatOptions, LocaleOptions, MonthWidth, NumWidth, PartKind, TextWidth};
 use crate::settings::ctx;
 use crate::unit::DateObject;
 use crate::util::num::pad_int;
@@ -71,23 +72,36 @@ fn uses_english_tables(loc: &LocaleConfig) -> bool {
 /// from. ICU answers that request with the locale's day-month pattern,
 /// and the pattern, not the request, decides the padding: `dd/MM` in
 /// British English, French, Italian, Portuguese and Russian, `d/M` in
-/// Spanish.
+/// Spanish (also when two digits are asked for).
+///
+/// The width is read from the locale's own data: the month token of what
+/// `to_locale_string` uses for `{month, day: numeric}` (the skeleton
+/// tables, else the short date pattern cut down to month and day). So a
+/// registered locale gets the padding of its patterns, not a guess.
 fn format_month_width(loc: &LocaleConfig, two_digit: bool) -> usize {
     if uses_english_tables(loc) {
         return if two_digit { 2 } else { 1 };
     }
-    let padded_pattern = loc.data().tag.eq_ignore_ascii_case("en-GB")
-        || ["fr", "it", "pt", "ru"]
-            .iter()
-            .any(|lang| is_language(loc, lang));
-    if padded_pattern {
-        2
-    } else if is_language(loc, "es") {
-        1
-    } else if two_digit {
-        2
-    } else {
-        1
+    let bag = FormatOptions::new()
+        .month(if two_digit {
+            MonthWidth::TwoDigit
+        } else {
+            MonthWidth::Numeric
+        })
+        .day(NumWidth::Numeric);
+    let token_width = pattern_items(&bag, loc)
+        .into_iter()
+        .find_map(|item| match item {
+            Item::Field {
+                kind: PartKind::Month,
+                token,
+            } => Some(token.len()),
+            _ => None,
+        });
+    match token_width {
+        Some(width @ (1 | 2)) => width,
+        _ if two_digit => 2,
+        _ => 1,
     }
 }
 

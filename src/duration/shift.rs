@@ -2,12 +2,23 @@
 //! Unit conversion: `shift_to`, `normalize`, `rescale`, `as_unit`,
 //! `to_millis` (R§4.3 to R§4.5).
 //!
-//! `shift_values` is Luxon 3.7.2's `Duration#shiftTo`, pass for pass and
-//! operation for operation, so the results are bit-identical for the same
-//! input. The only freedom Luxon leaves is the iteration order of its
-//! working object; xtime starts from the canonical unit order (years
-//! first) and, like a JavaScript object, appends a unit the first time it
-//! is written.
+//! `shift_values` is the `Duration#shiftTo` of Luxon **master at commit
+//! `f427515`** ("Rewrite Duration#shiftTo and normalize…"), pass for pass
+//! and operation for operation. That commit is later than the published
+//! 3.7.2 release (it still reports `VERSION = "3.7.2"`), and the release
+//! has an older algorithm: `shift_to`, `shift_to_all`, `normalize`,
+//! `rescale`, and through them `as_unit`, `to_format`, `diff` and
+//! `Interval::to_duration`, can return other numbers than
+//! `npm i luxon@3.7.2` does. `docs/plan/deviations.md` lists the
+//! differences.
+//!
+//! The results are bit-identical to that commit for units given in the
+//! canonical order (years first). Luxon sums its working object in the
+//! order the caller wrote the keys; a `Duration` here has no key order
+//! and always starts from the canonical one (and, like a JavaScript
+//! object, appends a unit the first time it is written). For a duration
+//! Luxon was given in another order (`{days, weeks}`) the last digit of a
+//! fractional result can differ.
 
 use super::{ConversionMatrix, Duration};
 use crate::unit::{Unit, UnitSet};
@@ -265,12 +276,22 @@ impl Duration {
     }
 
     /// Luxon `Duration#shiftTo`: the same duration expressed in exactly the
-    /// given units. Larger units take whole amounts, the smallest unit
-    /// keeps the fraction, and every unit gets the sign of the whole.
+    /// given units. Larger units take whole amounts and the smallest unit
+    /// keeps the fraction.
     ///
-    /// An empty set means "the units the duration already has", like
-    /// Luxon's `shiftTo()` without arguments. A result too large for a
-    /// float is stored as the largest finite number.
+    /// - The units normally get the sign of the whole. The exception, as
+    ///   in Luxon: a remainder of the opposite sign that is smaller than
+    ///   one unit stays as it is, because there is nothing whole to
+    ///   borrow. `{minutes: 1, seconds: -0.5}` shifted to minutes and
+    ///   seconds is unchanged.
+    /// - An empty set means "the units the duration already has", like
+    ///   `shiftTo()` without arguments.
+    /// - A result too large for a float is stored as the largest finite
+    ///   number.
+    /// - The algorithm is that of Luxon master at commit `f427515`, which
+    ///   is later than the published 3.7.2 release; the release returns
+    ///   other values for some inputs (`{weeks: 66}` shifted to years and
+    ///   seconds has 8 467 200 seconds here and 8 380 800 there).
     ///
     /// ```
     /// use xtime::{Duration, DurationObject, Unit};
@@ -279,6 +300,9 @@ impl Duration {
     /// assert_eq!(s.to_object(), DurationObject::new().minutes(60).milliseconds(30000));
     /// let s = Duration::from_minutes(-125).shift_to(Unit::Hour | Unit::Minute);
     /// assert_eq!(s.to_object(), DurationObject::new().hours(-2).minutes(-5));
+    /// let mixed = Duration::from_object(DurationObject::new().minutes(1).seconds(-0.5)).unwrap();
+    /// let s = mixed.shift_to(Unit::Minute | Unit::Second);
+    /// assert_eq!((s.minutes(), s.seconds()), (1.0, -0.5));
     /// ```
     pub fn shift_to(&self, units: impl Into<UnitSet>) -> Duration {
         let mut units: UnitSet = units.into();
@@ -306,6 +330,12 @@ impl Duration {
     /// Luxon `Duration#normalize`: the same units with values carried
     /// (`{hours: 2, minutes: 90}` becomes `{hours: 3, minutes: 30}`).
     ///
+    /// This is [`Duration::shift_to`] with the duration's own units, as on
+    /// Luxon master (`f427515`), so the same exception applies: an
+    /// opposite-sign remainder smaller than one unit is kept
+    /// (`{minutes: 1, seconds: -0.5}` stays; the published 3.7.2 release
+    /// returns `{minutes: 0, seconds: 59.5}`).
+    ///
     /// ```
     /// use xtime::{Duration, DurationObject};
     /// let d = Duration::from_object(DurationObject::new().hours(2).minutes(90)).unwrap();
@@ -318,7 +348,8 @@ impl Duration {
     }
 
     /// Luxon `Duration#rescale`: shifted to all units, then the zero units
-    /// removed.
+    /// removed (the definition of Luxon master, `f427515`; the published
+    /// 3.7.2 release normalizes first and can give another split).
     ///
     /// ```
     /// use xtime::{Duration, DurationObject};

@@ -88,7 +88,8 @@ impl Iterator for SplitBy {
         let mut next = self.step_end().unwrap_or_else(|| self.end.clone());
         let advanced = match self.remaining {
             // `divide_equally` may yield empty pieces when the parts are
-            // shorter than a millisecond (Luxon); the count bounds it.
+            // shorter than a millisecond (instants are whole milliseconds;
+            // Luxon keeps the fraction); the count bounds it.
             Some(_) => next.ts() >= self.cursor.ts(),
             None => next.ts() > self.cursor.ts(),
         };
@@ -108,6 +109,38 @@ impl Iterator for SplitBy {
             *left = left.saturating_sub(1);
         }
         piece
+    }
+
+    /// At least one more piece while the interval is not used up, and at
+    /// most one piece per millisecond that is left (or the parts left of
+    /// `divide_equally`). The exact number depends on
+    /// calendar arithmetic and is not known in advance.
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        let upper = self.upper_bound();
+        let more = !self.done && self.remaining != Some(0) && self.cursor.ts() < self.end.ts();
+        (
+            usize::from(more && upper > 0),
+            Some(if more { upper } else { 0 }),
+        )
+    }
+}
+
+impl SplitBy {
+    /// The most pieces that can still come: one per millisecond of what is
+    /// left of the interval (a piece of `split_by` is at least one
+    /// millisecond long), or the number of parts left of
+    /// `divide_equally`.
+    fn upper_bound(&self) -> usize {
+        if self.done {
+            return 0;
+        }
+        match self.remaining {
+            Some(left) => usize::try_from(left).unwrap_or(usize::MAX),
+            None => {
+                let ms = self.end.ts().saturating_sub(self.cursor.ts()).max(0);
+                usize::try_from(ms).unwrap_or(usize::MAX)
+            }
+        }
     }
 }
 
@@ -155,10 +188,17 @@ impl Interval {
     ///   February 28, March 31, April 30.
     /// - A duration of zero length, or an empty interval, yields nothing
     ///   (Luxon).
-    /// - A duration that does not move forward (a negative one) is
-    ///   `InvalidArgument`; Luxon loops forever. If a later multiple of a
-    ///   mixed-sign duration stops moving forward, the rest of the interval
-    ///   becomes the last piece.
+    /// - A duration whose first step does not move forward by at least one
+    ///   millisecond is `InvalidArgument`: a negative one (Luxon loops
+    ///   forever) and also a positive one shorter than a millisecond
+    ///   (`{milliseconds: 0.6}`). Luxon keeps fractional milliseconds and
+    ///   splits at 0.6, 1.2, 1.8 …; xtime's instants are whole
+    ///   milliseconds, so such a step cannot advance.
+    /// - Piece boundaries are whole milliseconds: a step with a fraction
+    ///   of a millisecond is cut (toward the start) at every boundary,
+    ///   where Luxon would carry the fraction.
+    /// - If a later multiple of a mixed-sign duration stops moving forward,
+    ///   the rest of the interval becomes the last piece.
     ///
     /// ```
     /// use xtime::{DateTime, Duration, DurationObject, Interval};
@@ -204,8 +244,12 @@ impl Interval {
     ///
     /// - The length of a piece is the length of the interval in
     ///   milliseconds divided by `parts`; piece ends are cut to whole
-    ///   milliseconds. As in Luxon, an interval shorter than `parts`
-    ///   milliseconds therefore gives some empty pieces.
+    ///   milliseconds. This differs from Luxon whenever the division
+    ///   leaves a fraction: Luxon's pieces of a 10 ms interval in three
+    ///   parts end at 3.33, 6.67 and 10 ms, xtime's at 3, 6 and 10 ms. An
+    ///   interval shorter than `parts` milliseconds therefore gives some
+    ///   empty pieces here (2 ms in four parts: `0–0`, `0–1`, `1–1`,
+    ///   `1–2`), where Luxon gives four pieces of half a millisecond.
     /// - An empty interval yields nothing.
     /// - `parts == 0` is `InvalidArgument`.
     ///

@@ -293,10 +293,10 @@ cases! {
             two_years.to_locale_string(FormatOptions::DATE_MED),
             "Nov 7, 2022\u{2009}–\u{2009}Jan 9, 2023"
         );
-        // Not collapsed inside one year: ICU prints "Nov 7 – 9, 2022".
+        // Collapsed inside one month, as ICU prints it.
         assert_eq!(
             two_days.to_locale_string(FormatOptions::DATE_MED),
-            "Nov 7, 2022\u{2009}–\u{2009}Nov 9, 2022"
+            "Nov 7\u{2009}–\u{2009}9, 2022"
         );
     }
     "L266" => to_iso {

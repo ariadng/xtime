@@ -1,7 +1,11 @@
 //! `Info`: zone checks, week queries, name lists and features (R 1.17,
-//! R 6.2). `tests/info_vectors/luxon.tsv` holds the lists real Luxon 3.7.2
+//! R 6.2). `tests/info_vectors/luxon.tsv` holds the lists real Luxon master f427515
 //! (ICU 78) returns for the built-in locales; it was produced at
 //! development time with `tests/info_vectors/gen.mjs`.
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;

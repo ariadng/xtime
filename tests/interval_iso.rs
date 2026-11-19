@@ -2,8 +2,12 @@
 //! failures, and a never-panic loop.
 //!
 //! `tests/interval_vectors/from_iso.tsv` holds the answers real Luxon
-//! 3.7.2 gave (now = 2020-07-15T12:34:56.789Z); it was produced at
-//! development time with `tests/interval_vectors/gen.mjs`.
+//! master f427515 gave (now = 2020-07-15T12:34:56.789Z); it was produced
+//! at development time with `tests/interval_vectors/gen.mjs`. That commit
+//! is later than the published 3.7.2 release, which reads the end of an
+//! interval on its own (an abbreviated end such as `2007-12-14T13:30/15:30`
+//! takes its date from "now" there); `docs/plan/deviations.md` lists the
+//! differences.
 
 #[macro_use]
 mod common;

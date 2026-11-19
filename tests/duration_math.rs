@@ -1,8 +1,15 @@
 //! Duration values, arithmetic and unit conversion (R§4.1 to R§4.6, R§7.7).
 //!
 //! Every expected value in the tables at the end of this file is the output
-//! of Luxon 3.7.2 for the same input, and results are compared bit for bit
-//! (including the sign of zero).
+//! of Luxon master f427515 for the same input, with the units given in
+//! canonical order (years first), and results are compared bit for bit
+//! (including the sign of zero). Luxon sums in the caller's key order, so
+//! for another order the last digit can differ (`{days: -68, weeks: -68}`
+//! as years is `-1.4939936775553215` there and `…213` here).
+//!
+//! "Luxon master f427515" is moment/luxon at that commit: later than the
+//! published 3.7.2 release and unreleased (it still reports version
+//! 3.7.2). `docs/plan/deviations.md` lists where the two differ.
 
 #[macro_use]
 mod common;
