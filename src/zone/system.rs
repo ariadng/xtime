@@ -2,6 +2,9 @@
 //! The system zone and its detection (`TZ`, `/etc/localtime`,
 //! `/etc/timezone`, then UTC).
 //!
+//! With `TzSource::Embedded` there is no detection at all: the system zone
+//! is UTC and neither the environment nor the file system is touched.
+//!
 //! Everything read here is hostile until proven otherwise: the value of
 //! `TZ`, the target of the `/etc/localtime` link and the text of
 //! `/etc/timezone` all go through the zone-name check of `zone::db` or the
@@ -47,7 +50,13 @@ pub struct SystemZone;
 ///
 /// The answer is remembered for each `(source, TZ value)` until
 /// `Settings::reset_caches()`.
+///
+/// `TzSource::Embedded` is hermetic: nothing is detected, no environment
+/// variable and no file is read, and the system zone is UTC.
 pub(crate) fn detect_system_zone(source: &TzSource) -> (TimeZone, SystemZoneDetection) {
+    if *source == TzSource::Embedded {
+        return (TimeZone::UTC, SystemZoneDetection::Disabled);
+    }
     let tz = env_var("TZ");
     let cached = read_lock(&DETECTED)
         .iter()
@@ -64,40 +73,47 @@ pub(crate) fn detect_system_zone(source: &TzSource) -> (TimeZone, SystemZoneDete
         Path::new("/etc/timezone"),
     );
     let mut cache = write_lock(&DETECTED);
-    if cache.len() >= MAX_DETECTIONS {
-        cache.clear();
-    }
+    let old = if cache.len() >= MAX_DETECTIONS {
+        std::mem::take(&mut *cache)
+    } else {
+        Vec::new()
+    };
     cache.push((source.clone(), tz, zone.clone(), how));
     drop(cache);
+    // Dropped after the lock is released.
+    drop(old);
     (zone, how)
 }
 
 /// Forgets every detected system zone.
 pub(crate) fn reset_detection() {
-    write_lock(&DETECTED).clear();
+    let old = std::mem::take(&mut *write_lock(&DETECTED));
+    drop(old);
 }
 
-/// The detection itself, with every input explicit.
+/// The detection itself, with every input explicit. Never called for
+/// `TzSource::Embedded` (see [`detect_system_zone`]); if it were, it would
+/// still read nothing.
 fn detect_with(
     tz_env: Option<&str>,
     source: &TzSource,
     localtime: &Path,
     timezone: &Path,
 ) -> (TimeZone, SystemZoneDetection) {
+    if *source == TzSource::Embedded {
+        return (TimeZone::UTC, SystemZoneDetection::Disabled);
+    }
     if let Some(zone) = tz_env.and_then(|value| from_tz_env(value, source)) {
         return (zone, SystemZoneDetection::TzEnv);
     }
-    // The embedded source never touches the file system.
-    if *source != TzSource::Embedded {
-        if let Some(zone) = from_localtime_link(localtime, source) {
-            return (zone, SystemZoneDetection::LocaltimeLink);
-        }
-        if let Some(zone) = from_etc_timezone(timezone, source) {
-            return (zone, SystemZoneDetection::EtcTimezone);
-        }
-        if let Some(zone) = from_localtime_bytes(localtime) {
-            return (zone, SystemZoneDetection::LocaltimeBytes);
-        }
+    if let Some(zone) = from_localtime_link(localtime, source) {
+        return (zone, SystemZoneDetection::LocaltimeLink);
+    }
+    if let Some(zone) = from_etc_timezone(timezone, source) {
+        return (zone, SystemZoneDetection::EtcTimezone);
+    }
+    if let Some(zone) = from_localtime_bytes(localtime) {
+        return (zone, SystemZoneDetection::LocaltimeBytes);
     }
     (TimeZone::UTC, SystemZoneDetection::FallbackUtc)
 }
@@ -186,9 +202,15 @@ impl SystemZone {
 
     /// How the system zone was found (extension).
     ///
+    /// With `TzSource::Embedded` nothing is looked at (no environment
+    /// variable, no file): the answer is
+    /// [`SystemZoneDetection::Disabled`] and the system zone is UTC. Set a
+    /// default zone to get another one.
+    ///
     /// ```
     /// use xtime::{SystemZone, SystemZoneDetection, Zone};
-    /// if SystemZone::detection() == SystemZoneDetection::FallbackUtc {
+    /// let how = SystemZone::detection();
+    /// if matches!(how, SystemZoneDetection::FallbackUtc | SystemZoneDetection::Disabled) {
     ///     assert_eq!(SystemZone::instance().name(), "UTC");
     /// }
     /// ```
@@ -362,7 +384,7 @@ mod tests {
             Path::new("/nonexistent/localtime"),
             Path::new("/nonexistent/timezone"),
         );
-        assert_eq!((zone.name().as_str(), how), ("UTC", How::FallbackUtc));
+        assert_eq!((zone.name().as_str(), how), ("UTC", How::Disabled));
     }
 
     #[cfg(unix)]
@@ -443,15 +465,33 @@ mod tests {
             &host.etc.path().join("localtime"),
             &host.etc.path().join("timezone"),
         );
-        assert_eq!((zone.name().as_str(), how), ("UTC", How::FallbackUtc));
-        // POSIX strings need no data at all.
-        let (zone, how) = detect_with(
-            Some("EST5"),
-            &TzSource::Embedded,
-            Path::new("/nonexistent"),
-            Path::new("/nonexistent"),
+        assert_eq!((zone.name().as_str(), how), ("UTC", How::Disabled));
+        // C5: no TZ value is honoured either, whatever it holds.
+        for tz in [
+            "EST5",
+            "Europe/Paris",
+            "EST5EDT,M3.2.0,M11.1.0",
+            "/etc/passwd",
+        ] {
+            let (zone, how) = detect_with(
+                Some(tz),
+                &TzSource::Embedded,
+                &host.etc.path().join("localtime"),
+                &host.etc.path().join("timezone"),
+            );
+            assert_eq!((zone.name().as_str(), how), ("UTC", How::Disabled), "{tz}");
+        }
+        // The public path returns before the environment is looked at and
+        // leaves nothing in the detection cache.
+        assert_eq!(
+            detect_system_zone(&TzSource::Embedded),
+            (TimeZone::UTC, How::Disabled)
         );
-        assert_eq!((zone.offset_seconds(0), how), (-18_000, How::TzEnv));
+        assert!(
+            read_lock(&DETECTED)
+                .iter()
+                .all(|(source, ..)| *source != TzSource::Embedded)
+        );
     }
 
     #[test]

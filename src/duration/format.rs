@@ -109,16 +109,7 @@ fn token_unit(token: &str) -> Option<Unit> {
 /// The longest prefix of `fmt` that fits the format-string cap, cut on a
 /// character boundary.
 fn capped(fmt: &str) -> &str {
-    if fmt.len() <= MAX_FORMAT_STRING {
-        return fmt;
-    }
-    let end = fmt
-        .char_indices()
-        .map(|(i, c)| i.saturating_add(c.len_utf8()))
-        .take_while(|end| *end <= MAX_FORMAT_STRING)
-        .last()
-        .unwrap_or(0);
-    fmt.get(..end).unwrap_or("")
+    crate::util::prefix_within(fmt, MAX_FORMAT_STRING)
 }
 
 impl Duration {
@@ -144,7 +135,10 @@ impl Duration {
     ///   [`DurationFormatOptions::floor`].
     /// - Digits follow the numbering system of the duration.
     ///
-    /// Only the first 1024 bytes of the format are used.
+    /// Only the first 1024 bytes of the format are used (cut at a
+    /// character boundary); the rest is dropped without notice, because
+    /// this method cannot fail. Check the length yourself when the format
+    /// comes from outside.
     ///
     /// ```
     /// use xtime::{Duration, DurationObject};

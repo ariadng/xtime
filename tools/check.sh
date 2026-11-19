@@ -31,6 +31,8 @@ info() { printf '  info  %s\n' "$1"; }
 # Prints the non-test, non-comment code of every source file as
 # "path:line:text". Test code is everything from the first line that is
 # exactly `#[cfg(test)]` (the test module sits at the bottom of each file).
+# That the test module really is the last thing in every file is checked
+# separately (code_after_tests), so nothing can hide behind it.
 library_code() {
     find src -name '*.rs' -print0 | sort -z | xargs -0 awk '
         FNR == 1 { in_tests = 0 }
@@ -38,6 +40,29 @@ library_code() {
         in_tests { next }
         /^[[:space:]]*\/\// { next }
         { printf "%s:%d:%s\n", FILENAME, FNR, $0 }
+    '
+}
+
+# Prints "path:line:text" for every line of code that follows the end of a
+# file's test module. A test module is `#[cfg(test)]` at column 0, then
+# `mod <name> {`, up to the first `}` at column 0; several may follow one
+# another. Anything else after the first of them, but for blank lines and
+# comments, would be library code that library_code() treats as test code
+# and so exempts from every rule below.
+code_after_tests() {
+    find src -name '*.rs' -print0 | sort -z | xargs -0 awk '
+        FNR == 1 { state = 0 }
+        (state == 0 || state == 3) && /^#\[cfg\(test\)\]/ { state = 1; next }
+        state == 1 {
+            if ($0 ~ /^(pub\(crate\) )?mod [A-Za-z_0-9]+ \{[[:space:]]*$/) { state = 2 }
+            else { printf "%s:%d:%s\n", FILENAME, FNR, $0; state = 3 }
+            next
+        }
+        state == 2 { if ($0 ~ /^\}/) state = 3; next }
+        state == 3 {
+            if ($0 ~ /^[[:space:]]*$/ || $0 ~ /^[[:space:]]*\/\//) next
+            printf "%s:%d:%s\n", FILENAME, FNR, $0
+        }
     '
 }
 
@@ -104,6 +129,13 @@ else
 fi
 
 echo "== forbidden constructs in library code =="
+after_tests=$(code_after_tests)
+if [ -z "$after_tests" ]; then
+    pass "the test module is the last item of every file"
+else
+    fail "code after a #[cfg(test)] module (it would escape the checks below)"
+    printf '%s\n' "$after_tests" | sed 's/^/          /' | head -20
+fi
 check_absent "no unsafe" '\bunsafe\b'
 check_absent "no unwrap()" '\.unwrap\(\)'
 check_absent "no expect()" '\.expect\('
@@ -124,7 +156,7 @@ fi
 
 if grep -q '^#!\[forbid(unsafe_code)\]' src/lib.rs; then pass "lib.rs forbids unsafe code"; else fail "lib.rs does not forbid unsafe code"; fi
 for lint in unwrap_used expect_used panic todo unimplemented unreachable indexing_slicing string_slice \
-            cast_possible_truncation cast_sign_loss cast_possible_wrap; do
+            cast_possible_truncation cast_sign_loss cast_possible_wrap arithmetic_side_effects; do
     if ! grep -q "clippy::$lint" src/lib.rs; then fail "lib.rs does not deny clippy::$lint"; fi
 done
 pass "lib.rs carries the lint set of proposal 10.2"
@@ -144,7 +176,46 @@ else
     fail "util::env_var used in: $(echo "$env_users" | tr '\n' ' ')"
 fi
 
+echo "== embedded time zone data =="
+# The blob is shipped in the package; its hash is recorded next to it so
+# that a change of the data is always a visible change of the repository.
+if [ -f src/zone/data/tzdb.bin.sha256 ]; then
+    recorded=$(cut -d' ' -f1 src/zone/data/tzdb.bin.sha256)
+    if command -v sha256sum >/dev/null 2>&1; then
+        actual=$(sha256sum src/zone/data/tzdb.bin | cut -d' ' -f1)
+    elif command -v shasum >/dev/null 2>&1; then
+        actual=$(shasum -a 256 src/zone/data/tzdb.bin | cut -d' ' -f1)
+    else
+        actual=""
+    fi
+    if [ -z "$actual" ]; then
+        info "no sha256 tool; the hash of tzdb.bin was not checked"
+    elif [ "$actual" = "$recorded" ]; then
+        pass "tzdb.bin matches its recorded SHA-256"
+    else
+        fail "tzdb.bin does not match src/zone/data/tzdb.bin.sha256 (regenerate both with tools/tzgen)"
+    fi
+else
+    fail "src/zone/data/tzdb.bin.sha256 is missing"
+fi
+
 echo "== lint allowances =="
+# Every allowance of the arithmetic lint needs a range proof right above it.
+unproven=$(find src -name '*.rs' -print0 | sort -z | xargs -0 awk '
+    FNR == 1 { proof = 0 }
+    /^[[:space:]]*\/\/ Range proof:/ { proof = FNR }
+    /^[[:space:]]*\/\// { next }
+    /allow\(clippy::arithmetic_side_effects\)/ {
+        if (proof == 0 || FNR - proof > 12) printf "%s:%d\n", FILENAME, FNR
+    }
+    /^[[:space:]]*$/ { proof = 0 }
+')
+if [ -z "$unproven" ]; then
+    pass "every allow(clippy::arithmetic_side_effects) carries a range proof"
+else
+    fail "allow(clippy::arithmetic_side_effects) without a '// Range proof:' comment above it"
+    printf '%s\n' "$unproven" | sed 's/^/          /'
+fi
 allow_hits=$(library_code | grep -E 'allow\(clippy::' || true)
 allow_count=$(printf '%s' "$allow_hits" | grep -c . || true)
 info "$allow_count clippy allowance(s) in library code (each needs a range proof or reason next to it)"

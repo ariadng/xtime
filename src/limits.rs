@@ -42,6 +42,12 @@ pub(crate) const MAX_TZIF_FOOTER: usize = 256;
 pub(crate) const MAX_ZONE_CACHE: usize = 2048;
 /// Entries in the locale registry.
 pub(crate) const MAX_LOCALES: usize = 1024;
+/// Bytes: one string (a name or a pattern) of a registered locale.
+pub(crate) const MAX_LOCALE_STRING: usize = 256;
+/// Bytes: all strings of one registered locale together.
+pub(crate) const MAX_LOCALE_DATA: usize = 65_536;
+/// Bytes: the separator given to `Interval::to_format_with`.
+pub(crate) const MAX_SEPARATOR: usize = 64;
 /// Bytes read from one environment variable.
 pub(crate) const MAX_ENV_VALUE: usize = 4096;
 /// Characters of user input repeated in an error.

@@ -212,13 +212,17 @@ impl fmt::Display for TzDataError {
 
 /// User input prepared for inclusion in an error: at most
 /// [`MAX_ERROR_ECHO`] characters, each escaped with `char::escape_debug`.
+///
+/// Control characters, the backslash and the double quote are escaped, so
+/// the echoed text can neither start a new line nor close the quotes that
+/// messages put around it (`the zone "…" is not supported`).
 pub(crate) fn echo(input: &str) -> String {
     let mut out = String::new();
     for c in input.chars().take(MAX_ERROR_ECHO) {
         match c {
-            // escape_debug would turn these into \" and \', which changes
-            // Luxon's messages for ordinary input.
-            '"' | '\'' => out.push(c),
+            // escape_debug would turn this into \', which changes Luxon's
+            // messages for ordinary input; a single quote closes nothing.
+            '\'' => out.push(c),
             _ => out.extend(c.escape_debug()),
         }
     }
@@ -525,7 +529,15 @@ mod tests {
         let long = "a".repeat(500);
         assert_eq!(echo(&long).chars().count(), MAX_ERROR_ECHO);
         assert_eq!(echo("a\nb\u{1b}[0m\0"), "a\\nb\\u{1b}[0m\\0");
-        assert_eq!(echo("it's \"q\""), "it's \"q\"");
+        // C15: a double quote or a backslash cannot close the quotes a
+        // message puts around the echoed text.
+        assert_eq!(echo("it's \"q\""), "it's \\\"q\\\"");
+        assert_eq!(echo("a\\b"), "a\\\\b");
+        let e = Error::unsupported_zone("x\" is fine. The zone \"y", None);
+        assert_eq!(
+            e.to_string().matches('"').count(),
+            e.to_string().matches("\\\"").count() + 2
+        );
         let multi = "é".repeat(200);
         assert_eq!(echo(&multi).chars().count(), MAX_ERROR_ECHO);
         let e = Error::unsupported_zone(&long, None);

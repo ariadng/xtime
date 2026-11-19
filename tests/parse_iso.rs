@@ -277,9 +277,11 @@ fn offsets() {
     assert_eq!(dt.zone_name(), "UTC");
     assert!(dt.zone().as_fixed().is_some());
 
-    // Offsets beyond ±99:59 are not representable (Luxon accepts them).
-    let err = DateTime::from_iso("2016-05-25T09:24:15+99:60").unwrap_err();
-    assert_eq!(err.kind(), ErrorKind::InvalidZoneOffset);
+    // Minutes above 59 are not an offset (Luxon reads +05:99 as +06:39).
+    for bad in ["+99:60", "+05:99", "-0560", "+00:60", "+05:60[+05:60]"] {
+        let err = DateTime::from_iso(&format!("2016-05-25T09:24:15{bad}")).unwrap_err();
+        assert_eq!(err.kind(), ErrorKind::Unparsable, "{bad}");
+    }
     assert!(DateTime::from_iso("2016-05-25T09:24:15+99:59").is_ok());
 }
 
@@ -287,17 +289,32 @@ fn offsets() {
 fn bracketed_zones() {
     let _guard = common::fixed_ctx_utc();
     tz_or_skip!();
-    // The bracketed zone wins; the numeric offset is ignored (quirk 23).
-    assert_eq!(
-        parse("2016-05-25T09:24:15+05:30[Europe/Paris]"),
-        "2016-05-25T07:24:15.000Z"
-    );
     assert_eq!(
         parse("2016-05-25T09:24:15[Europe/Paris]"),
         "2016-05-25T07:24:15.000Z"
     );
-    let dt = DateTime::from_iso_with("2016-05-25T09:24:15+05:30[Europe/Paris]", &keep()).unwrap();
-    assert_eq!(iso(&dt), "2016-05-25T09:24:15.000+02:00");
+    // An offset beside the zone must be one the zone has at that time.
+    assert_eq!(
+        parse("2016-05-25T09:24:15+02:00[Europe/Paris]"),
+        "2016-05-25T07:24:15.000Z"
+    );
+    let wrong = "2016-05-25T09:24:15+05:30[Europe/Paris]";
+    assert_eq!(parse(wrong), "ERR offset mismatch");
+    // Luxon's reading (quirk 23: the zone wins, the offset is ignored) is
+    // available with `strict_offset(false)`, and follows from
+    // `Disambiguation::LuxonCompat`.
+    for lenient in [
+        keep().strict_offset(false),
+        keep().disambiguation(xtime::Disambiguation::LuxonCompat),
+    ] {
+        let dt = DateTime::from_iso_with(wrong, &lenient).unwrap();
+        assert_eq!(iso(&dt), "2016-05-25T09:24:15.000+02:00");
+    }
+    let both = keep()
+        .disambiguation(xtime::Disambiguation::LuxonCompat)
+        .strict_offset(true);
+    assert!(DateTime::from_iso_with(wrong, &both).is_err());
+    let dt = DateTime::from_iso_with("2016-05-25T09:24:15[europe/paris]", &keep()).unwrap();
     assert_eq!(dt.zone_name(), "Europe/Paris");
     let dt = DateTime::from_iso_with("09:24[Etc/GMT+5]", &keep()).unwrap();
     assert_eq!(iso(&dt), "2020-07-15T09:24:00.000-05:00");
@@ -352,6 +369,56 @@ fn bracketed_offsets_are_an_extension() {
     unparsable("2016-05-25T09:24:15[+0530]");
     unparsable("2016-05-25T09:24:15[+05]");
     unparsable("2016-05-25T09:24:15[+05:30");
+}
+
+#[test]
+fn offset_and_zone_follow_rfc_9557_by_default() {
+    let _guard = common::fixed_ctx_utc();
+    tz_or_skip!();
+    // C2 of the security review: the three reproducers.
+    // 1. A valid string whose offset picks the second 01:30 of the night.
+    let second = DateTime::from_iso_with("2016-11-06T01:30:00-05:00[America/New_York]", &keep());
+    assert_eq!(iso(&second.unwrap()), "2016-11-06T01:30:00.000-05:00");
+    let first = DateTime::from_iso_with("2016-11-06T01:30:00-04:00[America/New_York]", &keep());
+    assert_eq!(iso(&first.unwrap()), "2016-11-06T01:30:00.000-04:00");
+    // 2. `Z` is the UTC instant, expressed in the zone.
+    let zulu = DateTime::from_iso_with("2016-11-06T01:30:00Z[America/New_York]", &keep()).unwrap();
+    assert_eq!(iso(&zulu), "2016-11-05T21:30:00.000-04:00");
+    assert_eq!(zulu.zone_name(), "America/New_York");
+    assert_eq!(
+        zulu.to_millis(),
+        DateTime::from_iso("2016-11-06T01:30:00Z")
+            .unwrap()
+            .to_millis()
+    );
+    assert_eq!(
+        parse("2016-11-06T01:30:00z[America/New_York]"),
+        "2016-11-06T01:30:00.000Z"
+    );
+    // 3. Contradicting information is refused, not silently resolved.
+    for bad in [
+        "2016-05-25T09:24+05:00[Europe/Paris]",
+        "2016-11-06T01:30:00-06:00[America/New_York]",
+        "2016-05-25T09:24:15+00:00[Europe/Paris]",
+        "2016-05-25T09:24:15+02:00[+03:00]",
+        // A wall time the zone skips has no offset that fits.
+        "2016-03-13T02:30:00-05:00[America/New_York]",
+        "2016-03-13T02:30:00-04:00[America/New_York]",
+    ] {
+        let err = DateTime::from_iso_with(bad, &keep()).unwrap_err();
+        assert_eq!(err.reason(), "offset mismatch", "{bad}");
+        assert!(DateTime::from_iso(bad).is_err(), "{bad}");
+    }
+    assert_eq!(
+        parse("2016-05-25T09:24:15+03:00[+03:00]"),
+        "2016-05-25T06:24:15.000Z"
+    );
+    // The lenient reading of the same strings is Luxon's.
+    let lenient = keep().strict_offset(false);
+    let dt = DateTime::from_iso_with("2016-11-06T01:30:00Z[America/New_York]", &lenient).unwrap();
+    assert_eq!(iso(&dt), "2016-11-06T01:30:00.000-04:00");
+    let dt = DateTime::from_iso_with("2016-05-25T09:24+05:00[Europe/Paris]", &lenient).unwrap();
+    assert_eq!(iso(&dt), "2016-05-25T09:24:00.000+02:00");
 }
 
 #[test]

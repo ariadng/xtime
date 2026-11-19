@@ -390,9 +390,19 @@ fn iso_with_offset_and_zone_reads_back_in_an_overlap() {
         let utc = DateTime::from_iso_with(text, &DateTimeOptions::new().zone("utc")).unwrap();
         assert_eq!(utc.to_millis(), ts, "{text}");
     }
-    // An offset the zone does not have at that time is still ignored, as
-    // in Luxon: the zone decides, and the earlier instant is taken.
+    // An offset the zone does not have at that time is an error (RFC
+    // 9557). With `strict_offset(false)` it is ignored, as in Luxon: the
+    // zone decides, and the earlier instant is taken.
     let wrong = "2005-03-27T01:49:12.276+05:00[Australia/Lord_Howe]";
+    let err = DateTime::from_iso_with(wrong, &keep).unwrap_err();
+    assert_eq!(err.reason(), "offset mismatch");
+    let keep_strict = keep.clone();
+    let keep = keep.strict_offset(false);
+    for (text, ts) in [(later, 1_111_850_352_276), (earlier, 1_111_848_552_276)] {
+        // A right offset picks the instant in the lenient mode too.
+        let dt = DateTime::from_iso_with(text, &keep).unwrap();
+        assert_eq!(dt.to_millis(), ts, "{text}");
+    }
     assert_eq!(
         DateTime::from_iso_with(wrong, &keep).unwrap().to_millis(),
         1_111_848_552_276
@@ -419,9 +429,17 @@ fn iso_with_offset_and_zone_reads_back_in_an_overlap() {
         DateTime::from_iso_with(wrong, &last).unwrap().to_millis(),
         1_111_850_352_276
     );
-    // Outside an overlap nothing changes: the zone wins over the offset.
-    let paris = DateTime::from_iso_with("2016-05-25T09:24:15+05:30[Europe/Paris]", &keep).unwrap();
+    // Outside an overlap the lenient mode lets the zone win over the
+    // offset; the default refuses the text.
+    let text = "2016-05-25T09:24:15+05:30[Europe/Paris]";
+    let paris = DateTime::from_iso_with(text, &keep).unwrap();
     assert_eq!(paris.to_iso(), "2016-05-25T09:24:15.000+02:00");
+    assert!(DateTime::from_iso_with(text, &keep_strict).is_err());
+    // `LuxonCompat` without an explicit choice is Luxon's rule: the offset
+    // is ignored altogether, also in an overlap.
+    let compat = keep_strict.disambiguation(Disambiguation::LuxonCompat);
+    assert!(DateTime::from_iso_with(text, &compat).is_ok());
+    assert!(DateTime::from_iso_with(wrong, &compat).is_ok());
 }
 
 /// Formats that lose nothing for the years 1 to 9999. (`x` and `X` are
@@ -1129,8 +1147,15 @@ fn start_of_and_end_of_bracket_the_value() {
         let length = end.to_millis() - start.to_millis() + 1;
         // Apia skipped a whole day once, and zones change their base
         // offset: allow a day either way for the calendar units.
+        // An hour can be two hours long where clocks go back at a time that
+        // is not on the hour: in Pacific/Chatham 03:45 becomes 02:45, so
+        // the span from the first 02:00 to the second 02:59:59.999 also
+        // holds the first 03:00 to 03:45 (found at iteration 54 809 of
+        // seed 6840158756911710209; Luxon gives the same span).
         let tolerance = if unit.index_is_calendar() {
             DAY_MS + 3_600_000
+        } else if unit == Unit::Hour {
+            3_600_000
         } else {
             0
         };

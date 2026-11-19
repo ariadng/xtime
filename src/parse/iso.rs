@@ -44,18 +44,22 @@ struct Raw<'a> {
     fields: DateObject,
     /// The numeric offset in minutes.
     offset: Option<i32>,
+    /// The offset was written as `Z`.
+    zulu: bool,
     bracket: Option<Bracket<'a>>,
 }
 
 /// The result of the ISO date-time grammar.
 #[derive(Debug, Clone)]
-pub(super) struct IsoParsed {
+pub(crate) struct IsoParsed {
     /// Fields and zone, as Luxon extracts them.
     pub parsed: ParsedFields,
     /// The numeric offset in seconds when the text has both an offset and a
-    /// bracketed zone (Luxon ignores the offset then; the strict mode
-    /// checks it).
+    /// bracketed zone (Luxon ignores the offset then; by default xtime
+    /// checks it against the zone).
     pub offset_beside_zone: Option<i32>,
+    /// That offset was written as `Z`: the clock fields are UTC.
+    pub zulu_beside_zone: bool,
 }
 
 /// One date form: reads the date and stores its fields.
@@ -185,7 +189,9 @@ fn bracket<'a>(c: &mut Cursor<'a>, text: &'a str) -> Option<Bracket<'a>> {
         let colon = c.eat(b':');
         let minutes = c.digits_exact(2);
         if let (Some(h), true, Some(m), Some(b']')) = (hours, colon, minutes, c.peek()) {
-            return Some(Bracket::Offset(super::signed_offset(sign == b'-', h, m)));
+            if let Some(offset) = super::signed_offset(sign == b'-', h, m) {
+                return Some(Bracket::Offset(offset));
+            }
         }
         c.reset(mark);
     }
@@ -199,6 +205,7 @@ fn time<'a>(c: &mut Cursor<'a>, text: &'a str, raw: &mut Raw<'a>) -> Option<()> 
     raw.fields.minute = Some(t.minute);
     raw.fields.second = Some(t.second);
     raw.fields.millisecond = t.millisecond;
+    raw.zulu = matches!(c.peek(), Some(b'Z' | b'z'));
     raw.offset = offset(c);
     let mark = c.pos();
     if c.eat(b'[') {
@@ -250,8 +257,8 @@ fn scan_full(text: &str) -> Option<Raw<'_>> {
     None
 }
 
-/// Looks the zone up. A bracketed zone wins over a numeric offset, which
-/// is then ignored (quirk 23).
+/// Looks the zone up. A numeric offset beside a bracketed zone is handed
+/// on separately; the caller decides what it means (quirk 23).
 fn finish(raw: Raw<'_>, ctx: &Ctx) -> Result<IsoParsed> {
     let (zone, offset_beside_zone) = match (raw.bracket, raw.offset) {
         (Some(Bracket::Name(name)), offset) => (Some(named_zone(name, ctx)?), offset),
@@ -265,8 +272,9 @@ fn finish(raw: Raw<'_>, ctx: &Ctx) -> Result<IsoParsed> {
             zone,
             specific_offset: None,
         },
-        // At most 6039 minutes.
+        // At most 5999 minutes.
         offset_beside_zone: offset_beside_zone.map(|m| m.saturating_mul(60)),
+        zulu_beside_zone: raw.zulu && offset_beside_zone.is_some(),
     })
 }
 
@@ -294,13 +302,15 @@ pub(crate) fn parse_iso_date_time(text: &str, ctx: &Ctx) -> Result<Option<Parsed
 /// Parses the end of an ISO interval (R§5.11, Luxon `parseISOIntervalEnd`):
 /// the abbreviated forms first, then a full date-time.
 ///
-/// Returns like [`parse_iso_date_time`].
-pub(crate) fn parse_iso_interval_end(text: &str, ctx: &Ctx) -> Result<Option<ParsedFields>> {
+/// Returns like [`parse_iso`]: the numeric offset beside a bracketed zone
+/// is kept, so that the end of an interval is held to the same rule as
+/// its start.
+pub(crate) fn parse_iso_interval_end(text: &str, ctx: &Ctx) -> Result<Option<IsoParsed>> {
     if text.len() > MAX_TEXT_INPUT {
         return Ok(None);
     }
     match scan_dated(text, &END_FORMS).or_else(|| scan_full(text)) {
-        Some(raw) => finish(raw, ctx).map(|p| Some(p.parsed)),
+        Some(raw) => finish(raw, ctx).map(Some),
         None => Ok(None),
     }
 }

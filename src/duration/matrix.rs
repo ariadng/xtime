@@ -90,6 +90,18 @@ const fn with_low_order(years: [f64; 9], quarters: [f64; 9], months: [f64; 9]) -
     ]
 }
 
+/// The range of a usable ratio. The lower bound keeps subnormal and other
+/// vanishing ratios out (a ratio of 5e-324 made `shift_to_all` lose the
+/// whole duration); the upper bound keeps every product of two ratios and
+/// a duration value far from overflow.
+const MIN_RATIO: f64 = 1e-9;
+const MAX_RATIO: f64 = 1e18;
+
+/// `true` for a ratio a table may hold. NaN fails both comparisons.
+fn usable_ratio(ratio: f64) -> bool {
+    (MIN_RATIO..=MAX_RATIO).contains(&ratio)
+}
+
 impl ConversionMatrix {
     /// Luxon's default table: 365-day years, 91-day quarters, 30-day months.
     pub const CASUAL: ConversionMatrix = ConversionMatrix {
@@ -173,9 +185,11 @@ impl ConversionMatrix {
     /// A custom table: starts from a base table and overrides the given
     /// `(bigger, smaller, ratio)` entries (Luxon's `matrix` option).
     ///
-    /// Every ratio must be finite and positive, and `bigger` must be the
-    /// larger unit; anything else is `InvalidArgument`. A later entry for
-    /// the same pair replaces an earlier one.
+    /// Every ratio must be a number from 1e-9 to 1e18 (so not zero, not
+    /// negative, not subnormal, not infinite, not NaN), and `bigger` must
+    /// be the larger unit; anything else is `InvalidArgument`. The same
+    /// range applies to every ratio derived from the given ones. A later
+    /// entry for the same pair replaces an earlier one.
     ///
     /// Pairs that are not listed but span a changed pair are recomputed
     /// through the intermediate unit, so a 10-hour day also gives 600-minute
@@ -209,9 +223,9 @@ impl ConversionMatrix {
                     "Invalid conversion matrix: {bigger} is not a larger unit than {smaller}"
                 )));
             }
-            if !ratio.is_finite() || *ratio <= 0.0 {
+            if !usable_ratio(*ratio) {
                 return Err(Error::InvalidArgument(format!(
-                    "Invalid conversion matrix: the ratio of {bigger} to {smaller} must be finite and positive"
+                    "Invalid conversion matrix: the ratio of {bigger} to {smaller} must be between 1e-9 and 1e18"
                 )));
             }
             matrix.put(*bigger, *smaller, *ratio);
@@ -247,7 +261,7 @@ impl ConversionMatrix {
                         continue;
                     }
                     let product = matrix.conv(bigger, middle) * matrix.conv(middle, smaller);
-                    if !product.is_finite() || product <= 0.0 {
+                    if !usable_ratio(product) {
                         return Err(Error::InvalidArgument(format!(
                             "Invalid conversion matrix: the ratio of {bigger} to {smaller} is out of range"
                         )));
@@ -499,8 +513,36 @@ mod tests {
         )
         .unwrap_err();
         assert_eq!(e.kind(), crate::ErrorKind::InvalidArgument);
-        // Tiny and huge finite ratios are fine.
-        for ratio in [5e-324, 1e290] {
+        // C20: subnormal, vanishing and huge ratios are refused.
+        for ratio in [
+            5e-324,
+            f64::MIN_POSITIVE,
+            1e-10,
+            1e19,
+            1e290,
+            -1.0,
+            0.0,
+            -0.0,
+        ] {
+            assert!(
+                ConversionMatrix::custom(
+                    ConversionAccuracy::Casual,
+                    &[(Unit::Day, Unit::Hour, ratio)]
+                )
+                .is_err(),
+                "{ratio:e}"
+            );
+        }
+        // A derived ratio out of range is refused as well.
+        assert!(
+            ConversionMatrix::custom(
+                ConversionAccuracy::Casual,
+                &[(Unit::Year, Unit::Day, 1e12), (Unit::Day, Unit::Hour, 1e12),],
+            )
+            .is_err()
+        );
+        // Small and large ratios inside the range are fine.
+        for ratio in [1e-9, 0.5, 1e6] {
             assert!(
                 ConversionMatrix::custom(
                     ConversionAccuracy::Casual,

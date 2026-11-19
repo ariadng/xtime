@@ -88,7 +88,7 @@ impl DateTime {
         );
         // |ts| <= 8.64e15 and |offset * 1000| < 3.6e8: no overflow, and the
         // sum is within MAX_LOCAL_MS.
-        let c = civil_from_local_ms(ts + i64::from(offset) * 1000);
+        let c = civil_from_local_ms(ts.saturating_add(i64::from(offset).saturating_mul(1000)));
         DateTime {
             ts,
             zone,

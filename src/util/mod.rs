@@ -19,6 +19,55 @@ pub(crate) fn write_lock<T>(lock: &RwLock<T>) -> RwLockWriteGuard<'_, T> {
     lock.write().unwrap_or_else(PoisonError::into_inner)
 }
 
+/// The longest prefix of `text` that is at most `max` bytes long and ends
+/// on a character boundary.
+pub(crate) fn prefix_within(text: &str, max: usize) -> &str {
+    if text.len() <= max {
+        return text;
+    }
+    let end = text
+        .char_indices()
+        .map(|(i, c)| i.saturating_add(c.len_utf8()))
+        .take_while(|end| *end <= max)
+        .last()
+        .unwrap_or(0);
+    text.get(..end).unwrap_or("")
+}
+
+/// Fills `{0}` and `{1}` of a locale pattern in one pass.
+///
+/// Each placeholder is filled at most once: a second `{0}` or `{1}` is
+/// dropped, so the result is never longer than the pattern plus both
+/// arguments. Inserted text is not scanned again.
+pub(crate) fn fill_pattern(pattern: &str, first: &str, second: &str) -> String {
+    let mut first = Some(first);
+    let mut second = Some(second);
+    let mut out = String::with_capacity(
+        pattern
+            .len()
+            .saturating_add(first.map_or(0, str::len))
+            .saturating_add(second.map_or(0, str::len)),
+    );
+    let mut rest = pattern;
+    // Every round consumes at least one byte of the pattern.
+    while let Some(at) = rest.find('{') {
+        let (before, tail) = rest.split_at_checked(at).unwrap_or((rest, ""));
+        out.push_str(before);
+        if let Some(after) = tail.strip_prefix("{0}") {
+            out.push_str(first.take().unwrap_or(""));
+            rest = after;
+        } else if let Some(after) = tail.strip_prefix("{1}") {
+            out.push_str(second.take().unwrap_or(""));
+            rest = after;
+        } else {
+            out.push('{');
+            rest = tail.strip_prefix('{').unwrap_or("");
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
 /// The only way the crate reads an environment variable.
 ///
 /// Returns `None` when the variable is unset, empty, not UTF-8, longer than
@@ -47,6 +96,28 @@ mod tests {
         assert_eq!(*read_lock(&lock), 5);
         *write_lock(&lock) = 6;
         assert_eq!(*read_lock(&lock), 6);
+    }
+
+    #[test]
+    fn fill_pattern_uses_each_placeholder_once() {
+        assert_eq!(fill_pattern("{0} and {1}", "a", "b"), "a and b");
+        assert_eq!(fill_pattern("{1}, {0}", "a", "b"), "b, a");
+        // Inserted text is not scanned again; repeats are dropped.
+        assert_eq!(fill_pattern("{0}{0}", "{1}", "x"), "{1}");
+        assert_eq!(fill_pattern("{0} {1}{1}{1}", "a", "b"), "a b");
+        assert_eq!(fill_pattern("{2} { {0", "a", "b"), "{2} { {0");
+        assert_eq!(fill_pattern("", "a", "b"), "");
+        let big = "{0}{1}".repeat(1000);
+        assert_eq!(fill_pattern(&big, "ab", "cd"), "abcd");
+    }
+
+    #[test]
+    fn prefix_within_cuts_on_a_boundary() {
+        assert_eq!(prefix_within("abc", 3), "abc");
+        assert_eq!(prefix_within("abcd", 3), "abc");
+        assert_eq!(prefix_within("aé", 2), "a");
+        assert_eq!(prefix_within("é", 1), "");
+        assert_eq!(prefix_within("", 0), "");
     }
 
     #[test]

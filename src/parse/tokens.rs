@@ -559,7 +559,12 @@ fn offset_end(
         if !digits_at(inp, ns, p, 2) {
             return None;
         }
-        p = p.saturating_add(2);
+        // Minutes above 59 are not part of an offset.
+        let minutes_end = p.saturating_add(2);
+        if digits_value(inp, ns, p, minutes_end).is_none_or(|m| m > 59) {
+            return None;
+        }
+        p = minutes_end;
     }
     Some(p)
 }
@@ -826,9 +831,7 @@ fn capture(
             } else {
                 0
             };
-            Some(MatchValue::Offset(super::signed_offset(
-                negative, hours, mins,
-            )))
+            super::signed_offset(negative, hours, mins).map(MatchValue::Offset)
         }
         Deser::Text => Some(MatchValue::Text(inp.text(start, end))),
     }

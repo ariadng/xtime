@@ -88,8 +88,20 @@ pub trait Zone: Send + Sync + fmt::Debug {
 
     /// `true` when `other` is the same zone. The provided implementation
     /// compares kind and name.
+    ///
+    /// [`IanaZone`] also compares the zone data, so two zones with one name
+    /// but different rules (from two directories, or from caller-supplied
+    /// bytes) are different zones.
     fn equals(&self, other: &dyn Zone) -> bool {
         self.kind() == other.kind() && self.name() == other.name()
+    }
+
+    /// The [`IanaZone`] behind this zone, when it is one. Used by
+    /// `IanaZone::equals` to compare zone data; custom zones keep the
+    /// provided `None`.
+    #[doc(hidden)]
+    fn __iana(&self) -> Option<&IanaZone> {
+        None
     }
 
     /// Luxon `isValid`. Zones in xtime are always valid; an unknown zone is
@@ -190,10 +202,10 @@ pub enum TzSource {
     Auto,
     /// The system zoneinfo directory only.
     System,
-    /// The embedded database only: no file access. The one environment
-    /// variable still read is `TZ`, and only to find the system zone (a
-    /// zone name or a POSIX TZ string; a path is ignored). Set a default
-    /// zone as well to read no environment at all.
+    /// The embedded database only. Hermetic: no file is opened or listed
+    /// and no environment variable (`TZ`, `TZDIR`) is read, anywhere. The
+    /// system zone is not detected in this mode; it is UTC
+    /// ([`SystemZoneDetection::Disabled`]) unless a default zone is set.
     Embedded,
     /// The given directory only.
     Dir(std::path::PathBuf),
@@ -233,6 +245,9 @@ pub enum SystemZoneDetection {
     LocaltimeBytes,
     /// Nothing usable was found; UTC is used.
     FallbackUtc,
+    /// Detection is switched off because the tz source is
+    /// [`TzSource::Embedded`]: nothing was read; UTC is used.
+    Disabled,
 }
 
 /// The variants behind a [`TimeZone`].
@@ -381,7 +396,7 @@ impl TimeZone {
         // check, so the subtraction cannot overflow.
         let consistent = |ts: i64, offset: i32| -> Result<()> {
             self.check_offset(offset)?;
-            if ts == local_ms - i64::from(offset) * 1000 {
+            if ts == local_ms.saturating_sub(i64::from(offset).saturating_mul(1000)) {
                 Ok(())
             } else {
                 Err(Error::InvalidZoneOffset {
@@ -458,6 +473,9 @@ impl Zone for TimeZone {
     }
     fn equals(&self, other: &dyn Zone) -> bool {
         self.as_dyn().equals(other)
+    }
+    fn __iana(&self) -> Option<&IanaZone> {
+        self.as_dyn().__iana()
     }
     fn is_valid(&self) -> bool {
         self.as_dyn().is_valid()
@@ -572,9 +590,9 @@ pub(crate) fn resolve_local_by_probing<Z: Zone + ?Sized>(
     // The clamp keeps every sum below in range even for a raw i32 offset:
     // |local| <= 8.65e15, window 8.64e7, |offset * 1000| <= 2.2e12.
     let local = local_ms.clamp(-MAX_LOCAL_MS, MAX_LOCAL_MS);
-    let instant = |offset: i32| local - i64::from(offset) * 1000;
-    let before = zone.offset_seconds(local - PROBE_WINDOW_MS);
-    let after = zone.offset_seconds(local + PROBE_WINDOW_MS);
+    let instant = |offset: i32| local.saturating_sub(i64::from(offset).saturating_mul(1000));
+    let before = zone.offset_seconds(local.saturating_sub(PROBE_WINDOW_MS));
+    let after = zone.offset_seconds(local.saturating_add(PROBE_WINDOW_MS));
     let ts_before = instant(before);
     let at_before = zone.offset_seconds(ts_before);
     if before == after {

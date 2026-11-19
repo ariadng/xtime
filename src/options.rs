@@ -115,7 +115,8 @@ pub struct DateTimeOptions {
     pub(crate) loc: LocaleOptions,
     pub(crate) disambiguation: Option<Disambiguation>,
     pub(crate) leap_seconds: LeapSecondPolicy,
-    pub(crate) strict_offset: bool,
+    /// `None`: strict, unless the disambiguation is `LuxonCompat`.
+    pub(crate) strict_offset: Option<bool>,
 }
 
 impl DateTimeOptions {
@@ -221,17 +222,41 @@ impl DateTimeOptions {
         self
     }
 
-    /// Reject text whose numeric offset disagrees with its bracketed zone
-    /// (extension; Luxon ignores the offset). Without it such an offset
-    /// only chooses between the two instants of a repeated wall time.
+    /// How ISO text with both a numeric offset and a bracketed zone
+    /// (`2016-11-06T01:30:00-05:00[America/New_York]`) is read.
+    ///
+    /// **On, the default** (RFC 9557): the zone must really have that
+    /// offset at that wall time. Then the offset picks the instant (this
+    /// is what tells the two 01:30 of an autumn night apart). An offset the
+    /// zone does not have there is an "offset mismatch" error. `Z` before
+    /// the bracket means that the clock fields are UTC; the result is that
+    /// instant, expressed in the zone.
+    ///
+    /// **Off** (`strict_offset(false)`): the zone decides and a wrong
+    /// offset is ignored, as in Luxon; a right one still picks between
+    /// the two instants of a repeated wall time.
+    ///
+    /// With [`Disambiguation::LuxonCompat`] in effect and this option not
+    /// set, the offset is ignored altogether, exactly as Luxon does.
     ///
     /// ```
-    /// let _ = xtime::DateTimeOptions::new().strict_offset(true);
+    /// use xtime::{DateTime, DateTimeOptions};
+    /// let text = "2016-05-25T09:24:00+05:00[+02:00]";
+    /// assert!(DateTime::from_iso(text).is_err());
+    /// let lenient = DateTimeOptions::new().strict_offset(false).set_zone(true);
+    /// assert_eq!(DateTime::from_iso_with(text, &lenient).unwrap().offset(), 120);
     /// ```
     #[must_use]
     pub fn strict_offset(mut self, on: bool) -> Self {
-        self.strict_offset = on;
+        self.strict_offset = Some(on);
         self
+    }
+
+    /// The offset check in effect: the explicit choice, else on unless the
+    /// disambiguation is `LuxonCompat`.
+    pub(crate) fn resolved_strict_offset(&self, ctx: &Ctx) -> bool {
+        self.strict_offset
+            .unwrap_or_else(|| self.resolved_disambiguation(ctx) != Disambiguation::LuxonCompat)
     }
 
     /// The zone to use: the configured one, or the context's default.
@@ -967,7 +992,7 @@ mod tests {
             .zone("utc")
             .set_zone(true)
             .strict_offset(true);
-        assert!(o.set_zone && o.strict_offset);
+        assert!(o.set_zone && o.strict_offset == Some(true));
         assert_eq!(o.zone.unwrap().unwrap(), TimeZone::UTC);
         let o = DateTimeOptions::new().zone("UTC+25:61:00");
         assert!(o.zone.unwrap().is_err());

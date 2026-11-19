@@ -251,3 +251,80 @@ Fix: reject minutes above 59 in every parser; consider an option that caps hours
 - `tools/tzgen` and `tools/localegen` beyond confirming they are outside the package; whether `tzdb.bin` matches upstream tzdata 2026e byte for byte.
 - `src/zone/names.rs` (zone display-name tables) and the per-locale data files were only covered by the lint run and the formatting probes, not read line by line.
 - Coverage-guided fuzzing; all randomised runs here used fixed seeds and hand-picked extremes.
+
+## Resolution
+
+Added after the review, by the maintainers. The review above is unchanged. All changes described here are in one commit, "Fix security review findings", made on top of "Add independent security review report and probes".
+
+"Fixed" means the behaviour changed and a regression test fails without the change. "Documented" means the behaviour stays and is now stated where a user will read it. "Accepted" means the behaviour stays as a known, bounded risk. Two findings were already fixed between the reviewed tree and this commit and were only verified: C13, and the part of C2 in which a valid offset disambiguates.
+
+The reviewer's probes became permanent tests in `tests/security_regressions.rs`, named after the finding (`c1_…`, `c2_…`), and `tests/security_global.rs` for the one that needs the process-wide settings. Tests that would hang on a regression run on a worker thread and are awaited with a timeout.
+
+### Confirmed findings
+
+| ID | State | What was done | Where | Test |
+|----|-------|---------------|-------|------|
+| C1 | Fixed | Every `Settings` setter goes through `swap_global`: the new value is swapped in under the write lock and the old one is returned and dropped after the lock is released. This covers `set_now`, `reset_now`, `set_default_zone`, `set_default_locale`, `set_default_locale_from_env`, `set_tz_source`, `reset` and the plain-value setters. `SettingsGuard::drop` takes its scope out of the list and drops it after the borrow ends; `Settings::scoped` drops a rejected override outside the borrow; the per-call snapshot (`effective`) only clones under the lock and the borrow. The zone cache, the system-zone detection cache and the locale registry hand replaced values out of the lock before dropping them. | `src/settings.rs`, `src/zone/db.rs`, `src/zone/system.rs`, `src/locale/mod.rs` | `tests/security_global.rs` (fails with "reset_now never returned" when the fix is reverted), `c1_scope_drop_…`, unit tests in `settings.rs` |
+| C2 | Fixed | The secure reading is the default. With a `[Zone]`, a numeric offset must be one the zone has at that wall time, else `offset mismatch`; a valid offset picks the instant. `Z[Zone]` is the UTC instant, expressed in the zone. A wall time the zone skips matches no offset. The same rule covers both ends of `Interval::from_iso` (one function, `parse::parse_data_to_date_time`, decides for all ISO text) and `z` with `Z` in `from_format`. Luxon's lenient reading is `DateTimeOptions::strict_offset(false)`; `Disambiguation::LuxonCompat` without an explicit choice ignores the offset as Luxon does. | `src/options.rs`, `src/parse/mod.rs`, `src/parse/datetime.rs`, `src/parse/iso.rs` | `c2_…`, `tests/parse_iso.rs` (`offset_and_zone_follow_rfc_9557_by_default`, `bracketed_zones`), `tests/roundtrip.rs` |
+| C3 | Fixed | `Duration::to_human` fills each placeholder of a list pattern at most once (one shared helper, `util::fill_pattern`, also used for the interval date-time glue). `Locale::register` validates the data: 256 bytes per string, 65 536 bytes per locale, no control characters, list patterns with `{0}` and `{1}` exactly once each, unit and relative-time patterns with at most one `{0}`, join patterns without repeats. Every other place that fills a locale pattern was audited: `format/presets.rs::join_items` and `format/relative.rs` already filled once. | `src/util/mod.rs`, `src/duration/human.rs`, `src/interval/locale_string.rs`, `src/locale/validate.rs`, `src/locale/mod.rs`, `src/limits.rs` | `c3_…`, `g3_…`, unit tests in `locale/validate.rs` (every built-in locale passes the validator), `tests/never_panic.rs` (`hostile_locale_data`) |
+| C4 | Fixed, with a residual risk | A zone file is opened and then verified by its handle: regular file within the size cap; the name still canonical, under the root, and a regular non-link file; on Unix the same device and inode as the handle; on Linux the kernel's path of the handle under the root. The bytes are read through the handle. The directory listing uses the same routine. | `src/zone/db.rs` (`open_regular`, `verify_opened`, `open_inside`, `Found::load`) | `c4_symlink_swap_race_…` (1.5 s; 150 to 270 escapes per run with the verification switched off, none with it), `c4_links_and_special_files_…`. Residual risk R1 in `docs/security.md` |
+| C5 | Fixed | `TzSource::Embedded` is hermetic. `detect_system_zone` returns `(UTC, Disabled)` before `TZ` is read; `Info::features()` reports `system_tzdb: false` without touching the disk; zone loading reads neither `TZDIR` nor a file. New variant `SystemZoneDetection::Disabled`. The documentation of `TzSource::Embedded`, `SystemZone::detection`, the README and `docs/security.md` say the same. | `src/zone/system.rs`, `src/zone/mod.rs`, `src/zone/db.rs`, `src/info.rs` | `c5_embedded_source_ignores_a_hostile_environment` (re-runs the test binary as a child with hostile `TZ` and `TZDIR`, and first shows that the other sources obey them), unit test `embedded_source_reads_no_files` |
+| C6 | Fixed | `IanaZone` implements `PartialEq`/`Eq` as name plus zone data (`Arc::ptr_eq`, else `TzInfo` equality), and its `Zone::equals` uses it through a hidden trait hook (`Zone::__iana`). `TimeZone` equality, `set_zone`, `to_zone` and `set_zone_keep_local` follow. | `src/zone/iana.rs`, `src/zone/mod.rs` | `c6_…` |
+| C7 | Fixed | The cache key is the canonical name the source resolved. A request spelled exactly like a cached canonical name is answered at once; any other spelling is located first (listings only) and the cache is asked for the canonical name before the file is read. | `src/zone/db.rs` (`load_zone`) | `c7_…` (four orders of first use, two rounds each) |
+| C8 | Fixed | `Interval::from_iso` returns `Unparsable` for a second unbracketed `/`. Deviation from Luxon, row S-4 of `docs/plan/deviations.md`. | `src/interval/iso.rs` | `c8_…`, `tests/interval_iso.rs` (the Luxon vectors with a second `/` must now be refused) |
+| C9 | Fixed and documented | Each scope has an id that is never reused; a guard removes the scope with its id and nothing else. Past the depth cap of 1 024 the override is not installed and `SettingsGuard::is_active()` returns `false`. The leak through `mem::forget` and the single-threaded executor hazard (S2) are documented on `SettingsGuard`, in the README and in `docs/security.md` §5b. | `src/settings.rs` | `c9_…`, unit tests in `settings.rs` |
+| C10 | Fixed | One function, `parse::signed_offset`, turns the parts of a numeric offset into minutes and refuses minutes above 59 (hours stay within 0..=99, the range of a fixed zone). It serves ISO, SQL, RFC 2822, the bracketed offset and the `Z`/`ZZ`/`ZZZ` tokens; the token matcher and `FixedOffsetZone::parse_specifier` make the same check. Deviation from Luxon, row S-5. | `src/parse/mod.rs`, `src/parse/iso.rs`, `src/parse/rfc2822.rs`, `src/parse/tokens.rs`, `src/zone/fixed.rs` | `c10_…`, `tests/parse_iso.rs`, `tests/parse_format.rs`, `tests/parse_technical.rs`, `tests/parse_vectors.rs` (72 ISO and 12 SQL vectors from Luxon now require `unparsable`) |
+
+### Informational findings
+
+| ID | State | What was done | Where | Test |
+|----|-------|---------------|-------|------|
+| C11 | Fixed | A week field that is given counts whatever its value. Weekday 0 and week number 0 are `UnitOutOfRange` in `from_object`, `from_format` and ISO week dates. Deviation from Luxon, row S-6. | `src/datetime/create.rs` | `c11_…`, `tests/datetime_create.rs`, `tests/parse_vectors.rs` (2 `from_format` vectors now require `unit out of range`) |
+| C12 | Fixed in part, rest documented | `Interval::to_format_with` uses at most 64 bytes of the separator (`MAX_SEPARATOR`). `DateTime::to_format_with`, which returns a `Result`, now returns `InputTooLong` for a format over 1 024 bytes. `DateTime::to_format`, `Duration::to_format`, `Interval::to_format` and `DateTime::expand_format` return a plain `String`; they still cut at 1 024 bytes and their documentation says so plainly. `DateTime::to_zone` returning the value unchanged for a misbehaving custom zone was already documented on the method; `set_zone` is the fallible form. | `src/interval/iso.rs`, `src/format/datetime.rs`, `src/duration/format.rs`, `src/limits.rs` | `c12_…`, `tests/format_edge.rs` |
+| C13 | Already fixed, verified | A custom clock that calls back into xtime is answered by the system clock after eight nested calls (`MAX_CLOCK_DEPTH`); the counter is released on unwind. | `src/settings.rs` | `c13_…`, unit test `clock_that_asks_for_the_time_does_not_recurse_forever` |
+| C14 | Documented | Cache behaviour and costs are written down: no negative caching and why, the cost of a failed lookup, the cap, no refresh, `reset_caches`. | `docs/security.md` §5a, `IanaZone::create` | `c7_s4_cache_serves_canonical_names_and_can_be_reset` |
+| C15 | Fixed | `error::echo` escapes the double quote as well as the backslash and control characters. | `src/error.rs` | `c15_…` |
+| C16 | Fixed | `Locale::register` refuses the tags of built-in locales (`en`, `en-US`, `en-GB` and the shipped locale files) with `InvalidArgument`. | `src/locale/mod.rs` | `c16_…` |
+| C17 | Fixed | The SHA-256 of the embedded database is recorded in `src/zone/data/tzdb.bin.sha256` and `tools/check.sh` compares it. Whether the blob equals upstream tzdata 2026e byte for byte is still not verified by a tool (see "Left open"). | `src/zone/data/tzdb.bin.sha256`, `tools/check.sh` | `tools/check.sh` |
+| C18 | Accepted | The ISO duration quirks (`P`, `PT`, `-P`, `P1YT`, `PT1.-5S`, `from_iso_time("99:99:99")`) are Luxon's grammar and give finite, well-defined values. Listed as residual risk R9. | `docs/security.md` §8 | covered by the existing Luxon vectors |
+| C19 | Documented | The 64-period bound and its effect on a hostile file are described on `MAX_SEGMENTS`, on `IanaZone::resolve_local` and in `docs/security.md` §5. Results stay in range and self-consistent. | `src/zone/iana.rs` | `c19_…` |
+| C20 | Fixed | `ConversionMatrix::custom` accepts ratios from 1e-9 to 1e18 only, for given and for derived pairs. That excludes zero, negative, subnormal, non-finite and overflowing ratios. | `src/duration/matrix.rs` | `c20_…`, unit test `custom_tables` |
+| Tooling | Fixed | `tools/check.sh` fails when any code follows a file's test module (so nothing can hide from the greps), requires `clippy::arithmetic_side_effects` in the crate lint set, and requires a `// Range proof:` comment above every allowance of it. The lint is denied for the whole crate: the 61 sites now use checked or saturating operations, except four functions of `math.rs` (`days_from_civil`, `civil_from_days`, `local_ms_from_raw`, `local_ms_from_civil`) that keep plain arithmetic under an allowance with its proof. | `tools/check.sh`, `src/lib.rs`, `src/math.rs` and the files named by the lint | `tools/check.sh` |
+
+### Suspected findings
+
+| ID | State | What was done | Where | Test |
+|----|-------|---------------|-------|------|
+| S1 | Fixed on common Linux targets, documented elsewhere | Files are opened with `O_NONBLOCK` on Linux for x86, x86-64, arm, aarch64 and riscv64 (the value 0o4000 of `asm-generic/fcntl.h`, which these architectures use), so a FIFO swapped in for a zone file does not block the open; it is then refused as "not a regular file". Other targets keep the check before opening and the window after it; residual risk R1 (c) says so. | `src/zone/db.rs` (`open_for_reading`) | `c4_symlink_swap_race_…` rotates a FIFO into the swapped name and fails if the loader hangs |
+| S2 | Documented | See C9. | `src/settings.rs`, `docs/security.md` §5b, README | — |
+| S3 | Fixed | `validate_zone_name` refuses `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9` in any case, with or without an extension, in any component, on every platform. Not run on Windows. | `src/zone/db.rs` (`is_device_name`) | `s3_…` |
+| S4 | Documented | See C14. | `docs/security.md` §5a | — |
+
+### Gaps of `docs/security.md` closed in the same commit
+
+G1 (see C5), G3 (see C3 and C16), G4 (see Tooling), G6 (the clock is not called when the year or week year is given and no `LuxonCompat` guess is needed; tests `g6_…`), G7 (a default locale loses a `-u-ca-` calendar xtime does not have when it is set; tests `g7_…`). G2 and G5 stay open and documented.
+
+### Public API changes
+
+All additive except where marked.
+
+- `SettingsGuard::is_active(&self) -> bool` (new).
+- `SystemZoneDetection::Disabled` (new variant of a `#[non_exhaustive]` enum).
+- `impl PartialEq for IanaZone`, `impl Eq for IanaZone` (new).
+- `Zone::__iana(&self) -> Option<&IanaZone>` (new provided trait method, hidden from the documentation; custom zones need not implement it).
+- `DateTimeOptions::strict_offset(bool)`: same signature; the default is now strict.
+- Behaviour changes of existing functions, each listed in `docs/plan/deviations.md` ("Changes made after the security review"): C2, C5, C6, C8, C10, C11, C12 (`DateTime::to_format_with`), C15, C16 and C3 (`Locale::register`), C20, G7.
+
+### Verification
+
+`bash tools/check.sh --release` passes: build, tests and clippy with and without default features, documentation with warnings denied, formatting, the rule greps, no stubs. `tests/never_panic.rs` and `tests/roundtrip.rs` were also run with `XTIME_TEST_ITERS=200000`, ten times the default.
+
+That longer run found one failure that is older than this commit and not a fault of the library: the property test `start_of_and_end_of_bracket_the_value` assumed that the span of an hour is never longer than one hour. In Pacific/Chatham the clocks go back at 03:45, so the span from the first 02:00 to the second 02:59:59.999 is two hours (Luxon gives the same). The test's bound was corrected; the library is unchanged there.
+
+### Left open
+
+- Residual risks R1 to R9 of `docs/security.md` §8, in particular what remains of the directory race on systems without `/proc` and the blocking open of a FIFO outside the listed Linux targets.
+- Windows and macOS were not run. The Windows device-name rule and the non-Unix path of `verify_opened` are untested there.
+- `tzdb.bin` is pinned by hash but not reproduced from upstream tzdata in CI.
+- No coverage-guided fuzzing; the randomised tests use fixed seeds (`XTIME_TEST_SEED`, `XTIME_TEST_ITERS`).
+- `src/zone/names.rs` and the per-locale data files were still not read line by line by a second person.

@@ -16,6 +16,15 @@ const OFFSET_BOUND: i64 = 93_600;
 /// Upper bound on the periods of constant offset examined around one local
 /// time. A real zone has at most three within the 52-hour window; the bound
 /// only matters for hostile data.
+///
+/// A file with more than 64 transitions inside one 52-hour window (the
+/// reader allows 4 096 transitions, one second apart at the closest) is
+/// examined only up to the 64th period. `resolve_local` may then report
+/// `Unique` for a wall time that occurs more often, or a gap where a later
+/// period would have matched. Every answer is still in range and
+/// self-consistent: an instant it names lies in a period with exactly the
+/// offset it names. The bound keeps one lookup at a few hundred steps
+/// whatever the file holds.
 const MAX_SEGMENTS: usize = 64;
 
 /// Parsed data of one zone (a TZif block).
@@ -230,7 +239,17 @@ pub struct IanaZone {
 impl IanaZone {
     /// Luxon `IANAZone.create`: the zone with the given name, looked up in
     /// the configured source (`Settings::tz_source`). Names are matched
-    /// ignoring case and reported in canonical case. Loaded zones are cached.
+    /// ignoring case and reported in canonical case.
+    ///
+    /// Loaded zones are cached under their canonical name (at most 2 048;
+    /// further zones are loaded on every use). A name that does not
+    /// resolve is not remembered, and a cached zone is not re-read when
+    /// its file changes: call [`IanaZone::reset_cache`] after a tzdata
+    /// update. A name in another case than the canonical one is resolved
+    /// by listing directories each time before the cache is consulted.
+    ///
+    /// The Windows device names (`CON`, `NUL`, `COM1`, … with or without
+    /// an extension) are never zone names, on any platform.
     ///
     /// ```
     /// use xtime::{ErrorKind, IanaZone, Zone};
@@ -367,6 +386,16 @@ impl IanaZone {
     }
 }
 
+impl PartialEq for IanaZone {
+    /// Same name and same zone data (where the data came from does not
+    /// matter).
+    fn eq(&self, other: &IanaZone) -> bool {
+        self.name == other.name && (Arc::ptr_eq(&self.data, &other.data) || self.data == other.data)
+    }
+}
+
+impl Eq for IanaZone {}
+
 impl Zone for IanaZone {
     fn kind(&self) -> ZoneKind {
         ZoneKind::Iana
@@ -380,6 +409,17 @@ impl Zone for IanaZone {
         false
     }
 
+    /// Same name and same zone data. Two zones that share a name but not
+    /// their rules are different zones: one loaded from another directory,
+    /// one built from bytes, or one loaded after the database changed.
+    fn equals(&self, other: &dyn Zone) -> bool {
+        other.__iana().is_some_and(|other| self == other)
+    }
+
+    fn __iana(&self) -> Option<&IanaZone> {
+        Some(self)
+    }
+
     fn offset_seconds(&self, ts: i64) -> i32 {
         self.data.offset_at(ts.div_euclid(1000)).utoff
     }
@@ -390,6 +430,12 @@ impl Zone for IanaZone {
     }
 
     /// The exact table search; see [`Zone::resolve_local`].
+    ///
+    /// At most 64 periods of constant offset around the wall time are
+    /// examined. No real zone comes near that; for a constructed file with
+    /// more, the answer is still in range and consistent with
+    /// [`Zone::offset_seconds`], but it may name fewer instants than the
+    /// file would allow.
     fn resolve_local(&self, local_ms: i64) -> LocalResolution {
         let local = local_ms.clamp(-MAX_LOCAL_MS, MAX_LOCAL_MS);
         // |local| <= 8.65e15 and |offset * 1000| < 9.4e7: no overflow.
