@@ -3,7 +3,7 @@
 
 use super::Interval;
 use crate::datetime::DateTime;
-use crate::format::datetime::year_calendar;
+use crate::format::datetime::output_date;
 use crate::format::locale_string::{format_parts, format_pattern};
 use crate::format::presets::{date_skeleton, time_skeleton};
 use crate::locale::LocaleConfig;
@@ -77,7 +77,7 @@ fn strip_shared_tail(a: &mut Vec<FormatPart>, b: &[FormatPart]) {
 /// `date` and `times` joined with the locale's date-time pattern
 /// (`{1}, {0}` in most locales).
 fn glue(loc: &LocaleConfig, date: &str, times: &str) -> String {
-    let pattern: &str = &loc.data().patterns.datetime_join_med;
+    let pattern: &str = &loc.patterns().datetime_join_med;
     let usable = pattern.contains("{0}") && pattern.contains("{1}") && !pattern.contains('\'');
     let pattern = if usable { pattern } else { DEFAULT_GLUE };
     // One pass, each placeholder once: neither text is scanned again.
@@ -87,12 +87,28 @@ fn glue(loc: &LocaleConfig, date: &str, times: &str) -> String {
 /// The greatest field in which two values of one zone differ: `y`, `M`,
 /// `d`, `a` (AM or PM), `h`, `m` or `s`; `None` when they agree down to
 /// the second.
-fn greatest_difference(start: &DateTime, end: &DateTime) -> Option<char> {
+fn greatest_difference(start: &DateTime, end: &DateTime, loc: &LocaleConfig) -> Option<char> {
     let (a, b) = (start.civil(), end.civil());
+    // The date fields are those of the output calendar; the first one
+    // tells the two Minguo eras apart, which share their year numbers.
+    let date = |dt: &DateTime, c: &crate::math::Civil| match output_date(dt, loc) {
+        Some(d) => {
+            let republic = loc.calendar == Some(crate::locale::Calendar::Roc) && c.year >= 1912;
+            (republic, d.year, i64::from(d.month), d.day)
+        }
+        None => (
+            false,
+            i64::from(c.year),
+            i64::from(c.month),
+            i64::from(c.day),
+        ),
+    };
+    let (da, db) = (date(start, &a), date(end, &b));
+    let year_differs = (da.0, da.1) != (db.0, db.1);
     let pairs = [
-        ('y', i64::from(a.year), i64::from(b.year)),
-        ('M', i64::from(a.month), i64::from(b.month)),
-        ('d', i64::from(a.day), i64::from(b.day)),
+        ('y', i64::from(year_differs), 0),
+        ('M', da.2, db.2),
+        ('d', da.3, db.3),
         ('a', i64::from(a.hour >= 12), i64::from(b.hour >= 12)),
         ('h', i64::from(a.hour), i64::from(b.hour)),
         ('m', i64::from(a.minute), i64::from(b.minute)),
@@ -112,12 +128,13 @@ fn pattern_range(
     fmt: &FormatOptions,
     loc: &LocaleConfig,
 ) -> Option<String> {
-    let table = &loc.data().range_patterns;
-    // The patterns are Gregorian: a calendar that adds its era has none.
-    if table.is_empty() || year_calendar(loc).is_some() {
+    let table = loc.range_patterns();
+    // The patterns are those of the output calendar; a locale without
+    // tables for it has none that fit.
+    if table.is_empty() || (loc.other_calendar().is_some() && loc.calendar_data().is_none()) {
         return None;
     }
-    let field = greatest_difference(start, end)?;
+    let field = greatest_difference(start, end, loc)?;
     let mut key = date_skeleton(fmt, true);
     key.push_str(&time_skeleton(fmt, true, true));
     key.push('/');
@@ -140,7 +157,7 @@ fn format_range(
     fmt: &FormatOptions,
     loc: &LocaleConfig,
 ) -> String {
-    let separator: &str = &loc.data().patterns.range_separator;
+    let separator: &str = &loc.patterns().range_separator;
     let separator = if separator.is_empty() {
         DEFAULT_SEPARATOR
     } else {

@@ -1,17 +1,21 @@
 // OWNER: WP4
 //! `DateTime::to_format` and the token table (R§5.2).
 
+use super::presets::Item;
 use super::tokens::{FormatToken, tokenize};
 use super::{locale_string, presets};
 use crate::datetime::DateTime;
 use crate::error::Result;
 use crate::isofmt::write_offset;
 use crate::limits::MAX_FORMAT_STRING;
-use crate::locale::calendar::{calendar_era_name, calendar_year};
+use crate::locale::calendar::{CalendarDate, calendar_date, calendar_era_name};
 use crate::locale::numbering::NumberingSystem;
 use crate::locale::{Calendar, LocaleConfig};
 use crate::math::floor_div;
-use crate::options::{FormatOverrides, HourCycle, OffsetNameFormat, OffsetStyle, TextWidth};
+use crate::options::{
+    FormatOptions, FormatOverrides, HourCycle, MonthWidth, NumWidth, OffsetNameFormat, OffsetStyle,
+    PartKind, TextWidth,
+};
 use crate::settings::ctx;
 use crate::util::num::pad_int;
 use crate::zone::Zone as _;
@@ -105,24 +109,24 @@ fn write_month_name(
     }
 }
 
-/// The output calendar when it changes the year numbering.
-pub(crate) fn year_calendar(loc: &LocaleConfig) -> Option<Calendar> {
-    match loc.calendar {
-        Some(Calendar::Buddhist) => Some(Calendar::Buddhist),
-        Some(Calendar::Roc) => Some(Calendar::Roc),
-        _ => None,
-    }
+/// The date of `dt` in the output calendar of `loc`, when that is not the
+/// Gregorian calendar.
+pub(crate) fn output_date(dt: &DateTime, loc: &LocaleConfig) -> Option<CalendarDate> {
+    let cal = loc.other_calendar()?;
+    let c = dt.civil();
+    Some(calendar_date(cal, c.year, c.month, c.day, dt.ts()))
 }
 
 /// Writes a year token: `width` is the number of `y` letters (1, 2, 4, 6).
 fn write_year(out: &mut String, dt: &DateTime, width: usize, loc: &LocaleConfig, mode: Mode) {
     let year = dt.year();
-    if let Some(cal) = year_calendar(loc) {
+    if let Some(date) = output_date(dt, loc) {
         // Luxon takes these from `Intl`: the calendar's year, unpadded, or
-        // its last two digits.
-        let y = i64::from(calendar_year(cal, year));
+        // its last two digits (with its sign: -332 is `-32`).
+        let y = date.year;
         if width == 2 {
-            num(out, y.rem_euclid(100), 2, loc);
+            // |y % 100| < 100.
+            num(out, y.checked_rem(100).unwrap_or(0), 2, loc);
         } else {
             num(out, y, 0, loc);
         }
@@ -201,14 +205,67 @@ fn write_era(out: &mut String, dt: &DateTime, width: TextWidth, loc: &LocaleConf
         dt.year(),
         width,
         loc.data(),
+        loc.calendar_names(),
         zero_is_bc,
     ));
+}
+
+/// The request Luxon makes to `Intl` for a numeric date token when the
+/// output calendar is not the Gregorian one, and the part it reads back.
+fn calendar_token_request(token: &str) -> Option<(PartKind, FormatOptions)> {
+    let bag = FormatOptions::new();
+    let (numeric, two) = (NumWidth::Numeric, NumWidth::TwoDigit);
+    Some(match token {
+        "y" | "yyyy" | "yyyyyy" => (PartKind::Year, bag.year(numeric)),
+        "yy" => (PartKind::Year, bag.year(two)),
+        "M" => (PartKind::Month, bag.month(MonthWidth::Numeric)),
+        "MM" => (PartKind::Month, bag.month(MonthWidth::TwoDigit)),
+        "L" => (PartKind::Month, bag.month(MonthWidth::Numeric).day(numeric)),
+        "LL" => (
+            PartKind::Month,
+            bag.month(MonthWidth::TwoDigit).day(numeric),
+        ),
+        "d" => (PartKind::Day, bag.day(numeric)),
+        "dd" => (PartKind::Day, bag.day(two)),
+        _ => return None,
+    })
 }
 
 /// Writes the text of one plain token of the table of R§5.2. Returns
 /// `false`, writing nothing, when `token` is not such a token (a macro
 /// token or unknown text).
+///
+/// With an output calendar other than the Gregorian one, Luxon does not
+/// print the numeric date tokens itself: it formats a small option bag
+/// with `Intl` and takes the part it wants, so the locale's pattern for
+/// that bag decides the padding (`M` is `01` in British English with an
+/// Islamic calendar). The same is done here, one level deep.
 pub(crate) fn write_token(
+    out: &mut String,
+    dt: &DateTime,
+    token: &str,
+    loc: &LocaleConfig,
+    mode: Mode,
+) -> bool {
+    if !mode.intl && loc.other_calendar().is_some() {
+        if let Some((wanted, bag)) = calendar_token_request(token) {
+            let field = presets::pattern_items(&bag, loc)
+                .into_iter()
+                .find_map(|item| match item {
+                    Item::Field { kind, token } if kind == wanted => Some(token),
+                    _ => None,
+                });
+            if let Some(field) = field {
+                let intl = Mode { intl: true, ..mode };
+                return write_field(out, dt, &field, loc, intl);
+            }
+        }
+    }
+    write_field(out, dt, token, loc, mode)
+}
+
+/// Writes one token as it stands.
+fn write_field(
     out: &mut String,
     dt: &DateTime,
     token: &str,
@@ -217,6 +274,16 @@ pub(crate) fn write_token(
 ) -> bool {
     let c = dt.civil();
     let data = loc.data();
+    // The month and day of the output calendar, for the tokens that print
+    // them (Luxon reads those from `Intl` when a calendar is set).
+    let date = match token.as_bytes().first() {
+        Some(b'd' | b'L' | b'M') => output_date(dt, loc),
+        _ => None,
+    };
+    let month = date.map_or(c.month, |d| d.month);
+    let day = date.map_or(i64::from(c.day), |d| d.day);
+    let months = loc.months();
+    let weekdays = loc.weekdays();
     let ms = i64::from(c.millisecond);
     let hour = i64::from(c.hour);
     let hour12 = match (mode.hour_cycle, hour % 12) {
@@ -251,23 +318,23 @@ pub(crate) fn write_token(
             let index = usize::from(c.hour >= 12);
             out.push_str(data.meridiems.get(index).map_or("", |s| s.as_ref()));
         }
-        "d" => num(out, i64::from(c.day), 0, loc),
-        "dd" => num(out, i64::from(c.day), 2, loc),
+        "d" => num(out, day, 0, loc),
+        "dd" => num(out, day, 2, loc),
         "c" | "E" => num(out, i64::from(dt.weekday()), 0, loc),
-        "ccc" => out.push_str(name(&data.weekdays.standalone.short, dt.weekday())),
-        "cccc" => out.push_str(name(&data.weekdays.standalone.long, dt.weekday())),
-        "ccccc" => out.push_str(name(&data.weekdays.standalone.narrow, dt.weekday())),
-        "EEE" => out.push_str(name(&data.weekdays.format.short, dt.weekday())),
-        "EEEE" => out.push_str(name(&data.weekdays.format.long, dt.weekday())),
-        "EEEEE" => out.push_str(name(&data.weekdays.format.narrow, dt.weekday())),
-        "L" | "M" => num(out, i64::from(c.month), 0, loc),
-        "LL" | "MM" => num(out, i64::from(c.month), 2, loc),
-        "LLL" => write_month_name(out, c.month, &data.months.standalone.short, loc),
-        "LLLL" => write_month_name(out, c.month, &data.months.standalone.long, loc),
-        "LLLLL" => write_month_name(out, c.month, &data.months.standalone.narrow, loc),
-        "MMM" => write_month_name(out, c.month, &data.months.format.short, loc),
-        "MMMM" => write_month_name(out, c.month, &data.months.format.long, loc),
-        "MMMMM" => write_month_name(out, c.month, &data.months.format.narrow, loc),
+        "ccc" => out.push_str(name(&weekdays.standalone.short, dt.weekday())),
+        "cccc" => out.push_str(name(&weekdays.standalone.long, dt.weekday())),
+        "ccccc" => out.push_str(name(&weekdays.standalone.narrow, dt.weekday())),
+        "EEE" => out.push_str(name(&weekdays.format.short, dt.weekday())),
+        "EEEE" => out.push_str(name(&weekdays.format.long, dt.weekday())),
+        "EEEEE" => out.push_str(name(&weekdays.format.narrow, dt.weekday())),
+        "L" | "M" => num(out, i64::from(month), 0, loc),
+        "LL" | "MM" => num(out, i64::from(month), 2, loc),
+        "LLL" => write_month_name(out, month, &months.standalone.short, loc),
+        "LLLL" => write_month_name(out, month, &months.standalone.long, loc),
+        "LLLLL" => write_month_name(out, month, &months.standalone.narrow, loc),
+        "MMM" => write_month_name(out, month, &months.format.short, loc),
+        "MMMM" => write_month_name(out, month, &months.format.long, loc),
+        "MMMMM" => write_month_name(out, month, &months.format.narrow, loc),
         "y" => write_year(out, dt, 1, loc, mode),
         "yy" => write_year(out, dt, 2, loc, mode),
         "yyyy" => write_year(out, dt, 4, loc, mode),

@@ -151,8 +151,9 @@ pub use info::{Features, Info};
 pub use interval::{Interval, SplitBy};
 pub use locale::numbering::NumberingSystem;
 pub use locale::{
-    Calendar, ListPattern, Locale, LocaleData, NameForms, PluralCategory, PluralForms, PluralRule,
-    PresetPatterns, RelativeData, UnitData, WeekSettings, Widths,
+    Calendar, CalendarData, CalendarTables, ListPattern, Locale, LocaleData, NameForms,
+    PluralCategory, PluralForms, PluralRule, PresetPatterns, RelativeData, UnitData, WeekSettings,
+    Widths,
 };
 pub use options::{
     DateTimeOptions, DiffOptions, Disambiguation, FormatOptions, FormatOverrides, FormatPart,
@@ -196,6 +197,27 @@ pub mod __internal {
 
     pub fn civil_from_days(days: i64) -> (i64, u8, u8) {
         math::civil_from_days(days)
+    }
+
+    /// `(year, month, day)` of a day number (from 1970-01-01) in an
+    /// Islamic calendar; `utc_ms` is the instant being formatted.
+    pub fn hijri_from_day_number(
+        calendar: crate::Calendar,
+        day_number: i64,
+        utc_ms: i64,
+    ) -> (i64, u8, i64) {
+        let d = crate::locale::islamic::hijri_from_day_number(calendar, day_number, utc_ms);
+        (d.year, d.month, d.day)
+    }
+
+    /// The inverse of [`hijri_from_day_number`].
+    pub fn hijri_to_day_number(
+        calendar: crate::Calendar,
+        year: i64,
+        month: u8,
+        day: i64,
+    ) -> Option<i64> {
+        crate::locale::islamic::hijri_to_day_number(calendar, year, month, day)
     }
 
     /// `fields` is `[year, month, day, hour, minute, second, millisecond]`.

@@ -13,7 +13,7 @@
 //
 //   src/locale/en.rs            en-US and en-GB (whole file)
 //   src/locale/data/mod.rs      index of the `locales` feature (whole file)
-//   src/locale/data/<tag>.rs    de fr es it pt-BR nl ru ja (whole files)
+//   src/locale/data/<tag>.rs    de fr es it pt-BR nl ru ja id (whole files)
 //   src/locale/week.rs          the region and likely-region tables between
 //                               the GENERATED marks
 //   src/zone/names.rs           the long-name tables between the GENERATED marks
@@ -37,6 +37,12 @@
 //   answers in a shape the tables cannot express is left out and counted in
 //   the notes.
 //
+// - Every locale also carries the names and patterns ICU uses with the
+//   Islamic, Buddhist and Minguo calendars (`CalendarData`). ICU has one
+//   set for the five Islamic calendars; it is read from `islamic-civil`,
+//   and the generator stops when another variant prints a preset in
+//   another shape. Tables that are equal are written once per file.
+//
 // The zone tables need `zdump` (for the daylight-saving flag of each
 // sampled instant).
 
@@ -44,7 +50,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LOCALES, PLURAL_CHECK_VALUES, extract, notes, weekInfo } from "./extract.mjs";
+import { CALENDARS, ISLAMIC_VARIANTS, LOCALES, PLURAL_CHECK_VALUES, extract, extractCalendar, notes, weekInfo } from "./extract.mjs";
 import { arabSigns, dateSkeletons, likelyRegions, rangePatterns, timeSkeletons, twoDayWords } from "./skeletons.mjs";
 import { missing as zonesWithoutFile, zoneLongNames } from "./zones.mjs";
 
@@ -130,7 +136,51 @@ const PATTERN_FIELDS = [
   "range_separator",
 ];
 
+/** A table static, written once per file for equal content. */
+function table(tables, name, type, rows) {
+  const body = list(rows);
+  const key = `${type}|${body}`;
+  if (!tables.seen.has(key)) {
+    tables.seen.set(key, name);
+    tables.text += `static ${name}: [${type}; ${rows.length}] = ${body};\n\n`;
+  }
+  return tables.seen.get(key);
+}
+
+const pairRows = (rows) => rows.map(([k, v]) => `(${s(k)}, ${s(v)})`);
+const rangeRows = (rows) => rows.map(([k, v]) => `(${s(k)}, ${list(v.map(s))})`);
+
+function patternsStruct(p) {
+  return `PresetPatterns {
+${PATTERN_FIELDS.map((k) => `        ${k}: ${s(p[k])},`).join("\n")}
+    }`;
+}
+
+function calendarStatic(d, field, c, tables) {
+  const up = field.toUpperCase();
+  const dates = table(tables, `${d.ident}_${up}_DATE_TABLE`, "(S, S)", pairRows(c.dateSkeletons));
+  const times = table(tables, `${d.ident}_${up}_TIME_TABLE`, "(S, S)", pairRows(c.timeSkeletons));
+  const ranges = table(tables, `${d.ident}_${up}_RANGES`, "(S, [S; 3])", rangeRows(c.ranges));
+  return `/// \`${d.tag}\` in the ${field === "islamic" ? "Islamic calendars" : field === "roc" ? "Minguo calendar" : "Buddhist calendar"} (\`${c.tag}\`).
+static ${d.ident}_${up}: CalendarData = CalendarData {
+    months: ${nameForms(c.names.months)},
+    weekdays: ${nameForms(c.names.weekdays)},
+    eras: ${list(c.names.eras.map((pair) => list(pair.map(s))))},
+    patterns: ${patternsStruct(c.patterns)},
+    date_skeletons: Cow::Borrowed(&${dates}),
+    time_skeletons: Cow::Borrowed(&${times}),
+    range_patterns: Cow::Borrowed(&${ranges}),
+};
+
+`;
+}
+
 function localeStatic(d, used) {
+  const tables = { seen: new Map(), text: "" };
+  const dateTable = table(tables, `${d.ident}_DATE_TABLE`, "(S, S)", pairRows(d.dateSkeletons));
+  const timeTable = table(tables, `${d.ident}_TIME_TABLE`, "(S, S)", pairRows(d.timeSkeletons));
+  const rangeTable = table(tables, `${d.ident}_RANGES`, "(S, [S; 3])", rangeRows(d.ranges));
+  const calendars = d.calendars.map(([field, c]) => calendarStatic(d, field, c, tables)).join("");
   const language = new Intl.DisplayNames("en", { type: "language", languageDisplay: "standard" }).of(d.tag);
   const mask = d.week.weekend.reduce((m, day) => m | (1 << (day - 1)), 0);
   const plural = (rows) => list(rows.map((row) => list(row.map((f) => forms(f, used)))));
@@ -143,19 +193,12 @@ function localeStatic(d, used) {
       : `/// Presets that \`patterns\` alone composes differently from\n/// \`Intl.DateTimeFormat\` (ICU writes the time differently next to a long zone\n/// name); \`time_skeletons\` holds the pattern Intl uses, so the output matches:\n${d.deviations
           .map((x) => `/// \`${x.preset}\` (\`${x.want}\`, from \`patterns\` alone \`${x.got}\`)`)
           .join(",\n")}.\n`;
-  const pairs = (rows) => list(rows.map(([k, v]) => `(${s(k)}, ${s(v)})`));
-  const ranges = list(d.ranges.map(([k, v]) => `(${s(k)}, ${list(v.map(s))})`));
   const words = list(d.twoDays.map((style) => list(style.map((w) => (w === null ? "None" : `Some(${s(w)})`)))));
-  return `/// Date skeleton patterns of \`${d.tag}\`: \`(skeleton, pattern)\`.
-static ${d.ident}_DATE_TABLE: [(S, S); ${d.dateSkeletons.length}] = ${pairs(d.dateSkeletons)};
+  return `// Skeleton tables of \`${d.tag}\`: \`(skeleton, pattern)\` for dates and times,
+// \`(skeleton/field, [before, end, after])\` for ranges; first the Gregorian
+// ones, then those of the other calendars that differ from them.
 
-/// Time skeleton patterns of \`${d.tag}\`.
-static ${d.ident}_TIME_TABLE: [(S, S); ${d.timeSkeletons.length}] = ${pairs(d.timeSkeletons)};
-
-/// Range patterns of \`${d.tag}\`: \`(skeleton/field, [before, end, after])\`.
-static ${d.ident}_RANGES: [(S, [S; 3]); ${d.ranges.length}] = ${ranges};
-
-/// ${language} (\`${d.tag}\`).
+${tables.text}${calendars}/// ${language} (\`${d.tag}\`).
 ///
 ${deviations}pub(crate) static ${d.ident}: LocaleData = LocaleData {
     tag: ${s(d.tag)},
@@ -169,9 +212,7 @@ ${deviations}pub(crate) static ${d.ident}: LocaleData = LocaleData {
     decimal_separator: '${d.numbers.decimal}',
     group_separator: ${s(d.numbers.group)},
     min_grouping_digits: ${d.numbers.minGrouping},
-    patterns: PresetPatterns {
-${PATTERN_FIELDS.map((k) => `        ${k}: ${s(d.patterns[k])},`).join("\n")}
-    },
+    patterns: ${patternsStruct(d.patterns)},
     relative: RelativeData {
         future: ${plural(d.relative.future)},
         past: ${plural(d.relative.past)},
@@ -180,17 +221,20 @@ ${PATTERN_FIELDS.map((k) => `        ${k}: ${s(d.patterns[k])},`).join("\n")}
     units: UnitData { units: ${plural(d.units)} },
     lists: ${list(d.lists.map((l) => `ListPattern { pair: ${s(l.pair)}, start: ${s(l.start)}, middle: ${s(l.middle)}, end: ${s(l.end)} }`))},
     plural: PluralRule::${d.plural},
-    date_skeletons: Cow::Borrowed(&${d.ident}_DATE_TABLE),
-    time_skeletons: Cow::Borrowed(&${d.ident}_TIME_TABLE),
-    range_patterns: Cow::Borrowed(&${d.ident}_RANGES),
+    date_skeletons: Cow::Borrowed(&${dateTable}),
+    time_skeletons: Cow::Borrowed(&${timeTable}),
+    range_patterns: Cow::Borrowed(&${rangeTable}),
     two_day_words: ${words},
     arab_signs: ${list(d.arabSigns.map(s))},
+    calendars: CalendarTables {
+${d.calendars.map(([field]) => `        ${field}: Some(Cow::Borrowed(&${d.ident}_${field.toUpperCase()})),`).join("\n")}
+    },
 };
 `;
 }
 
 const SUPER_IMPORTS =
-  "ListPattern, LocaleData, NameForms, PluralRule, PresetPatterns, RelativeData, UnitData, WeekSettings, Widths";
+  "CalendarData, CalendarTables, ListPattern, LocaleData, NameForms, PluralRule, PresetPatterns, RelativeData, UnitData, WeekSettings, Widths";
 
 // --------------------------------------------------------------- files
 
@@ -433,6 +477,21 @@ const all = LOCALES.map((loc) => {
   data.ranges = rangePatterns(data);
   data.twoDays = twoDayWords(loc.tag);
   data.arabSigns = arabSigns(loc.tag);
+  data.calendars = CALENDARS.map(([field, cal]) => {
+    const c = extractCalendar(loc, cal);
+    c.dateSkeletons = dateSkeletons(c);
+    c.timeSkeletons = timeSkeletons(c);
+    c.ranges = rangePatterns(c);
+    return [field, c];
+  });
+  // One set of patterns and names serves the five Islamic calendars.
+  const civil = data.calendars.find(([field]) => field === "islamic")[1];
+  for (const variant of ISLAMIC_VARIANTS) {
+    const other = extractCalendar(loc, variant, true);
+    if (JSON.stringify(other.patterns) !== JSON.stringify(civil.patterns) || JSON.stringify(other.names) !== JSON.stringify(civil.names)) {
+      throw new Error(`${loc.tag}: ${variant} has other names or patterns than islamic-civil`);
+    }
+  }
   return { loc, data };
 });
 const byTag = (tag) => all.find((x) => x.loc.tag === tag).data;

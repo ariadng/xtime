@@ -213,8 +213,11 @@ fn options() {
         assert!((1..=7).contains(&Info::get_start_of_week(&opts)));
     }
     // A tag that asks for a calendar xtime does not have: the defaults.
+    let hebrew = loc("en-u-ca-hebrew");
+    assert_eq!(Info::months(MonthWidth::Long, &hebrew)[0], "January");
+    // A calendar it has: the month names of that calendar.
     let islamic = loc("en-u-ca-islamic");
-    assert_eq!(Info::months(MonthWidth::Long, &islamic)[0], "January");
+    assert_eq!(Info::months(MonthWidth::Long, &islamic)[0], "Muharram");
 }
 
 #[test]

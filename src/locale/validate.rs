@@ -7,7 +7,7 @@
 //! a placeholder is how a small locale file turns into a huge output.
 #![deny(clippy::arithmetic_side_effects)]
 
-use super::{ListPattern, LocaleData, PluralForms, Widths};
+use super::{CalendarData, ListPattern, LocaleData, PluralForms, PresetPatterns, S, Widths};
 use crate::error::{Error, Result};
 use crate::limits::{MAX_LOCALE_DATA, MAX_LOCALE_STRING};
 
@@ -64,7 +64,10 @@ impl Checker {
         }
         self.total = self.total.saturating_add(text.len());
         if self.total > MAX_LOCALE_DATA {
-            return Err(invalid("the locale", "holds more than 65536 bytes of text"));
+            return Err(invalid(
+                "the locale",
+                "holds more than 65536 bytes of text (counted for the Gregorian tables and for each calendar)",
+            ));
         }
         if text.chars().any(char::is_control) {
             return Err(invalid(what, "contains a control character"));
@@ -136,35 +139,7 @@ pub(super) fn validate(data: &LocaleData) -> Result<()> {
     }
     c.text("the group separator", &data.group_separator, Shape::Text)?;
 
-    let p = &data.patterns;
-    for pattern in [
-        &p.date_short,
-        &p.date_med,
-        &p.date_med_with_weekday,
-        &p.date_full,
-        &p.date_huge,
-        &p.time_simple,
-        &p.time_with_seconds,
-        &p.time_24_simple,
-        &p.time_24_with_seconds,
-        &p.time_12_simple,
-        &p.time_12_with_seconds,
-        &p.time_with_seconds_zoned,
-        &p.time_24_with_seconds_zoned,
-        &p.datetime_med_with_weekday,
-        &p.range_separator,
-    ] {
-        c.text("a preset pattern", pattern, Shape::Text)?;
-    }
-    for pattern in [
-        &p.zone_join,
-        &p.datetime_join_short,
-        &p.datetime_join_med,
-        &p.datetime_join_full,
-        &p.datetime_join_huge,
-    ] {
-        c.text("a join pattern", pattern, Shape::Join)?;
-    }
+    c.patterns(&data.patterns)?;
 
     for table in [&data.relative.future, &data.relative.past] {
         for forms in table.iter().flatten() {
@@ -181,31 +156,99 @@ pub(super) fn validate(data: &LocaleData) -> Result<()> {
         c.list(list)?;
     }
 
-    for table in [&data.date_skeletons, &data.time_skeletons] {
-        if table.len() > MAX_TABLE_ENTRIES {
-            return Err(invalid("a skeleton table", "holds more than 4096 entries"));
-        }
-        for (skeleton, pattern) in table.iter() {
-            c.text("a skeleton", skeleton, Shape::Text)?;
-            c.text("a skeleton pattern", pattern, Shape::Text)?;
-        }
-    }
-    if data.range_patterns.len() > MAX_TABLE_ENTRIES {
-        return Err(invalid("the range table", "holds more than 4096 entries"));
-    }
-    for (key, pieces) in data.range_patterns.iter() {
-        c.text("a range key", key, Shape::Text)?;
-        for piece in pieces {
-            c.text("a range pattern", piece, Shape::Text)?;
-        }
-    }
+    c.skeletons(&data.date_skeletons)?;
+    c.skeletons(&data.time_skeletons)?;
+    c.ranges(&data.range_patterns)?;
     for word in data.two_day_words.iter().flatten().flatten() {
         c.text("a relative-time word", word, Shape::Text)?;
     }
     for sign in &data.arab_signs {
         c.text("a sign", sign, Shape::Text)?;
     }
+    let calendars = &data.calendars;
+    for calendar in [&calendars.islamic, &calendars.buddhist, &calendars.roc]
+        .into_iter()
+        .flatten()
+    {
+        // Each calendar has the text budget of the Gregorian tables.
+        Checker { total: 0 }.calendar(calendar)?;
+    }
     Ok(())
+}
+
+impl Checker {
+    fn patterns(&mut self, p: &PresetPatterns) -> Result<()> {
+        let c = self;
+        for pattern in [
+            &p.date_short,
+            &p.date_med,
+            &p.date_med_with_weekday,
+            &p.date_full,
+            &p.date_huge,
+            &p.time_simple,
+            &p.time_with_seconds,
+            &p.time_24_simple,
+            &p.time_24_with_seconds,
+            &p.time_12_simple,
+            &p.time_12_with_seconds,
+            &p.time_with_seconds_zoned,
+            &p.time_24_with_seconds_zoned,
+            &p.datetime_med_with_weekday,
+            &p.range_separator,
+        ] {
+            c.text("a preset pattern", pattern, Shape::Text)?;
+        }
+        for pattern in [
+            &p.zone_join,
+            &p.datetime_join_short,
+            &p.datetime_join_med,
+            &p.datetime_join_full,
+            &p.datetime_join_huge,
+        ] {
+            c.text("a join pattern", pattern, Shape::Join)?;
+        }
+        Ok(())
+    }
+
+    fn skeletons(&mut self, table: &[(S, S)]) -> Result<()> {
+        if table.len() > MAX_TABLE_ENTRIES {
+            return Err(invalid("a skeleton table", "holds more than 4096 entries"));
+        }
+        for (skeleton, pattern) in table {
+            self.text("a skeleton", skeleton, Shape::Text)?;
+            self.text("a skeleton pattern", pattern, Shape::Text)?;
+        }
+        Ok(())
+    }
+
+    fn ranges(&mut self, table: &[(S, [S; 3])]) -> Result<()> {
+        if table.len() > MAX_TABLE_ENTRIES {
+            return Err(invalid("the range table", "holds more than 4096 entries"));
+        }
+        for (key, pieces) in table {
+            self.text("a range key", key, Shape::Text)?;
+            for piece in pieces {
+                self.text("a range pattern", piece, Shape::Text)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The tables of one output calendar: the same checks as for the
+    /// Gregorian tables.
+    fn calendar(&mut self, data: &CalendarData) -> Result<()> {
+        self.widths("a month name", &data.months.format)?;
+        self.widths("a month name", &data.months.standalone)?;
+        self.widths("a weekday name", &data.weekdays.format)?;
+        self.widths("a weekday name", &data.weekdays.standalone)?;
+        for name in data.eras.iter().flatten() {
+            self.text("an era name", name, Shape::Text)?;
+        }
+        self.patterns(&data.patterns)?;
+        self.skeletons(&data.date_skeletons)?;
+        self.skeletons(&data.time_skeletons)?;
+        self.ranges(&data.range_patterns)
+    }
 }
 
 #[cfg(test)]

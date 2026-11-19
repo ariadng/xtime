@@ -5,7 +5,8 @@
 //! `toLocaleString`) prints, and, where xtime prints something else, what
 //! xtime prints. The vectors are made by `tests/format_vectors/gen.mjs`
 //! (the common single fields, pairs and triples in every locale, the
-//! Buddhist and Minguo calendars, and a seeded random sample of bags).
+//! Buddhist, Minguo and Islamic calendars, and a seeded random sample of
+//! bags, a third of them in one of those calendars).
 //!
 //! - [`bags_that_match_intl`] asserts every row without a difference
 //!   column: xtime prints exactly what `Intl` prints.
@@ -88,10 +89,8 @@ fn bag(spec: &str) -> FormatOptions {
 fn render(locale: &str, calendar: &str, ms: i64, spec: &str) -> String {
     let dt = DateTime::from_millis(ms).unwrap().to_utc();
     let mut o = FormatOverrides::new().locale(locale);
-    match calendar {
-        "buddhist" => o = o.output_calendar(Calendar::Buddhist),
-        "roc" => o = o.output_calendar(Calendar::Roc),
-        _ => {}
+    if !calendar.is_empty() {
+        o = o.output_calendar(calendar.parse::<Calendar>().expect("a calendar"));
     }
     dt.to_locale_string_with(bag(spec), &o).unwrap()
 }

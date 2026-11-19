@@ -78,17 +78,21 @@ fn uses_english_tables(loc: &LocaleConfig) -> bool {
 /// `to_locale_string` uses for `{month, day: numeric}` (the skeleton
 /// tables, else the short date pattern cut down to month and day). So a
 /// registered locale gets the padding of its patterns, not a guess.
-fn format_month_width(loc: &LocaleConfig, two_digit: bool) -> usize {
-    if uses_english_tables(loc) {
+///
+/// With another output calendar the same holds for the month on its own
+/// (`with_day` unset): British English prints `01` there.
+fn format_month_width(loc: &LocaleConfig, two_digit: bool, with_day: bool) -> usize {
+    if uses_english_tables(loc) && loc.other_calendar().is_none() {
         return if two_digit { 2 } else { 1 };
     }
-    let bag = FormatOptions::new()
-        .month(if two_digit {
-            MonthWidth::TwoDigit
-        } else {
-            MonthWidth::Numeric
-        })
-        .day(NumWidth::Numeric);
+    let mut bag = FormatOptions::new().month(if two_digit {
+        MonthWidth::TwoDigit
+    } else {
+        MonthWidth::Numeric
+    });
+    if with_day {
+        bag = bag.day(NumWidth::Numeric);
+    }
     let token_width = pattern_items(&bag, loc)
         .into_iter()
         .find_map(|item| match item {
@@ -126,20 +130,34 @@ fn names<const N: usize>(names: &[crate::locale::S; N]) -> Vec<String> {
 }
 
 fn months_of(length: MonthWidth, loc: &LocaleOptions, format: bool) -> Vec<String> {
-    let loc = config(loc);
+    months_for(&config(loc), length, format)
+}
+
+/// The twelve months of a locale configuration (Luxon `Locale#months`).
+pub(crate) fn months_for(loc: &LocaleConfig, length: MonthWidth, format: bool) -> Vec<String> {
+    let calendar = loc.other_calendar().is_some();
+    // The names of the output calendar: Luxon reads them from `Intl` for
+    // the first day of each month of 2009, a year in which month n of the
+    // Islamic calendars begins a few days before Gregorian month n.
     let widths: &Widths<12> = if format {
-        &loc.data().months.format
+        &loc.months().format
     } else {
-        &loc.data().months.standalone
+        &loc.months().standalone
     };
     match length {
-        MonthWidth::Numeric if format => numeric_months(&loc, format_month_width(&loc, false)),
-        MonthWidth::TwoDigit if format => numeric_months(&loc, format_month_width(&loc, true)),
-        MonthWidth::Numeric => numeric_months(&loc, 1),
-        MonthWidth::TwoDigit => numeric_months(&loc, 2),
+        MonthWidth::Numeric if format => numeric_months(loc, format_month_width(loc, false, true)),
+        MonthWidth::TwoDigit if format => numeric_months(loc, format_month_width(loc, true, true)),
+        MonthWidth::Numeric if calendar => {
+            numeric_months(loc, format_month_width(loc, false, false))
+        }
+        MonthWidth::TwoDigit if calendar => {
+            numeric_months(loc, format_month_width(loc, true, false))
+        }
+        MonthWidth::Numeric => numeric_months(loc, 1),
+        MonthWidth::TwoDigit => numeric_months(loc, 2),
         // Japanese month names are numbers: they follow the numbering
         // system (`一月` with `hanidec`).
-        _ if is_language(&loc, "ja") => numeric_months(&loc, 1),
+        _ if is_language(loc, "ja") => numeric_months(loc, 1),
         MonthWidth::Short => names(&widths.short),
         MonthWidth::Long => names(&widths.long),
         MonthWidth::Narrow => names(&widths.narrow),
@@ -149,9 +167,9 @@ fn months_of(length: MonthWidth, loc: &LocaleOptions, format: bool) -> Vec<Strin
 fn weekdays_of(length: TextWidth, loc: &LocaleOptions, format: bool) -> Vec<String> {
     let loc = config(loc);
     let widths: &Widths<7> = if format {
-        &loc.data().weekdays.format
+        &loc.weekdays().format
     } else {
-        &loc.data().weekdays.standalone
+        &loc.weekdays().standalone
     };
     match length {
         TextWidth::Short => names(&widths.short),

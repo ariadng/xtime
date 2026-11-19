@@ -7,7 +7,7 @@ use crate::error::{Error, Result};
 use crate::locale::numbering::NumberingSystem;
 use crate::locale::{Calendar, S};
 use crate::math::{days_in_month, days_in_year, is_leap_year, ordinal, weeks_in_week_year};
-use crate::options::{OffsetNameFormat, ResolvedLocaleOptions};
+use crate::options::{MonthWidth, OffsetNameFormat, ResolvedLocaleOptions};
 use crate::unit::{DateField, DateObject};
 use crate::zone::{LocalResolution, TimeZone, Zone};
 use std::time::{Duration as StdDuration, SystemTime, UNIX_EPOCH};
@@ -17,6 +17,16 @@ fn name_at<const N: usize>(names: &[S; N], number: u8) -> String {
     names
         .get(usize::from(number).wrapping_sub(1))
         .map(|name| name.to_string())
+        .unwrap_or_default()
+}
+
+/// Luxon `Info.months(length, { locObj })[month - 1]`: the entry of the
+/// month list of the value's locale, numbering system and output calendar
+/// at the Gregorian month number.
+fn month_name(loc: &crate::locale::LocaleConfig, length: MonthWidth, month: u8) -> String {
+    crate::info::months_for(loc, length, false)
+        .into_iter()
+        .nth(usize::from(month).wrapping_sub(1))
         .unwrap_or_default()
 }
 
@@ -224,7 +234,7 @@ impl DateTime {
     /// assert_eq!(xtime::DateTime::utc_ymd(2017, 8, 1).unwrap().month_short(), "Aug");
     /// ```
     pub fn month_short(&self) -> String {
-        name_at(&self.loc.data().months.standalone.short, self.c.month)
+        month_name(&self.loc, MonthWidth::Short, self.c.month)
     }
 
     /// The full month name in the value's locale, such as `August`.
@@ -233,7 +243,7 @@ impl DateTime {
     /// assert_eq!(xtime::DateTime::utc_ymd(2017, 8, 1).unwrap().month_long(), "August");
     /// ```
     pub fn month_long(&self) -> String {
-        name_at(&self.loc.data().months.standalone.long, self.c.month)
+        month_name(&self.loc, MonthWidth::Long, self.c.month)
     }
 
     /// The abbreviated weekday name in the value's locale, such as `Wed`.
@@ -242,7 +252,7 @@ impl DateTime {
     /// assert_eq!(xtime::DateTime::utc_ymd(2017, 8, 2).unwrap().weekday_short(), "Wed");
     /// ```
     pub fn weekday_short(&self) -> String {
-        name_at(&self.loc.data().weekdays.standalone.short, self.weekday())
+        name_at(&self.loc.weekdays().standalone.short, self.weekday())
     }
 
     /// The full weekday name in the value's locale, such as `Wednesday`.
@@ -251,7 +261,7 @@ impl DateTime {
     /// assert_eq!(xtime::DateTime::utc_ymd(2017, 8, 2).unwrap().weekday_long(), "Wednesday");
     /// ```
     pub fn weekday_long(&self) -> String {
-        name_at(&self.loc.data().weekdays.standalone.long, self.weekday())
+        name_at(&self.loc.weekdays().standalone.long, self.weekday())
     }
 
     /// The locale tag.
