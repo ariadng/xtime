@@ -337,7 +337,7 @@ The test fails when the strict score is below 90%.
 | L284 | N | `IANAZone.isValidSpecifier(name)` (deprecated alias) |  | Deprecated alias of `isValidZone`; use `IanaZone::is_valid_zone` |
 | L285 | F | `IANAZone.normalizeZone(name)` → canonical-cased name or null | `IanaZone::normalize_zone(name) -> Option<String>` |  |
 | L286 | F | `IANAZone.resetCache()` | `IanaZone::reset_cache()` |  |
-| L287 | F | IANAZone `type` "iana", `isUniversal` false, offsetName via Intl, `equals` by type+name | `impl Zone for IanaZone` | Offset names follow L276 |
+| L287 | F | IANAZone `type` "iana", `isUniversal` false, offsetName via Intl, `equals` by type+name | `impl Zone for IanaZone` | Offset names follow L276. `equals` also compares the zone data, so two zones with one name and different rules are different |
 | L288 | F | `FixedOffsetZone.utcInstance` | `FixedOffsetZone::UTC`, `TimeZone::UTC` |  |
 | L289 | F | `FixedOffsetZone.instance(offsetMinutes)` | `FixedOffsetZone::instance(minutes) -> Result<FixedOffsetZone>` |  |
 | L290 | F | `FixedOffsetZone.parseSpecifier("UTC±H[:MM]")` | `FixedOffsetZone::parse_specifier(text) -> Option<FixedOffsetZone>` |  |
@@ -449,8 +449,8 @@ The test fails when the strict score is below 90%.
 | L396 | F | ISO week date: `YYYY-Www`, `YYYY-Www-D`, `YYYYWwwD` | `DateTime::from_iso` |  |
 | L397 | F | ISO ordinal date: `YYYY-DDD`, `YYYYDDD` | `DateTime::from_iso` |  |
 | L398 | F | ISO time: `hh`, `hh:mm`, `hhmm`, `hh:mm:ss`, `hhmmss`, fraction `.`/`,` 1-30 digits, `T`/`t` separator, time-only strings | `DateTime::from_iso` |  |
-| L399 | F | ISO offset: `Z`/`z`, `±hh`, `±hh:mm`, `±hhmm` | `DateTime::from_iso` |  |
-| L400 | F | ISO zone extension `[Area/Location]` | `DateTime::from_iso` | As in Luxon the bracketed zone wins over a numeric offset; `strict_offset(true)` rejects a mismatch |
+| L399 | F | ISO offset: `Z`/`z`, `±hh`, `±hh:mm`, `±hhmm` | `DateTime::from_iso` | Offset minutes are 00–59: `+05:99` is refused (Luxon reads it as +06:39). The same holds for SQL, RFC 2822 and the `Z` tokens |
+| L400 | F | ISO zone extension `[Area/Location]` | `DateTime::from_iso` | Security default (RFC 9557): an offset beside the zone must be one the zone has at that time, else `offset mismatch`; `Z[Zone]` is the UTC instant. Luxon's reading (the zone wins, the offset is ignored) is `strict_offset(false)` or `Disambiguation::LuxonCompat` |
 | L401 | F | ISO `24:00` end-of-day | `DateTime::from_iso` |  |
 | L402 | F | RFC 2822 incl. optional weekday, 2-4 digit year, optional seconds, comments, folding whitespace, obsolete zones UT/GMT/EST/EDT/CST/CDT/MST/MDT/PST/PDT, `Z` | `DateTime::from_rfc2822` |  |
 | L403 | F | HTTP RFC 1123 (`Sun, 06 Nov 1994 08:49:37 GMT`) | `DateTime::from_http` |  |
@@ -459,7 +459,7 @@ The test fails when the strict score is below 90%.
 | L406 | F | SQL date, datetime, time, with offset or IANA zone | `DateTime::from_sql` |  |
 | L407 | F | ISO duration `PnYnMnWnDTnHnMnS` (fractions, per-component and global negative sign) | `Duration::from_iso` |  |
 | L408 | F | ISO time-as-duration (`fromISOTime`) | `Duration::from_iso_time` |  |
-| L409 | F | ISO interval end abbreviations (`2007-12-14T13:30/15:30`, `2008-02-15/03-14`, `2009-W01-1/7`, ...) | `Interval::from_iso` | Also accepts `/` inside a bracketed zone name, where Luxon splits the string (quirk 11) |
+| L409 | F | ISO interval end abbreviations (`2007-12-14T13:30/15:30`, `2008-02-15/03-14`, `2009-W01-1/7`, ...) | `Interval::from_iso` | Also accepts `/` inside a bracketed zone name, where Luxon splits the string (quirk 11). A second `/` is an error; Luxon ignores what follows it |
 | L410 | F | DST gap (nonexistent local time) → shifted forward by gap size, `wasHole = true` | creation, `set`, `plus`; `DateTime::was_hole()` | `Disambiguation::Reject` is an extension |
 | L411 | A | DST overlap (ambiguous local time) → resolution by "offset guess" (§3.2) | `Disambiguation::{Earlier, Later, Reject, LuxonCompat}` | Luxon picks the offset in force at the current time. That rule is `Disambiguation::LuxonCompat`; the default is the earlier instant, which does not depend on the clock. `set` and `plus` keep the current offset as in Luxon |
 | L412 | F | Higher-units-first application order in `plus` | `DateTime::plus` |  |
