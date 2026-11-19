@@ -139,7 +139,7 @@ fn pattern_range(
     key.push_str(&time_skeleton(fmt, true, true));
     key.push('/');
     key.push(field);
-    let (_, [before, last, after]) = table.iter().find(|(k, _)| *k == key.as_str())?;
+    let [before, last, after] = table.find(&key)?;
     // A zone name that is written once must be the name of both ends.
     if fmt.time_zone_name.is_some() && start.offset_seconds() != end.offset_seconds() {
         return None;

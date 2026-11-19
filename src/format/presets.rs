@@ -24,7 +24,7 @@ use super::datetime::capped;
 use super::tokens::{FormatToken, tokenize};
 use crate::datetime::DateTime;
 use crate::locale::en::EN_US;
-use crate::locale::{LocaleConfig, PresetPatterns, S};
+use crate::locale::{LocaleConfig, PresetPatterns, S, SkeletonTable};
 use crate::options::{
     FormatOptions, HourCycle, LocaleOptions, MonthWidth, NumWidth, PartKind, TextWidth,
     ZoneNameWidth,
@@ -736,14 +736,6 @@ pub(crate) fn time_skeleton(f: &FormatOptions, exact: bool, zone: bool) -> Strin
     key
 }
 
-/// The pattern stored under a key.
-fn find<'a>(table: &'a [(S, S)], key: &str) -> Option<&'a str> {
-    table
-        .iter()
-        .find(|(skeleton, _)| skeleton == key)
-        .map(|(_, pattern)| pattern.as_ref())
-}
-
 /// Widens the tokens of a pattern that answers a request at numeric widths
 /// to the widths that were asked for: two digits where `2-digit` was
 /// requested, and the era in its long or narrow form. This is the rule the
@@ -780,7 +772,7 @@ fn raise_widths(items: &mut [Item], f: &FormatOptions) {
 /// The items of a skeleton table entry for a request: the exact key, then
 /// the key at numeric widths with the tokens widened.
 fn skeleton_items(
-    table: &[(S, S)],
+    table: SkeletonTable<'_>,
     f: &FormatOptions,
     exact: &str,
     base: &str,
@@ -788,10 +780,10 @@ fn skeleton_items(
     if table.is_empty() {
         return None;
     }
-    if let Some(pattern) = find(table, exact) {
+    if let Some(pattern) = table.find(exact) {
         return Some(items_of(pattern));
     }
-    let mut items = items_of(find(table, base)?);
+    let mut items = items_of(table.find(base)?);
     raise_widths(&mut items, f);
     Some(items)
 }

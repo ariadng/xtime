@@ -353,6 +353,7 @@ fn f10_language_specifics_live_in_the_locale_data() {
         ("de", "vorgestern", "übermorgen"),
         ("es", "anteayer", "pasado mañana"),
         ("fr", "avant-hier", "après-demain"),
+        ("id", "kemarin dulu", "lusa"),
         ("it", "l’altro ieri", "dopodomani"),
         ("ja", "一昨日", "明後日"),
         ("nl", "eergisteren", "overmorgen"),

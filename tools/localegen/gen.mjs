@@ -41,7 +41,10 @@
 //   Islamic, Buddhist and Minguo calendars (`CalendarData`). ICU has one
 //   set for the five Islamic calendars; it is read from `islamic-civil`,
 //   and the generator stops when another variant prints a preset in
-//   another shape. Tables that are equal are written once per file.
+//   another shape. Their skeleton and range tables are packed strings, and
+//   tables that are equal are written once per file.
+// - `src/locale/umalqura.rs`, the Umm al-Qura month table, is written by
+//   `umalqura.mjs`, not by this script.
 //
 // The zone tables need `zdump` (for the daylight-saving flag of each
 // sampled instant).
@@ -147,6 +150,28 @@ function table(tables, name, type, rows) {
   return tables.seen.get(key);
 }
 
+/**
+ * A packed table (the calendar tables), written once per file for equal
+ * content: one line per entry, the cells separated by tabs. A packed entry
+ * costs its text only, where an entry of a `[(S, S)]` static also costs two
+ * string headers and their relocations (about five times as much).
+ */
+function packed(tables, name, rows) {
+  const lines = rows.map((cells) => {
+    if (cells.some((cell) => /[\t\n\r]/.test(cell))) throw new Error(`${name}: a cell holds a tab or a line break`);
+    // The text of the line as a piece of a Rust string literal.
+    return rs(cells.join("\t")).slice(1, -1).replaceAll("\\u{9}", "\\t");
+  });
+  // One source line per entry: a backslash at the end of a line of a Rust
+  // string literal skips the line break and the indentation after it.
+  const body = lines.length === 0 ? '""' : `"\\\n${lines.map((line) => `    ${line}\\n\\\n`).join("")}"`;
+  if (!tables.seen.has(body)) {
+    tables.seen.set(body, name);
+    tables.text += `static ${name}: &str = ${body};\n\n`;
+  }
+  return tables.seen.get(body);
+}
+
 const pairRows = (rows) => rows.map(([k, v]) => `(${s(k)}, ${s(v)})`);
 const rangeRows = (rows) => rows.map(([k, v]) => `(${s(k)}, ${list(v.map(s))})`);
 
@@ -158,18 +183,22 @@ ${PATTERN_FIELDS.map((k) => `        ${k}: ${s(p[k])},`).join("\n")}
 
 function calendarStatic(d, field, c, tables) {
   const up = field.toUpperCase();
-  const dates = table(tables, `${d.ident}_${up}_DATE_TABLE`, "(S, S)", pairRows(c.dateSkeletons));
-  const times = table(tables, `${d.ident}_${up}_TIME_TABLE`, "(S, S)", pairRows(c.timeSkeletons));
-  const ranges = table(tables, `${d.ident}_${up}_RANGES`, "(S, [S; 3])", rangeRows(c.ranges));
+  const dates = packed(tables, `${d.ident}_${up}_DATES`, c.dateSkeletons);
+  const times = packed(tables, `${d.ident}_${up}_TIMES`, c.timeSkeletons);
+  const ranges = packed(
+    tables,
+    `${d.ident}_${up}_RANGES`,
+    c.ranges.map(([key, pieces]) => [key, ...pieces]),
+  );
   return `/// \`${d.tag}\` in the ${field === "islamic" ? "Islamic calendars" : field === "roc" ? "Minguo calendar" : "Buddhist calendar"} (\`${c.tag}\`).
 static ${d.ident}_${up}: CalendarData = CalendarData {
     months: ${nameForms(c.names.months)},
     weekdays: ${nameForms(c.names.weekdays)},
     eras: ${list(c.names.eras.map((pair) => list(pair.map(s))))},
     patterns: ${patternsStruct(c.patterns)},
-    date_skeletons: Cow::Borrowed(&${dates}),
-    time_skeletons: Cow::Borrowed(&${times}),
-    range_patterns: Cow::Borrowed(&${ranges}),
+    date_skeletons: Cow::Borrowed(${dates}),
+    time_skeletons: Cow::Borrowed(${times}),
+    range_patterns: Cow::Borrowed(${ranges}),
 };
 
 `;
@@ -199,7 +228,9 @@ function localeStatic(d, used) {
   const words = list(d.twoDays.map((style) => list(style.map((w) => (w === null ? "None" : `Some(${s(w)})`)))));
   return `// Skeleton tables of \`${d.tag}\`: \`(skeleton, pattern)\` for dates and times,
 // \`(skeleton/field, [before, end, after])\` for ranges; first the Gregorian
-// ones, then those of the other calendars that differ from them.
+// ones, then those of the other calendars, packed: one line per entry, the
+// cells separated by tabs. A table that equals an earlier one is not
+// written again.
 
 ${tables.text}${calendars}/// ${language} (\`${d.tag}\`).
 ///

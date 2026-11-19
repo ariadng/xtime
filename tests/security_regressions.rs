@@ -253,7 +253,7 @@ fn c16_built_in_locales_cannot_be_replaced() {
     let english = january("en-US");
     let mut tags = vec!["en", "en-US", "EN-us", "en-GB", "en-gb"];
     if cfg!(feature = "locales") {
-        tags.extend(["fr", "de", "ja", "pt-BR", "RU"]);
+        tags.extend(["fr", "de", "ja", "pt-BR", "RU", "id", "in"]);
     }
     for tag in tags {
         let before = january(tag);

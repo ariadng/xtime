@@ -171,14 +171,101 @@ pub struct CalendarData {
     /// Patterns of the 22 format presets, with the era token where the
     /// locale writes the era.
     pub patterns: PresetPatterns,
-    /// Like [`LocaleData::date_skeletons`]. A skeleton without era letters
+    /// The entries of a table like [`LocaleData::date_skeletons`], packed
+    /// into one string: one entry per line (each line ends with `\n`),
+    /// the skeleton, a tab, the pattern. A skeleton without era letters
     /// maps to a pattern that has the era wherever the locale writes it.
-    pub date_skeletons: Cow<'static, [(S, S)]>,
-    /// Like [`LocaleData::time_skeletons`].
-    pub time_skeletons: Cow<'static, [(S, S)]>,
-    /// Like [`LocaleData::range_patterns`]; the greatest differing field
-    /// is taken from the dates of this calendar.
-    pub range_patterns: Cow<'static, [(S, [S; 3])]>,
+    /// (Packed, because a locale has a table for each calendar: the text
+    /// is all a packed entry costs.)
+    ///
+    /// ```
+    /// let mut data = xtime::Locale::resolve("en").data().clone();
+    /// let mut buddhist = data.calendars.buddhist.clone().unwrap().into_owned();
+    /// buddhist.date_skeletons = "yMd\td.M.y G\nyM\tM.y G\n".into();
+    /// data.calendars.buddhist = Some(std::borrow::Cow::Owned(buddhist));
+    /// ```
+    pub date_skeletons: Cow<'static, str>,
+    /// Like [`LocaleData::time_skeletons`], packed like
+    /// [`CalendarData::date_skeletons`].
+    pub time_skeletons: Cow<'static, str>,
+    /// Like [`LocaleData::range_patterns`], packed: one entry per line,
+    /// the key, a tab, and the three pieces `before`, `end` and `after`
+    /// separated by tabs (`yMMMd/d\tMMM d' – '\td\t', 'y G\n`). The greatest
+    /// differing field of a key is taken from the dates of this calendar.
+    pub range_patterns: Cow<'static, str>,
+}
+
+/// A skeleton table of a locale: the pairs of the Gregorian tables, or the
+/// packed text of a calendar's.
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum SkeletonTable<'a> {
+    /// `(skeleton, pattern)` pairs.
+    Pairs(&'a [(S, S)]),
+    /// Lines of `skeleton`, tab, `pattern`.
+    Packed(&'a str),
+}
+
+impl<'a> SkeletonTable<'a> {
+    /// `true` when the table has no entry.
+    pub(crate) fn is_empty(self) -> bool {
+        match self {
+            SkeletonTable::Pairs(pairs) => pairs.is_empty(),
+            SkeletonTable::Packed(text) => text.is_empty(),
+        }
+    }
+
+    /// The pattern stored under a skeleton.
+    pub(crate) fn find(self, key: &str) -> Option<&'a str> {
+        match self {
+            SkeletonTable::Pairs(pairs) => pairs
+                .iter()
+                .find(|(skeleton, _)| skeleton == key)
+                .map(|(_, pattern)| pattern.as_ref()),
+            // Bounded by the length of the table.
+            SkeletonTable::Packed(text) => text.lines().find_map(|line| {
+                let (skeleton, pattern) = line.split_once('\t')?;
+                (skeleton == key).then_some(pattern)
+            }),
+        }
+    }
+}
+
+/// A range pattern table of a locale: the entries of the Gregorian table,
+/// or the packed text of a calendar's.
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum RangeTable<'a> {
+    /// `(key, [before, end, after])` entries.
+    Entries(&'a [(S, [S; 3])]),
+    /// Lines of `key`, `before`, `end`, `after`, separated by tabs.
+    Packed(&'a str),
+}
+
+impl<'a> RangeTable<'a> {
+    /// `true` when the table has no entry.
+    pub(crate) fn is_empty(self) -> bool {
+        match self {
+            RangeTable::Entries(entries) => entries.is_empty(),
+            RangeTable::Packed(text) => text.is_empty(),
+        }
+    }
+
+    /// The three pieces stored under a key.
+    pub(crate) fn find(self, key: &str) -> Option<[&'a str; 3]> {
+        match self {
+            RangeTable::Entries(entries) => entries
+                .iter()
+                .find(|(k, _)| k == key)
+                .map(|(_, [before, end, after])| [&**before, &**end, &**after]),
+            // Bounded by the length of the table.
+            RangeTable::Packed(text) => text.lines().find_map(|line| {
+                let mut cells = line.split('\t');
+                if cells.next()? != key {
+                    return None;
+                }
+                Some([cells.next()?, cells.next()?, cells.next()?])
+            }),
+        }
+    }
 }
 
 /// The calendar-specific tables of a locale, one optional entry per
@@ -1347,21 +1434,27 @@ impl LocaleConfig {
     }
 
     /// The date skeleton table in effect.
-    pub(crate) fn date_skeletons(&self) -> &[(S, S)] {
-        self.calendar_data()
-            .map_or(&self.data().date_skeletons, |c| &c.date_skeletons)
+    pub(crate) fn date_skeletons(&self) -> SkeletonTable<'_> {
+        match self.calendar_data() {
+            Some(calendar) => SkeletonTable::Packed(&calendar.date_skeletons),
+            None => SkeletonTable::Pairs(&self.data().date_skeletons),
+        }
     }
 
     /// The time skeleton table in effect.
-    pub(crate) fn time_skeletons(&self) -> &[(S, S)] {
-        self.calendar_data()
-            .map_or(&self.data().time_skeletons, |c| &c.time_skeletons)
+    pub(crate) fn time_skeletons(&self) -> SkeletonTable<'_> {
+        match self.calendar_data() {
+            Some(calendar) => SkeletonTable::Packed(&calendar.time_skeletons),
+            None => SkeletonTable::Pairs(&self.data().time_skeletons),
+        }
     }
 
     /// The range pattern table in effect.
-    pub(crate) fn range_patterns(&self) -> &[(S, [S; 3])] {
-        self.calendar_data()
-            .map_or(&self.data().range_patterns, |c| &c.range_patterns)
+    pub(crate) fn range_patterns(&self) -> RangeTable<'_> {
+        match self.calendar_data() {
+            Some(calendar) => RangeTable::Packed(&calendar.range_patterns),
+            None => RangeTable::Entries(&self.data().range_patterns),
+        }
     }
 
     /// The weekday names in effect: those the locale uses with the output
