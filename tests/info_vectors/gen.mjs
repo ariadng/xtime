@@ -20,7 +20,7 @@ import { pathToFileURL } from "node:url";
 const { Info, Settings } = await import(pathToFileURL(process.argv[2]).href);
 Settings.defaultLocale = "en-US";
 
-const locales = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja"];
+const locales = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja", "id"];
 const row = (...cells) => console.log(cells.flat().join("\t"));
 
 for (const locale of locales) {

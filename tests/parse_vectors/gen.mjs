@@ -302,7 +302,7 @@ const DIGIT_TOKENS = [
 const NAME_TOKENS = ["MMM", "MMMM", "LLL", "LLLL", "EEE", "EEEE", "ccc", "cccc", "a", "G", "GG"];
 const OFFSET_TOKENS = ["Z", "ZZ", "ZZZ"];
 const SEPARATORS = [" ", "-", "/", ":", ".", ", ", "'T'", "' at '", "", "", "_", "'x'", "''", " '' "];
-const LOCALES = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja"];
+const LOCALES = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja", "id"];
 const NUMBERINGS = [
   "arab", "arabext", "bali", "beng", "deva", "fullwide", "gujr", "hanidec", "khmr", "knda", "laoo", "limb",
   "mlym", "mong", "mymr", "orya", "tamldec", "telu", "thai", "tibt", "latn",

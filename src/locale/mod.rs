@@ -1084,6 +1084,25 @@ pub(crate) fn without_unsupported_calendar(tag: &str) -> String {
     kept.join("-")
 }
 
+/// The language subtag `Intl` uses for one of the three withdrawn ISO 639
+/// codes it still reads (`in` is Indonesian, `id`); any other subtag
+/// comes back unchanged.
+pub(crate) fn canonical_language(language: &str) -> &str {
+    match language {
+        "in" => "id",
+        "iw" => "he",
+        "ji" => "yi",
+        other => other,
+    }
+}
+
+/// The ISO weekday (1 = Monday … 7 = Sunday) a `-u-fw-` value names.
+fn first_day_of_keyword(value: &str) -> Option<u8> {
+    const DAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    let at = DAYS.iter().position(|day| *day == value)?;
+    u8::try_from(at).ok()?.checked_add(1)
+}
+
 /// Per-value locale configuration carried by `DateTime` and `Duration`
 /// (Luxon's internal `Locale` object).
 #[derive(Debug, Clone)]
@@ -1221,16 +1240,32 @@ impl LocaleConfig {
     /// registered locale whose tag is exactly the one asked for (its
     /// `week` is the author's statement about that very tag); else those
     /// of the tag's region; else those of the data found for its language;
-    /// else those of the language's likely region.
+    /// else those of the language's likely region. A `-u-fw-` keyword in
+    /// the tag (`en-US-u-fw-mon`) then sets the first day of the week, as
+    /// `Intl.Locale#getWeekInfo` does; explicit settings are not changed
+    /// by it.
     pub(crate) fn week_settings(&self) -> WeekSettings {
         if let Some(week) = self.week {
             return week;
         }
+        let parsed = parse_locale_tag(self.locale.tag()).ok();
+        let base = self.week_settings_of_tag(parsed.as_ref());
+        let first_day = parsed
+            .and_then(|p| p.first_day)
+            .and_then(|name| first_day_of_keyword(&name));
+        match first_day {
+            Some(first_day) => WeekSettings { first_day, ..base },
+            None => base,
+        }
+    }
+
+    /// The week settings of the tag without its `fw` keyword.
+    fn week_settings_of_tag(&self, parsed: Option<&ParsedTag>) -> WeekSettings {
         if let DataRef::Shared(data) = &self.locale.data {
-            let asked = parse_locale_tag(self.locale.tag())
-                .map(|parsed| parsed.base)
+            let asked = parsed
+                .map(|parsed| parsed.base.as_str())
                 .unwrap_or_default();
-            if data.tag.eq_ignore_ascii_case(&asked) {
+            if data.tag.eq_ignore_ascii_case(asked) {
                 return data.week;
             }
         }
@@ -1239,7 +1274,10 @@ impl LocaleConfig {
         }
         // No region: the data found for this language knows its week; a
         // language served by fallback data uses its likely region instead.
-        let language = |tag: &str| tag.split('-').next().unwrap_or("").to_ascii_lowercase();
+        let language = |tag: &str| {
+            let subtag = tag.split('-').next().unwrap_or("").to_ascii_lowercase();
+            canonical_language(&subtag).to_string()
+        };
         let asked = language(self.locale.tag());
         if asked == language(&self.data().tag) {
             self.data().week

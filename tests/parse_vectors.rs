@@ -77,10 +77,28 @@ fn ends_in_offset_minutes_above_59(input: &str) -> bool {
         && matches!(b[hours_end - 3], b'+' | b'-')
 }
 
+/// `true` when a format with the token `ZZ` reads text that holds, at any
+/// place, a numeric offset with a colon whose minutes are above 59
+/// (`+00:70`): the same deviation as above, for an offset that is not at
+/// the end of the text.
+fn has_offset_token_minutes_above_59(v: &Vector) -> bool {
+    if !v.format.contains("ZZ") {
+        return false;
+    }
+    v.input.as_bytes().windows(6).any(|w| {
+        matches!(w[0], b'+' | b'-')
+            && w[1].is_ascii_digit()
+            && w[2].is_ascii_digit()
+            && w[3] == b':'
+            && (b'6'..=b'9').contains(&w[4])
+            && w[5].is_ascii_digit()
+    })
+}
+
 /// The reason xtime must give where it deliberately differs from Luxon
 /// (see the head of this file); `None` when the vector must agree.
 fn documented_difference(v: &Vector) -> Option<&'static str> {
-    if ends_in_offset_minutes_above_59(&v.input) {
+    if ends_in_offset_minutes_above_59(&v.input) || has_offset_token_minutes_above_59(v) {
         return Some("unparsable");
     }
     if v.input == "0" && matches!(v.format.as_str(), "E" | "c" | "W") {

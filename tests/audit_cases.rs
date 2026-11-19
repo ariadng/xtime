@@ -638,22 +638,19 @@ fn run(id: &str) -> Outcome {
         }
 
         // -------------------------------------------------------- Info
-        "E180" => Deviation(
-            list(
-                &[
-                    "en-US",
-                    "de-DE",
-                    "he",
-                    "ar-EG",
-                    "fa",
-                    "en-GB",
-                    "hi-IN",
-                    "en-US-u-fw-mon",
-                ]
-                .map(week_info),
-            ),
-            "the `-u-fw-` keyword (first day of the week) is not read; `week_settings` is the way to set it",
-        ),
+        "E180" => Same(list(
+            &[
+                "en-US",
+                "de-DE",
+                "he",
+                "ar-EG",
+                "fa",
+                "en-GB",
+                "hi-IN",
+                "en-US-u-fw-mon",
+            ]
+            .map(week_info),
+        )),
         "E181" => Deviation(
             Info::get_start_of_week(&LocaleOptions::new().locale("not a locale")).to_string(),
             "a malformed locale tag is `en-US` (deviation 26); Luxon throws a RangeError",
@@ -689,7 +686,21 @@ fn run(id: &str) -> Outcome {
             })),
             "data-limited: `sv` and `ar` are not built in and print the `en-US` markers",
         ),
-        "E186" => Skip("the islamic calendar is not offered (L420)"),
+        "E186" => {
+            // `Info.months` without an output calendar is Gregorian whatever
+            // the default is. Luxon's `outputCalendar: null` ("use the
+            // default") has no spelling here: the calendar is named.
+            let _cal =
+                Settings::scoped(SettingsOverride::new().output_calendar(xtime::Calendar::Islamic));
+            let en = LocaleOptions::new().locale("en");
+            let default = en
+                .clone()
+                .output_calendar(Settings::default_output_calendar().unwrap());
+            Same(list(&[
+                q(&Info::months(xtime::MonthWidth::Long, &en)[0]),
+                q(&Info::months(xtime::MonthWidth::Long, &default)[0]),
+            ]))
+        }
 
         // -------------------------------------------------- formatting
         "E225" => Same(q(DateTime::utc(-44, 3, 15, 0, 0, 0, 0)

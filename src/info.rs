@@ -130,7 +130,17 @@ fn names<const N: usize>(names: &[crate::locale::S; N]) -> Vec<String> {
 }
 
 fn months_of(length: MonthWidth, loc: &LocaleOptions, format: bool) -> Vec<String> {
-    months_for(&config(loc), length, format)
+    let mut config = config(loc);
+    // Luxon's `Info.months` defaults `outputCalendar` to `"gregory"`: the
+    // default output calendar of the settings does not apply here, only a
+    // calendar in the options or in the locale tag does.
+    if loc.output_calendar.is_none() {
+        config.calendar = crate::locale::parse_locale_tag(config.locale.tag())
+            .ok()
+            .and_then(|parsed| parsed.calendar)
+            .and_then(|name| name.parse().ok());
+    }
+    months_for(&config, length, format)
 }
 
 /// The twelve months of a locale configuration (Luxon `Locale#months`).

@@ -548,3 +548,58 @@ meridiems	ja	-	-	午前	午後
 startOfWeek	ja	-	-	7
 minimumDays	ja	-	-	1
 weekend	ja	-	-	6	7
+months	id	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+monthsFormat	id	-	numeric	1	2	3	4	5	6	7	8	9	10	11	12
+months	id	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+monthsFormat	id	-	2-digit	01	02	03	04	05	06	07	08	09	10	11	12
+months	id	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	id	-	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	id	-	short	Jan	Feb	Mar	Apr	Mei	Jun	Jul	Agu	Sep	Okt	Nov	Des
+monthsFormat	id	-	short	Jan	Feb	Mar	Apr	Mei	Jun	Jul	Agu	Sep	Okt	Nov	Des
+months	id	-	long	Januari	Februari	Maret	April	Mei	Juni	Juli	Agustus	September	Oktober	November	Desember
+monthsFormat	id	-	long	Januari	Februari	Maret	April	Mei	Juni	Juli	Agustus	September	Oktober	November	Desember
+weekdays	id	-	narrow	S	S	R	K	J	S	M
+weekdaysFormat	id	-	narrow	S	S	R	K	J	S	M
+weekdays	id	-	short	Sen	Sel	Rab	Kam	Jum	Sab	Min
+weekdaysFormat	id	-	short	Sen	Sel	Rab	Kam	Jum	Sab	Min
+weekdays	id	-	long	Senin	Selasa	Rabu	Kamis	Jumat	Sabtu	Minggu
+weekdaysFormat	id	-	long	Senin	Selasa	Rabu	Kamis	Jumat	Sabtu	Minggu
+months	id	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+monthsFormat	id	arab	numeric	١	٢	٣	٤	٥	٦	٧	٨	٩	١٠	١١	١٢
+months	id	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+monthsFormat	id	arab	2-digit	٠١	٠٢	٠٣	٠٤	٠٥	٠٦	٠٧	٠٨	٠٩	١٠	١١	١٢
+months	id	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	id	arab	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	id	arab	short	Jan	Feb	Mar	Apr	Mei	Jun	Jul	Agu	Sep	Okt	Nov	Des
+monthsFormat	id	arab	short	Jan	Feb	Mar	Apr	Mei	Jun	Jul	Agu	Sep	Okt	Nov	Des
+months	id	arab	long	Januari	Februari	Maret	April	Mei	Juni	Juli	Agustus	September	Oktober	November	Desember
+monthsFormat	id	arab	long	Januari	Februari	Maret	April	Mei	Juni	Juli	Agustus	September	Oktober	November	Desember
+weekdays	id	arab	narrow	S	S	R	K	J	S	M
+weekdaysFormat	id	arab	narrow	S	S	R	K	J	S	M
+weekdays	id	arab	short	Sen	Sel	Rab	Kam	Jum	Sab	Min
+weekdaysFormat	id	arab	short	Sen	Sel	Rab	Kam	Jum	Sab	Min
+weekdays	id	arab	long	Senin	Selasa	Rabu	Kamis	Jumat	Sabtu	Minggu
+weekdaysFormat	id	arab	long	Senin	Selasa	Rabu	Kamis	Jumat	Sabtu	Minggu
+months	id	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+monthsFormat	id	hanidec	numeric	一	二	三	四	五	六	七	八	九	一〇	一一	一二
+months	id	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+monthsFormat	id	hanidec	2-digit	〇一	〇二	〇三	〇四	〇五	〇六	〇七	〇八	〇九	一〇	一一	一二
+months	id	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+monthsFormat	id	hanidec	narrow	J	F	M	A	M	J	J	A	S	O	N	D
+months	id	hanidec	short	Jan	Feb	Mar	Apr	Mei	Jun	Jul	Agu	Sep	Okt	Nov	Des
+monthsFormat	id	hanidec	short	Jan	Feb	Mar	Apr	Mei	Jun	Jul	Agu	Sep	Okt	Nov	Des
+months	id	hanidec	long	Januari	Februari	Maret	April	Mei	Juni	Juli	Agustus	September	Oktober	November	Desember
+monthsFormat	id	hanidec	long	Januari	Februari	Maret	April	Mei	Juni	Juli	Agustus	September	Oktober	November	Desember
+weekdays	id	hanidec	narrow	S	S	R	K	J	S	M
+weekdaysFormat	id	hanidec	narrow	S	S	R	K	J	S	M
+weekdays	id	hanidec	short	Sen	Sel	Rab	Kam	Jum	Sab	Min
+weekdaysFormat	id	hanidec	short	Sen	Sel	Rab	Kam	Jum	Sab	Min
+weekdays	id	hanidec	long	Senin	Selasa	Rabu	Kamis	Jumat	Sabtu	Minggu
+weekdaysFormat	id	hanidec	long	Senin	Selasa	Rabu	Kamis	Jumat	Sabtu	Minggu
+eras	id	-	narrow	SM	M
+eras	id	-	short	SM	M
+eras	id	-	long	Sebelum Masehi	Masehi
+meridiems	id	-	-	AM	PM
+startOfWeek	id	-	-	7
+minimumDays	id	-	-	1
+weekend	id	-	-	6	7

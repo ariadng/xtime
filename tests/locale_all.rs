@@ -12,7 +12,7 @@ use xtime::{Locale, LocaleData, PluralForms, PluralRule};
 fn shipped() -> Vec<&'static str> {
     let mut tags = vec!["en-US", "en-GB"];
     if cfg!(feature = "locales") {
-        tags.extend(["de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja"]);
+        tags.extend(["de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja", "id"]);
     }
     tags
 }
@@ -453,6 +453,25 @@ mod generated {
         let ja = data("ja");
         assert_eq!(ja.months.format.long[0], "1月");
         assert_eq!(ja.months.format.long[11], "12月");
+        let id = data("id");
+        assert_eq!(id.months.format.long[7], "Agustus");
+        assert_eq!(id.months.format.short[7], "Agu");
+        assert_eq!(id.weekdays.format.long[2], "Rabu");
+        assert_eq!(id.weekdays.format.long[6], "Minggu");
+        assert_eq!(id.meridiems, ["AM", "PM"]);
+        assert_eq!(id.eras[0], ["SM", "M"]);
+        assert_eq!(id.eras[1], ["Sebelum Masehi", "Masehi"]);
+        assert_eq!(
+            (id.decimal_separator, id.group_separator.as_ref()),
+            (',', ".")
+        );
+        // The names the Islamic calendars use, and the day Indonesian
+        // names differently next to them.
+        let islamic = id.calendars.islamic.as_deref().unwrap();
+        assert_eq!(islamic.months.format.long[8], "Ramadan");
+        assert_eq!(islamic.months.format.long[9], "Syawal");
+        assert_eq!(islamic.eras[0][1], "H");
+        assert_eq!(islamic.weekdays.format.long[6], "Ahad");
         assert_eq!(ja.weekdays.format.long[4], "金曜日");
         assert_eq!(ja.meridiems, ["午前", "午後"]);
     }
@@ -468,6 +487,7 @@ mod generated {
             ("nl", 1, 4, HourCycle::H23),
             ("ru", 1, 4, HourCycle::H23),
             ("ja", 7, 1, HourCycle::H23),
+            ("id", 7, 1, HourCycle::H23),
         ] {
             let d = data(tag);
             assert_eq!(
@@ -500,7 +520,7 @@ mod generated {
     fn presets() {
         // Intl.DateTimeFormat of ICU 78 for 1983-10-14 13:30:23 (the zone
         // name is the sample's).
-        let cases: [(&str, [&str; 9]); 8] = [
+        let cases: [(&str, [&str; 9]); 9] = [
             (
                 "de",
                 [
@@ -613,6 +633,20 @@ mod generated {
                     "1983年10月14日 13:30 EDT",
                 ],
             ),
+            (
+                "id",
+                [
+                    "14/10/1983",
+                    "14 Okt 1983",
+                    "Jum, 14 Okt 1983",
+                    "14 Oktober 1983",
+                    "Jumat, 14 Oktober 1983",
+                    "13.30",
+                    "14/10/1983, 13.30",
+                    "14 Okt 1983, 13.30.23",
+                    "14 Oktober 1983 pukul 13.30 EDT",
+                ],
+            ),
         ];
         let names = [
             "DATE_SHORT",
@@ -639,6 +673,7 @@ mod generated {
             ("nl", "5-1-2009", "03:04", "3:04:05 EST"),
             ("ru", "05.01.2009", "03:04", "3:04:05 EST"),
             ("ja", "2009/1/5", "3:04", "3:04:05 EST"),
+            ("id", "5/1/2009", "03.04", "3.04.05 EST"),
         ] {
             let d = data(tag);
             assert_eq!(preset(&d, "DATE_SHORT", ONE_DIGIT), date, "{tag}");
@@ -703,6 +738,26 @@ mod generated {
             "amanhã"
         );
         assert_eq!(relative(&data("ja"), 1.0, "days", "long", true), "明日");
+        let id = data("id");
+        assert_eq!(relative(&id, 1.0, "days", "long", true), "besok");
+        assert_eq!(relative(&id, -1.0, "days", "long", true), "kemarin");
+        assert_eq!(relative(&id, 2.0, "days", "long", false), "dalam 2 hari");
+        assert_eq!(
+            relative(&id, -2.0, "days", "long", false),
+            "2 hari yang lalu"
+        );
+        assert_eq!(
+            relative(&id, -5.0, "years", "long", false),
+            "5 tahun yang lalu"
+        );
+        assert_eq!(relative(&id, 3.0, "hours", "short", false), "dalam 3 jam");
+        assert_eq!(
+            relative(&id, 1.0, "quarters", "long", true),
+            "kuartal berikutnya"
+        );
+        // "The day before yesterday" and "the day after tomorrow".
+        assert_eq!(id.two_day_words[0][0].as_deref(), Some("kemarin dulu"));
+        assert_eq!(id.two_day_words[0][1].as_deref(), Some("lusa"));
         let ru = data("ru");
         assert_eq!(relative(&ru, 1.0, "days", "long", false), "через 1 день");
         assert_eq!(relative(&ru, 2.0, "days", "long", false), "через 2 дня");
@@ -728,6 +783,9 @@ mod generated {
         assert_eq!(unit(&data("de"), 1.0, "days", "long"), "1 Tag");
         assert_eq!(unit(&data("es"), 3.0, "months", "long"), "3 meses");
         assert_eq!(unit(&data("ja"), 3.0, "hours", "long"), "3 時間");
+        assert_eq!(unit(&data("id"), 3.0, "hours", "long"), "3 jam");
+        assert_eq!(unit(&data("id"), 1.5, "months", "short"), "1,5 bln");
+        assert!(matches!(data("id").plural, PluralRule::NoPlural));
         let ru = data("ru");
         assert_eq!(unit(&ru, 1.0, "hours", "long"), "1 час");
         assert_eq!(unit(&ru, 3.0, "hours", "long"), "3 часа");
@@ -737,6 +795,7 @@ mod generated {
         assert_eq!(list(&fr.lists[0], &items), "a, b et c");
         assert_eq!(list(&data("es").lists[0], &items), "a, b y c");
         assert_eq!(list(&data("ja").lists[0], &items), "a、b、c");
+        assert_eq!(list(&data("id").lists[0], &items), "a, b, dan c");
         assert_eq!(list(&ru.lists[2], &items), "a, b, c");
     }
 }

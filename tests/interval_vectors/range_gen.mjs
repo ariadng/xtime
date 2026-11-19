@@ -17,7 +17,7 @@
 //   XTIME_RANGES_IN=cases.tsv XTIME_RANGES_OUT=tests/interval_vectors/ranges.tsv \
 //     cargo test --test interval_format regenerate_ranges -- --ignored
 
-const LOCALES = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja"];
+const LOCALES = ["en-US", "en-GB", "de", "fr", "es", "it", "pt-BR", "nl", "ru", "ja", "id"];
 const n = "numeric";
 const DATE_SHORT = { year: n, month: n, day: n };
 const DATE_MED = { year: n, month: "short", day: n };
