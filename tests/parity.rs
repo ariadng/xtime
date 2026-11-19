@@ -464,8 +464,7 @@ fn parity_matrix() {
         default_points[0] += nominal_weight.min(cap);
         default_points[1] += strict_weight.min(cap);
     }
-    let [published_default, published_default_strict] =
-        default_points.map(|p| percent(p, ITEMS));
+    let [published_default, published_default_strict] = default_points.map(|p| percent(p, ITEMS));
 
     println!();
     println!(

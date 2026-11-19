@@ -912,8 +912,7 @@ fn capture(
             // space and case; the alternative that matched is the answer
             // whenever that lookup finds nothing.
             let release = list.first().is_some_and(|n| n.blank_only);
-            let stripped =
-                strip_insensitivities(inp.raw.get(start..end)?.iter().copied(), release);
+            let stripped = strip_insensitivities(inp.raw.get(start..end)?.iter().copied(), release);
             let found = list
                 .iter()
                 .find(|n| n.stripped == stripped)

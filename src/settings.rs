@@ -1421,4 +1421,37 @@ mod tests {
         assert_eq!(locale_from_env_value("en_US\n"), None);
         assert_eq!(locale_from_env_value(&"a".repeat(5000)), None);
     }
+
+    #[test]
+    fn luxon_reference_is_scoped_and_per_thread() {
+        let _base = Settings::scoped(SettingsOverride::builtin());
+        assert_eq!(luxon_reference(), LuxonReference::Master);
+        assert_eq!(ctx().reference, LuxonReference::Master);
+        assert!(!release372());
+        {
+            let _scope = Settings::scoped(
+                SettingsOverride::new().luxon_reference(LuxonReference::Release372),
+            );
+            assert_eq!(Settings::luxon_reference(), LuxonReference::Release372);
+            assert_eq!(ctx().reference, LuxonReference::Release372);
+            assert!(release372());
+            // An inner scope that sets something else keeps it.
+            let _inner = Settings::scoped(SettingsOverride::new().now(1));
+            assert!(release372());
+            // Another thread does not see the scope.
+            let other = std::thread::spawn(|| {
+                let _base = Settings::scoped(SettingsOverride::builtin());
+                release372()
+            });
+            assert!(!other.join().unwrap());
+        }
+        assert!(!release372());
+        assert!(LuxonReference::Release372.is_release());
+        assert!(!LuxonReference::default().is_release());
+        let text = format!(
+            "{:?}",
+            SettingsOverride::new().luxon_reference(LuxonReference::Release372)
+        );
+        assert!(text.contains("Release372"), "{text}");
+    }
 }

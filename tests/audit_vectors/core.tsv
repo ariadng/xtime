@@ -1,4 +1,3 @@
-# README: edge cases of docs/research/luxon-research-audit.md (section 4) that no test covers yet. They belong to DateTime core, zones, settings, parsing and validity; the Duration, Interval, Info and formatting rows are in tests/audit_vectors/cases.tsv and run in tests/audit_cases.rs. Columns: id, area, build, deps, expression, expected (master f427515), expected on the published 3.7.2 tag when the builds differ. To adopt a row: move it to tests/audit_vectors/cases.tsv (or extend COVERED_IDS in tests/audit_vectors/extract.py) and add its case to tests/audit_cases.rs.
 E001	DateTime	both	-	D.fromObject({year:50,hour:24},Uo)	0050-01-01T00:00:00.000Z	
 E002	DateTime	both	-	D.fromObject({year:2050,hour:24},Uo)	2050-01-02T00:00:00.000Z	
 E003	DateTime	both	-	D.fromISO("0050-01-01T24:00",Uo)	0050-01-01T00:00:00.000Z	

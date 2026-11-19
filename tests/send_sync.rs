@@ -83,6 +83,7 @@ fn small_types_are_copy() {
     copyable::<StartOfOptions>();
     copyable::<FormatOptions>();
     copyable::<Disambiguation>();
+    copyable::<LuxonReference>();
     copyable::<LeapSecondPolicy>();
     copyable::<HourCycle>();
     copyable::<MonthWidth>();

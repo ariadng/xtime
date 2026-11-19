@@ -19,7 +19,7 @@ use xtime::{
     DurationOptions, Error, ErrorKind, Explain, Features, FixedOffsetZone, FormatOptions,
     FormatOverrides, FormatPart, FormatToken, HourCycle, HumanOptions, IanaZone, Info, Interval,
     IntoDuration, IsoFormat, IsoOptions, LeapSecondPolicy, ListPattern, ListStyle, LocalResolution,
-    Locale, LocaleData, LocaleOptions, MatchValue, MonthWidth, NameForms, NumWidth,
+    Locale, LocaleData, LocaleOptions, LuxonReference, MatchValue, MonthWidth, NameForms, NumWidth,
     NumberingSystem, OffsetNameFormat, OffsetStyle, PartKind, PluralCategory, PluralForms,
     PluralRule, PresetPatterns, RelativeData, RelativeOptions, RelativeStyle,
     ResolvedLocaleOptions, Rounding, Settings, SettingsGuard, SettingsOverride, SignMode, SplitBy,
@@ -1315,7 +1315,8 @@ fn settings() -> R {
             .output_calendar(Calendar::Buddhist)
             .week_settings(WeekSettings::ISO)
             .two_digit_cutoff_year(1950)
-            .disambiguation(Disambiguation::Later);
+            .disambiguation(Disambiguation::Later)
+            .luxon_reference(LuxonReference::Release372);
         let _ = (
             SettingsOverride::new(),
             SettingsOverride::default(),
@@ -1338,8 +1339,21 @@ fn settings() -> R {
         assert_eq!(Settings::two_digit_cutoff_year(), 50);
         assert_eq!(Settings::default_disambiguation(), Disambiguation::Later);
         assert_eq!(Settings::tz_source(), TzSource::Embedded);
+        assert_eq!(Settings::luxon_reference(), LuxonReference::Release372);
         assert!(Settings::throw_on_invalid());
         drop(guard);
+        // The enum: two variants, `Master` the default, the usual derives.
+        let references = [LuxonReference::Master, LuxonReference::Release372];
+        assert_eq!(LuxonReference::default(), LuxonReference::Master);
+        assert_ne!(references[0], references[1]);
+        let copy = references[1];
+        let set: std::collections::HashSet<LuxonReference> = references.into_iter().collect();
+        assert!(set.contains(&copy));
+        assert_eq!(format!("{copy:?}"), "Release372");
+        // `builtin()` pins the default reference too.
+        let _release = Settings::scoped(SettingsOverride::new().luxon_reference(copy));
+        let _builtin = Settings::scoped(SettingsOverride::builtin());
+        assert_eq!(Settings::luxon_reference(), LuxonReference::Master);
     }
 
     // The process-wide writers, each put back afterwards.
@@ -1359,6 +1373,7 @@ fn settings() -> R {
     Settings::set_two_digit_cutoff_year(60);
     Settings::set_default_disambiguation(Disambiguation::Earlier);
     Settings::set_tz_source(TzSource::Auto);
+    Settings::set_luxon_reference(LuxonReference::Master);
     Settings::reset_caches();
     Settings::reset();
     Ok(())

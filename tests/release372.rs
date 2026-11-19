@@ -152,7 +152,14 @@ fn week_settings(text: &str) -> Option<WeekSettings> {
     }
     let parts: Vec<&str> = text.split(',').collect();
     let weekend: Vec<u8> = parts[2].split('+').map(|d| d.parse().unwrap()).collect();
-    Some(WeekSettings::new(parts[0].parse().unwrap(), parts[1].parse().unwrap(), &weekend).unwrap())
+    Some(
+        WeekSettings::new(
+            parts[0].parse().unwrap(),
+            parts[1].parse().unwrap(),
+            &weekend,
+        )
+        .unwrap(),
+    )
 }
 
 fn show_dt(result: xtime::Result<DateTime>) -> String {
@@ -168,11 +175,7 @@ fn show_dt(result: xtime::Result<DateTime>) -> String {
 #[allow(clippy::too_many_lines)]
 fn replay(f: &[&str]) -> Result<(), String> {
     let same = |got: String, want: &str| {
-        if got == want {
-            Ok(())
-        } else {
-            Err(got)
-        }
+        if got == want { Ok(()) } else { Err(got) }
     };
     let same_values = |got: &Duration, want: &str| {
         let (got, want) = (bits_of(got), bits_of_slots(&slots(want)));
@@ -227,7 +230,10 @@ fn replay(f: &[&str]) -> Result<(), String> {
                 start.minus(d)
             }
             .map_err(|e| e.to_string())?;
-            same(format!("{} {}", result.to_iso(), result.to_millis()), &format!("{} {}", f[4], f[5]))
+            same(
+                format!("{} {}", result.to_iso(), result.to_millis()),
+                &format!("{} {}", f[4], f[5]),
+            )
         }
         "ivdur" => {
             let i = Interval::from_date_times(&at(f[1], f[3]), &at(f[2], f[3])).unwrap();
@@ -329,7 +335,8 @@ fn replay(f: &[&str]) -> Result<(), String> {
                 zone.name(),
                 "true".to_string(),
                 dt.zone_name(),
-                dt.to_iso_with(&IsoOptions::new().extended_zone(true)).unwrap(),
+                dt.to_iso_with(&IsoOptions::new().extended_zone(true))
+                    .unwrap(),
                 dt.to_format("z"),
                 DateTime::from_iso_with(&format!("2020-01-15T12:00[{}]", f[1]), &keep)
                     .map_err(|e| e.to_string())?
@@ -346,7 +353,10 @@ fn replay(f: &[&str]) -> Result<(), String> {
             let base = DateTime::utc(2020, 1, 15, 12, 0, 0, 0).unwrap();
             let da = base.set_zone(f[1]).map_err(|e| e.to_string())?;
             let db = base.set_zone(f[2]).map_err(|e| e.to_string())?;
-            same(format!("{} {}", a.equals(&b), da.equals(&db)), &f[3..5].join(" "))
+            same(
+                format!("{} {}", a.equals(&b), da.equals(&db)),
+                &f[3..5].join(" "),
+            )
         }
         other => panic!("unknown operation {other:?}"),
     }
@@ -419,12 +429,30 @@ fn published_release_vectors() {
     // Every behaviour has lines that ran (in a build with zone data).
     if have_tz && have_locales {
         for op in [
-            "shift", "normalize", "rescale", "shiftall", "as", "dfmt", "diff", "plus", "minus",
-            "ivdur", "ivcount", "hassame", "iso", "iviso", "reconf", "ff", "rfc", "zone", "zoneeq",
+            "shift",
+            "normalize",
+            "rescale",
+            "shiftall",
+            "as",
+            "dfmt",
+            "diff",
+            "plus",
+            "minus",
+            "ivdur",
+            "ivcount",
+            "hassame",
+            "iso",
+            "iviso",
+            "reconf",
+            "ff",
+            "rfc",
+            "zone",
+            "zoneeq",
         ] {
             assert!(ran.get(op).copied().unwrap_or(0) > 0, "no {op} line ran");
         }
-        assert!(total > 20_000, "only {total} lines");
+        // The number docs/parity.md and README.md quote.
+        assert_eq!(total, 29_069);
     }
 }
 
@@ -522,7 +550,11 @@ fn what_the_release_reference_does_not_change() {
             Some("America/New_York")
         );
         // D1: `was_hole` stays.
-        assert!(DateTime::local(2017, 3, 12, 2, 30, 0, 0).unwrap().was_hole());
+        assert!(
+            DateTime::local(2017, 3, 12, 2, 30, 0, 0)
+                .unwrap()
+                .was_hole()
+        );
     }
     // S-4: a second `/` is an error (the release ignores what follows).
     let utc = DateTimeOptions::new().zone("utc");

@@ -327,7 +327,11 @@ fn shift_values_release(
             }
             let whole = own.trunc();
             put(&mut built, k, whole);
-            put(&mut accumulated, k, (own * 1000.0 - whole * 1000.0) / 1000.0);
+            put(
+                &mut accumulated,
+                k,
+                (own * 1000.0 - whole * 1000.0) / 1000.0,
+            );
         } else if let Some(v) = own_value {
             put(&mut accumulated, k, v);
         }
