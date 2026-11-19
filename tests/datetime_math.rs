@@ -1,6 +1,11 @@
 //! Getters, week data, `set`, `plus`/`minus`, `start_of`/`end_of`, zone
 //! changes and the std traits, in UTC and fixed zones. Expected values are
-//! real Luxon 3.7.2 output (R§3.5 to R§3.7, R§3.10, R§7.3).
+//! real Luxon output (R§3.5 to R§3.7, R§3.10, R§7.3).
+//!
+//! "Luxon" is the project's reference: the `master` branch of
+//! `moment/luxon` at commit f427515, which is later than the published
+//! 3.7.2 release (it still calls itself 3.7.2) and is not released. See
+//! `docs/plan/deviations.md`, "Luxon reference version".
 
 #[macro_use]
 mod common;
@@ -28,7 +33,7 @@ fn base() -> DateTime {
 
 #[test]
 fn getters() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = base();
     assert_eq!(
         (dt.year(), dt.quarter(), dt.month(), dt.day()),
@@ -110,7 +115,7 @@ fn getters() {
 
 #[test]
 fn iso_weeks() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§3.10.
     let rows = [
         ((2005, 1, 1), (2004, 53, 6)),
@@ -150,7 +155,7 @@ fn iso_weeks() {
 
 #[test]
 fn locale_weeks() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let lw = |dt: &DateTime| {
         (
             dt.local_week_year(),
@@ -218,7 +223,7 @@ fn locale_weeks() {
 
 #[test]
 fn set_rolls_over() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = base();
     let set = |o: DateObject| iso_r(d.set(o));
     // R§3.5.
@@ -285,7 +290,7 @@ fn set_rolls_over() {
 
 #[test]
 fn set_checked_validates() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let d = base();
     assert_eq!(
         iso_r(d.set_checked(obj().hour(23).minute(59))),
@@ -330,7 +335,7 @@ fn set_checked_validates() {
 
 #[test]
 fn plus_and_minus() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let date = |r: xtime::Result<DateTime>| iso_r(r).chars().take(10).collect::<String>();
     // R§3.6 and R§7.3.
     assert_eq!(date(utc(2017, 2, 13).plus(dur().months(1))), "2017-03-13");
@@ -480,7 +485,7 @@ fn plus_and_minus() {
 
 #[test]
 fn plus_at_the_limits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let max = DateTime::from_millis(MAX_TS).unwrap();
     let min = DateTime::from_millis(-MAX_TS).unwrap();
     assert_eq!(
@@ -546,7 +551,7 @@ fn plus_at_the_limits() {
 
 #[test]
 fn start_and_end() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = DateTime::utc(2014, 8, 6, 13, 7, 4, 54).unwrap();
     let rows = [
         (
@@ -636,7 +641,7 @@ fn start_and_end() {
 
 #[test]
 fn zone_and_locale_changes() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = DateTime::utc(2017, 5, 15, 13, 10, 23, 0).unwrap();
     assert_eq!(iso_r(dt.to_utc_offset(60)), "2017-05-15T14:10:23.000+01:00");
     assert_eq!(
@@ -729,7 +734,7 @@ fn zone_and_locale_changes() {
 
 #[test]
 fn std_traits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = utc(2017, 1, 1);
     let b = utc(2018, 1, 1);
     let a_tokyo = a.to_utc_offset(540).unwrap();
@@ -761,7 +766,7 @@ fn std_traits() {
 /// range, and the documented invariants hold.
 #[test]
 fn properties() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     let n = iters() / 4;

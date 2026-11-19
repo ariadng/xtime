@@ -1,12 +1,39 @@
 #!/usr/bin/env bash
 # xtime repository checks (PLAN.md section 7, proposal sections 9.8 and 10.2).
 #
-#   tools/check.sh             build, test, doc, clippy, rule greps; stubs are reported
-#   tools/check.sh --release   as above, and any remaining stub is a failure
-#   tools/check.sh --no-cargo  rule greps only (fast)
+#   tools/check.sh             build, test, doc, clippy, fmt, rule checks; stubs are reported
+#   tools/check.sh --release   as above; any remaining stub is a failure, and the
+#                              self-test of this script (tools/check-selftest.sh) runs
+#   tools/check.sh --no-cargo  rule checks only (fast; no build, test, clippy or fmt)
 #   tools/check.sh --verbose   also list every stub and every upward layer reference
+#   tools/check.sh --allow-missing-tools
+#                              a missing clippy or rustfmt is reported, not a failure
 #
-# Exit status is 0 only when every check passes.
+# Exit status is 0 only when every check passes. A check that could not run
+# (clippy or rustfmt not installed) is a failure unless --allow-missing-tools
+# is given, and the last line then says which checks did not run.
+#
+# What the rule checks look at, and what they do not:
+#
+# - "Library code" is every line of src/**/*.rs that is not a `//` comment
+#   line and not inside a test module. A test module is exactly:
+#       <blank line>
+#       #[cfg(test)]
+#       mod <name> {            (or `pub(crate) mod <name> {`)
+#           ...lines that are blank or indented...
+#       }
+#   at column 0, with nothing but comments and further such modules after
+#   it. Anything else is refused (see test_module_errors), so nothing can
+#   hide behind a `#[cfg(test)]` line. `rustfmt::skip` is refused from the
+#   first test module on, and `cargo fmt --check` keeps the layout.
+# - Words are matched with word boundaries on the whole line, strings
+#   included: `unwrap` is refused as a method, as a path (`Option::unwrap`),
+#   in a `use` list and in a string. That is deliberate; reword the string.
+# - Indexing, slicing, casts and arithmetic cannot be found by a grep. They
+#   are left to clippy, and this script makes sure clippy is really asked:
+#   the `deny(...)` block of src/lib.rs must be there verbatim, and every
+#   `allow`/`expect` attribute that names a clippy lint must be listed, with
+#   its file and count, in tools/clippy-allow.txt.
 
 set -u
 cd "$(dirname "$0")/.."
@@ -14,67 +41,176 @@ cd "$(dirname "$0")/.."
 RELEASE=0
 RUN_CARGO=1
 VERBOSE=0
+ALLOW_MISSING_TOOLS=0
 for arg in "$@"; do
     case "$arg" in
         --release) RELEASE=1 ;;
         --no-cargo) RUN_CARGO=0 ;;
         --verbose) VERBOSE=1 ;;
+        --allow-missing-tools) ALLOW_MISSING_TOOLS=1 ;;
         *) echo "unknown option: $arg" >&2; exit 2 ;;
     esac
 done
 
 FAILED=0
+NOT_RUN=""
 pass() { printf '  ok    %s\n' "$1"; }
 fail() { printf '  FAIL  %s\n' "$1"; FAILED=1; }
 info() { printf '  info  %s\n' "$1"; }
+show() { printf '%s\n' "$1" | sed 's/^/          /' | head -"${2:-20}"; }
 
-# Prints the non-test, non-comment code of every source file as
-# "path:line:text". Test code is everything from the first line that is
-# exactly `#[cfg(test)]` (the test module sits at the bottom of each file).
-# That the test module really is the last thing in every file is checked
-# separately (code_after_tests), so nothing can hide behind it.
+# The line that starts a test module, and the line that must follow it.
+TEST_ATTR='^#\[cfg\(test\)\][[:space:]]*$'
+TEST_MOD='^(pub\(crate\) )?mod [A-Za-z_0-9]+ \{[[:space:]]*$'
+
+# Prints the library code of every source file as "path:line:text": no test
+# modules, no `//` comment lines, and no trailing `// ...` comment (cut only
+# when no double quote follows it, so a `//` inside a string literal stays).
+#
+# Test code is everything from the first line that is exactly `#[cfg(test)]`.
+# That such a line really starts a test module, and that the module really
+# is the rest of the file, is checked by test_module_errors.
 library_code() {
-    find src -name '*.rs' -print0 | sort -z | xargs -0 awk '
+    find src -name '*.rs' -print0 | sort -z | xargs -0 awk -v test_attr="$TEST_ATTR" '
         FNR == 1 { in_tests = 0 }
-        /^#\[cfg\(test\)\]/ { in_tests = 1 }
+        $0 ~ test_attr { in_tests = 1 }
         in_tests { next }
         /^[[:space:]]*\/\// { next }
-        { printf "%s:%d:%s\n", FILENAME, FNR, $0 }
+        {
+            line = $0
+            sub(/[[:space:]]\/\/[^"]*$/, "", line)
+            printf "%s:%d:%s\n", FILENAME, FNR, line
+        }
     '
 }
 
-# Prints "path:line:text" for every line of code that follows the end of a
-# file's test module. A test module is `#[cfg(test)]` at column 0, then
-# `mod <name> {`, up to the first `}` at column 0; several may follow one
-# another. Anything else after the first of them, but for blank lines and
-# comments, would be library code that library_code() treats as test code
-# and so exempts from every rule below.
-code_after_tests() {
-    find src -name '*.rs' -print0 | sort -z | xargs -0 awk '
-        FNR == 1 { state = 0 }
-        (state == 0 || state == 3) && /^#\[cfg\(test\)\]/ { state = 1; next }
+# Prints "path:line: reason" for every place where the shape of a test
+# module is not the one described at the top of this file:
+#
+# - `#[cfg(test)]` at column 0 that is not alone on its line, not preceded
+#   by a blank line, or not followed by the `mod <name> {` line;
+# - inside the module, a line that is neither blank nor indented (the module
+#   ends at the first `}` at column 0, so such a line would be code that
+#   library_code() takes for test code);
+# - after the module, anything but blank lines, comments and another module;
+# - a module that is not closed before the file ends;
+# - the word `rustfmt` at or after the first test module, or `#![rustfmt`
+#   anywhere (an unformatted region could keep an early closing brace
+#   indented, which is the one way around the rules above).
+test_module_errors() {
+    find src -name '*.rs' -print0 | sort -z | xargs -0 awk -v test_attr="$TEST_ATTR" -v test_mod="$TEST_MOD" '
+        function report(why) { printf "%s:%d: %s: %s\n", FILENAME, FNR, why, $0 }
+        function at_end() {
+            if (state == 1) printf "%s: `#[cfg(test)]` is the last line\n", last_file
+            if (state == 2) printf "%s: the test module is not closed by a `}` at column 0\n", last_file
+        }
+        FNR == 1 { at_end(); state = 0; seen = 0; prev = ""; last_file = FILENAME }
+        /#!\[[[:space:]]*rustfmt/ { report("file-wide rustfmt attribute") }
+        seen && /rustfmt/ { report("rustfmt attribute in or after a test module") }
         state == 1 {
-            if ($0 ~ /^(pub\(crate\) )?mod [A-Za-z_0-9]+ \{[[:space:]]*$/) { state = 2 }
-            else { printf "%s:%d:%s\n", FILENAME, FNR, $0; state = 3 }
-            next
+            if ($0 ~ test_mod) { state = 2 } else { report("`#[cfg(test)]` is not followed by `mod <name> {`"); state = 3 }
+            prev = $0; next
         }
-        state == 2 { if ($0 ~ /^\}/) state = 3; next }
+        state == 2 {
+            if ($0 ~ /^\}[[:space:]]*$/) { state = 3 }
+            else if ($0 !~ /^[[:space:]]*$/ && $0 !~ /^[ \t]/) { report("unindented line inside a test module") }
+            prev = $0; next
+        }
+        /^[[:space:]]*#\[cfg\(test\)\]/ && $0 !~ test_attr { report("`#[cfg(test)]` must be alone on its line, at column 0") }
+        $0 ~ test_attr {
+            if (FNR > 1 && prev !~ /^[[:space:]]*$/) report("`#[cfg(test)]` is not preceded by a blank line")
+            state = 1; seen = 1; prev = $0; next
+        }
         state == 3 {
-            if ($0 ~ /^[[:space:]]*$/ || $0 ~ /^[[:space:]]*\/\//) next
-            printf "%s:%d:%s\n", FILENAME, FNR, $0
+            if ($0 !~ /^[[:space:]]*$/ && $0 !~ /^[[:space:]]*\/\//) report("code after a test module")
         }
+        { prev = $0 }
+        END { at_end() }
     '
 }
 
-# check_absent <description> <extended regex>
+# Prints "path:line:lint" for every lint named inside an `allow(...)` or
+# `expect(...)` in library code, also when the attribute runs over several
+# lines or sits inside `cfg_attr(...)`. Only lints that matter here are
+# printed: every `clippy::` lint or group, and the rustc lints that would
+# switch a whole class of checks off.
+lint_allowances() {
+    library_code | awk '
+        # Scans `text` for allow(...)/expect(...) groups. Returns 0 when
+        # every group is closed, 1 when the last one needs more lines.
+        # With emit, prints the lints of every closed group.
+        function scan(text, emit, where,    rest, i, n, c, depth, group, lint) {
+            rest = text
+            while (match(rest, /(allow|expect)[[:space:]]*\(/)) {
+                i = RSTART + RLENGTH
+                n = length(rest)
+                depth = 1
+                group = ""
+                while (i <= n && depth > 0) {
+                    c = substr(rest, i, 1)
+                    if (c == "(") depth++
+                    else if (c == ")") depth--
+                    if (depth > 0) group = group c
+                    i++
+                }
+                if (depth > 0) return 1
+                if (emit) {
+                    while (match(group, /clippy[[:space:]]*::[[:space:]]*[A-Za-z0-9_]+/)) {
+                        lint = substr(group, RSTART, RLENGTH)
+                        gsub(/[[:space:]]/, "", lint)
+                        printf "%s:%s\n", where, lint
+                        group = substr(group, RSTART + RLENGTH)
+                    }
+                    if (group ~ /(^|[^A-Za-z0-9_:])(warnings|unsafe_code|arithmetic_overflow|unconditional_panic)([^A-Za-z0-9_]|$)/)
+                        printf "%s:rustc-lint-that-must-stay-on\n", where
+                }
+                rest = substr(rest, i)
+            }
+            return 0
+        }
+        function flush() {
+            if (pending != "") scan(pending, 1, where)
+            pending = ""
+            lines = 0
+        }
+        {
+            # "path:line:text"; a path holds no colon.
+            first = index($0, ":")
+            path = substr($0, 1, first - 1)
+            rest = substr($0, first + 1)
+            second = index(rest, ":")
+            number = substr(rest, 1, second - 1)
+            text = substr(rest, second + 1)
+            if (pending != "" && path != pending_path) flush()
+            if (pending == "") {
+                if (text !~ /(allow|expect)[[:space:]]*\(/) next
+                pending = text
+                pending_path = path
+                where = path ":" number
+                lines = 1
+            } else {
+                pending = pending " " text
+                lines++
+            }
+            # An attribute never runs over more than a few lines.
+            if (scan(pending, 0, where) == 0 || lines >= 40) flush()
+        }
+        END { flush() }
+    '
+}
+
+# check_absent <description> <extended regex> [<regex of paths to exempt>]
 check_absent() {
     local hits
-    hits=$(library_code | grep -E -- "$2" || true)
+    hits=$(printf '%s\n' "$LIB" | grep -E -- "$2" || true)
+    if [ -n "${3:-}" ]; then
+        hits=$(printf '%s\n' "$hits" | grep -v -E -- "$3" || true)
+    fi
     if [ -z "$hits" ]; then
         pass "$1"
     else
         fail "$1"
-        printf '%s\n' "$hits" | sed 's/^/          /' | head -20
+        show "$hits"
     fi
 }
 
@@ -90,6 +226,14 @@ if [ "$RUN_CARGO" -eq 1 ]; then
             printf '%s\n' "$log" | tail -40 | sed 's/^/          /'
         fi
     }
+    missing_tool() {
+        NOT_RUN="$NOT_RUN $1"
+        if [ "$ALLOW_MISSING_TOOLS" -eq 1 ]; then
+            info "$1 is not installed: $2 NOT checked (--allow-missing-tools)"
+        else
+            fail "$1 is not installed: $2 cannot be checked (install it, or pass --allow-missing-tools)"
+        fi
+    }
     run "cargo build" cargo build --quiet
     run "cargo build --no-default-features" cargo build --quiet --no-default-features
     run "cargo test" cargo test --quiet
@@ -99,15 +243,16 @@ if [ "$RUN_CARGO" -eq 1 ]; then
         run "cargo clippy --all-targets (warnings denied)" cargo clippy --quiet --all-targets -- -D warnings
         run "cargo clippy --all-targets --no-default-features (warnings denied)" cargo clippy --quiet --all-targets --no-default-features -- -D warnings
     else
-        info "clippy is not installed; lint set of proposal 10.2 not checked"
+        missing_tool clippy "the lint set of proposal 10.2 (indexing, slicing, casts, arithmetic)"
     fi
     if cargo fmt --version >/dev/null 2>&1; then
         run "cargo fmt --check" cargo fmt --check
     else
-        info "rustfmt is not installed; formatting not checked"
+        missing_tool rustfmt "formatting"
     fi
 else
-    info "cargo steps skipped (--no-cargo)"
+    info "cargo steps skipped (--no-cargo): build, tests, doc, clippy and fmt NOT checked"
+    NOT_RUN="$NOT_RUN cargo"
 fi
 
 echo "== dependencies =="
@@ -117,63 +262,95 @@ if [ -f Cargo.lock ]; then
 else
     info "no Cargo.lock yet (run cargo build)"
 fi
-if grep -Eq '^\[(dependencies|dev-dependencies|build-dependencies|target\.)' Cargo.toml; then
-    fail "Cargo.toml declares dependencies"
+# The manifest without comments. Nothing in it needs the word
+# "dependencies", a target-, patch-, replace- or workspace table, a lint
+# table or a build script; so each of them is refused wherever and however
+# it is written (indented header, dotted key, inline table).
+manifest=$(sed 's/[[:space:]]*#.*$//' Cargo.toml)
+manifest_hits=$(printf '%s\n' "$manifest" | grep -n -E '\bdependencies\b|^[[:space:]]*\[+[[:space:]]*(target|patch|replace|workspace|lints)\b|^[[:space:]]*(target|patch|replace|workspace|lints)[[:space:]]*[.=]' || true)
+if [ -z "$manifest_hits" ]; then
+    pass "Cargo.toml declares no dependencies, targets, patches, workspace or lint tables"
 else
-    pass "Cargo.toml declares no dependencies"
+    fail "Cargo.toml declares dependencies (or a target, patch, replace, workspace or lints table)"
+    show "$manifest_hits"
 fi
-if [ -e build.rs ] || grep -Eq '^[[:space:]]*build[[:space:]]*=' Cargo.toml; then
-    fail "a build script exists"
+build_hits=$(printf '%s\n' "$manifest" | grep -n -E '(^|[^A-Za-z0-9_-])build[[:space:]]*=|\blinks[[:space:]]*=|\bproc-macro\b' || true)
+if [ -e build.rs ] || [ -n "$build_hits" ]; then
+    fail "a build script (or a links key, or a proc-macro crate) exists"
+    [ -n "$build_hits" ] && show "$build_hits"
 else
     pass "no build script"
 fi
+config_files=""
+for f in .cargo/config .cargo/config.toml clippy.toml .clippy.toml rustfmt.toml .rustfmt.toml; do
+    [ -e "$f" ] && config_files="$config_files $f"
+done
+if [ -z "$config_files" ]; then
+    pass "no cargo, clippy or rustfmt configuration file changes what the checks mean"
+else
+    fail "configuration file(s) that can change lints or formatting:$config_files"
+fi
 
 echo "== forbidden constructs in library code =="
-after_tests=$(code_after_tests)
-if [ -z "$after_tests" ]; then
-    pass "the test module is the last item of every file"
+module_errors=$(test_module_errors)
+if [ -z "$module_errors" ]; then
+    pass "every test module is \`#[cfg(test)] mod <name> { ... }\` at the end of its file"
 else
-    fail "code after a #[cfg(test)] module (it would escape the checks below)"
-    printf '%s\n' "$after_tests" | sed 's/^/          /' | head -20
+    fail "test module layout (code could escape the checks below)"
+    show "$module_errors"
 fi
+LIB=$(library_code)
+# The lint names of the `deny(...)` block are not uses of the words, and
+# neither is the one compile-time read of the package version.
+LIB=$(printf '%s\n' "$LIB" | sed -E 's/clippy[[:space:]]*::[[:space:]]*[A-Za-z0-9_]+/clippy-lint/g; s/env!\("CARGO_PKG_VERSION"\)/package-version/g')
 check_absent "no unsafe" '\bunsafe\b'
-check_absent "no unwrap()" '\.unwrap\(\)'
-check_absent "no expect()" '\.expect\('
-check_absent "no panic!" '\bpanic!'
-check_absent "no todo!" '\btodo!'
-check_absent "no unimplemented!" '\bunimplemented!'
-check_absent "no unreachable!" '\bunreachable!'
-check_absent "no assert! outside tests" '\b(debug_)?assert(_eq|_ne)?!'
-check_absent "no process exit or abort" 'process::(exit|abort)'
-check_absent "no include! or include_str!" '\binclude(_str)?!'
-include_hits=$(library_code | grep -E '\binclude_bytes!' | grep -v '^src/zone/embedded\.rs:' || true)
-if [ -z "$include_hits" ]; then
-    pass "include_bytes! only in zone/embedded.rs"
-else
-    fail "include_bytes! outside zone/embedded.rs"
-    printf '%s\n' "$include_hits" | sed 's/^/          /'
-fi
+check_absent "no unwrap (method, path or import)" '\bunwrap\b|\bunwrap_unchecked\b'
+check_absent "no expect (method, path, import or attribute)" '\bexpect\b|\bexpect_err\b'
+check_absent "no panic (macro or std::panic)" '\bpanic\b|\bpanic_any\b|\bresume_unwind\b'
+check_absent "no todo!" '\btodo\b'
+check_absent "no unimplemented!" '\bunimplemented\b'
+check_absent "no unreachable!" '\bunreachable\b|\bunreachable_unchecked\b'
+check_absent "no assert! outside tests" '\b(debug_)?assert(_eq|_ne)?\b'
+check_absent "no std::process, exit or abort" '\bprocess\b|\bexit\b|\babort\b'
+check_absent "no include! or include_str!" '\binclude(_str)?[[:space:]]*!'
+check_absent "include_bytes! only in zone/embedded.rs" '\binclude_bytes\b' '^src/zone/embedded\.rs:'
 
-if grep -q '^#!\[forbid(unsafe_code)\]' src/lib.rs; then pass "lib.rs forbids unsafe code"; else fail "lib.rs does not forbid unsafe code"; fi
-for lint in unwrap_used expect_used panic todo unimplemented unreachable indexing_slicing string_slice \
-            cast_possible_truncation cast_sign_loss cast_possible_wrap arithmetic_side_effects; do
-    if ! grep -q "clippy::$lint" src/lib.rs; then fail "lib.rs does not deny clippy::$lint"; fi
-done
-pass "lib.rs carries the lint set of proposal 10.2"
+# The crate attributes, read from the file itself with white space removed,
+# so that a changed level (`allow(`, `warn(`), a changed condition or a
+# missing lint cannot pass.
+lib_flat=$(sed 's://.*$::' src/lib.rs | tr -d '[:space:]')
+case "$lib_flat" in
+    *'#![forbid(unsafe_code)]'*) pass "lib.rs forbids unsafe code" ;;
+    *) fail "lib.rs does not carry #![forbid(unsafe_code)]" ;;
+esac
+deny_block=$(printf '%s' "$lib_flat" | grep -o -E '#!\[cfg_attr\(not\(test\),deny\([A-Za-z0-9_:,]*\)\)\]' || true)
+if [ -z "$deny_block" ]; then
+    fail "lib.rs has no #![cfg_attr(not(test), deny(...))] block of clippy lints"
+elif [ "$(printf '%s\n' "$deny_block" | wc -l)" -ne 1 ]; then
+    fail "lib.rs has more than one #![cfg_attr(not(test), deny(...))] block"
+else
+    missing=""
+    for lint in unwrap_used expect_used panic todo unimplemented unreachable indexing_slicing string_slice \
+                cast_possible_truncation cast_sign_loss cast_possible_wrap arithmetic_side_effects; do
+        case "$deny_block" in
+            *"(clippy::$lint,"*|*",clippy::$lint,"*|*",clippy::$lint)"*|*"(clippy::$lint)"*) ;;
+            *) missing="$missing clippy::$lint" ;;
+        esac
+    done
+    if [ -z "$missing" ]; then
+        pass "lib.rs denies the lint set of proposal 10.2"
+    else
+        fail "lib.rs does not deny:$missing"
+    fi
+fi
 
 echo "== environment access =="
-env_hits=$(library_code | grep -E 'env::(var|vars|var_os|vars_os|args)' | grep -v '^src/util/mod\.rs:' || true)
-if [ -z "$env_hits" ]; then
-    pass "environment is read only through util::env_var"
-else
-    fail "environment read outside util::env_var"
-    printf '%s\n' "$env_hits" | sed 's/^/          /'
-fi
-env_users=$(library_code | grep -E '\benv_var\(' | cut -d: -f1 | sort -u | grep -v -E '^src/(util/mod|settings|zone/system|zone/db)\.rs$' || true)
+check_absent "std::env is used only in util/mod.rs" '\benv\b' '^src/util/mod\.rs:'
+env_users=$(printf '%s\n' "$LIB" | grep -E '\benv_(var|is_set)\b' | cut -d: -f1 | sort -u | grep -v -E '^src/(util/mod|settings|zone/system|zone/db)\.rs$' || true)
 if [ -z "$env_users" ]; then
-    pass "util::env_var is used only by settings, zone/system and zone/db"
+    pass "util::env_var and util::env_is_set are used only by settings, zone/system and zone/db"
 else
-    fail "util::env_var used in: $(echo "$env_users" | tr '\n' ' ')"
+    fail "the environment readers of util are used in: $(echo "$env_users" | tr '\n' ' ')"
 fi
 
 echo "== embedded time zone data =="
@@ -189,7 +366,12 @@ if [ -f src/zone/data/tzdb.bin.sha256 ]; then
         actual=""
     fi
     if [ -z "$actual" ]; then
-        info "no sha256 tool; the hash of tzdb.bin was not checked"
+        NOT_RUN="$NOT_RUN sha256"
+        if [ "$ALLOW_MISSING_TOOLS" -eq 1 ]; then
+            info "no sha256 tool: the hash of tzdb.bin NOT checked (--allow-missing-tools)"
+        else
+            fail "no sha256 tool (sha256sum or shasum): the hash of tzdb.bin cannot be checked"
+        fi
     elif [ "$actual" = "$recorded" ]; then
         pass "tzdb.bin matches its recorded SHA-256"
     else
@@ -200,26 +382,49 @@ else
 fi
 
 echo "== lint allowances =="
-# Every allowance of the arithmetic lint needs a range proof right above it.
-unproven=$(find src -name '*.rs' -print0 | sort -z | xargs -0 awk '
-    FNR == 1 { proof = 0 }
-    /^[[:space:]]*\/\/ Range proof:/ { proof = FNR }
-    /^[[:space:]]*\/\// { next }
-    /allow\(clippy::arithmetic_side_effects\)/ {
-        if (proof == 0 || FNR - proof > 12) printf "%s:%d\n", FILENAME, FNR
-    }
-    /^[[:space:]]*$/ { proof = 0 }
-')
-if [ -z "$unproven" ]; then
-    pass "every allow(clippy::arithmetic_side_effects) carries a range proof"
+# Every allow/expect of a clippy lint must be listed in tools/clippy-allow.txt
+# as "<path> <lint> <count>". The list is short on purpose: a new entry is a
+# reviewed decision, and an entry that no longer matches is a failure too.
+ALLOWLIST=tools/clippy-allow.txt
+found=$(lint_allowances | sed -E 's/^([^:]*):[0-9]+:(.*)$/\1 \2/' | sort | uniq -c | awk '{ print $2 " " $3 " " $1 }')
+if [ -f "$ALLOWLIST" ]; then
+    listed=$(sed 's/[[:space:]]*#.*$//' "$ALLOWLIST" | awk 'NF == 3 { print $1 " " $2 " " $3 } NF != 0 && NF != 3 { print "malformed-line " NR " 0" }' | sort)
+    listed=$(printf '%s\n' "$listed" | grep . || true)
 else
-    fail "allow(clippy::arithmetic_side_effects) without a '// Range proof:' comment above it"
-    printf '%s\n' "$unproven" | sed 's/^/          /'
+    listed=""
+    fail "$ALLOWLIST is missing"
 fi
-allow_hits=$(library_code | grep -E 'allow\(clippy::' || true)
-allow_count=$(printf '%s' "$allow_hits" | grep -c . || true)
-info "$allow_count clippy allowance(s) in library code (each needs a range proof or reason next to it)"
-if [ "$VERBOSE" -eq 1 ] && [ -n "$allow_hits" ]; then printf '%s\n' "$allow_hits" | sed 's/^/          /'; fi
+found_sorted=$(printf '%s\n' "$found" | grep . | sort || true)
+if [ "$found_sorted" = "$listed" ]; then
+    count=$(printf '%s\n' "$found_sorted" | awk '{ n += $3 } END { print n + 0 }')
+    pass "every allow/expect of a clippy lint is listed in $ALLOWLIST ($count in all)"
+else
+    fail "allow/expect attributes naming clippy lints differ from $ALLOWLIST"
+    echo "          in the code (path lint count):"
+    show "${found_sorted:-(none)}"
+    echo "          in $ALLOWLIST:"
+    show "${listed:-(none)}"
+    if [ "$VERBOSE" -eq 1 ]; then lint_allowances | sed 's/^/          /'; fi
+fi
+# Every allowance of the arithmetic lint needs a range proof right above it.
+unproven=""
+while IFS=: read -r file line lint; do
+    [ "$lint" = "clippy::arithmetic_side_effects" ] || continue
+    from=$((line > 12 ? line - 12 : 1))
+    # The proof is the nearest comment block above, with no blank line between.
+    if ! sed -n "${from},${line}p" "$file" | awk '
+            /^[[:space:]]*$/ { proof = 0 }
+            /^[[:space:]]*\/\/ Range proof:/ { proof = 1 }
+            END { exit proof ? 0 : 1 }'; then
+        unproven="$unproven$file:$line"$'\n'
+    fi
+done < <(lint_allowances)
+if [ -z "$unproven" ]; then
+    pass "every allowance of clippy::arithmetic_side_effects carries a range proof"
+else
+    fail "allowance of clippy::arithmetic_side_effects without a '// Range proof:' comment above it"
+    show "$unproven"
+fi
 skeleton=$(grep -rc 'SKELETON' src --include='*.rs' | awk -F: '{ n += $2 } END { print n + 0 }')
 if [ "$skeleton" -eq 0 ]; then
     pass "no SKELETON lint allowances left"
@@ -265,7 +470,7 @@ while IFS= read -r line; do
             upward_list="$upward_list$file (layer $own) -> $target (layer $tl)"$'\n'
         fi
     done
-done < <(library_code | grep -E 'crate::[a-z_]+')
+done < <(printf '%s\n' "$LIB" | grep -E 'crate::[a-z_]+')
 if [ "$upward" -eq 0 ]; then
     pass "no upward layer references"
 else
@@ -276,7 +481,7 @@ fi
 echo "== stubs =="
 # Fallible stubs are calls of util::stub() in code (comments do not count);
 # infallible stubs are marked with a `// STUB` comment line.
-stub_calls=$(library_code | grep -F 'util::stub()' | grep -v '^src/util/mod\.rs:' || true)
+stub_calls=$(printf '%s\n' "$LIB" | grep -E '\bstub[[:space:]]*\(' | grep -v '^src/util/mod\.rs:' || true)
 stub_marks=$(grep -rnE '^[[:space:]]*//[[:space:]]*STUB\b|[;{})][[:space:]]*//[[:space:]]*STUB\b' src --include='*.rs' || true)
 fallible=$(printf '%s' "$stub_calls" | grep -c . || true)
 infallible=$(printf '%s' "$stub_marks" | grep -c . || true)
@@ -292,10 +497,24 @@ else
     info "stub count: $total ($fallible util::stub() + $infallible // STUB); must be 0 at release"
 fi
 
+if [ "$RELEASE" -eq 1 ]; then
+    echo "== self-test of this script =="
+    # Applies every known way around the rules to a copy of the sources and
+    # requires this script to fail on each (tools/check-selftest.sh).
+    if log=$(bash tools/check-selftest.sh 2>&1); then
+        pass "tools/check-selftest.sh: $(printf '%s\n' "$log" | tail -1)"
+    else
+        fail "tools/check-selftest.sh"
+        printf '%s\n' "$log" | tail -40 | sed 's/^/          /'
+    fi
+fi
+
 echo
-if [ "$FAILED" -eq 0 ]; then
-    echo "check.sh: all checks passed"
-else
+if [ "$FAILED" -ne 0 ]; then
     echo "check.sh: FAILED"
+elif [ -n "$NOT_RUN" ]; then
+    echo "check.sh: the checks that ran passed; NOT RUN:$NOT_RUN"
+else
+    echo "check.sh: all checks passed"
 fi
 exit "$FAILED"

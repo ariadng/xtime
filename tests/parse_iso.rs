@@ -35,7 +35,7 @@ fn out_of_range(text: &str, value: i64, unit: &str) {
 
 #[test]
 fn calendar_dates() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(parse("2016"), "2016-01-01T00:00:00.000Z");
     assert_eq!(parse("2016-05"), "2016-05-01T00:00:00.000Z");
     assert_eq!(parse("201605"), "2016-05-01T00:00:00.000Z");
@@ -48,7 +48,7 @@ fn calendar_dates() {
 
 #[test]
 fn extended_years() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(parse("+002016-05-25"), "2016-05-25T00:00:00.000Z");
     assert_eq!(parse("-000001-01-01"), "-000001-01-01T00:00:00.000Z");
     assert_eq!(parse("+010000-01-01"), "+010000-01-01T00:00:00.000Z");
@@ -66,7 +66,7 @@ fn extended_years() {
 
 #[test]
 fn the_limits_of_the_range() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let max = DateTime::from_iso("+275760-09-13T00:00:00.000Z").unwrap();
     assert_eq!(max.to_millis(), 8_640_000_000_000_000);
     let min = DateTime::from_iso("-271821-04-20T00:00:00.000Z").unwrap();
@@ -98,7 +98,7 @@ fn the_limits_of_the_range() {
 
 #[test]
 fn week_dates() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(parse("2016-W21-3"), "2016-05-25T00:00:00.000Z");
     assert_eq!(parse("2016W213"), "2016-05-25T00:00:00.000Z");
     assert_eq!(parse("2016-W21"), "2016-05-23T00:00:00.000Z");
@@ -115,7 +115,7 @@ fn week_dates() {
 
 #[test]
 fn ordinal_dates() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(parse("2016-200"), "2016-07-18T00:00:00.000Z");
     assert_eq!(parse("2016200"), "2016-07-18T00:00:00.000Z");
     assert_eq!(parse("2000-366"), "2000-12-31T00:00:00.000Z");
@@ -126,7 +126,7 @@ fn ordinal_dates() {
 
 #[test]
 fn times_after_a_date() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(parse("2016-05-25T09"), "2016-05-25T09:00:00.000Z");
     assert_eq!(parse("2016-05-25T09:24"), "2016-05-25T09:24:00.000Z");
     assert_eq!(parse("2016-05-25T0924"), "2016-05-25T09:24:00.000Z");
@@ -146,7 +146,7 @@ fn times_after_a_date() {
 
 #[test]
 fn fractions_are_truncated_to_milliseconds() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(
         parse("2016-05-25T09:24:15,123456"),
         "2016-05-25T09:24:15.123Z"
@@ -174,7 +174,7 @@ fn fractions_are_truncated_to_milliseconds() {
 
 #[test]
 fn time_only_uses_today() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Now is 2020-07-15T12:34:56.789Z.
     assert_eq!(parse("09:24"), "2020-07-15T09:24:00.000Z");
     assert_eq!(parse("09"), "2020-07-15T09:00:00.000Z");
@@ -193,7 +193,7 @@ fn time_only_uses_today() {
 
 #[test]
 fn hour_24_is_the_next_midnight() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(parse("2016-05-25T24:00"), "2016-05-26T00:00:00.000Z");
     assert_eq!(parse("2016-05-25T24:00:00"), "2016-05-26T00:00:00.000Z");
     assert_eq!(parse("2016-05-25T24"), "2016-05-26T00:00:00.000Z");
@@ -209,7 +209,7 @@ fn hour_24_is_the_next_midnight() {
 
 #[test]
 fn leap_seconds_follow_the_policy() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     out_of_range("2016-12-31T23:59:60", 60, "second");
     out_of_range("2016-12-31T23:59:60Z", 60, "second");
     out_of_range("2016-12-31T23:59:61Z", 61, "second");
@@ -231,7 +231,7 @@ fn leap_seconds_follow_the_policy() {
 
 #[test]
 fn field_ranges() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     out_of_range("2016-02-30", 30, "day");
     out_of_range("2016-13-01", 13, "month");
     out_of_range("2016-00-10", 0, "month");
@@ -243,7 +243,7 @@ fn field_ranges() {
 
 #[test]
 fn offsets() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(
         parse("2016-05-25T09:24:15+0530"),
         "2016-05-25T03:54:15.000Z"
@@ -287,8 +287,8 @@ fn offsets() {
 
 #[test]
 fn bracketed_zones() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     assert_eq!(
         parse("2016-05-25T09:24:15[Europe/Paris]"),
         "2016-05-25T07:24:15.000Z"
@@ -350,7 +350,7 @@ fn bracketed_zones() {
 
 #[test]
 fn bracketed_utc_needs_no_database() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = DateTime::from_iso_with("2016-05-25T09:24:15[UTC]", &keep()).unwrap();
     assert_eq!(dt.to_millis(), 1_464_168_255_000);
     assert_eq!(dt.zone_name(), "UTC");
@@ -358,7 +358,7 @@ fn bracketed_utc_needs_no_database() {
 
 #[test]
 fn bracketed_offsets_are_an_extension() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // RFC 9557 form, as `to_iso` writes it for fixed zones that have no
     // IANA name. Luxon rejects these.
     let dt = DateTime::from_iso_with("2016-05-25T09:24:15+05:30[+05:30]", &keep()).unwrap();
@@ -373,8 +373,8 @@ fn bracketed_offsets_are_an_extension() {
 
 #[test]
 fn offset_and_zone_follow_rfc_9557_by_default() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     // C2 of the security review: the three reproducers.
     // 1. A valid string whose offset picks the second 01:30 of the night.
     let second = DateTime::from_iso_with("2016-11-06T01:30:00-05:00[America/New_York]", &keep());
@@ -423,8 +423,8 @@ fn offset_and_zone_follow_rfc_9557_by_default() {
 
 #[test]
 fn strict_offset_checks_the_offset_against_the_zone() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     let strict = keep().strict_offset(true);
     let ok = DateTime::from_iso_with("2016-05-25T09:24:15+02:00[Europe/Paris]", &strict).unwrap();
     assert_eq!(iso(&ok), "2016-05-25T09:24:15.000+02:00");
@@ -453,8 +453,8 @@ fn strict_offset_checks_the_offset_against_the_zone() {
 
 #[test]
 fn zone_handling_of_the_luxon_docs() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     // The default zone is America/New_York.
     let dt = DateTime::from_iso("2017-05-15T09:10:23-09:00").unwrap();
     assert_eq!(iso(&dt), "2017-05-15T14:10:23.000-04:00");
@@ -480,8 +480,8 @@ fn zone_handling_of_the_luxon_docs() {
 
 #[test]
 fn gaps_and_overlaps() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     // Spring forward: 02:30 does not exist and moves forward.
     let dt = DateTime::from_iso("2017-03-12T02:30:00").unwrap();
     assert_eq!(iso(&dt), "2017-03-12T03:30:00.000-04:00");
@@ -512,7 +512,7 @@ fn gaps_and_overlaps() {
 
 #[test]
 fn options_are_applied() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let opts = DateTimeOptions::new().zone("UTC+3").locale("fr");
     let dt = DateTime::from_iso_with("2016-05-25T09:24:15Z", &opts).unwrap();
     assert_eq!(iso(&dt), "2016-05-25T12:24:15.000+03:00");
@@ -538,7 +538,7 @@ fn options_are_applied() {
 
 #[test]
 fn garbage_is_unparsable() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for text in [
         "",
         " ",
@@ -561,7 +561,7 @@ fn garbage_is_unparsable() {
 
 #[test]
 fn errors_echo_the_input_safely() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Control characters are escaped, long input is cut at 120 characters.
     let err = DateTime::from_iso("2016\n\u{1b}[31m").unwrap_err();
     let text = err.explanation().unwrap();
@@ -574,7 +574,7 @@ fn errors_echo_the_input_safely() {
 
 #[test]
 fn the_length_cap_comes_first() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let at_cap = format!("2016-05-25T09:24:15.{}", "1".repeat(1024 - 20));
     assert_eq!(at_cap.len(), 1024);
     assert_eq!(parse(&at_cap), "ERR unparsable");
@@ -595,7 +595,7 @@ fn the_length_cap_comes_first() {
 
 #[test]
 fn from_str_is_from_iso() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt: DateTime = "2016-05-25T09:24:15.123+05:30".parse().unwrap();
     assert_eq!(iso(&dt), "2016-05-25T03:54:15.123Z");
     let err = "nope".parse::<DateTime>().unwrap_err();

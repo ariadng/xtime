@@ -1,0 +1,14 @@
+# Every `allow(...)` / `expect(...)` attribute in library code (src/, outside
+# test modules) that names a clippy lint, as:  <path> <lint> <count>
+#
+# tools/check.sh fails when the code and this list differ in either
+# direction. Adding a line is a reviewed decision: say why next to the
+# attribute, and for clippy::arithmetic_side_effects put a `// Range proof:`
+# comment directly above it (check.sh requires one).
+
+# `DateTime::local` and `DateTime::utc` take the seven calendar fields.
+src/datetime/create.rs clippy::too_many_arguments 2
+# The four day-number functions; each carries a range proof.
+src/math.rs clippy::arithmetic_side_effects 4
+# `f64_to_i64_trunc`, the single float-to-integer conversion; range-checked.
+src/util/num.rs clippy::cast_possible_truncation 1

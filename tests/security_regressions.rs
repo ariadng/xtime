@@ -87,7 +87,7 @@ fn c1_scope_drop_runs_user_drop_with_a_consistent_scope_list() {
 
 #[test]
 fn c2_offset_beside_a_zone_must_be_valid_for_the_zone() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Needs no zone data: a bracketed offset is a zone too.
     let ok = DateTime::from_iso_with("2016-05-25T09:24:00+02:00[+02:00]", &keep()).unwrap();
     assert_eq!(ok.offset(), 120);
@@ -125,8 +125,8 @@ fn c2_offset_beside_a_zone_must_be_valid_for_the_zone() {
 
 #[test]
 fn c2_reproducers_with_named_zones() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     let iso = |text: &str| DateTime::from_iso_with(text, &keep()).map(|dt| dt.to_iso());
     assert_eq!(
         iso("2016-11-06T01:30:00-05:00[America/New_York]").unwrap(),
@@ -179,7 +179,7 @@ fn nine_units() -> Duration {
 
 #[test]
 fn c3_list_patterns_cannot_multiply_the_output() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // The reviewer's patterns: `{0} ` followed by k copies of `{1}`.
     for (i, k) in [2usize, 4, 7, 2000].into_iter().enumerate() {
         let mut data = Locale::resolve("en-US").data().clone();
@@ -243,7 +243,7 @@ fn c3_list_patterns_cannot_multiply_the_output() {
 
 #[test]
 fn c16_built_in_locales_cannot_be_replaced() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let january = |tag: &str| {
         DateTime::utc_ymd(2020, 1, 5)
             .unwrap()
@@ -531,7 +531,7 @@ fn c5_embedded_detection_is_disabled_in_this_process_too() {
 
 #[test]
 fn c6_zones_with_one_name_and_different_rules_are_different() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = IanaZone::from_tzif_bytes("Some/Zone", &fixed_tzif(3600)).unwrap();
     let b = IanaZone::from_tzif_bytes("Some/Zone", &fixed_tzif(-36_000)).unwrap();
     let same = IanaZone::from_tzif_bytes("Some/Zone", &fixed_tzif(3600)).unwrap();
@@ -681,7 +681,7 @@ fn c7_s4_cache_serves_canonical_names_and_can_be_reset() {
 
 #[test]
 fn c8_interval_from_iso_rejects_a_second_separator() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for bad in [
         "2016-05-25/2016-05-26/'; DROP TABLE users; --",
         "2016-05-25/P1D/\0\n<script>",
@@ -703,8 +703,8 @@ fn c8_interval_from_iso_rejects_a_second_separator() {
 
 #[test]
 fn c8_a_slash_inside_a_bracketed_zone_still_does_not_split() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     let text = "2016-05-25T09:00:00[Europe/Paris]/2016-05-26T09:00:00[Europe/Paris]";
     assert!(Interval::from_iso(text).is_ok());
     assert!(Interval::from_iso(&format!("{text}/trailing")).is_err());
@@ -785,7 +785,7 @@ fn c9_a_forgotten_guard_stays_on_its_thread_only() {
 
 #[test]
 fn c10_offset_minutes_above_59_are_rejected_everywhere() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for bad in ["+05:99", "+0599", "+05:60", "-00:60", "+99:99", "+12:75"] {
         let iso = format!("2016-05-25T09:24{bad}");
         assert_eq!(
@@ -846,7 +846,7 @@ fn c10_offset_minutes_above_59_are_rejected_everywhere() {
 
 #[test]
 fn c11_weekday_and_week_number_zero_are_out_of_range() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for (text, fmt) in [
         ("0", "E"),
         ("0", "c"),
@@ -881,7 +881,7 @@ fn c11_weekday_and_week_number_zero_are_out_of_range() {
 
 #[test]
 fn c12_separator_is_capped_and_long_formats_are_reported_where_possible() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = DateTime::utc_ymd(2017, 1, 1).unwrap();
     let b = DateTime::utc_ymd(2017, 1, 2).unwrap();
     let interval = Interval::from_date_times(&a, &b).unwrap();
@@ -1087,7 +1087,7 @@ fn g7_a_default_locale_cannot_break_every_later_call() {
 
 #[test]
 fn c15_quotes_and_backslashes_are_escaped_in_error_text() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let unescaped_quotes = |text: &str| {
         let mut count = 0;
         let mut escaped = false;
@@ -1143,7 +1143,7 @@ fn c15_quotes_and_backslashes_are_escaped_in_error_text() {
 
 #[test]
 fn c19_hostile_transition_tables_give_consistent_results() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // 4096 transitions one second apart, alternating between two offsets.
     let mut raw = Raw::sample();
     let start = 1_600_000_000i64;
@@ -1253,7 +1253,7 @@ fn c20_conversion_matrix_rejects_unusable_ratios() {
 
 #[test]
 fn s3_windows_device_names_are_not_zone_names() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let bytes = fixed_tzif(60);
     for name in [
         "CON",

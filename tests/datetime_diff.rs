@@ -1,5 +1,13 @@
 //! `diff`, `diff_now`, `until`, `has_same`, `equals` (R§3.8, R§3.9, R§7.4).
-//! Expected values are real Luxon 3.7.2 output in UTC.
+//! Expected values are real Luxon output in UTC.
+//!
+//! "Luxon" is the project's reference: the `master` branch of
+//! `moment/luxon` at commit f427515, which is later than the published
+//! 3.7.2 release (it still calls itself 3.7.2) and is not released. See
+//! `docs/plan/deviations.md`, "Luxon reference version".
+//! The `diff` values here are those of that commit: the npm package
+//! `luxon@3.7.2` gives other last digits for some fractional results,
+//! because `Duration#shiftTo` was rewritten after the release.
 
 #[macro_use]
 mod common;
@@ -33,7 +41,7 @@ fn s(v: f64) -> Option<f64> {
 
 #[test]
 fn luxon_table() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = DateTime::utc(1982, 5, 25, 9, 45, 0, 0).unwrap();
     let b = DateTime::utc(1983, 10, 14, 10, 30, 0, 0).unwrap();
     let all = [
@@ -149,7 +157,7 @@ fn luxon_table() {
 
 #[test]
 fn month_ends_and_leap_days() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let months = |a: &DateTime, b: &DateTime| a.diff(b, Unit::Month).unwrap().months();
     assert_eq!(months(&utc(2017, 3, 13), &utc(2017, 2, 13)), 1.0);
     assert_eq!(months(&utc(2017, 2, 28), &utc(2017, 1, 31)), 1.0);
@@ -245,7 +253,7 @@ fn month_ends_and_leap_days() {
 
 #[test]
 fn across_zones() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // The Madrid example of R§3.8 with a fixed +02:00.
     let later = DateTime::from_object_with(
         DateObject::ymd(2022, 5, 10),
@@ -319,7 +327,7 @@ fn across_zones() {
 
 #[test]
 fn limits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let max = DateTime::from_millis(MAX_TS).unwrap();
     let min = DateTime::from_millis(-MAX_TS).unwrap();
     assert_eq!(
@@ -380,7 +388,7 @@ fn limits() {
 
 #[test]
 fn options_and_now() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = utc(2017, 2, 13);
     let b = utc(2017, 3, 13)
         .set_locale("en-GB")
@@ -427,7 +435,7 @@ fn diff_now(dt: &DateTime, units: impl Into<UnitSet>) -> [Option<f64>; 9] {
 
 #[test]
 fn has_same_and_equals() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = DateTime::utc(2017, 5, 15, 23, 0, 0, 0).unwrap();
     // R§3.9: local fields are compared, zones ignored.
     let tokyo = DateTime::from_object_with(
@@ -458,11 +466,44 @@ fn has_same_and_equals() {
     assert!(saturday.has_same(&sunday, Unit::Week));
     assert!(!saturday.has_same_with(&sunday, Unit::Week, locale_weeks));
     assert!(sunday.has_same_with(&utc(2017, 5, 27), Unit::Week, locale_weeks));
-    // At the last instant the unit runs past the range.
+    // Review finding 3 (core): a unit whose start or end cannot be
+    // represented has no members, at both ends of the time line, in both
+    // directions. Luxon answers `false` in each of these cases.
     let max = DateTime::from_millis(MAX_TS).unwrap();
-    assert!(max.has_same(&max, Unit::Day));
-    assert!(max.has_same(&max.minus(1i64).unwrap(), Unit::Year));
-    assert!(!max.has_same(&max.minus(1i64).unwrap(), Unit::Day));
+    let before_max = max.minus(30 * DAY).unwrap();
+    for unit in Unit::ALL {
+        assert!(!max.has_same(&max, unit), "{unit:?}");
+        assert!(!max.has_same(&max.minus(1i64).unwrap(), unit), "{unit:?}");
+        assert!(!max.minus(1i64).unwrap().has_same(&max, unit), "{unit:?}");
+    }
+    assert!(!max.has_same(&before_max, Unit::Year));
+    assert!(!before_max.has_same(&max, Unit::Year));
+    // The day before the last one is whole.
+    let day_before = max.minus(DAY).unwrap();
+    assert!(day_before.has_same(&day_before.plus(1i64).unwrap(), Unit::Day));
+    assert!(!day_before.has_same(&max, Unit::Day));
+    // The first instant is 00:00 on -271821-04-20: its second, minute,
+    // hour and day start there; its week, month, quarter and year start
+    // before the range.
+    let min = DateTime::from_millis(-MAX_TS).unwrap();
+    let after_min = min.plus(30 * DAY).unwrap();
+    assert_eq!(min.year(), after_min.year());
+    for unit in [Unit::Year, Unit::Quarter, Unit::Month, Unit::Week] {
+        assert!(!min.has_same(&min, unit), "{unit:?}");
+        assert!(!min.has_same(&min.plus(1i64).unwrap(), unit), "{unit:?}");
+        assert!(!min.plus(1i64).unwrap().has_same(&min, unit), "{unit:?}");
+    }
+    assert!(!min.has_same(&after_min, Unit::Year));
+    assert!(!after_min.has_same(&min, Unit::Year));
+    for unit in [Unit::Day, Unit::Hour, Unit::Minute, Unit::Second] {
+        assert!(min.has_same(&min, unit), "{unit:?}");
+        assert!(min.has_same(&min.plus(1i64).unwrap(), unit), "{unit:?}");
+        assert!(min.plus(1i64).unwrap().has_same(&min, unit), "{unit:?}");
+    }
+    assert!(min.has_same(&min, Unit::Millisecond));
+    // The first whole month.
+    let june = min.plus(60 * DAY).unwrap();
+    assert!(june.has_same(&june.plus(1i64).unwrap(), Unit::Month));
 
     // equals: instant, zone and locale configuration.
     assert!(a.equals(&a.clone()));
@@ -475,7 +516,7 @@ fn has_same_and_equals() {
 
 #[test]
 fn until_builds_an_interval() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let a = utc(2017, 2, 13);
     let b = utc(2017, 3, 13);
     let interval = a.until(&b).unwrap();

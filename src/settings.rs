@@ -253,6 +253,27 @@ impl Ctx {
     }
 }
 
+/// The disambiguation rule in effect for the current thread: the newest
+/// scope that sets one, else the process setting. Reads one `Copy` value;
+/// nothing is cloned, so `set`, `plus` and `start_of` can ask on every
+/// call.
+pub(crate) fn disambiguation() -> Disambiguation {
+    let scoped = SCOPES
+        .try_with(|scopes| {
+            let scopes = scopes.try_borrow().ok()?;
+            scopes
+                .iter()
+                .rev()
+                .find_map(|(_, scope)| scope.disambiguation)
+        })
+        .ok()
+        .flatten();
+    match scoped {
+        Some(policy) => policy,
+        None => read_lock(&GLOBAL).disambiguation,
+    }
+}
+
 /// The settings snapshot for the current call: thread scope, then global,
 /// then built-in defaults.
 pub(crate) fn ctx() -> Ctx {
@@ -358,13 +379,17 @@ impl Settings {
     }
 
     /// Sets the process default zone. `"system"` (or any system zone)
-    /// restores the built-in default.
+    /// restores the built-in default. `"default"` names the default zone
+    /// itself and changes nothing, as in Luxon.
     ///
     /// ```no_run
     /// xtime::Settings::set_default_zone("UTC+3").unwrap();
     /// xtime::Settings::set_default_zone("system").unwrap();
     /// ```
     pub fn set_default_zone(zone: impl ToZone) -> Result<()> {
+        if zone.__is_default_spec() {
+            return Ok(());
+        }
         // Resolved before the lock is taken: resolution reads the settings.
         let zone = zone.to_zone()?;
         let stored = if zone.kind() == ZoneKind::System {
@@ -501,6 +526,11 @@ impl Settings {
     /// Sets the process cutoff year; stored modulo 100, as in Luxon
     /// (`2050` → 50).
     ///
+    /// A negative year is stored as its non-negative remainder (`-1` → 99,
+    /// so every two-digit year is read as 20xx). Luxon keeps the sign of
+    /// JavaScript's `%` there (`-1` stays −1, and every two-digit year is
+    /// read as 19xx); a negative cutoff has no sensible meaning in either.
+    ///
     /// ```no_run
     /// xtime::Settings::set_two_digit_cutoff_year(70);
     /// ```
@@ -520,7 +550,10 @@ impl Settings {
     }
 
     /// The default rule for ambiguous and nonexistent local times
-    /// (extension).
+    /// (extension). See [`Disambiguation`] for where it applies: creation
+    /// and parsing use it when the call has no rule of its own; `set`,
+    /// `plus`, `minus` and `set_zone_keep_local`, which take no options,
+    /// always use it.
     ///
     /// ```
     /// use xtime::{Disambiguation, Settings, SettingsOverride};
@@ -531,7 +564,11 @@ impl Settings {
         effective().disambiguation
     }
 
-    /// Sets the process default disambiguation rule (extension).
+    /// Sets the process default disambiguation rule (extension). With
+    /// [`Disambiguation::Reject`], `set`, `plus`, `minus` and
+    /// `set_zone_keep_local` return `NonexistentTime` or `AmbiguousTime`
+    /// where they would otherwise choose an instant (see
+    /// [`Disambiguation`]).
     ///
     /// ```no_run
     /// xtime::Settings::set_default_disambiguation(xtime::Disambiguation::Reject);
@@ -779,6 +816,9 @@ impl SettingsOverride {
     /// source already set on this override (if any), so call
     /// [`SettingsOverride::tz_source`] first. A zone that cannot be
     /// resolved is an `Err`. `"system"` selects the system zone.
+    /// `"default"` names the default zone itself: the override is left as
+    /// it is (the system zone after [`SettingsOverride::builtin`], no
+    /// override of the zone after [`SettingsOverride::new`]).
     ///
     /// ```
     /// use xtime::SettingsOverride;
@@ -786,6 +826,9 @@ impl SettingsOverride {
     /// assert!(SettingsOverride::new().zone("Not/AZone!").is_err());
     /// ```
     pub fn zone(mut self, zone: impl ToZone) -> Result<Self> {
+        if zone.__is_default_spec() {
+            return Ok(self);
+        }
         let resolved = {
             let source_scope = self
                 .tz_source
@@ -857,7 +900,9 @@ impl SettingsOverride {
         self
     }
 
-    /// Overrides the two-digit cutoff year (stored modulo 100).
+    /// Overrides the two-digit cutoff year (stored modulo 100; a negative
+    /// year as its non-negative remainder, see
+    /// [`Settings::set_two_digit_cutoff_year`]).
     ///
     /// ```
     /// let _ = xtime::SettingsOverride::new().two_digit_cutoff_year(70);
@@ -976,8 +1021,8 @@ mod tests {
 
     // These tests never write the global layer: the test runner is parallel
     // and other tests read it. Global setters are covered by the
-    // single-threaded integration test `tests/settings_global.rs` when a
-    // later package adds it, and by the doc examples marked `no_run`.
+    // single-threaded integration test `tests/security_global.rs` and by
+    // the doc examples marked `no_run`.
 
     #[test]
     fn builtin_defaults() {

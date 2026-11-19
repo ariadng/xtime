@@ -62,6 +62,26 @@ pub trait Zone: Send + Sync + fmt::Debug {
         self.name()
     }
 
+    /// The name to print in brackets in extended ISO output for the
+    /// instant `ts` (epoch milliseconds; extension). Defaults to
+    /// [`Zone::iana_name`].
+    ///
+    /// A zone whose name a reader cannot look up prints the numeric offset
+    /// it has at `ts` here ([`IanaZone::from_posix_tz`], and a system zone
+    /// that is only known by a TZ string or by the bytes of
+    /// `/etc/localtime`), so that the text parses back.
+    ///
+    /// ```
+    /// use xtime::{IanaZone, TimeZone, Zone};
+    /// assert_eq!(TimeZone::UTC.iana_name_at(0), "Etc/UTC");
+    /// let zone = IanaZone::from_posix_tz("CET-1CEST,M3.5.0,M10.5.0/3").unwrap();
+    /// assert_eq!(zone.iana_name_at(1_593_561_600_000), "+02:00"); // 2020-07-01
+    /// ```
+    fn iana_name_at(&self, ts: i64) -> String {
+        let _ = ts;
+        self.iana_name()
+    }
+
     /// `true` when the offset never changes.
     fn is_universal(&self) -> bool;
 
@@ -104,6 +124,14 @@ pub trait Zone: Send + Sync + fmt::Debug {
         None
     }
 
+    /// The [`FixedOffsetZone`] behind this zone, when it is one. Used by
+    /// `FixedOffsetZone::equals` to compare offsets without formatting
+    /// names; custom zones keep the provided `None`.
+    #[doc(hidden)]
+    fn __fixed(&self) -> Option<FixedOffsetZone> {
+        None
+    }
+
     /// Luxon `isValid`. Zones in xtime are always valid; an unknown zone is
     /// an `Err` at creation instead.
     fn is_valid(&self) -> bool {
@@ -112,8 +140,15 @@ pub trait Zone: Send + Sync + fmt::Debug {
 
     /// Maps a wall-clock time (milliseconds, as if it were UTC) to instants
     /// (extension). The provided implementation probes
-    /// [`Zone::offset_seconds`] at most six times; table-backed zones
+    /// [`Zone::offset_seconds`] at most four times; table-backed zones
     /// override it with an exact search.
+    ///
+    /// `local_ms` is not validated here: a value beyond the range a
+    /// `DateTime` can hold (±8.64e15 ms plus 100 hours) is silently
+    /// clamped to that range before it is resolved, so the instant in the
+    /// answer is then not `local_ms - offset`. Every `DateTime` operation
+    /// checks the range before it calls this; a direct caller that may
+    /// pass such values has to check it itself.
     fn resolve_local(&self, local_ms: i64) -> LocalResolution {
         resolve_local_by_probing(self, local_ms)
     }
@@ -198,6 +233,11 @@ impl ZoneKind {
 pub enum TzSource {
     /// The system zoneinfo directory when the zone is found there, else the
     /// embedded database. The default.
+    ///
+    /// The embedded database is asked only when the system has no such
+    /// zone or no database at all. A system file that exists but cannot be
+    /// used (malformed, too large, unreadable) is an error: a damaged
+    /// installation is reported, not hidden behind the embedded data.
     #[default]
     Auto,
     /// The system zoneinfo directory only.
@@ -245,6 +285,10 @@ pub enum SystemZoneDetection {
     LocaltimeBytes,
     /// Nothing usable was found; UTC is used.
     FallbackUtc,
+    /// `TZ` is set, but not to anything usable (empty, an unknown name, a
+    /// path outside the zoneinfo directory, a malformed rule): UTC is
+    /// used, as the C library does. `/etc/localtime` is not consulted.
+    TzEnvUnusable,
     /// Detection is switched off because the tz source is
     /// [`TzSource::Embedded`]: nothing was read; UTC is used.
     Disabled,
@@ -317,6 +361,10 @@ impl TimeZone {
     /// Luxon `normalizeZone` for strings: `"default"`, `"local"` or
     /// `"system"`, `"utc"` or `"gmt"`, `"utc+h[:mm]"`, or an IANA name, all
     /// ignoring case. Anything else is `Error::UnsupportedZone`.
+    ///
+    /// The minutes of a fixed offset need two digits, as in Luxon. So the
+    /// name of a fixed zone whose minutes are below 10 (`UTC+1:5` for 65
+    /// minutes, see [`FixedOffsetZone`]) does not parse back.
     ///
     /// ```
     /// use xtime::{TimeZone, Zone};
@@ -456,6 +504,9 @@ impl Zone for TimeZone {
     fn iana_name(&self) -> String {
         self.as_dyn().iana_name()
     }
+    fn iana_name_at(&self, ts: i64) -> String {
+        self.as_dyn().iana_name_at(ts)
+    }
     fn is_universal(&self) -> bool {
         self.as_dyn().is_universal()
     }
@@ -476,6 +527,9 @@ impl Zone for TimeZone {
     }
     fn __iana(&self) -> Option<&IanaZone> {
         self.as_dyn().__iana()
+    }
+    fn __fixed(&self) -> Option<FixedOffsetZone> {
+        self.as_dyn().__fixed()
     }
     fn is_valid(&self) -> bool {
         self.as_dyn().is_valid()
@@ -498,17 +552,32 @@ impl Zone for TimeZone {
 pub trait ToZone {
     /// Resolves the value to a zone.
     fn to_zone(&self) -> Result<TimeZone>;
+
+    /// `true` for the specifier `"default"` (any case): the default zone,
+    /// whatever it is when the value is used. Options and settings that
+    /// store a zone ask this first, so that `"default"` is not frozen to
+    /// the default zone of the moment the options were built.
+    #[doc(hidden)]
+    fn __is_default_spec(&self) -> bool {
+        false
+    }
 }
 
 impl ToZone for str {
     fn to_zone(&self) -> Result<TimeZone> {
         TimeZone::parse(self)
     }
+    fn __is_default_spec(&self) -> bool {
+        self.eq_ignore_ascii_case("default")
+    }
 }
 
 impl ToZone for String {
     fn to_zone(&self) -> Result<TimeZone> {
         TimeZone::parse(self)
+    }
+    fn __is_default_spec(&self) -> bool {
+        self.eq_ignore_ascii_case("default")
     }
 }
 
@@ -547,6 +616,9 @@ impl<T: ToZone + ?Sized> ToZone for &T {
     fn to_zone(&self) -> Result<TimeZone> {
         (**self).to_zone()
     }
+    fn __is_default_spec(&self) -> bool {
+        (**self).__is_default_spec()
+    }
 }
 
 /// Luxon `normalizeZone` for strings, against an explicit context (no
@@ -578,7 +650,7 @@ pub(crate) fn parse_zone_spec(spec: &str, ctx: &Ctx) -> Result<TimeZone> {
 /// between two transitions of any real zone.
 const PROBE_WINDOW_MS: i64 = 24 * 3_600_000;
 
-/// The generic implementation behind [`Zone::resolve_local`]: at most six
+/// The generic implementation behind [`Zone::resolve_local`]: at most four
 /// calls of `offset_seconds`, no loop on callback results.
 ///
 /// Exact when the zone has at most one transition within 24 hours on either
@@ -947,15 +1019,7 @@ mod tests {
             "utc ",
         ] {
             let e = p(bad).unwrap_err();
-            // The IANA lookup is a stub in phase 0; afterwards this is
-            // always UnsupportedZone.
-            assert!(
-                matches!(
-                    e.kind(),
-                    ErrorKind::UnsupportedZone | ErrorKind::InvalidArgument
-                ),
-                "{bad}: {e}"
-            );
+            assert_eq!(e.kind(), ErrorKind::UnsupportedZone, "{bad}: {e}");
         }
         let long = "a".repeat(MAX_TEXT_INPUT + 1);
         assert_eq!(p(&long).unwrap_err().kind(), ErrorKind::InputTooLong);
@@ -981,6 +1045,12 @@ mod tests {
         assert!(takes(String::from("utc")).is_ok());
         assert!(takes(60).is_ok());
         assert!(takes(&TimeZone::UTC).is_ok());
+        // Only the text "default" is the lazy default.
+        assert!("default".__is_default_spec() && "DEFAULT".__is_default_spec());
+        assert!(String::from("Default").__is_default_spec());
+        assert!((&"default").__is_default_spec());
+        assert!(!"system".__is_default_spec() && !"utc".__is_default_spec());
+        assert!(!TimeZone::UTC.__is_default_spec() && !60.__is_default_spec());
     }
 
     #[test]
@@ -990,6 +1060,9 @@ mod tests {
         assert_eq!(fixed.kind().as_str(), "fixed");
         assert!(fixed.is_universal() && fixed.is_valid());
         assert_eq!(fixed.iana_name(), "Etc/GMT-3");
+        assert_eq!(fixed.iana_name_at(12_345), "Etc/GMT-3");
+        assert_eq!(fixed.__fixed(), fixed.as_fixed());
+        assert_eq!(TimeZone::system().__fixed(), None);
         assert_eq!(fixed.to_string(), "UTC+3");
         assert_eq!(
             fixed
@@ -1017,5 +1090,7 @@ mod tests {
         assert_eq!(custom.offset(-1), 0.0);
         assert_eq!(custom.offset(0), 60.0);
         assert_eq!(custom.iana_name(), "Step");
+        assert_eq!(custom.iana_name_at(0), "Step");
+        assert_eq!(custom.__fixed(), None);
     }
 }

@@ -2,7 +2,11 @@
 //! `from_format_parser`: the parse token table (R§5.3, L369–L385) and the
 //! edge cases of R§7.5 with exact results and failure reasons.
 //!
-//! Expected values come from real Luxon 3.7.2 (default zone UTC, now =
+//! "Luxon" is the project's reference: `moment/luxon` `master` at commit
+//! f427515, later than the published 3.7.2 release and not released (see
+//! `docs/plan/deviations.md`, "Luxon reference version").
+//!
+//! Expected values come from that real Luxon (default zone UTC, now =
 //! 2020-07-15T12:34:56.789Z).
 
 #[macro_use]
@@ -54,7 +58,7 @@ fn out_of_range(text: &str, fmt: &str, value: i64, unit: &str) {
 
 #[test]
 fn year_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("1982", "y"), "1982-01-01T00:00:00.000Z");
     assert_eq!(ff("5", "y"), "0005-01-01T00:00:00.000Z");
     assert_eq!(ff("123456", "y"), "+123456-01-01T00:00:00.000Z");
@@ -75,7 +79,7 @@ fn year_tokens() {
 
 #[test]
 fn two_digit_years_and_the_cutoff() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("60", "yy"), "2060-01-01T00:00:00.000Z");
     assert_eq!(ff("61", "yy"), "1961-01-01T00:00:00.000Z");
     assert_eq!(ff("00", "yy"), "2000-01-01T00:00:00.000Z");
@@ -102,7 +106,7 @@ fn two_digit_years_and_the_cutoff() {
 
 #[test]
 fn month_and_day_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for fmt in ["M yyyy", "L yyyy"] {
         assert_eq!(ff("8 2014", fmt), "2014-08-01T00:00:00.000Z");
         assert_eq!(ff("08 2014", fmt), "2014-08-01T00:00:00.000Z");
@@ -126,7 +130,7 @@ fn month_and_day_tokens() {
 
 #[test]
 fn month_names() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("Aug 6 2014", "MMM d yyyy"), "2014-08-06T00:00:00.000Z");
     assert_eq!(
         ff("August 6 2014", "MMMM d yyyy"),
@@ -154,7 +158,7 @@ fn month_names() {
 
 #[test]
 fn ordinal_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("200", "o"), "2020-07-18T00:00:00.000Z");
     assert_eq!(ff("2014 200", "yyyy ooo"), "2014-07-19T00:00:00.000Z");
     assert_eq!(ff("2014 5", "yyyy o"), "2014-01-05T00:00:00.000Z");
@@ -170,7 +174,7 @@ fn ordinal_tokens() {
 
 #[test]
 fn time_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("13:07:04", "HH:mm:ss"), "2020-07-15T13:07:04.000Z");
     assert_eq!(ff("3:7:4", "H:m:s"), "2020-07-15T03:07:04.000Z");
     assert_eq!(ff("03:07:04", "H:m:s"), "2020-07-15T03:07:04.000Z");
@@ -189,7 +193,7 @@ fn time_tokens() {
 
 #[test]
 fn milliseconds_and_fractions() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // `S` is an integer count of milliseconds, `u` a fraction of a second.
     assert_eq!(ff("04.5", "ss.S"), "2020-07-15T12:34:04.005Z");
     assert_eq!(ff("04.5", "ss.u"), "2020-07-15T12:34:04.500Z");
@@ -215,7 +219,7 @@ fn milliseconds_and_fractions() {
 
 #[test]
 fn meridiem_and_twelve_hour_clock() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("1:07 PM", "h:mm a"), "2020-07-15T13:07:00.000Z");
     assert_eq!(ff("1:07 AM", "h:mm a"), "2020-07-15T01:07:00.000Z");
     assert_eq!(ff("12:00 AM", "h:mm a"), "2020-07-15T00:00:00.000Z");
@@ -250,7 +254,7 @@ fn meridiem_and_twelve_hour_clock() {
 
 #[test]
 fn meridiem_with_a_24_hour_token_is_a_conflict() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.5 row 7, quirk 14: Luxon throws; xtime returns the same message.
     let err = DateTime::from_format("13:07 PM", "H:mm a").unwrap_err();
     assert_eq!(err.kind(), ErrorKind::ConflictingSpecification);
@@ -267,7 +271,7 @@ fn meridiem_with_a_24_hour_token_is_a_conflict() {
 
 #[test]
 fn weekday_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // A weekday alone picks the day of the current week (R§7.5 row 9).
     assert_eq!(ff("Mon", "EEE"), "2020-07-13T00:00:00.000Z");
     assert_eq!(ff("sunday", "EEEE"), "2020-07-19T00:00:00.000Z");
@@ -305,7 +309,7 @@ fn weekday_tokens() {
 
 #[test]
 fn week_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("2014-W33-3", "kkkk-'W'WW-E"), "2014-08-13T00:00:00.000Z");
     assert_eq!(ff("2014 33 3", "kkkk W E"), "2014-08-13T00:00:00.000Z");
     assert_eq!(ff("14-33-3", "kk-WW-E"), "2014-08-13T00:00:00.000Z");
@@ -322,7 +326,7 @@ fn week_tokens() {
 
 #[test]
 fn quarter_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.5 row 10.
     assert_eq!(ff("Q3 2014", "'Q'q yyyy"), "2014-07-01T00:00:00.000Z");
     assert_eq!(ff("4 1982", "q yyyy"), "1982-10-01T00:00:00.000Z");
@@ -336,7 +340,7 @@ fn quarter_tokens() {
 
 #[test]
 fn era_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.5 row 11, quirk 13: BC negates the year (BC 44 is year -44).
     assert_eq!(ff("BC 44", "G y"), "-000044-01-01T00:00:00.000Z");
     assert_eq!(ff("44 BC", "y G"), "-000044-01-01T00:00:00.000Z");
@@ -358,7 +362,7 @@ fn era_tokens() {
 
 #[test]
 fn offset_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let hm = "yyyy-MM-dd HH:mm";
     // R§7.5 row 21.
     let dt = DateTime::from_format_with("2014-08-06 13:07 +0530", &format!("{hm} ZZZ"), &keep())
@@ -424,8 +428,8 @@ fn offset_tokens() {
 
 #[test]
 fn zone_name_token() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     let fmt = "yyyy-MM-dd HH:mm z";
     // R§7.5 row 20.
     let dt = DateTime::from_format_with("2014-08-06 13:07 Europe/Paris", fmt, &keep()).unwrap();
@@ -466,8 +470,8 @@ fn zone_name_token() {
 
 #[test]
 fn zone_and_offset_together() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     // The zone comes from `z`; the offset picks between repeated times.
     let fmt = "yyyy-MM-dd HH:mm z ZZ";
     let first =
@@ -483,8 +487,8 @@ fn zone_and_offset_together() {
 
 #[test]
 fn zone_handling_of_the_luxon_docs() {
-    let _guard = common::fixed_ctx();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
     let fmt = "yyyy-MM-dd'T'HH:mm:ss z";
     let dt = DateTime::from_format("2017-05-15T09:10:23 Europe/Paris", fmt).unwrap();
     assert_eq!(iso(&dt), "2017-05-15T03:10:23.000-04:00");
@@ -503,7 +507,7 @@ fn zone_handling_of_the_luxon_docs() {
 
 #[test]
 fn literals() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.5 rows 13–15.
     unparsable("2014  08", "yyyy MM");
     assert_eq!(ff("2014 08", "yyyy MM"), "2014-08-01T00:00:00.000Z");
@@ -543,7 +547,7 @@ fn literals() {
 
 #[test]
 fn adjacent_tokens_backtrack_like_luxon_s_regex() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(ff("20140806", "yyyyMMdd"), "2014-08-06T00:00:00.000Z");
     assert_eq!(ff("1232014", "dMyyyy"), "2014-03-12T00:00:00.000Z");
     assert_eq!(ff("12122014", "dMyyyy"), "2014-12-12T00:00:00.000Z");
@@ -576,7 +580,7 @@ fn in_digits(text: &str, ns: NumberingSystem) -> String {
 
 #[test]
 fn every_numbering_system() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     for name in NUMBERINGS {
         let ns: NumberingSystem = name.parse().unwrap();
         let opts = keep().numbering_system(ns);
@@ -602,7 +606,7 @@ fn every_numbering_system() {
 
 #[test]
 fn numbering_system_rows_of_the_report() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.5 row 18.
     let arab = DateTimeOptions::new().numbering_system(NumberingSystem::Arab);
     let dt = DateTime::from_format_with("١٩٨٢", "yyyy", &arab).unwrap();
@@ -631,7 +635,7 @@ fn numbering_system_rows_of_the_report() {
 
 #[test]
 fn english_locales() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(
         ff_loc("6 Aug 2014", "d MMM yyyy", "en-GB"),
         "2014-08-06T00:00:00.000Z"
@@ -660,7 +664,7 @@ fn english_locales() {
 
 #[test]
 fn french() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     if !locale_available("fr") {
         println!("skipped: locale data not built in");
         return;
@@ -699,7 +703,7 @@ fn french() {
 
 #[test]
 fn other_locales() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     if !["de", "es", "ja", "ru"].into_iter().all(locale_available) {
         println!("skipped: locale data not built in");
         return;
@@ -766,7 +770,7 @@ fn other_locales() {
 
 #[test]
 fn weekday_names_of_both_forms_are_read() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     if !locale_available("de") {
         println!("skipped: locale data not built in");
         return;
@@ -792,7 +796,7 @@ fn weekday_names_of_both_forms_are_read() {
 
 #[test]
 fn macro_tokens() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     macros_or_skip!();
     // R§7.5 rows 16 and 17.
     assert_eq!(ff("8/6/2014, 1:07 PM", "f"), "2014-08-06T13:07:00.000Z");
@@ -837,7 +841,7 @@ fn macro_tokens() {
 
 #[test]
 fn macro_tokens_agree_with_expand_format() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     macros_or_skip!();
     // Parsing with a macro token is parsing with its expansion.
     let loc = LocaleOptions::new();
@@ -868,7 +872,7 @@ fn macro_tokens_agree_with_expand_format() {
 
 #[test]
 fn macro_letters_do_not_break_parsing_while_unexpanded() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Holds before and after the formatting package lands: a macro letter
     // never makes the call fail in any way other than "unparsable".
     for fmt in [
@@ -886,7 +890,7 @@ fn macro_letters_do_not_break_parsing_while_unexpanded() {
 
 #[test]
 fn explain_when_the_text_does_not_match() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let e = DateTime::from_format_explain("Aug 6 1982", "MMMM d yyyy", &DateTimeOptions::new());
     assert_eq!(e.input, "Aug 6 1982");
     let tokens: Vec<(bool, &str)> = e
@@ -924,7 +928,7 @@ fn explain_when_the_text_does_not_match() {
 
 #[test]
 fn explain_when_the_text_matches() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let e = DateTime::from_format_explain("August 32 1982", "MMMM d yyyy", &DateTimeOptions::new());
     assert_eq!(e.raw_matches.unwrap(), ["August", " ", "32", " ", "1982"]);
     assert_eq!(
@@ -947,7 +951,7 @@ fn explain_when_the_text_matches() {
 
 #[test]
 fn explain_shows_the_post_processing() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let e = DateTime::from_format_explain(
         "Q3 2014 1 PM +05:30",
         "'Q'q yyyy h a Z",
@@ -983,7 +987,7 @@ fn explain_shows_the_post_processing() {
 
 #[test]
 fn explain_fractions_zones_and_errors() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let opts = DateTimeOptions::new();
     let e = DateTime::from_format_explain("04.5", "ss.u", &opts);
     // Luxon: {"s":4,"u":"5","S":500}
@@ -1032,8 +1036,8 @@ fn explain_fractions_zones_and_errors() {
 
 #[test]
 fn explain_with_a_zone_name() {
-    let _guard = common::fixed_ctx_utc();
-    tz_or_skip!();
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
     let e = DateTime::from_format_explain("04.5 Europe/Paris", "ss.u z", &DateTimeOptions::new());
     assert_eq!(
         e.pattern,
@@ -1061,7 +1065,7 @@ fn explain_with_a_zone_name() {
 
 #[test]
 fn token_parser_is_reusable() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let parser = TokenParser::new("yyyy-MM-dd HH:mm", &LocaleOptions::new()).unwrap();
     assert_eq!(parser.format(), "yyyy-MM-dd HH:mm");
     assert_eq!(parser.locale(), "en-US");
@@ -1089,7 +1093,7 @@ fn token_parser_is_reusable() {
     // The parser is a plain value: clone it, send it to another thread.
     let clone = parser.clone();
     let handle = std::thread::spawn(move || {
-        let _guard = common::fixed_ctx_utc();
+        let _guard = common::zoned_ctx_utc();
         DateTime::from_format_parser("2014-08-06 13:07", &clone, &DateTimeOptions::new())
             .unwrap()
             .to_millis()
@@ -1099,7 +1103,7 @@ fn token_parser_is_reusable() {
 
 #[test]
 fn token_parser_locale_must_match() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.5 row 26.
     let fr = TokenParser::new("yyyy", &LocaleOptions::new().locale("fr")).unwrap();
     assert_eq!(fr.locale(), "fr");
@@ -1135,7 +1139,7 @@ fn token_parser_locale_must_match() {
 
 #[test]
 fn token_parser_uses_the_settings_of_the_call() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // The cutoff year and "now" are read when parsing, not when compiling.
     let parser = TokenParser::new("yy", &LocaleOptions::new()).unwrap();
     let opts = DateTimeOptions::new();
@@ -1154,7 +1158,7 @@ fn token_parser_uses_the_settings_of_the_call() {
 
 #[test]
 fn caps() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Text: 2048 bytes.
     let text = "1".repeat(2049);
     let err = DateTime::from_format(&text, "y").unwrap_err();
@@ -1199,7 +1203,7 @@ fn caps() {
 /// long input. Each must finish quickly, whatever the answer.
 #[test]
 fn hostile_format_and_input_pairs_finish_quickly() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let cases: Vec<(String, String)> = vec![
         // 128 lazy zone tokens (up to 256 choices each) over 2048 characters.
         ("z'a'".repeat(128), "a".repeat(2048)),
@@ -1244,4 +1248,190 @@ fn hostile_format_and_input_pairs_finish_quickly() {
             );
         }
     }
+}
+
+// ---- review findings (docs/review/parsing-and-verification.md) ------------------
+
+/// Finding 4: white space inside the literal text of a macro expansion
+/// accepts any white space that is not a line break. Luxon prints U+202F
+/// before the Russian "г." in UTC and a plain space in an IANA zone, and
+/// reads back only the form its own expansion holds.
+#[test]
+fn review_4_white_space_in_macro_literals() {
+    let _guard = common::zoned_ctx_utc();
+    if !locale_available("ru") {
+        println!("skipped: locale data not built in");
+        return;
+    }
+    let want = "1990-12-07T00:00:00.000Z";
+    for space in [' ', '\u{202F}', '\u{00A0}', '\u{2009}', '\t'] {
+        let text = format!("7 дек. 1990{space}г.");
+        assert_eq!(ff_loc(&text, "DD", "ru"), want, "{text:?}");
+        let text = format!("7{space}дек.{space}1990{space}г.");
+        assert_eq!(ff_loc(&text, "DD", "ru"), want, "{text:?}");
+        let text = format!("7 декабря 1990{space}г.");
+        assert_eq!(ff_loc(&text, "DDD", "ru"), want, "{text:?}");
+    }
+    // What xtime prints reads back, with either kind of space in it.
+    let dt = DateTime::utc_ymd(1990, 12, 7).unwrap().set_locale("ru");
+    for fmt in ["DD", "DDD", "DDDD", "ff", "FF"] {
+        let printed = dt.to_format(fmt);
+        assert_eq!(ff_loc(&printed, fmt, "ru"), want, "{fmt}: {printed:?}");
+        let narrow = printed.replace(' ', "\u{202F}");
+        assert_eq!(ff_loc(&narrow, fmt, "ru"), want, "{fmt}: {narrow:?}");
+    }
+    // Still one character for one character, never a line break, and the
+    // rest of the literal is exact.
+    for text in [
+        "7 дек. 1990г.",
+        "7 дек. 1990  г.",
+        "7 дек. 1990\nг.",
+        "7 дек. 1990\rг.",
+        "7 дек. 1990 г",
+        "7 дек. 1990 x.",
+        "7 дек. 1990_г.",
+    ] {
+        assert_eq!(ff_loc(text, "DD", "ru"), "ERR unparsable", "{text:?}");
+    }
+    // A comma and a space, as in en-US: the comma is exact, the space is
+    // any space.
+    assert_eq!(ff("Aug 6,\u{00A0}2014", "DD"), "2014-08-06T00:00:00.000Z");
+    assert_eq!(ff("Aug 6,\u{202F}2014", "DD"), "2014-08-06T00:00:00.000Z");
+    unparsable("Aug 6 2014", "DD");
+    unparsable("Aug 6,2014", "DD");
+    assert_eq!(ff("Aug 6,\n2014", "DD"), "ERR unparsable");
+    // Literal text the caller wrote is still exact: only macro expansions
+    // are read loosely.
+    assert_eq!(ff("Aug 6,\u{00A0}2014", "MMM d, yyyy"), "ERR unparsable");
+    assert_eq!(ff("6\u{202F}г.", "d 'г.'"), "ERR unparsable");
+    assert_eq!(ff("2014 6 г.", "yyyy d 'г.'"), "2014-01-06T00:00:00.000Z");
+    // The pattern text says so.
+    let parser = TokenParser::new("DD", &LocaleOptions::new().locale("ru")).unwrap();
+    assert!(
+        parser.pattern().ends_with("([^\\S\\n\\r]г\\.)$"),
+        "{}",
+        parser.pattern()
+    );
+}
+
+/// Finding 8: `from_format_explain` reports the offset that the zone of
+/// the text does not have, as `from_format` does.
+#[test]
+fn review_8_explain_reports_an_offset_mismatch() {
+    let _guard = common::zoned_ctx_utc();
+    zones_or_skip!();
+    let fmt = "yyyy-MM-dd z Z";
+    let text = "2020-01-01 Europe/Paris +09:00";
+    let strict = DateTimeOptions::new();
+    let direct = DateTime::from_format_with(text, fmt, &strict).unwrap_err();
+    assert_eq!(direct.reason(), "offset mismatch");
+    let e = DateTime::from_format_explain(text, fmt, &strict);
+    assert_eq!(
+        e.error.as_ref().map(|e| e.reason().to_string()),
+        Some("offset mismatch".into())
+    );
+    assert_eq!(e.error, Some(direct));
+    // Everything else is still explained.
+    assert_eq!(e.zone.unwrap().to_string(), "Europe/Paris");
+    assert_eq!(e.specific_offset, Some(540));
+    assert_eq!(e.raw_matches.unwrap().len(), 9);
+    // An offset the zone has is no error, in winter and in summer, and on
+    // either side of a repeated hour.
+    for text in [
+        "2020-01-01 Europe/Paris +01:00",
+        "2020-07-01 Europe/Paris +02:00",
+        "2020-10-25 Europe/Paris +02:00",
+    ] {
+        let e = DateTime::from_format_explain(text, fmt, &strict);
+        assert_eq!(e.error, None, "{text}");
+        assert!(DateTime::from_format_with(text, fmt, &strict).is_ok());
+    }
+    let e = DateTime::from_format_explain("2020-07-01 Europe/Paris +01:00", fmt, &strict);
+    assert_eq!(
+        e.error.map(|e| e.reason().to_string()),
+        Some("offset mismatch".into())
+    );
+    // The lenient reading has no such check, here as in `from_format`.
+    for opts in [
+        DateTimeOptions::new().strict_offset(false),
+        DateTimeOptions::new().disambiguation(xtime::Disambiguation::LuxonCompat),
+    ] {
+        let e = DateTime::from_format_explain(text, fmt, &opts);
+        assert_eq!(e.error, None);
+        assert!(DateTime::from_format_with(text, fmt, &opts).is_ok());
+    }
+    // A fixed zone is the offset itself.
+    let e = DateTime::from_format_explain("2020-01-01 +09:00", "yyyy-MM-dd Z", &strict);
+    assert_eq!(e.error, None);
+    // Field ranges are still not checked here, with or without an offset.
+    let e = DateTime::from_format_explain("2020-13-41 Europe/Paris +09:00", fmt, &strict);
+    assert_eq!(e.error, None);
+    let e = DateTime::from_format_explain("2020-13-41", "yyyy-MM-dd", &strict);
+    assert_eq!(e.error, None);
+}
+
+/// Finding 5: a weekday name is accepted in both of its forms. Luxon's
+/// `EEE` knows only the stand-alone form (`Fr`) although its own formatter
+/// prints the other one (`Fr.`); xtime reads what it prints.
+#[test]
+fn review_5_both_forms_of_a_weekday_name() {
+    let _guard = common::zoned_ctx_utc();
+    if !locale_available("de") {
+        println!("skipped: locale data not built in");
+        return;
+    }
+    let want = "2020-07-17T00:00:00.000Z";
+    // Luxon: unparsable.
+    assert_eq!(
+        ff_loc("Fr., 17. Juli 2020", "EEE, d. MMMM yyyy", "de"),
+        want
+    );
+    // Luxon: valid.
+    assert_eq!(ff_loc("Fr, 17. Juli 2020", "EEE, d. MMMM yyyy", "de"), want);
+    let dt = DateTime::utc_ymd(2020, 7, 17).unwrap().set_locale("de");
+    let printed = dt.to_format("EEE, d. MMMM yyyy");
+    assert_eq!(
+        ff_loc(&printed, "EEE, d. MMMM yyyy", "de"),
+        want,
+        "{printed}"
+    );
+}
+
+/// Finding 6: a fraction is cut to milliseconds, never rounded. Luxon
+/// computes it in floating point, where twenty nines round up to 1000 ms
+/// and the value is then refused ("unit out of range").
+#[test]
+fn review_6_long_fractions_are_cut_not_rounded() {
+    let _guard = common::zoned_ctx_utc();
+    let nines = "9".repeat(20);
+    assert_eq!(
+        iso_r(DateTime::from_iso(&format!("2020-01-01T00:00:00.{nines}Z"))),
+        "2020-01-01T00:00:00.999Z"
+    );
+    assert_eq!(
+        iso_r(DateTime::from_sql(&format!("2020-01-01 00:00:00.{nines}"))),
+        "2020-01-01T00:00:00.999Z"
+    );
+    assert_eq!(
+        iso_r(DateTime::from_iso("2020-01-01T23:59:59.9999999999999999Z")),
+        "2020-01-01T23:59:59.999Z"
+    );
+}
+
+/// Finding 7: two Luxon bugs that xtime does not copy. Luxon reads the
+/// full-width digits 8 and 9 wrongly (`１９８２` becomes the year 12), and
+/// its `u` and `uu` tokens give 0 ms in a non-Latin numbering system.
+#[test]
+fn review_7_fullwide_digits_and_fractions_in_other_numbering_systems() {
+    let _guard = common::zoned_ctx_utc();
+    let fullwide = DateTimeOptions::new().numbering_system(NumberingSystem::Fullwide);
+    let dt = DateTime::from_format_with("１９８２", "yyyy", &fullwide).unwrap();
+    assert_eq!(dt.year(), 1982);
+    let dt = DateTime::from_format_with("２０２８-０９-１９", "yyyy-MM-dd", &fullwide).unwrap();
+    assert_eq!((dt.year(), dt.month(), dt.day()), (2028, 9, 19));
+    let arab = DateTimeOptions::new().numbering_system(NumberingSystem::Arab);
+    let dt = DateTime::from_format_with("٥", "u", &arab).unwrap();
+    assert_eq!(dt.millisecond(), 500);
+    let dt = DateTime::from_format_with("٢٥", "uu", &arab).unwrap();
+    assert_eq!(dt.millisecond(), 250);
 }

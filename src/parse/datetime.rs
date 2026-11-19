@@ -3,7 +3,7 @@
 #![deny(clippy::arithmetic_side_effects)]
 
 use super::tokens::{Explain, MERIDIEM_CONFLICT, Outcome, TokenParser, parse_locale};
-use super::{build, check_len, http, iso, parse_data_to_date_time, rfc2822, sql};
+use super::{OFFSET_MISMATCH, build, check_len, http, iso, parse_data_to_date_time, rfc2822, sql};
 use crate::datetime::DateTime;
 use crate::datetime::create::{CreateParams, ParsedFields};
 use crate::error::{Error, Result, echo};
@@ -311,6 +311,13 @@ impl DateTime {
     /// out, for debugging a format. Never fails; a failure is reported in
     /// [`Explain::error`].
     ///
+    /// Text with both a zone name (`z`) and an offset (`Z`) is held to the
+    /// same rule as in [`DateTime::from_format_with`]: when the zone does
+    /// not have that offset at that time, the error is the `offset
+    /// mismatch` that `from_format_with` returns for the same input and
+    /// options (not with `strict_offset(false)`, which switches the check
+    /// off). Field ranges are still not checked here.
+    ///
     /// ```
     /// use xtime::{DateTime, DateTimeOptions, ErrorKind};
     /// let opts = DateTimeOptions::new();
@@ -362,6 +369,21 @@ impl DateTime {
             Some(unparsable())
         } else {
             None
+        };
+        // The offset check of `from_format_with` needs the value itself, so
+        // the text is read once more when the check applies. Any other
+        // failure of that reading (a field out of range) is not reported:
+        // this function explains the match, not the date.
+        let offset_beside_zone = error.is_none()
+            && specific_offset.is_some()
+            && zone.as_ref().is_some_and(|z| z.as_fixed().is_none())
+            && opts.resolved_strict_offset(&ctx);
+        let error = if offset_beside_zone {
+            parse_with_tokens(text, &parser, opts, &ctx)
+                .err()
+                .filter(|e| matches!(e, Error::Custom { reason, .. } if reason == OFFSET_MISMATCH))
+        } else {
+            error
         };
         Explain {
             input: text.to_string(),

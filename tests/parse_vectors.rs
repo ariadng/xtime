@@ -1,7 +1,12 @@
 //! Differential tests: every line of `tests/parse_vectors/*.tsv` is an
-//! input with the answer real Luxon 3.7.2 gave for it (default zone UTC,
+//! input with the answer real Luxon gave for it (default zone UTC,
 //! now = 2020-07-15T12:34:56.789Z, `setZone: true`). The files were
 //! produced at development time with Node; the tests only read them.
+//!
+//! The Luxon that produced them is the project's reference: `moment/luxon`
+//! `master` at commit f427515, which is later than the published 3.7.2
+//! release (it still calls itself 3.7.2) and is not released. See
+//! `docs/plan/deviations.md`, "Luxon reference version".
 //!
 //! The generator leaves out inputs that fall under a documented difference
 //! (offsets beyond ±99:59, fractions Luxon rounds through a float,
@@ -17,6 +22,13 @@
 //!   offset, so the text is unparsable (Luxon reads it as hours plus up to
 //!   99 minutes);
 //! - weekday 0 and week number 0 are out of range (Luxon ignores them).
+//!
+//! One difference goes the other way (deviations.md, row R-10): white
+//! space inside the literal text of a macro expansion is any white space
+//! that is not a line break, so xtime reads `8/6/2014,<NBSP>1:07<NNBSP>PM`
+//! with the format `f`, which Luxon refuses because its expansion holds a
+//! plain space after the comma. `documented_acceptance` names the instant
+//! xtime must give.
 //!
 //! Text with an offset that disagrees with a `[zone]` is refused by
 //! default; the vectors run with `strict_offset(false)`, which is the
@@ -77,9 +89,19 @@ fn documented_difference(v: &Vector) -> Option<&'static str> {
     None
 }
 
+/// The instant xtime must give for a vector that Luxon refuses and xtime
+/// deliberately reads; `None` for every other vector.
+fn documented_acceptance(v: &Vector) -> Option<i64> {
+    let loose_space = v.format == "f" && v.input == "8/6/2014,\u{a0}1:07\u{202f}PM";
+    // 2014-08-06T13:07:00.000Z, as for the same text with plain spaces.
+    loose_space.then_some(1_407_330_420_000)
+}
+
 fn check(data: &str, call: impl Fn(&Vector, &DateTimeOptions) -> xtime::Result<DateTime>) {
-    let _guard = common::fixed_ctx_utc();
-    let tz = common::tz_available();
+    let _guard = common::zoned_ctx_utc();
+    let tz = common::zones_available();
+    // `Zulu` is one of the old names a system may not install.
+    let backward = common::backward_names_available();
     let mut ran = 0usize;
     let mut skipped = 0usize;
     let mut different = 0usize;
@@ -89,12 +111,29 @@ fn check(data: &str, call: impl Fn(&Vector, &DateTimeOptions) -> xtime::Result<D
             .locale
             .as_deref()
             .is_none_or(parse_support::locale_available);
-        if (v.needs_tz && !tz) || !locale_ok {
+        let needs_backward = v.input.ends_with(" Zulu");
+        if (v.needs_tz && !tz) || (needs_backward && !backward) || !locale_ok {
             skipped += 1;
             continue;
         }
         ran += 1;
         let got = actual(call(&v, &options(&v)));
+        if let Some(wanted) = documented_acceptance(&v) {
+            // Luxon refuses this one; xtime must read exactly this instant.
+            assert!(
+                matches!(&v.expected, Expected::Invalid { reason, .. } if reason == "unparsable"),
+                "line {}: no longer a difference: {:?}",
+                v.line,
+                v.expected
+            );
+            assert!(
+                matches!(&got, Expected::Ok { ts, .. } if *ts == wanted),
+                "line {}: {got:?}",
+                v.line
+            );
+            different += 1;
+            continue;
+        }
         if let Some(wanted) = documented_difference(&v) {
             // Never a silent pass: the answer is Luxon's, or exactly the
             // documented one.

@@ -62,6 +62,133 @@ pub(crate) fn fix_offset(zone: &TimeZone, local_ms: i64, guess: i32) -> Result<(
     Ok((in_range(ts)?, o2.max(o3), true))
 }
 
+/// The local time does not exist in the zone.
+fn nonexistent(zone: &TimeZone, local_ms: i64) -> Error {
+    Error::NonexistentTime {
+        local: local_text(local_ms),
+        zone: echo(&zone.name()),
+    }
+}
+
+/// The local time occurs twice in the zone and nothing picks one.
+fn ambiguous(zone: &TimeZone, local_ms: i64) -> Error {
+    Error::AmbiguousTime {
+        local: local_text(local_ms),
+        zone: echo(&zone.name()),
+    }
+}
+
+/// Resolves the wall-clock time an existing value was moved to (`set`,
+/// `plus`, `minus`, keeping the local time across a zone change).
+///
+/// `guess` is Luxon's offset guess for `fixOffset`. `keep` is the offset
+/// the value has now: a result with that offset is the same reading of the
+/// clock as before, so nothing was chosen.
+///
+/// - [`Disambiguation::Earlier`] and [`Disambiguation::LuxonCompat`]:
+///   exactly [`fix_offset`] (Luxon's behaviour).
+/// - [`Disambiguation::Later`]: as above, but when the local time occurs
+///   twice and neither occurrence has the offset `keep`, the later one.
+/// - [`Disambiguation::Reject`]: a local time that does not exist is
+///   `NonexistentTime`; one that occurs twice, with neither occurrence at
+///   the offset `keep`, is `AmbiguousTime`.
+///
+/// The zone is asked for the exact resolution only when `fix_offset` did
+/// not keep `keep`, so the ordinary case costs what it did before.
+pub(crate) fn resolve_moved(
+    zone: &TimeZone,
+    local_ms: i64,
+    guess: i32,
+    keep: i32,
+    policy: Disambiguation,
+) -> Result<(i64, i32, bool)> {
+    let fixed = fix_offset(zone, local_ms, guess)?;
+    let choosy = matches!(policy, Disambiguation::Later | Disambiguation::Reject);
+    let (_, offset, was_hole) = fixed;
+    if !choosy || (!was_hole && offset == keep) {
+        return Ok(fixed);
+    }
+    match zone.resolve_local_checked(local_ms)? {
+        LocalResolution::Unique { ts, offset } => Ok((in_range(ts)?, offset, false)),
+        LocalResolution::Ambiguous { earlier, later } => {
+            if earlier.1 == keep {
+                Ok((in_range(earlier.0)?, earlier.1, false))
+            } else if later.1 == keep || policy == Disambiguation::Later {
+                Ok((in_range(later.0)?, later.1, false))
+            } else {
+                Err(ambiguous(zone, local_ms))
+            }
+        }
+        LocalResolution::Gap { .. } if policy == Disambiguation::Reject => {
+            Err(nonexistent(zone, local_ms))
+        }
+        // `Later`: a gap moves forward, as always.
+        LocalResolution::Gap { .. } => Ok(fixed),
+    }
+}
+
+/// Most halvings of the search in [`first_instant`]: a gap is shorter than
+/// 200 hours (7.2e8 ms < 2^30).
+const MAX_GAP_STEPS: u32 = 40;
+
+/// The first instant at which the zone shows the wall-clock time
+/// `local_ms` or a later one: the start of the period that begins at that
+/// wall time.
+///
+/// - The time exists once: that instant.
+/// - It occurs twice (clocks moved back over it): the earlier instant.
+/// - It does not exist (clocks moved forward over it): the instant of the
+///   jump, the first one after the gap. The third element is then `true`.
+///
+/// At most `MAX_GAP_STEPS` more zone lookups, and only for a gap. A zone
+/// that answers inconsistently gets Luxon's `fixOffset` result.
+pub(crate) fn first_instant(
+    zone: &TimeZone,
+    local_ms: i64,
+    guess: i32,
+) -> Result<(i64, i32, bool)> {
+    match zone.resolve_local_checked(local_ms)? {
+        LocalResolution::Unique { ts, offset } => Ok((in_range(ts)?, offset, false)),
+        LocalResolution::Ambiguous { earlier, .. } => Ok((in_range(earlier.0)?, earlier.1, false)),
+        LocalResolution::Gap {
+            offset_before,
+            offset_after,
+        } => {
+            // Read with the larger offset the time is before the jump, read
+            // with the smaller one it is after it.
+            let mut before = instant(local_ms, offset_before.max(offset_after))?;
+            let mut after = instant(local_ms, offset_before.min(offset_after))?;
+            // `true` when the zone shows `local_ms` or later at `ts`.
+            let reached = |ts: i64| -> Result<bool> {
+                let offset = zone.offset_checked(ts)?;
+                let shown = i64::from(offset)
+                    .checked_mul(1000)
+                    .and_then(|offset_ms| ts.checked_add(offset_ms))
+                    .ok_or(Error::InvalidInput)?;
+                Ok(shown >= local_ms)
+            };
+            if before >= after || reached(before)? || !reached(after)? {
+                return fix_offset(zone, local_ms, guess);
+            }
+            // Invariant: not reached at `before`, reached at `after`.
+            for _ in 0..MAX_GAP_STEPS {
+                let width = after.checked_sub(before).ok_or(Error::InvalidInput)?;
+                if width <= 1 {
+                    break;
+                }
+                let middle = before.checked_add(width / 2).ok_or(Error::InvalidInput)?;
+                if reached(middle)? {
+                    after = middle;
+                } else {
+                    before = middle;
+                }
+            }
+            let offset = zone.offset_checked(after)?;
+            Ok((in_range(after)?, offset, true))
+        }
+    }
+}
+
 /// Resolves a wall-clock time in a zone. `guess` is an offset in seconds to
 /// prefer when it is valid (Luxon's behaviour in `set`/`plus`), or `None`
 /// to let the policy decide. Returns `(ts, offset_seconds, was_hole)`.
@@ -89,10 +216,7 @@ pub(crate) fn resolve_local(
         LocalResolution::Unique { ts, offset } => Ok((in_range(ts)?, offset, false)),
         LocalResolution::Ambiguous { earlier, later } => match policy {
             Disambiguation::Later => Ok((in_range(later.0)?, later.1, false)),
-            Disambiguation::Reject => Err(Error::AmbiguousTime {
-                local: local_text(local_ms),
-                zone: echo(&zone.name()),
-            }),
+            Disambiguation::Reject => Err(ambiguous(zone, local_ms)),
             Disambiguation::Earlier | Disambiguation::LuxonCompat => {
                 Ok((in_range(earlier.0)?, earlier.1, false))
             }
@@ -102,10 +226,7 @@ pub(crate) fn resolve_local(
             offset_after,
         } => {
             if policy == Disambiguation::Reject {
-                return Err(Error::NonexistentTime {
-                    local: local_text(local_ms),
-                    zone: echo(&zone.name()),
-                });
+                return Err(nonexistent(zone, local_ms));
             }
             // As `fixOffset`: read with the smaller offset, shown with the
             // larger one.
@@ -255,6 +376,123 @@ mod tests {
         assert_eq!(
             e.explanation().unwrap(),
             "the local time 2017-03-12T02:30:00.000 does not exist in the zone \"Test/New_York\""
+        );
+    }
+
+    #[test]
+    fn moved_values_follow_the_policy() {
+        use Disambiguation::{Earlier, Later, LuxonCompat, Reject};
+        let zone = ny();
+        let overlap = FALL - 5 * HOUR + 30 * 60_000;
+        let earlier = (FALL - 30 * 60_000, -14_400, false);
+        let later = (FALL + 30 * 60_000, -18_000, false);
+        let gap = SPRING - 5 * HOUR + 30 * 60_000;
+        let moved = (SPRING + 30 * 60_000, -14_400, true);
+        for policy in [Earlier, Later, Reject, LuxonCompat] {
+            // The offset the value has is valid: it is kept, under every
+            // policy, and the zone is not asked a second time.
+            assert_eq!(
+                resolve_moved(&zone, overlap, -14_400, -14_400, policy).unwrap(),
+                earlier
+            );
+            assert_eq!(
+                resolve_moved(&zone, overlap, -18_000, -18_000, policy).unwrap(),
+                later
+            );
+            // A plain time.
+            assert_eq!(
+                resolve_moved(&zone, 0, -18_000, -18_000, policy).unwrap(),
+                (5 * HOUR, -18_000, false)
+            );
+            assert_eq!(
+                resolve_moved(&zone, 0, 0, 0, policy).unwrap(),
+                (5 * HOUR, -18_000, false)
+            );
+        }
+        // Neither occurrence has the offset the value had.
+        for policy in [Earlier, LuxonCompat] {
+            assert_eq!(
+                resolve_moved(&zone, overlap, 0, 0, policy).unwrap(),
+                fix_offset(&zone, overlap, 0).unwrap()
+            );
+        }
+        assert_eq!(resolve_moved(&zone, overlap, 0, 0, Later).unwrap(), later);
+        let e = resolve_moved(&zone, overlap, 0, 0, Reject).unwrap_err();
+        assert_eq!(e.kind(), ErrorKind::AmbiguousTime);
+        // The guess is one thing, the offset to keep another (keeping the
+        // local time across a zone change): a valid offset to keep wins.
+        for policy in [Later, Reject] {
+            assert_eq!(
+                resolve_moved(&zone, overlap, -14_400, -18_000, policy).unwrap(),
+                later
+            );
+            assert_eq!(
+                resolve_moved(&zone, overlap, -18_000, -14_400, policy).unwrap(),
+                earlier
+            );
+        }
+        // A gap.
+        for policy in [Earlier, Later, LuxonCompat] {
+            for guess in [-18_000, -14_400, 0] {
+                assert_eq!(
+                    resolve_moved(&zone, gap, guess, guess, policy).unwrap(),
+                    moved
+                );
+            }
+        }
+        for guess in [-18_000, -14_400, 0] {
+            let e = resolve_moved(&zone, gap, guess, guess, Reject).unwrap_err();
+            assert_eq!(e.kind(), ErrorKind::NonexistentTime);
+        }
+        // Out of range and nonsense zones are errors, never panics.
+        let bad = TimeZone::custom(Arc::new(Nonsense));
+        for policy in [Earlier, Later, Reject, LuxonCompat] {
+            assert!(resolve_moved(&zone, i64::MAX, 0, 0, policy).is_err());
+            assert!(resolve_moved(&bad, 0, 0, 0, policy).is_err());
+        }
+    }
+
+    #[test]
+    fn first_instant_of_a_wall_time() {
+        let zone = ny();
+        // A plain time, whatever the guess.
+        for guess in [-18_000, -14_400, 0] {
+            assert_eq!(
+                first_instant(&zone, 0, guess).unwrap(),
+                (5 * HOUR, -18_000, false)
+            );
+        }
+        // Twice: the earlier instant, also when the guess is the later
+        // offset.
+        let overlap = FALL - 5 * HOUR + 30 * 60_000;
+        for guess in [-18_000, -14_400, 0] {
+            assert_eq!(
+                first_instant(&zone, overlap, guess).unwrap(),
+                (FALL - 30 * 60_000, -14_400, false)
+            );
+        }
+        // Never: the instant of the jump, wherever in the gap the wall
+        // time lies.
+        for minutes in [0, 1, 30, 59] {
+            let gap = SPRING - 5 * HOUR + minutes * 60_000;
+            assert_eq!(
+                first_instant(&zone, gap, -18_000).unwrap(),
+                (SPRING, -14_400, true),
+                "02:{minutes:02}"
+            );
+        }
+        // The first wall time after the gap exists.
+        assert_eq!(
+            first_instant(&zone, SPRING - 4 * HOUR, -18_000).unwrap(),
+            (SPRING, -14_400, false)
+        );
+        // Limits and nonsense.
+        assert!(first_instant(&zone, i64::MAX, 0).is_err());
+        assert!(first_instant(&zone, MAX_LOCAL_MS + 1, 0).is_err());
+        let bad = TimeZone::custom(Arc::new(Nonsense));
+        assert_eq!(
+            first_instant(&bad, 0, 0).unwrap_err().kind(),
+            ErrorKind::InvalidZoneOffset
         );
     }
 

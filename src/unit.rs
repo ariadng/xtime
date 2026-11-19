@@ -321,7 +321,7 @@ impl FromStr for DateField {
     /// ASCII case, singular or plural. Anything else is
     /// [`Error::InvalidUnit`].
     fn from_str(s: &str) -> Result<DateField> {
-        const NAMES: [(&str, DateField); 29] = [
+        const NAMES: [(&str, DateField); 30] = [
             ("year", DateField::Year),
             ("years", DateField::Year),
             ("quarter", DateField::Quarter),
@@ -351,14 +351,12 @@ impl FromStr for DateField {
             ("localweeknumber", DateField::LocalWeekNumber),
             ("localweeknumbers", DateField::LocalWeekNumber),
             ("localweekyear", DateField::LocalWeekYear),
+            ("localweekyears", DateField::LocalWeekYear),
         ];
         for (name, field) in NAMES {
             if s.eq_ignore_ascii_case(name) {
                 return Ok(field);
             }
-        }
-        if s.eq_ignore_ascii_case("localweekyears") {
-            return Ok(DateField::LocalWeekYear);
         }
         Err(Error::invalid_unit(s))
     }

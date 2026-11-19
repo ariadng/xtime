@@ -2,7 +2,9 @@
 
 Dates, times, durations and intervals for Rust, with time zones and locales.
 
-xtime follows [Luxon](https://moment.github.io/luxon/) 3.7.2: the same names (in `snake_case`), the same rules, the same output. It is built on the Rust standard library only.
+xtime follows [Luxon](https://moment.github.io/luxon/): the same names (in `snake_case`), the same rules, the same output. It is built on the Rust standard library only.
+
+> **Which Luxon.** The reference is the `master` branch of `moment/luxon` at commit `f427515`. That commit is later than the published 3.7.2 release, still calls itself 3.7.2, and has not been released. xtime follows that newer code on purpose. Where it differs from the npm package `luxon@3.7.2`, xtime agrees with the commit: for example, some `diff` results differ from the package in the last digits of a float, because `Duration#shiftTo` was rewritten after the release. Every "as in Luxon" in this README, in the API documentation and in [`docs/parity.md`](docs/parity.md) means that commit (`xtime::LUXON_PARITY_COMMIT`). The known differences between the commit and the 3.7.2 tag are listed in `docs/research/luxon-research-audit.md` in the repository.
 
 - **Zero dependencies.** No crates, no build script, no `unsafe`.
 - **No panics.** Every function that can fail returns `Result<_, xtime::Error>`.
@@ -29,7 +31,7 @@ xtime uses calendar versions: `YEAR.MONTH.PATCH`. The first release is `2026.11.
 
 ## Quick start
 
-Every example in this file is also a test in `tests/api_surface.rs`.
+Every example in this file is also a test: `tests/readme.rs` holds the same code and a test compares the two files, so neither can change alone.
 
 ```rust
 use xtime::{DateTime, Duration, Unit};
@@ -207,7 +209,7 @@ Names are Luxon's in `snake_case`. A method that takes an options object in Luxo
 | `dt.until(other)` | `dt.until(&other)` |
 | `dt.hasSame(other, unit)`, `dt.equals(other)` | `dt.has_same(&other, unit)`, `dt.equals(&other)` |
 | `dt1 < dt2`, `+dt1 === +dt2` | `dt1 < dt2`, `dt1 == dt2` (compare the instant) |
-| `DateTime.min(…)`, `DateTime.max(…)` | `DateTime::min(&[…])`, `DateTime::max(&[…])` |
+| `DateTime.min(…)`, `DateTime.max(…)` | `DateTime::min_of(&[…])`, `DateTime::max_of(&[…])`; for two values `a.min(b)` or `std::cmp::min(a, b)` |
 
 ### DateTime: text out
 
@@ -271,15 +273,16 @@ xtime reads compiled time zone files (TZif) and POSIX TZ rules. `Settings::set_t
 
 | `TzSource` | Meaning |
 |---|---|
-| `Auto` (default) | the system zoneinfo directory first, then the embedded copy |
+| `Auto` (default) | the system zoneinfo directory first; the embedded copy when the system has no such zone or no database. A system file that is there but damaged is an error, not a reason to use the copy. |
 | `System` | the system zoneinfo directory only (`TZDIR`, or `/usr/share/zoneinfo` and similar) |
 | `Embedded` | the embedded copy only; no file and no environment variable is read, and the system zone is UTC |
 | `Dir(path)` | a directory you name |
 
 - The embedded copy is tzdata **2026e** (`xtime::TZDB_VERSION`). It adds about 0.3 MB.
 - UTC and fixed offsets (`"utc+5:30"`) always work, with or without data.
-- With `Auto`, `System` and `Dir`, the system zone comes from `TZ`, then `/etc/localtime`, then `/etc/timezone`, then UTC. With `Embedded` nothing is detected: the system zone is UTC until you set a default zone. On Windows it is `TZ` or UTC. `SystemZone::detection()` says which one was used.
-- You can also build a zone from bytes (`IanaZone::from_tzif_bytes`) or from a POSIX rule (`IanaZone::from_posix_tz`).
+- With `Auto`, `System` and `Dir`, the system zone comes from `TZ`, then `/etc/localtime`, then `/etc/timezone`, then UTC. A `TZ` that is set decides alone: if its value names no usable zone, the system zone is UTC, as in the C library. With `Embedded` nothing is detected: the system zone is UTC until you set a default zone. On Windows it is `TZ` or UTC. `SystemZone::detection()` says which one was used.
+- You can also build a zone from bytes (`IanaZone::from_tzif_bytes`) or from a POSIX rule (`IanaZone::from_posix_tz`). A zone built from a POSIX rule has no name a reader could look up, so extended ISO output names it by its numeric offset (`[+02:00]`).
+- `Factory`, the placeholder entry of the database, is not a zone.
 - Zone names are checked strictly before any file is touched. See `docs/security.md`.
 
 ## Locales
@@ -302,16 +305,20 @@ Both only add data. `default-features = false` gives a smaller build with UTC, f
 ## Deliberate differences from Luxon
 
 - **Errors, not invalid objects.** Where Luxon returns an invalid `DateTime`, xtime returns `Err(Error)`. `Error::reason()` and `Error::explanation()` give Luxon's exact strings.
-- **Repeated wall times are deterministic.** When clocks go back, a wall time happens twice. Creating and parsing pick the earlier instant, every time. Choose another rule with `Disambiguation::{Later, Reject, LuxonCompat}`. (`set`, `plus` and `start_of` keep the current offset when it is still valid, like Luxon.)
+- **Repeated wall times are deterministic.** When clocks go back, a wall time happens twice. Creating and parsing pick the earlier instant, every time. Choose another rule with `Disambiguation::{Later, Reject, LuxonCompat}`. `set`, `plus`, `minus` and `set_zone_keep_local` keep the current offset when it is still valid, like Luxon; when it is not, or when the new wall time does not exist, `Disambiguation::Reject` (as a setting) makes them return an error instead of choosing, and `Later` picks the later instant.
+- **`start_of` is the first instant of the unit.** On a day whose first hour repeats, the day starts at the first midnight; Luxon can return the second one. Where midnight is skipped, the day starts at the jump. `has_same` is symmetric as a result. `Disambiguation::LuxonCompat` gives Luxon's own answer.
 - **The default locale is `en-US`**, not the locale of the machine.
 - **Offset names are simpler.** `ZZZZ` and `ZZZZZ` use the abbreviations of the time zone database (`EST`, `CEST`) and an English table of long names, not the full CLDR names for every locale.
 - **`dt.offset()` is whole minutes** (`i32`). `dt.offset_seconds()` is exact, for the old zones whose offset has seconds.
 - **`end_of` is right next to a skipped day.** A few zones skipped a whole calendar day; xtime returns the end of the period the value is in.
+- **Times that carry into the next day carry in every year.** `from_object` with `hour: 24`, and `set` with an hour of 25 or a minute of −1, move the date in the years 0 to 99 as in any other year. Luxon loses the carry in those hundred years.
+- **`has_same` at the ends of the time line** is `false` whenever the start or the end of the unit cannot be represented, at both ends, as in Luxon.
 - **An ISO offset next to a `[Zone]` must fit the zone** (RFC 9557). `2016-11-06T01:30-05:00[America/New_York]` is the second 01:30 of that night; `…+05:00[Europe/Paris]` is an error ("offset mismatch"); `…Z[Europe/Paris]` is that UTC instant, shown in Paris time. Luxon ignores the offset in all three. The same rule applies to `z` next to `Z` in `from_format`. For Luxon's reading pass `DateTimeOptions::strict_offset(false)`; `Disambiguation::LuxonCompat` implies it.
 - **Offset minutes are 00 to 59.** `+05:99` and `UTC+5:99` are not parsed. Luxon reads them as +06:39.
 - **Weekday 0 and week number 0 are out of range.** Luxon ignores them (`fromFormat("0", "E")` succeeds there).
 - **`Interval::from_iso` reads the whole text.** A second `/` is an error. Luxon ignores everything after it.
 - **Some Luxon quirks are fixed.** For example `DateObject::from_pairs` refuses `quarter`, and durations never print exponents in ISO text.
+- **The full list** of differences, with the reason for each, is in [`docs/plan/deviations.md`](docs/plan/deviations.md).
 - **Not included:** the deprecated aliases, calendars other than the Gregorian family, and free-form `Intl` option bags beyond the fields of `FormatOptions`.
 
 ## Security
@@ -329,8 +336,11 @@ Two things to keep in mind when you use the crate:
 ## Checks
 
 ```sh
-bash tools/check.sh   # build, tests (with and without default features), docs, clippy, fmt, rule greps
+bash tools/check.sh             # build, tests (with and without default features), docs, clippy, fmt, rule checks
+bash tools/check.sh --release   # the same, plus: no stubs, and the self-test of the script itself
 ```
+
+The script fails when clippy or rustfmt is not installed (pass `--allow-missing-tools` to get a report instead; the last line then names what did not run). What exactly it enforces is listed in [`docs/security.md`](docs/security.md), section 7. `tools/check-selftest.sh` applies each known way around a rule to a copy of the sources and requires the script to refuse it.
 
 ## Licence
 

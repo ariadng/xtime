@@ -1,4 +1,10 @@
-// Differential vectors for the parsers of xtime, produced by real Luxon 3.7.2.
+// Differential vectors for the parsers of xtime, produced by real Luxon.
+//
+// The Luxon to run this against is the project's reference: the `master`
+// branch of moment/luxon at commit f427515. That is later than the
+// published 3.7.2 release (its package.json still says 3.7.2) and is not
+// released; the checked-in vectors are its answers, not those of the npm
+// package luxon@3.7.2.
 //
 // Development-time tool only: nothing in `cargo build` or `cargo test` runs it.
 // The tests read the checked-in `*.tsv` files.

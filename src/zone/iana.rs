@@ -5,8 +5,10 @@
 use super::posix::{PosixTz, parse_posix_tz};
 use super::{LocalResolution, OffsetNameFormat, TzDataSource, TzSource, Zone, ZoneKind};
 use crate::error::{Error, Result, TzDataError};
+use crate::isofmt::write_offset;
 use crate::limits::{MAX_LOCAL_MS, MAX_TZIF_FOOTER};
 use crate::locale::Locale;
+use crate::options::OffsetStyle;
 use std::sync::Arc;
 
 /// Every offset a `TzInfo` can hold lies strictly inside this many seconds
@@ -205,19 +207,21 @@ impl TzInfo {
         }
     }
 
-    /// `true` when the zone observes daylight saving time now or in the future.
-    #[allow(dead_code)] // Part of the WP1 interface; no caller in the crate yet.
-    pub(crate) fn has_dst_rule(&self) -> bool {
+    /// The standard-time offset the zone ends on: that of the footer rule,
+    /// else of the last table entry, else of the initial type.
+    fn standard_offset(&self) -> i32 {
         match &self.footer {
-            Some(footer) => footer.has_dst(),
-            None => self
-                .type_idx
-                .last()
-                .and_then(|&i| self.types.get(usize::from(i)))
-                .is_some_and(|t| t.is_dst),
+            Some(footer) => footer.standard().0,
+            None => {
+                let index = self.type_idx.last().copied().unwrap_or(self.initial_type);
+                self.type_info(index).utoff
+            }
         }
     }
 }
+
+/// Name of a zone that is only known by the bytes of `/etc/localtime`.
+pub(crate) const UNKNOWN_ZONE: &str = "Etc/Unknown";
 
 /// A zone of the IANA time zone database.
 ///
@@ -234,6 +238,10 @@ pub struct IanaZone {
     name: Arc<str>,
     data: Arc<TzInfo>,
     source: TzDataSource,
+    /// The name is not one a reader could look up (a POSIX TZ string, or
+    /// `Etc/Unknown`): extended ISO output prints the numeric offset in the
+    /// bracket instead.
+    numeric_bracket: bool,
 }
 
 impl IanaZone {
@@ -246,7 +254,16 @@ impl IanaZone {
     /// resolve is not remembered, and a cached zone is not re-read when
     /// its file changes: call [`IanaZone::reset_cache`] after a tzdata
     /// update. A name in another case than the canonical one is resolved
-    /// by listing directories each time before the cache is consulted.
+    /// by listing directories the first time; the canonical name that
+    /// exact spelling resolved to is then remembered (at most 2 048
+    /// spellings, also until [`IanaZone::reset_cache`]).
+    ///
+    /// With `TzSource::Auto` the embedded database is asked only when the
+    /// system has no such zone or no database; a system file that is
+    /// there but damaged is an error.
+    ///
+    /// `Factory`, the placeholder of the database for "no zone chosen", is
+    /// not a zone (ICU and Luxon refuse it too).
     ///
     /// The Windows device names (`CON`, `NUL`, `COM1`, … with or without
     /// an extension) are never zone names, on any platform.
@@ -262,6 +279,7 @@ impl IanaZone {
     ///     Err(e) => assert_eq!(e.kind(), ErrorKind::UnsupportedZone),
     /// }
     /// assert!(IanaZone::create("../../etc/passwd").is_err());
+    /// assert!(IanaZone::create("Factory").is_err());
     /// ```
     pub fn create(name: &str) -> Result<IanaZone> {
         IanaZone::create_in(name, &crate::settings::ctx().tz_source)
@@ -270,7 +288,12 @@ impl IanaZone {
     /// [`IanaZone::create`] against an explicit source (no settings read).
     pub(crate) fn create_in(name: &str, source: &TzSource) -> Result<IanaZone> {
         match super::db::load_zone(name, source) {
-            Ok((name, data, source)) => Ok(IanaZone { name, data, source }),
+            Ok((name, data, source)) => Ok(IanaZone {
+                name,
+                data,
+                source,
+                numeric_bracket: false,
+            }),
             Err(detail) => Err(Error::unsupported_zone(name, Some(detail))),
         }
     }
@@ -321,6 +344,12 @@ impl IanaZone {
     /// Bytes that are not a valid TZif file (at most 1 MiB, no leap
     /// seconds) give `Error::UnsupportedZone` with the reason attached.
     ///
+    /// The label is printed as it is in the bracket of extended ISO output
+    /// (`[My/Zone]`); whether a reader can resolve it is up to the caller.
+    /// The one exception is the label `Etc/Unknown`, which no reader can
+    /// resolve: it prints the numeric offset, as
+    /// [`IanaZone::from_posix_tz`] zones do.
+    ///
     /// ```
     /// use xtime::{Error, IanaZone, TzDataError};
     /// let err = IanaZone::from_tzif_bytes("My/Zone", b"not a TZif file").unwrap_err();
@@ -339,6 +368,7 @@ impl IanaZone {
                 name: name.into(),
                 data: Arc::new(data),
                 source: TzDataSource::User,
+                numeric_bracket: name.eq_ignore_ascii_case(UNKNOWN_ZONE),
             }),
             Err(detail) => Err(Error::unsupported_zone(name, Some(detail))),
         }
@@ -348,6 +378,14 @@ impl IanaZone {
     /// `"EST5EDT,M3.2.0,M11.1.0"` (extension). The zone is named after the
     /// string.
     ///
+    /// A TZ string is not a zone name a reader could look up, and most are
+    /// not even valid inside the `[...]` of RFC 9557. So
+    /// [`Zone::iana_name_at`], which extended ISO output prints in the
+    /// bracket, is the numeric offset in effect (`+02:00`) for such a
+    /// zone, as for a fixed-offset zone, and the text parses back.
+    /// [`Zone::iana_name`], which has no instant to go by, is the offset
+    /// of standard time.
+    ///
     /// ```
     /// use xtime::{IanaZone, TzDataSource, Zone};
     /// let zone = IanaZone::from_posix_tz("EST5EDT,M3.2.0,M11.1.0").unwrap();
@@ -355,6 +393,8 @@ impl IanaZone {
     /// assert_eq!(zone.source(), TzDataSource::User);
     /// assert_eq!(zone.offset_seconds(1_583_650_799_000), -18_000); // 2020-03-08T06:59:59Z
     /// assert_eq!(zone.offset_seconds(1_583_650_800_000), -14_400);
+    /// assert_eq!(zone.iana_name_at(1_583_650_800_000), "-04:00");
+    /// assert_eq!(zone.iana_name(), "-05:00");
     /// assert!(IanaZone::from_posix_tz("no such rule").is_err());
     /// ```
     pub fn from_posix_tz(tz: &str) -> Result<IanaZone> {
@@ -369,6 +409,7 @@ impl IanaZone {
                 name: tz.into(),
                 data: Arc::new(TzInfo::from_posix(rule)),
                 source: TzDataSource::User,
+                numeric_bracket: true,
             }),
             Err(detail) => Err(Error::unsupported_zone(tz, Some(detail))),
         }
@@ -403,6 +444,29 @@ impl Zone for IanaZone {
 
     fn name(&self) -> String {
         self.name.to_string()
+    }
+
+    /// The zone name. For a zone built from a POSIX TZ string, and for
+    /// `Etc/Unknown`, the offset of standard time in the RFC 9557 numeric
+    /// form (`+01:00`) instead: such a name cannot be looked up by a
+    /// reader. Prefer [`Zone::iana_name_at`], which knows the instant.
+    fn iana_name(&self) -> String {
+        if self.numeric_bracket {
+            numeric_name(self.data.standard_offset())
+        } else {
+            self.name.to_string()
+        }
+    }
+
+    /// The zone name. For a zone built from a POSIX TZ string, and for
+    /// `Etc/Unknown`, the offset in effect at `ts` in the RFC 9557 numeric
+    /// form (`+02:00`) instead, so that extended ISO output parses back.
+    fn iana_name_at(&self, ts: i64) -> String {
+        if self.numeric_bracket {
+            numeric_name(self.offset_seconds(ts))
+        } else {
+            self.name.to_string()
+        }
     }
 
     fn is_universal(&self) -> bool {
@@ -459,6 +523,13 @@ impl Zone for IanaZone {
     }
 }
 
+/// An offset as the RFC 9557 numeric bracket content, `+05:30`.
+fn numeric_name(offset_seconds: i32) -> String {
+    let mut out = String::new();
+    write_offset(&mut out, offset_seconds, OffsetStyle::Short);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::tzif::parse_tzif;
@@ -492,7 +563,7 @@ mod tests {
         }
         assert!(info.offset_at(250).is_dst);
         assert_eq!(info.offset_at(0).utoff, -17_762);
-        assert!(!info.has_dst_rule());
+        assert_eq!(info.standard_offset(), -5 * H);
     }
 
     #[test]
@@ -507,7 +578,7 @@ mod tests {
         // 2020-07-01 and 2020-12-01.
         assert_eq!(info.offset_at(1_593_561_600).utoff, -4 * H);
         assert_eq!(info.offset_at(1_606_780_800).utoff, -5 * H);
-        assert!(info.has_dst_rule());
+        assert_eq!(info.standard_offset(), -5 * H);
         // No transitions at all: the footer rules from the start.
         let info = parse_tzif(&v2(&[], &[(0, 0, "UTC")], "<+03>-3")).unwrap();
         assert_eq!(info.offset_at(0).utoff, 3 * H);
@@ -650,7 +721,15 @@ mod tests {
         assert_eq!(zone.kind(), ZoneKind::Iana);
         assert!(!zone.is_universal());
         assert!(zone.is_valid());
-        assert_eq!(zone.iana_name(), zone.name());
+        // Review finding 1: a TZ string is not printed as a zone name.
+        assert_eq!(zone.iana_name(), "-05:00");
+        assert_eq!(zone.iana_name_at(1_593_561_600_000), "-04:00");
+        assert_eq!(zone.iana_name_at(1_577_836_800_000), "-05:00");
+        let odd = IanaZone::from_posix_tz("<+03>-3").unwrap();
+        assert_eq!(
+            (odd.iana_name(), odd.iana_name_at(0)),
+            ("+03:00".into(), "+03:00".into())
+        );
         assert_eq!(zone.offset(1_593_561_600_000), -240.0);
         assert_eq!(
             zone.offset_seconds(i64::MIN),
@@ -685,6 +764,16 @@ mod tests {
         let file = v1(&[], &[(3600, 0, "CET")]);
         let zone = IanaZone::from_tzif_bytes("My/Zone", &file).unwrap();
         assert_eq!(zone.name(), "My/Zone");
+        assert_eq!(
+            (zone.iana_name(), zone.iana_name_at(0)),
+            ("My/Zone".into(), "My/Zone".into())
+        );
+        let unknown = IanaZone::from_tzif_bytes(UNKNOWN_ZONE, &file).unwrap();
+        assert_eq!(unknown.name(), "Etc/Unknown");
+        assert_eq!(
+            (unknown.iana_name(), unknown.iana_name_at(0)),
+            ("+01:00".into(), "+01:00".into())
+        );
         assert_eq!(zone.source(), TzDataSource::User);
         assert_eq!(zone.offset_seconds(0), 3600);
         assert!(IanaZone::from_tzif_bytes("../evil", &file).is_err());
