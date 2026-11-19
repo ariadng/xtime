@@ -2,6 +2,10 @@
 //! The system zone and its detection (`TZ`, `/etc/localtime`,
 //! `/etc/timezone`, then UTC).
 //!
+//! `TZ` decides alone when it is set: a value that names no usable zone
+//! gives UTC (`SystemZoneDetection::TzEnvUnusable`), as in the C library,
+//! and `/etc/localtime` is not consulted.
+//!
 //! With `TzSource::Embedded` there is no detection at all: the system zone
 //! is UTC and neither the environment nor the file system is touched.
 //!
@@ -10,25 +14,45 @@
 //! `/etc/timezone` all go through the zone-name check of `zone::db` or the
 //! POSIX TZ parser, and every read is bounded.
 
+use super::iana::UNKNOWN_ZONE;
 use super::{
     IanaZone, LocalResolution, OffsetNameFormat, SystemZoneDetection, TimeZone, ToZone, TzSource,
     Zone, ZoneKind, db,
 };
 use crate::limits::{MAX_ENV_VALUE, MAX_TZIF_FILE};
 use crate::locale::Locale;
-use crate::util::{env_var, read_lock, write_lock};
+use crate::util::{env_is_set, env_var, read_lock, write_lock};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::RwLock;
 
-/// Detection results remembered per `(source, TZ value)`.
+/// Detection results remembered per `(source, TZ, TZDIR)`.
 const MAX_DETECTIONS: usize = 16;
-/// Name of a zone that is only known by the bytes of `/etc/localtime`.
-const UNKNOWN_ZONE: &str = "Etc/Unknown";
 /// The marker before the zone name in the target of `/etc/localtime`.
 const ZONEINFO_MARKER: &str = "zoneinfo/";
 
-type Detected = (TzSource, Option<String>, TimeZone, SystemZoneDetection);
+/// What `TZ` holds.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum TzEnv {
+    /// The variable does not exist.
+    Unset,
+    /// The variable exists but its value cannot be used at all: empty,
+    /// longer than `MAX_ENV_VALUE`, not UTF-8 or with a NUL byte.
+    Unusable,
+    /// The value.
+    Value(String),
+}
+
+/// What a detection depends on: the source, `TZ`, and `TZDIR` (which moves
+/// the zoneinfo directory names are looked up in).
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct DetectionKey {
+    source: TzSource,
+    tz: TzEnv,
+    tzdir: Option<PathBuf>,
+}
+
+type Detected = (DetectionKey, TimeZone, SystemZoneDetection);
 
 static DETECTED: RwLock<Vec<Detected>> = RwLock::new(Vec::new());
 
@@ -48,8 +72,8 @@ pub struct SystemZone;
 
 /// Finds the system zone: an IANA zone, or UTC when nothing usable is found.
 ///
-/// The answer is remembered for each `(source, TZ value)` until
-/// `Settings::reset_caches()`.
+/// The answer is remembered for each `(source, TZ value, TZDIR value)`
+/// until `Settings::reset_caches()`.
 ///
 /// `TzSource::Embedded` is hermetic: nothing is detected, no environment
 /// variable and no file is read, and the system zone is UTC.
@@ -57,17 +81,26 @@ pub(crate) fn detect_system_zone(source: &TzSource) -> (TimeZone, SystemZoneDete
     if *source == TzSource::Embedded {
         return (TimeZone::UTC, SystemZoneDetection::Disabled);
     }
-    let tz = env_var("TZ");
+    let tz = match env_var("TZ") {
+        Some(value) => TzEnv::Value(value),
+        None if env_is_set("TZ") => TzEnv::Unusable,
+        None => TzEnv::Unset,
+    };
+    let key = DetectionKey {
+        source: source.clone(),
+        tz,
+        tzdir: db::tzdir_env(),
+    };
     let cached = read_lock(&DETECTED)
         .iter()
-        .find(|(s, t, _, _)| s == source && *t == tz)
-        .map(|(_, _, zone, how)| (zone.clone(), *how));
+        .find(|(k, _, _)| *k == key)
+        .map(|(_, zone, how)| (zone.clone(), *how));
     if let Some(hit) = cached {
         return hit;
     }
     // No lock is held while files are read.
     let (zone, how) = detect_with(
-        tz.as_deref(),
+        &key.tz,
         source,
         Path::new("/etc/localtime"),
         Path::new("/etc/timezone"),
@@ -78,7 +111,7 @@ pub(crate) fn detect_system_zone(source: &TzSource) -> (TimeZone, SystemZoneDete
     } else {
         Vec::new()
     };
-    cache.push((source.clone(), tz, zone.clone(), how));
+    cache.push((key, zone.clone(), how));
     drop(cache);
     // Dropped after the lock is released.
     drop(old);
@@ -94,8 +127,12 @@ pub(crate) fn reset_detection() {
 /// The detection itself, with every input explicit. Never called for
 /// `TzSource::Embedded` (see [`detect_system_zone`]); if it were, it would
 /// still read nothing.
+///
+/// A `TZ` that is set decides alone. When its value is not usable the
+/// answer is UTC and nothing else is looked at: that is what the C library
+/// does, so a program gets the same zone from xtime as from `localtime()`.
 fn detect_with(
-    tz_env: Option<&str>,
+    tz_env: &TzEnv,
     source: &TzSource,
     localtime: &Path,
     timezone: &Path,
@@ -103,8 +140,15 @@ fn detect_with(
     if *source == TzSource::Embedded {
         return (TimeZone::UTC, SystemZoneDetection::Disabled);
     }
-    if let Some(zone) = tz_env.and_then(|value| from_tz_env(value, source)) {
-        return (zone, SystemZoneDetection::TzEnv);
+    match tz_env {
+        TzEnv::Unset => {}
+        TzEnv::Unusable => return (TimeZone::UTC, SystemZoneDetection::TzEnvUnusable),
+        TzEnv::Value(value) => {
+            return match from_tz_env(value, source) {
+                Some(zone) => (zone, SystemZoneDetection::TzEnv),
+                None => (TimeZone::UTC, SystemZoneDetection::TzEnvUnusable),
+            };
+        }
     }
     if let Some(zone) = from_localtime_link(localtime, source) {
         return (zone, SystemZoneDetection::LocaltimeLink);
@@ -123,7 +167,7 @@ fn named(name: &str, source: &TzSource) -> Option<TimeZone> {
 }
 
 /// `TZ`: `[:]name`, `[:]/absolute/path/inside/the/zoneinfo/root`, or a POSIX
-/// TZ string. Anything else is ignored.
+/// TZ string. Anything else is `None` (and then means UTC).
 fn from_tz_env(value: &str, source: &TzSource) -> Option<TimeZone> {
     let value = value.strip_prefix(':').unwrap_or(value);
     if value.is_empty() || value.len() > MAX_ENV_VALUE {
@@ -159,14 +203,24 @@ fn from_absolute_path(path: &Path, source: &TzSource) -> Option<TimeZone> {
 
 /// `/etc/localtime` as a symbolic link: the name is what follows the last
 /// `zoneinfo/` of the target.
+///
+/// When the target does not spell a name that way (a chain of links, such
+/// as `/etc/localtime -> /etc/alternatives/localtime -> …/zoneinfo/X`),
+/// the chain is followed to the file it ends at; if that file lies inside
+/// the zoneinfo directory of the source, the rest of its path is the name.
 fn from_localtime_link(localtime: &Path, source: &TzSource) -> Option<TimeZone> {
     let target = fs::read_link(localtime).ok()?;
-    let text = target.to_str()?;
-    if text.len() > MAX_ENV_VALUE {
-        return None;
+    let direct = target
+        .to_str()
+        .filter(|text| text.len() <= MAX_ENV_VALUE)
+        .and_then(|text| text.rsplit_once(ZONEINFO_MARKER))
+        .and_then(|(_, name)| named(name, source));
+    match direct {
+        Some(zone) => Some(zone),
+        // Canonicalization resolves every link (the system bounds the
+        // length of the chain) and the result must lie inside the root.
+        None => from_absolute_path(localtime, source),
     }
-    let (_, name) = text.rsplit_once(ZONEINFO_MARKER)?;
-    named(name, source)
 }
 
 /// `/etc/timezone` (Debian): the first line is the name.
@@ -210,10 +264,20 @@ impl SystemZone {
     /// ```
     /// use xtime::{SystemZone, SystemZoneDetection, Zone};
     /// let how = SystemZone::detection();
-    /// if matches!(how, SystemZoneDetection::FallbackUtc | SystemZoneDetection::Disabled) {
+    /// if matches!(
+    ///     how,
+    ///     SystemZoneDetection::FallbackUtc
+    ///         | SystemZoneDetection::TzEnvUnusable
+    ///         | SystemZoneDetection::Disabled
+    /// ) {
     ///     assert_eq!(SystemZone::instance().name(), "UTC");
     /// }
     /// ```
+    ///
+    /// A `TZ` variable that is set decides alone. When its value names no
+    /// usable zone the system zone is UTC
+    /// ([`SystemZoneDetection::TzEnvUnusable`]), as in the C library;
+    /// `/etc/localtime` is not consulted.
     pub fn detection() -> SystemZoneDetection {
         detect_system_zone(&crate::settings::ctx().tz_source).1
     }
@@ -226,6 +290,18 @@ impl Zone for SystemZone {
 
     fn name(&self) -> String {
         current().name()
+    }
+
+    /// The name of the detected zone as it prints in an ISO bracket.
+    fn iana_name(&self) -> String {
+        current().iana_name()
+    }
+
+    /// The name of the detected zone as it prints in an ISO bracket at
+    /// `ts`: the numeric offset when the system zone is only known by a
+    /// POSIX TZ string or by the bytes of `/etc/localtime`.
+    fn iana_name_at(&self, ts: i64) -> String {
+        current().iana_name_at(ts)
     }
 
     fn is_universal(&self) -> bool {
@@ -279,8 +355,12 @@ mod tests {
         }
 
         fn detect(&self, tz: Option<&str>) -> (String, i32, How) {
+            let tz = match tz {
+                Some(value) => TzEnv::Value(value.to_string()),
+                None => TzEnv::Unset,
+            };
             let (zone, how) = detect_with(
-                tz,
+                &tz,
                 &self.source(),
                 &self.etc.path().join("localtime"),
                 &self.etc.path().join("timezone"),
@@ -317,6 +397,8 @@ mod tests {
         );
     }
 
+    /// Review finding 8: a `TZ` that is set but unusable means UTC, as in
+    /// the C library, and `/etc/localtime` is not consulted.
     #[test]
     fn hostile_tz_values_are_ignored() {
         let host = Host::new();
@@ -351,10 +433,33 @@ mod tests {
         ] {
             assert_eq!(
                 host.detect(Some(value)),
-                ("UTC".to_string(), 0, How::FallbackUtc),
+                ("UTC".to_string(), 0, How::TzEnvUnusable),
                 "{:?}",
                 value.chars().take(40).collect::<String>()
             );
+        }
+        // A value that could not even be read (empty, not UTF-8, too
+        // long) is the same case.
+        let (zone, how) = detect_with(
+            &TzEnv::Unusable,
+            &host.source(),
+            &host.etc.path().join("localtime"),
+            &host.etc.path().join("timezone"),
+        );
+        assert_eq!((zone.name().as_str(), how), ("UTC", How::TzEnvUnusable));
+        // Nothing else is looked at then: a usable /etc/timezone and
+        // /etc/localtime do not win over the unusable TZ.
+        host.etc.write("timezone", b"Asia/Tokyo\n");
+        host.etc.write("localtime", &v1(&[], &[(-3600, 0, "XXX")]));
+        assert_eq!(host.detect(None).2, How::EtcTimezone);
+        for tz in [TzEnv::Unusable, TzEnv::Value("Nowhere/Land".to_string())] {
+            let (zone, how) = detect_with(
+                &tz,
+                &host.source(),
+                &host.etc.path().join("localtime"),
+                &host.etc.path().join("timezone"),
+            );
+            assert_eq!((zone.name().as_str(), how), ("UTC", How::TzEnvUnusable));
         }
     }
 
@@ -372,14 +477,14 @@ mod tests {
         let outside = host.etc.write("Stray", &v1(&[], &[(60, 0, "XXX")]));
         assert_eq!(
             host.detect(Some(outside.to_str().unwrap())).2,
-            How::FallbackUtc
+            How::TzEnvUnusable
         );
         // Leaving through `..` is seen after canonicalization.
         let sneaky = format!("{}/Asia/../../{}", host.root.path().display(), "etc/passwd");
-        assert_eq!(host.detect(Some(&sneaky)).2, How::FallbackUtc);
+        assert_eq!(host.detect(Some(&sneaky)).2, How::TzEnvUnusable);
         // The embedded source accepts no paths at all.
         let (zone, how) = detect_with(
-            Some(inside.to_str().unwrap()),
+            &TzEnv::Value(inside.to_str().unwrap().to_string()),
             &TzSource::Embedded,
             Path::new("/nonexistent/localtime"),
             Path::new("/nonexistent/timezone"),
@@ -399,9 +504,9 @@ mod tests {
             host.detect(None),
             ("Europe/Paris".to_string(), 3600, How::LocaltimeLink)
         );
-        // TZ wins over the link; a bad TZ falls through to it.
+        // TZ wins over the link, also when it is unusable.
         assert_eq!(host.detect(Some("Asia/Tokyo")).2, How::TzEnv);
-        assert_eq!(host.detect(Some("../nope")).2, How::LocaltimeLink);
+        assert_eq!(host.detect(Some("../nope")).2, How::TzEnvUnusable);
         // Hostile targets are ignored.
         for target in [
             "/usr/share/zoneinfo/../../etc/passwd",
@@ -415,6 +520,45 @@ mod tests {
             symlink(target, &link).unwrap();
             assert_eq!(host.detect(None).2, How::FallbackUtc, "{target}");
         }
+    }
+
+    /// Suspected finding S2: a chain of links that ends inside the
+    /// zoneinfo directory names the zone, whatever the links are called.
+    #[cfg(unix)]
+    #[test]
+    fn localtime_link_chain() {
+        use std::os::unix::fs::symlink;
+        let host = Host::new();
+        let link = host.etc.path().join("localtime");
+        let hop = host.etc.path().join("alternative");
+        symlink(host.root.path().join("Asia/Tokyo"), &hop).unwrap();
+        symlink(&hop, &link).unwrap();
+        assert_eq!(
+            host.detect(None),
+            ("Asia/Tokyo".to_string(), 32_400, How::LocaltimeLink)
+        );
+        // A direct link whose text has no "zoneinfo/" in it.
+        fs::remove_file(&link).unwrap();
+        symlink(host.root.path().join("Europe/Paris"), &link).unwrap();
+        assert_eq!(
+            host.detect(None),
+            ("Europe/Paris".to_string(), 3600, How::LocaltimeLink)
+        );
+        // A chain that ends outside the directory names nothing.
+        let stray = host.etc.write("Stray", &v1(&[], &[(60, 0, "XXX")]));
+        fs::remove_file(&hop).unwrap();
+        fs::remove_file(&link).unwrap();
+        symlink(&stray, &hop).unwrap();
+        symlink(&hop, &link).unwrap();
+        // (The bytes are still usable, without a name.)
+        assert_eq!(
+            host.detect(None),
+            (UNKNOWN_ZONE.to_string(), 60, How::LocaltimeBytes)
+        );
+        // A loop ends nowhere.
+        fs::remove_file(&hop).unwrap();
+        symlink(&link, &hop).unwrap();
+        assert_eq!(host.detect(None).2, How::FallbackUtc);
     }
 
     #[test]
@@ -460,7 +604,7 @@ mod tests {
         host.etc.write("timezone", b"Asia/Tokyo\n");
         host.etc.write("localtime", &v1(&[], &[(-3600, 0, "XXX")]));
         let (zone, how) = detect_with(
-            None,
+            &TzEnv::Unset,
             &TzSource::Embedded,
             &host.etc.path().join("localtime"),
             &host.etc.path().join("timezone"),
@@ -474,7 +618,7 @@ mod tests {
             "/etc/passwd",
         ] {
             let (zone, how) = detect_with(
-                Some(tz),
+                &TzEnv::Value(tz.to_string()),
                 &TzSource::Embedded,
                 &host.etc.path().join("localtime"),
                 &host.etc.path().join("timezone"),
@@ -490,7 +634,7 @@ mod tests {
         assert!(
             read_lock(&DETECTED)
                 .iter()
-                .all(|(source, ..)| *source != TzSource::Embedded)
+                .all(|(key, ..)| key.source != TzSource::Embedded)
         );
     }
 

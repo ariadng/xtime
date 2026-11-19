@@ -1,6 +1,11 @@
 //! Creation: the rules of R§3.4, the validity catalogue of R§7.1 and the
 //! limits of the representable range. Expected values are real Luxon
-//! 3.7.2 output with "now" pinned to 2020-07-15T12:34:56.789Z in UTC.
+//! output with "now" pinned to 2020-07-15T12:34:56.789Z in UTC.
+//!
+//! "Luxon" is the project's reference: the `master` branch of
+//! `moment/luxon` at commit f427515, which is later than the published
+//! 3.7.2 release (it still calls itself 3.7.2) and is not released. See
+//! `docs/plan/deviations.md`, "Luxon reference version".
 
 #[macro_use]
 mod common;
@@ -20,7 +25,7 @@ fn fo(o: DateObject) -> String {
 
 #[test]
 fn defaults_come_from_now() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(fo(obj()), "2020-07-15T12:34:56.789Z");
     assert_eq!(fo(obj().hour(10)), "2020-07-15T10:00:00.000Z");
     assert_eq!(fo(obj().day(3)), "2020-07-03T00:00:00.000Z");
@@ -42,7 +47,7 @@ fn defaults_come_from_now() {
 
 #[test]
 fn week_and_ordinal_forms() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(
         fo(obj().week_year(2016).week_number(2).weekday(3)),
         "2016-01-13T00:00:00.000Z"
@@ -123,7 +128,7 @@ fn week_and_ordinal_forms() {
 
 #[test]
 fn locale_week_forms() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let us = DateTimeOptions::new().locale("en-US");
     let with = |o: DateObject| iso_r(DateTime::from_object_with(o, &us));
     assert_eq!(
@@ -160,7 +165,7 @@ fn locale_week_forms() {
 
 #[test]
 fn conflicting_specifications() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let cases = [
         (
             obj().year(2017).week_number(3),
@@ -202,7 +207,7 @@ fn conflicting_specifications() {
 
 #[test]
 fn validity_catalogue() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.1 rows 1 to 4.
     assert_invalid(
         DateTime::from_object(obj().month(6).day(400)),
@@ -284,7 +289,7 @@ fn validity_catalogue() {
 
 #[test]
 fn local_and_utc() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     assert_eq!(
         iso_r(DateTime::local(2017, 5, 25, 9, 10, 11, 12)),
         "2017-05-25T09:10:11.012Z"
@@ -330,7 +335,7 @@ fn local_and_utc() {
 
 #[test]
 fn range_limits() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.1 rows 13 to 16.
     let max = DateTime::from_millis(MAX_TS).unwrap();
     let min = DateTime::from_millis(-MAX_TS).unwrap();
@@ -409,7 +414,7 @@ fn range_limits() {
 
 #[test]
 fn extreme_field_values() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let extremes = [i64::MIN, i64::MIN + 1, -1, 0, 1, i64::MAX - 1, i64::MAX];
     let setters: [fn(DateObject, i64) -> DateObject; 14] = [
         DateObject::year,
@@ -466,7 +471,7 @@ fn extreme_field_values() {
 
 #[test]
 fn seconds_and_system_time() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // R§7.1 row 18.
     assert_eq!(
         iso_r(DateTime::from_seconds(1.5)),

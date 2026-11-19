@@ -81,6 +81,10 @@ enum Matcher {
     Space,
     /// The text itself (stored canonical), compared case-insensitively.
     Literal(Vec<char>),
+    /// Text that a macro token expanded into (stored canonical), compared
+    /// case-insensitively, where every white-space character of the text
+    /// accepts any one white-space character that is not a line break.
+    MacroLiteral(Vec<char>),
 }
 
 /// How the matched text becomes a value.
@@ -291,6 +295,34 @@ fn literal_unit(text: &str) -> Unit {
         deser: Deser::Skip,
         key: None,
         source: escape_token(text),
+    }
+}
+
+/// The unit of a literal part of a macro expansion that holds white space
+/// next to other text (`" г."`, `", "`).
+///
+/// Luxon wants such a part character for character, and what the
+/// character is depends on the host's ICU and even on the zone: Luxon
+/// itself prints U+202F before the Russian `г.` in UTC and a plain space in
+/// an IANA zone, and reads back only the one its expansion happens to hold.
+/// xtime reads every white-space character of such a part as "one
+/// white-space character that is not a line break", the rule Luxon applies
+/// to a part made of white space only. Text written by either form parses.
+fn macro_literal_unit(text: &str) -> Unit {
+    let mut source = String::with_capacity(text.len());
+    let mut one = [0u8; 4];
+    for c in text.chars() {
+        if space_char(c) {
+            source.push_str("[^\\S\\n\\r]");
+        } else {
+            source.push_str(&escape_token(c.encode_utf8(&mut one)));
+        }
+    }
+    Unit {
+        matcher: Matcher::MacroLiteral(text.chars().map(canon).collect()),
+        deser: Deser::Skip,
+        key: None,
+        source,
     }
 }
 
@@ -678,6 +710,28 @@ fn next_choice(
             st.end = end;
             Some(end)
         }
+        Matcher::MacroLiteral(chars) => {
+            if st.started {
+                return None;
+            }
+            st.started = true;
+            *steps = steps.saturating_add(chars.len());
+            let end = pos.saturating_add(chars.len());
+            let found = inp.canon.get(pos..end)?;
+            let raw = inp.raw.get(pos..end)?;
+            let matches = chars.iter().zip(found).zip(raw).all(|((want, have), raw)| {
+                if space_char(*want) {
+                    space_char(*raw)
+                } else {
+                    want == have
+                }
+            });
+            if !matches {
+                return None;
+            }
+            st.end = end;
+            Some(end)
+        }
     }
 }
 
@@ -914,6 +968,9 @@ impl TokenParser {
     ) -> Result<TokenParser> {
         check_len(fmt, MAX_FORMAT_STRING)?;
         let mut tokens: Vec<FormatToken> = Vec::new();
+        // How many of the tokens so far came out of a macro expansion, as
+        // ranges of indexes: literal text in them is read loosely.
+        let mut from_macro: Vec<std::ops::Range<usize>> = Vec::new();
         for token in tokenize(fmt) {
             // Luxon `maybeExpandMacroToken`: one level, never re-expanded.
             let expansion = if token.literal {
@@ -922,7 +979,11 @@ impl TokenParser {
                 expand(&token.val, &loc)
             };
             match expansion {
-                Some(expanded) => tokens.extend(join_literal_parts(expanded)),
+                Some(expanded) => {
+                    let start = tokens.len();
+                    tokens.extend(join_literal_parts(expanded));
+                    from_macro.push(start..tokens.len());
+                }
                 None => tokens.push(token),
             }
             if tokens.len() > MAX_PARSE_TOKENS {
@@ -936,7 +997,15 @@ impl TokenParser {
         let numbering = loc.numbering.unwrap_or(NumberingSystem::Latn);
         let units = tokens
             .iter()
-            .map(|t| unit_for_token(t, &loc, numbering))
+            .enumerate()
+            .map(|(i, t)| {
+                let expanded = from_macro.iter().any(|range| range.contains(&i));
+                if expanded && t.literal && t.val.chars().any(space_char) {
+                    macro_literal_unit(&t.val)
+                } else {
+                    unit_for_token(t, &loc, numbering)
+                }
+            })
             .collect();
         Ok(TokenParser {
             format: fmt.to_string(),
@@ -1097,8 +1166,10 @@ pub struct Explain {
     pub specific_offset: Option<i32>,
     /// Why parsing failed, when it did: the input is too long or does not
     /// match, a meridiem next to a 24-hour token, a 12-hour value out of
-    /// range, or a zone that cannot be used. Field ranges are not checked
-    /// here; they are when the `DateTime` is built.
+    /// range, a zone that cannot be used, or an offset (`Z`) that the zone
+    /// of the text (`z`) does not have at that time (`offset mismatch`,
+    /// unless `strict_offset(false)`). Field ranges are not checked here;
+    /// they are when the `DateTime` is built.
     pub error: Option<Error>,
 }
 
@@ -1603,6 +1674,19 @@ mod tests {
             let parser = TokenParser::compile_with(fmt, loc, luxon_expansion).unwrap();
             let got = crate::parse::datetime::parse_with_tokens(text, &parser, &opts, &ctx);
             let line_no = idx + 1;
+            // Deviation R-10: white space in the literal text of a macro
+            // expansion is any white space. Luxon wants the plain space of
+            // its expansion after the comma and refuses this vector.
+            if fmt == "f" && text == "8/6/2014,\u{a0}1:07\u{202f}PM" {
+                assert_eq!((status.as_str(), a.as_str()), ("ERR", "unparsable"));
+                assert_eq!(
+                    got.unwrap().to_millis(),
+                    1_407_330_420_000,
+                    "line {line_no}"
+                );
+                checked += 1;
+                continue;
+            }
             match (status.as_str(), got) {
                 ("OK", Ok(dt)) => {
                     assert_eq!(dt.to_millis().to_string(), *a, "line {line_no}: {line}")

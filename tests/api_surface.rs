@@ -1,6 +1,7 @@
 //! One use of every public item of the crate (proposal section 9.8), so
-//! that a removed or renamed item fails to compile, plus the examples of
-//! `README.md`, so that the README cannot drift from the code.
+//! that a removed or renamed item fails to compile. (The examples of
+//! `README.md` are in `tests/readme.rs`, which a test compares with the
+//! README itself.)
 //!
 //! `Interval` and `Info` items are named in a function that is compiled
 //! but not run: this file only pins their names and signatures, their
@@ -30,154 +31,6 @@ use xtime::{
 type R = Result<(), Error>;
 
 // ---------------------------------------------------------------------
-// README examples
-// ---------------------------------------------------------------------
-
-#[test]
-fn readme_quick_start() -> R {
-    // README: "Quick start".
-    let dt = DateTime::from_iso("2017-05-15T09:10:23+02:00")?
-        .set_zone("Europe/Paris")
-        .or_else(|_| DateTime::from_iso("2017-05-15T09:10:23+02:00")?.set_zone("UTC+2"))?
-        .plus(Duration::from_months(1))?
-        .start_of(Unit::Day)?;
-    assert_eq!(dt.to_format("yyyy LLL dd"), "2017 Jun 15");
-    assert_eq!(dt.to_iso(), "2017-06-15T00:00:00.000+02:00");
-
-    let new_year = DateTime::utc_ymd(2016, 1, 1)?;
-    let diff = dt.diff(&new_year, Unit::Year | Unit::Month | Unit::Day)?;
-    assert_eq!((diff.years(), diff.months()), (1.0, 5.0));
-    Ok(())
-}
-
-#[test]
-fn readme_creating() -> R {
-    let _guard = common::fixed_ctx();
-    // README: "Creating values".
-    let utc = DateTimeOptions::new().zone("utc");
-    let a = DateTime::utc(2024, 2, 29, 12, 30, 0, 0)?;
-    let b = DateTime::from_millis_with(1_709_209_800_000, &utc)?;
-    let c = DateTime::from_object_with(DateObject::ymd(2024, 2, 29).hms(12, 30, 0), &utc)?;
-    let d = DateTime::from_format_with("29/02/2024 12:30", "dd/MM/yyyy HH:mm", &utc)?;
-    let e = DateTime::from_sql_with("2024-02-29 12:30:00", &utc)?;
-    assert!(a == b && b == c && c == d && d == e);
-
-    // A date that does not exist is an error, with Luxon's wording.
-    let err = DateTime::utc_ymd(2023, 2, 29).unwrap_err();
-    assert_eq!(err.kind(), ErrorKind::UnitOutOfRange);
-    assert_eq!(err.reason(), "unit out of range");
-    assert_eq!(
-        err.explanation().as_deref(),
-        Some("you specified 29 (of type number) as a day, which is invalid")
-    );
-    Ok(())
-}
-
-#[test]
-fn readme_formatting() -> R {
-    let _guard = common::fixed_ctx();
-    // README: "Formatting".
-    let dt = DateTime::utc(2014, 8, 6, 13, 7, 4, 54)?;
-    assert_eq!(dt.to_iso(), "2014-08-06T13:07:04.054Z");
-    assert_eq!(
-        dt.to_format("EEEE, d MMMM yyyy 'at' h:mm a"),
-        "Wednesday, 6 August 2014 at 1:07 PM"
-    );
-    assert_eq!(
-        dt.to_locale_string(FormatOptions::DATE_FULL),
-        "August 6, 2014"
-    );
-    assert_eq!(dt.to_rfc2822(), "Wed, 06 Aug 2014 13:07:04 +0000");
-    assert_eq!(dt.to_http(), "Wed, 06 Aug 2014 13:07:04 GMT");
-    assert_eq!(dt.to_sql(), "2014-08-06 13:07:04.054 Z");
-    if Locale::is_available("fr") {
-        assert_eq!(
-            dt.set_locale("fr")
-                .to_locale_string(FormatOptions::DATE_FULL),
-            "6 août 2014"
-        );
-    }
-    Ok(())
-}
-
-#[test]
-fn readme_math_and_zones() -> R {
-    let _guard = common::fixed_ctx();
-    if !common::tz_available() {
-        return Ok(());
-    }
-    // README: "Math and time zones".
-    let new_york = DateTimeOptions::new().zone("America/New_York");
-    // The night the clocks go forward in New York.
-    let before = DateTime::from_iso_with("2024-03-09T12:00:00", &new_york)?;
-    let next_day = before.plus(Duration::from_days(1))?; // same wall time
-    let day_later = before.plus(Duration::from_hours(24))?; // 24 real hours
-    assert_eq!(next_day.to_iso(), "2024-03-10T12:00:00.000-04:00");
-    assert_eq!(day_later.to_iso(), "2024-03-10T13:00:00.000-04:00");
-
-    // Month ends are clamped.
-    let jan31 = DateTime::utc_ymd(2024, 1, 31)?;
-    assert_eq!(
-        jan31.plus(Duration::from_months(1))?.to_iso_date(),
-        "2024-02-29"
-    );
-
-    // A wall time that happens twice: the earlier instant by default.
-    let twice = "2024-11-03T01:30:00";
-    assert_eq!(DateTime::from_iso_with(twice, &new_york)?.offset(), -240);
-    let later = new_york.clone().disambiguation(Disambiguation::Later);
-    assert_eq!(DateTime::from_iso_with(twice, &later)?.offset(), -300);
-    let reject = new_york.clone().disambiguation(Disambiguation::Reject);
-    assert_eq!(
-        DateTime::from_iso_with(twice, &reject).unwrap_err().kind(),
-        ErrorKind::AmbiguousTime
-    );
-
-    // A wall time that does not exist moves forward; `was_hole` tells.
-    let skipped = DateTime::from_iso_with("2024-03-10T02:30:00", &new_york)?;
-    assert_eq!(skipped.to_iso(), "2024-03-10T03:30:00.000-04:00");
-    assert!(skipped.was_hole());
-    Ok(())
-}
-
-#[test]
-fn readme_durations() -> R {
-    let _guard = common::fixed_ctx();
-    // README: "Durations".
-    let d = Duration::from_object(DurationObject::new().hours(2).minutes(90))?;
-    assert_eq!(d.to_iso(), "PT2H90M");
-    assert_eq!(d.normalize().to_iso(), "PT3H30M");
-    assert_eq!(d.as_unit(Unit::Minute), 210.0);
-    assert_eq!(
-        d.shift_to(Unit::Hour | Unit::Minute).to_format("h:mm"),
-        "3:30"
-    );
-    assert_eq!(Duration::from_iso("P1Y2M3DT4H")?.months(), 2.0);
-    assert_eq!(d.to_human(), "2 hours, 90 minutes");
-    Ok(())
-}
-
-#[test]
-fn readme_settings() -> R {
-    // README: "Deterministic tests".
-    let _guard = Settings::scoped(
-        SettingsOverride::builtin()
-            .now(1_594_816_496_789) // 2020-07-15T12:34:56.789Z
-            .tz_source(TzSource::Embedded)
-            .zone("utc")?
-            .locale("en-GB"),
-    );
-    assert_eq!(DateTime::now().to_iso(), "2020-07-15T12:34:56.789Z");
-    assert_eq!(
-        DateTime::now().to_locale_string(FormatOptions::DATE_SHORT),
-        "15/07/2020"
-    );
-    let earlier = DateTime::utc_ymd(2020, 7, 12)?;
-    assert_eq!(earlier.to_relative()?, "3 days ago");
-    Ok(())
-}
-
-// ---------------------------------------------------------------------
 // The whole surface
 // ---------------------------------------------------------------------
 
@@ -185,6 +38,7 @@ fn readme_settings() -> R {
 fn crate_constants() {
     assert_eq!(xtime::VERSION, env!("CARGO_PKG_VERSION"));
     assert_eq!(xtime::LUXON_PARITY_VERSION, "3.7.2");
+    assert_eq!(xtime::LUXON_PARITY_COMMIT, "f427515");
     assert_eq!(
         xtime::TZDB_VERSION.is_some(),
         cfg!(feature = "embedded-tzdb")
@@ -270,6 +124,8 @@ fn errors() {
         TzDataError::TooLarge,
         TzDataError::Io(std::io::ErrorKind::NotFound),
         TzDataError::InvalidName,
+        TzDataError::NoDatabase,
+        TzDataError::LeapSecondsUnsupported,
     ] {
         assert!(!detail.to_string().is_empty());
     }
@@ -382,7 +238,7 @@ impl Zone for HalfHourAhead {
 
 #[test]
 fn zones() -> R {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let en = Locale::resolve("en-US");
 
     // Fixed offsets.
@@ -398,6 +254,7 @@ fn zones() -> R {
             "+05:30".to_string()
         )
     );
+    assert_eq!(fixed.iana_name_at(0), "+05:30");
     assert!(fixed.is_universal() && fixed.is_valid());
     assert_eq!((fixed.offset_seconds(0), fixed.offset(0)), (19_800, 330.0));
     assert_eq!(
@@ -511,6 +368,7 @@ fn zones() -> R {
         SystemZoneDetection::EtcTimezone,
         SystemZoneDetection::LocaltimeBytes,
         SystemZoneDetection::FallbackUtc,
+        SystemZoneDetection::TzEnvUnusable,
         SystemZoneDetection::Disabled,
     ];
     assert!(detections.contains(&SystemZone::detection()));
@@ -518,6 +376,7 @@ fn zones() -> R {
     // POSIX rules and TZif bytes need no database.
     let rule = IanaZone::from_posix_tz("EST5EDT,M3.2.0,M11.1.0")?;
     assert_eq!(rule.offset_seconds(1_594_816_496_789), -4 * 3600);
+    assert_eq!(rule.iana_name_at(1_594_816_496_789), "-04:00");
     assert_eq!(rule.source(), TzDataSource::User);
     assert!(!rule.is_universal());
     // `IanaZone: PartialEq + Eq`: same name and same rules.
@@ -555,12 +414,12 @@ fn zones() -> R {
     assert_eq!(IanaZone::normalize_zone("Nope/Nowhere"), None);
     assert!(IanaZone::create("../etc/passwd").is_err());
     assert!(TimeZone::iana("Nope/Nowhere").is_err());
-    if !common::tz_available() {
+    if !common::zones_available() {
         return Ok(());
     }
     let paris = IanaZone::create("Europe/Paris")?;
     assert_eq!(paris.name(), "Europe/Paris");
-    assert_eq!(paris.source(), TzDataSource::Embedded);
+    assert_eq!(paris.source(), common::test_tz_data_source());
     assert_eq!(
         IanaZone::normalize_zone("europe/paris").as_deref(),
         Some("Europe/Paris")
@@ -581,7 +440,7 @@ fn zones() -> R {
 
 #[test]
 fn locales() -> R {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let en = Locale::resolve("en-GB");
     assert_eq!(en.tag(), "en-GB");
     let data: &LocaleData = en.data();
@@ -742,7 +601,7 @@ fn locales() -> R {
 
 #[test]
 fn options() -> R {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let ws = WeekSettings::ISO;
     let loc = LocaleOptions::new()
         .locale("en-GB")
@@ -812,6 +671,7 @@ fn options() -> R {
     fo.second = Some(NumWidth::TwoDigit);
     fo.time_zone_name = Some(ZoneNameWidth::Short);
     fo.hour_cycle = Some(HourCycle::H23);
+    fo.hour12 = Some(false);
     let _ = [TextWidth::Narrow, TextWidth::Short, TextWidth::Long];
     let _ = [
         MonthWidth::Numeric,
@@ -901,7 +761,7 @@ fn options() -> R {
 
 #[test]
 fn datetime_creation() -> R {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let utc = DateTimeOptions::new().zone("utc");
     let loc = LocaleOptions::new();
     let expected = 1_709_209_800_000; // 2024-02-29T12:30:00Z
@@ -1049,7 +909,7 @@ fn datetime_creation() -> R {
 
 #[test]
 fn datetime_getters_and_output() -> R {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = DateTime::utc(2014, 8, 6, 13, 7, 4, 54)?;
     assert_eq!(dt.get(DateField::Year), 2014);
     assert_eq!(
@@ -1198,7 +1058,7 @@ fn datetime_getters_and_output() -> R {
 
 #[test]
 fn datetime_math() -> R {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     let dt = DateTime::utc(2014, 8, 6, 13, 7, 4, 54)?;
     let other = DateTime::utc(2014, 8, 7, 13, 7, 4, 54)?;
 
@@ -1254,6 +1114,10 @@ fn datetime_math() -> R {
     assert!(dt.equals(&dt.clone()) && !dt.equals(&other));
     let both = [other.clone(), dt.clone()];
     assert_eq!(
+        (DateTime::min_of(&both), DateTime::max_of(&both)),
+        (Some(&dt), Some(&other))
+    );
+    assert_eq!(
         (DateTime::min(&both), DateTime::max(&both)),
         (Some(&dt), Some(&other))
     );
@@ -1266,7 +1130,7 @@ fn datetime_math() -> R {
 
 #[test]
 fn durations() -> R {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let singles = [
         Duration::from_years(1),
         Duration::from_quarters(1),
@@ -1278,6 +1142,7 @@ fn durations() -> R {
         Duration::from_seconds(1),
         Duration::from_millis(1),
     ];
+    assert_eq!(Duration::from_milliseconds(1), Duration::from_millis(1));
     for (d, unit) in singles.iter().zip(Unit::ALL) {
         assert!(d.has(unit) && d.get(unit) == 1.0);
     }

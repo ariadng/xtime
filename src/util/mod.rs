@@ -68,7 +68,14 @@ pub(crate) fn fill_pattern(pattern: &str, first: &str, second: &str) -> String {
     out
 }
 
-/// The only way the crate reads an environment variable.
+/// `true` when the variable exists in the environment, whatever it holds
+/// (also empty, over-long or not UTF-8, which [`env_var`] reports as
+/// `None`). The value itself is not looked at.
+pub(crate) fn env_is_set(name: &str) -> bool {
+    std::env::var_os(name).is_some()
+}
+
+/// The only way the crate reads the value of an environment variable.
 ///
 /// Returns `None` when the variable is unset, empty, not UTF-8, longer than
 /// [`MAX_ENV_VALUE`] bytes or contains a NUL byte.

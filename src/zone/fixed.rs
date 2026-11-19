@@ -11,6 +11,14 @@ use crate::util::cursor::Cursor;
 
 /// A zone with a constant offset from UTC, in whole minutes.
 ///
+/// The name is Luxon's: `UTC`, `UTC+3`, `UTC+5:30`, with the minutes
+/// printed without padding. As in Luxon, a name whose minutes are below 10
+/// does not read back: [`FixedOffsetZone::instance`]`(65)` is named
+/// `UTC+1:5`, and [`FixedOffsetZone::parse_specifier`] (like
+/// `TimeZone::parse` and `FromStr`) wants exactly two minute digits
+/// (`UTC+1:05`). Use [`FixedOffsetZone::offset_minutes`], or the padded
+/// `format_offset(ts, OffsetStyle::Short)`, to carry such a zone as text.
+///
 /// ```
 /// use xtime::{FixedOffsetZone, Zone};
 /// let zone = FixedOffsetZone::instance(330).unwrap();
@@ -112,7 +120,9 @@ impl Zone for FixedOffsetZone {
     }
 
     /// `"UTC"` for a zero offset, else `"UTC"` plus the narrow offset
-    /// (`UTC+5:30`, `UTC-9`).
+    /// (`UTC+5:30`, `UTC-9`). Minutes are not padded (`UTC+1:5` for 65
+    /// minutes, as in Luxon); such a name is not accepted by
+    /// [`FixedOffsetZone::parse_specifier`].
     fn name(&self) -> String {
         let mut out = String::from("UTC");
         if self.minutes != 0 {
@@ -147,6 +157,20 @@ impl Zone for FixedOffsetZone {
 
     fn is_universal(&self) -> bool {
         true
+    }
+
+    /// Same offset. Compares the minutes; no name is formatted. (A custom
+    /// zone that calls itself `ZoneKind::Fixed` is compared by name, as
+    /// the provided implementation does.)
+    fn equals(&self, other: &dyn Zone) -> bool {
+        match other.__fixed() {
+            Some(other) => self.minutes == other.minutes,
+            None => other.kind() == ZoneKind::Fixed && other.name() == self.name(),
+        }
+    }
+
+    fn __fixed(&self) -> Option<FixedOffsetZone> {
+        Some(*self)
     }
 
     fn offset_seconds(&self, _ts: i64) -> i32 {
@@ -209,6 +233,18 @@ mod tests {
         assert!(z.equals(&fixed(-270)));
         assert!(!z.equals(&fixed(270)));
         assert!(!z.equals(&FixedOffsetZone::UTC));
+        // Through the handle, and against other kinds of zone.
+        let handle = crate::zone::TimeZone::fixed(-270).unwrap();
+        assert!(z.equals(&handle) && handle.equals(&z));
+        assert!(!z.equals(&crate::zone::TimeZone::system()));
+        assert!(!FixedOffsetZone::UTC.equals(&crate::zone::TimeZone::system()));
+        // Names with unpadded minutes do not read back (as in Luxon).
+        assert_eq!(fixed(65).name(), "UTC+1:5");
+        assert_eq!(FixedOffsetZone::parse_specifier("UTC+1:5"), None);
+        assert_eq!(
+            FixedOffsetZone::parse_specifier("UTC+1:05"),
+            Some(fixed(65))
+        );
         assert_eq!(
             z.resolve_local(0),
             LocalResolution::Unique {

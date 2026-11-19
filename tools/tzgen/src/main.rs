@@ -7,8 +7,8 @@
 //! What goes in:
 //!
 //! - every TZif file of the directory whose relative path is a valid zone
-//!   name (the trees `posix/` and `right/` and the files `localtime` and
-//!   `posixrules` are left out);
+//!   name (the trees `posix/` and `right/`, the files `localtime` and
+//!   `posixrules` and the placeholder zone `Factory` are left out);
 //! - every link (`L target name`) of `tzdata.zi` whose name has no file of
 //!   its own, as an alias of its target (distributions often ship these
 //!   "backward" names in a separate package).
@@ -195,7 +195,28 @@ fn read_links(root: &Path) -> Vec<(String, String)> {
         .collect()
 }
 
+/// The names Windows reserves for devices (`is_device_name` in
+/// `src/zone/db.rs`): `CON`, `PRN`, `AUX`, `NUL`, `COM1`-`COM9`,
+/// `LPT1`-`LPT9`, in any case, with or without an extension.
+fn is_device_name(component: &str) -> bool {
+    let stem = component
+        .split('.')
+        .next()
+        .unwrap_or(component)
+        .to_ascii_lowercase();
+    if matches!(stem.as_str(), "con" | "prn" | "aux" | "nul") {
+        return true;
+    }
+    let bytes = stem.as_bytes();
+    bytes.len() == 4
+        && (stem.starts_with("com") || stem.starts_with("lpt"))
+        && matches!(bytes[3], b'1'..=b'9')
+}
+
 /// The zone-name grammar of xtime (`validate_zone_name` in `src/zone/db.rs`).
+/// The two must accept the same names: the library has a unit test that
+/// checks every name of the blob against its own grammar, and the test
+/// below keeps the device-name and reserved-name rules in step.
 fn valid_name(name: &str) -> bool {
     if name.is_empty() || name.len() > 255 {
         return false;
@@ -210,6 +231,7 @@ fn valid_name(name: &str) -> bool {
             || !component
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'+' | b'-'))
+            || is_device_name(component)
         {
             return false;
         }
@@ -217,7 +239,7 @@ fn valid_name(name: &str) -> bool {
     let lower = name.to_ascii_lowercase();
     !(matches!(
         lower.as_str(),
-        "localtime" | "posixrules" | "leapseconds" | "posix" | "right"
+        "localtime" | "posixrules" | "leapseconds" | "posix" | "right" | "factory"
     ) || lower.starts_with("posix/")
         || lower.starts_with("right/")
         || lower.ends_with(".tab")
@@ -308,4 +330,53 @@ fn slim(bytes: &[u8]) -> Result<Vec<u8>, String> {
     out.extend_from_slice(&[0, 0, 0, 0, 0, 0, 0]);
     out.extend_from_slice(rest);
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn name_grammar_matches_the_library() {
+        for name in [
+            "UTC",
+            "America/New_York",
+            "America/Argentina/Buenos_Aires",
+            "Etc/GMT+12",
+            "EST5EDT",
+            "GB-Eire",
+            "a/b/c/d",
+        ] {
+            assert!(valid_name(name), "{name}");
+        }
+        for name in [
+            "",
+            "/etc/passwd",
+            "../x",
+            "a/b/c/d/e",
+            ".hidden",
+            "-rf",
+            "localtime",
+            "posixrules",
+            "posix/UTC",
+            "right/UTC",
+            "zone.tab",
+            "tzdata.zi",
+            "leap-seconds.list",
+            "Factory",
+            "factory",
+            "NUL",
+            "nul.txt",
+            "Europe/CON",
+            "com1",
+            "LPT9.zone",
+            "Asia/aux.x",
+        ] {
+            assert!(!valid_name(name), "{name}");
+        }
+        // Not device names.
+        for name in ["COM0", "COM10", "LPT", "Console", "Aux1"] {
+            assert!(valid_name(name), "{name}");
+        }
+    }
 }

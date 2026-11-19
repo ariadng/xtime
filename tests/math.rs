@@ -534,6 +534,47 @@ fn fixed_ctx_pins_the_settings() {
 }
 
 #[test]
+fn zoned_ctx_falls_back_to_the_system_files() {
+    use xtime::{IanaZone, Settings, TzSource, Zone};
+    let source = common::test_tz_source();
+    {
+        let _guard = common::zoned_ctx();
+        assert_eq!(Settings::now(), common::FIXED_NOW);
+        assert_eq!(Settings::tz_source(), source);
+        let zone = Settings::default_zone().name();
+        if common::zones_available() {
+            assert_eq!(zone, common::DEFAULT_ZONE);
+            let ny = IanaZone::create(common::DEFAULT_ZONE).unwrap();
+            assert_eq!(ny.source(), common::test_tz_data_source());
+        } else {
+            assert_eq!(zone, "UTC");
+        }
+    }
+    {
+        let _guard = common::zoned_ctx_utc();
+        assert_eq!(Settings::default_zone().name(), "UTC");
+        assert_eq!(Settings::tz_source(), source);
+    }
+    // The embedded database is the first choice; the system files are
+    // used only when it is not compiled in.
+    if common::tz_available() {
+        assert_eq!(source, TzSource::Embedded);
+    }
+    if source == TzSource::System {
+        assert!(!common::tz_available() && common::zones_available());
+    }
+    // Wherever the old helpers see zones, the new ones do too.
+    assert!(common::zones_available() || !common::tz_available());
+}
+
+#[test]
+fn zones_or_skip_returns_early_without_zone_data() {
+    let _guard = common::zoned_ctx();
+    zones_or_skip!();
+    assert!(xtime::IanaZone::is_valid_zone("America/New_York"));
+}
+
+#[test]
 fn tz_or_skip_returns_early_without_zone_data() {
     let _guard = common::fixed_ctx();
     tz_or_skip!();

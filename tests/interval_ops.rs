@@ -1179,7 +1179,9 @@ fn split_is_lazy_and_safe_at_the_limits() {
     assert!(pieces[0].equals(&late));
     // The measures do not fail there either.
     assert_eq!(late.count(Unit::Second).unwrap(), 2);
-    assert!(late.has_same(Unit::Year));
+    // The last year ends beyond the supported range, so nothing shares it
+    // (`DateTime::has_same`, as in Luxon).
+    assert!(!late.has_same(Unit::Year));
     assert!(iv(&min, &min).last_date_time().is_err());
     assert!(iv(&min, &min).has_same(Unit::Millisecond));
     let first_ms = iv(&min, &min.plus(1i64).unwrap());

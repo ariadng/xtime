@@ -277,7 +277,7 @@ fn check(result: &xtime::Result<DateTime>, what: &str, seed: u64, iteration: usi
 
 #[test]
 fn fixed_grammars_never_panic() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     let alphabet = chars(TEXT_CHARS);
@@ -333,7 +333,7 @@ fn fixed_grammars_never_panic() {
 
 #[test]
 fn from_format_never_panics() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     let alphabet = chars(TEXT_CHARS);
@@ -372,7 +372,7 @@ fn from_format_never_panics() {
 
 #[test]
 fn token_parser_never_panics() {
-    let _guard = common::fixed_ctx();
+    let _guard = common::zoned_ctx();
     let mut rng = Rng::from_env();
     let seed = rng.seed();
     let alphabet = chars(TEXT_CHARS);
@@ -438,7 +438,7 @@ fn token_parser_never_panics() {
 
 #[test]
 fn every_single_character_and_short_string() {
-    let _guard = common::fixed_ctx_utc();
+    let _guard = common::zoned_ctx_utc();
     // Exhaustive over a small alphabet: all strings up to length three.
     let alphabet = chars("0:-+TZW.[] é");
     let mut texts = vec![String::new()];

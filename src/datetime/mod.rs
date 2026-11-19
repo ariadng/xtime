@@ -184,6 +184,11 @@ impl Hash for DateTime {
     }
 }
 
+/// `dt + duration` is [`DateTime::plus`] and so returns a `Result`: the sum
+/// can leave the representable range (and, under
+/// `Disambiguation::Reject`, land on a local time that is refused). The
+/// operator exists for symmetry with `dt - dt`; in code that handles the
+/// error, `dt.plus(d)?` reads better than `(dt + d)?`.
 impl std::ops::Add<Duration> for DateTime {
     type Output = Result<DateTime>;
     /// [`DateTime::plus`].

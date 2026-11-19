@@ -3,8 +3,16 @@
 //!
 //! Dates, times, durations and intervals with time zones and locales, built
 //! on the Rust standard library only. The API and behaviour follow
-//! [Luxon](https://moment.github.io/luxon/) 3.7.2: names are Luxon's in
+//! [Luxon](https://moment.github.io/luxon/): names are Luxon's in
 //! `snake_case`, and results match Luxon's unless documented otherwise.
+//!
+//! "Luxon" here means one exact source tree: the `master` branch of
+//! `moment/luxon` at commit `f427515` ([`LUXON_PARITY_COMMIT`]). That
+//! commit is later than the published 3.7.2 release, still carries the
+//! version number 3.7.2 ([`LUXON_PARITY_VERSION`]) and is not released.
+//! xtime follows that newer code on purpose; where it differs from the
+//! npm package `luxon@3.7.2` (the last digits of some `diff` results, for
+//! example), xtime agrees with the commit, not with the package.
 //!
 //! The three value types are immutable and `Clone + Send + Sync`:
 //!
@@ -78,11 +86,40 @@ mod unit;
 mod util;
 mod zone;
 
-/// The version of this crate.
-pub const VERSION: &str = "2026.11.0";
+/// The version of this crate (the `version` of its `Cargo.toml`).
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// The Luxon version whose behaviour xtime follows.
+/// The Luxon version whose behaviour xtime follows: the version number in
+/// the `package.json` of the Luxon source tree that xtime was written and
+/// tested against.
+///
+/// That tree is not the published 3.7.2 release. It is the `master` branch
+/// of `moment/luxon` at the commit [`LUXON_PARITY_COMMIT`], which is later
+/// than the 3.7.2 tag, still calls itself 3.7.2 and has not been released.
+/// Where the two differ, xtime follows the newer code. See
+/// [`LUXON_PARITY_COMMIT`].
 pub const LUXON_PARITY_VERSION: &str = "3.7.2";
+
+/// The commit of the `moment/luxon` repository that is xtime's reference
+/// ("the oracle"): every "as in Luxon" in this documentation, every
+/// expected value in the tests and every row of the parity matrix means
+/// Luxon as of this commit on `master`.
+///
+/// The commit is later than the published 3.7.2 release and is not itself a
+/// release. It differs from npm `luxon@3.7.2` in places that xtime follows
+/// deliberately, among them: `Duration#shiftTo` and `normalize` were
+/// rewritten (so `diff` and fractional `plus` can differ from the release
+/// in the last digits of a float, or by a millisecond), the validation of
+/// 12-hour values in `fromFormat`, and abbreviated ends in ISO interval
+/// text. The full list of known differences between this commit and the
+/// 3.7.2 tag is kept in `docs/research/luxon-research-audit.md` of the
+/// repository.
+///
+/// ```
+/// assert_eq!(xtime::LUXON_PARITY_VERSION, "3.7.2");
+/// assert_eq!(xtime::LUXON_PARITY_COMMIT, "f427515");
+/// ```
+pub const LUXON_PARITY_COMMIT: &str = "f427515";
 
 /// The version of the embedded IANA time zone database snapshot, such as
 /// `"2026a"`. `None` when the crate is built without the `embedded-tzdb`
