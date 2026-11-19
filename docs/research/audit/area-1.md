@@ -25,7 +25,7 @@ Method and conventions.
 - **`DateTime.min`/`max` ordering when an invalid DateTime is present** is fully deterministic (`util.js:65-79`, `bestBy`). The report calls it "unspecified". See Correction 8.
 - **`local()`/`utc()` argument handling** (`datetime.js:503-513`, `:656-693`, `:440-470`).
   - Options are recognised only as the last argument and only if `typeof === "object"` (so `null` throws `TypeError`).
-  - A 9th argument or any non-object trailing value means options are ignored.
+  - An eighth positional argument is ignored, and if the last argument is not an object, any options object earlier in the list is ignored.
   - There is no string coercion in `quickDT`: `local("2017")` and `local(2017,"5")` are invalid ("unit out of range ... of type string"), unlike `fromObject`.
   - `utc()` always overrides `opts.zone` with UTC (and mutates the options object it was given), so `utc(2017,5,25,{zone:"Asia/Tokyo"}).zoneName` is `"UTC"`.
 - **`toISO`/`toISODate`/`toISOTime` option rules beyond the inventory** (`:1897-1996`, `toISODate` helper `:220-237`, `toISOTime` helper `:239-304`).
@@ -118,7 +118,7 @@ Method and conventions.
 
 ### 7. Range-bound examples depend on the zone
 - Report quote (7.1 #13): "`fromMillis(8.64e15)` / `fromMillis(-8.64e15)` | `+275760-09-13T00:00:00.000Z` / `-271821-04-20T00:00:00.000Z`" (the report states all examples run with the NY system zone).
-- Correct: those two strings are the UTC results. In the default zone (NY) the positive bound is `+275760-09-12T20:00:00.000-04:00` (the report's own 3.12 says this), and the negative bound is invalid, because the local wall time falls outside the Date range (offset at that time is LMT −4:56:02).
+- Correct: those two strings are the UTC results. In the default zone (NY) the positive bound is `+275760-09-12T20:00:00.000-04:00` (the report's own 3.12 says this), and the negative bound is invalid, because the negative UTC offset pushes the local wall time below the minimum Date value.
 - Evidence:
   - `DateTime.fromMillis(8.64e15).toISO()` prints `"+275760-09-12T20:00:00.000-04:00"`.
   - `DateTime.fromMillis(-8.64e15).invalidReason` prints `"invalid input"`.
@@ -198,7 +198,6 @@ Preamble as above (`Settings.now` pinned, `TZ=America/New_York`, `NY`, `U`). Row
 | DateTime | `[DateTime.utc(2014,8,6,13,7).toUTC(60).toLocaleString(DateTime.TIME_WITH_SHORT_OFFSET), DateTime.utc(2014,8,6,13,7).toUTC(15*60).toLocaleString(DateTime.TIME_WITH_SHORT_OFFSET), DateTime.utc(2014,8,6,13,7).toUTC(-13*60).toLocaleString(DateTime.TIME_WITH_SHORT_OFFSET)]` | `["2:07:00 PM GMT+1","4:07:00 AM UTC+15","12:07:00 AM UTC-13"]` (ICU) |
 | DateTime | `[DateTime.utc(2020,1,4).toRelative({base:DateTime.utc(2020,1,1), numberingSystem:"arab"}), DateTime.utc(2020,1,4).toRelative({base:DateTime.utc(2020,1,1), locale:"fr", numberingSystem:"arab"})]` | `["in 3 days","dans ٣ jours"]` (ICU for the second) |
 | DateTime | `DateTime.utc(2020,1,2).toRelative({base:DateTime.utc(2020,1,1), unit:"day"})` | throws `TypeError: Cannot read properties of undefined (reading '0')` (English path knows only plural unit names) |
-| DateTime | `DateTime.utc(2020,1,2).toRelative({base:DateTime.invalid("x")})` | `"in 0 seconds"` |
 | DateTime | `DateTime.utc(2020,1,1).toRelative({base:DateTime.utc(2020,1,1), padding:3600000})` | `"in 1 hour"` (padding applies when `this == base`) |
 | DateTime | `DateTime.utc(2020,7,15,5,30).toRelative({round:null, base:DateTime.utc(2020,7,15)})` | `"in 5.5 hours"` (`round:undefined` gives `"in 5 hours"`) |
 | DateTime | `(d=>[d.toISO(), d.wasHole])(DateTime.fromISO("2017-03-11T02:30",NY).plus({days:1, hours:-1}))` | `["2017-03-12T01:30:00.000-05:00",true]` (`wasHole` reflects only the calendar step) |
