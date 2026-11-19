@@ -3,19 +3,20 @@ name = "xtime"
 version = "2026.11.0"
 edition = "2024"
 rust-version = "1.85"
-description = "Dates, times, durations and intervals with time zones and locales, modelled on Luxon and built on std only."
+description = "Dates, times, durations and intervals with time zones, locales and the Islamic, Buddhist and Minguo calendars, modelled on Luxon and built on std only."
 license = "GPL-3.0-only"
 repository = "https://github.com/ariadng/xtime"
 homepage = "https://github.com/ariadng/xtime"
 documentation = "https://docs.rs/xtime"
 readme = "README.md"
 keywords = ["date", "time", "datetime", "timezone", "luxon"]
-categories = ["date-and-time"]
+categories = ["date-and-time", "internationalization"]
 # The documents the README links to are part of the package.
 include = [
     "src/**",
     "Cargo.toml",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "NOTICE",
     "docs/parity.md",
@@ -28,7 +29,7 @@ include = [
 default = ["embedded-tzdb", "locales"]
 # Embeds a snapshot of the IANA time zone database (about 0.3 MB).
 embedded-tzdb = []
-# Builds in the locales de, fr, es, it, pt-BR, nl, ru and ja (en-US and en-GB are always present).
+# Builds in the locales de, fr, es, it, pt-BR, nl, ru, ja and id (en-US and en-GB are always present).
 locales = []
 
 [lib]

@@ -61,7 +61,20 @@
 //! - `embedded-tzdb` (default): embeds a snapshot of the IANA time zone
 //!   database, used when the system has none.
 //! - `locales` (default): builds in `de`, `fr`, `es`, `it`, `pt-BR`, `nl`,
-//!   `ru` and `ja` next to the always-present `en-US` and `en-GB`.
+//!   `ru`, `ja` and `id` next to the always-present `en-US` and `en-GB`.
+//!
+//! ## Output calendars
+//!
+//! Formatting can use the Buddhist, Minguo and the five Islamic calendars
+//! of ICU ([`Calendar`]), with each locale's own month and era names. The
+//! fields of a [`DateTime`] stay Gregorian.
+//!
+//! ## Platform support
+//!
+//! 2026.11.0 is tested on Linux only. macOS and Windows are expected to
+//! work through the embedded time zone database but are untested; they
+//! will be tested and supported in 2026.11.1. On Windows the system zone
+//! is `TZ` or UTC for now.
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs, rust_2018_idioms, unused_must_use)]

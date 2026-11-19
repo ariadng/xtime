@@ -200,9 +200,20 @@ fn the_fw_keyword_sets_the_first_day_of_the_week() {
         assert_eq!(dt.local_weekday(), local_weekday, "{tag}");
         assert_eq!(dt.local_week_number(), local_week, "{tag}");
     }
-    // The keyword is read in any letter case, like the rest of the tag.
+    // The keyword is read in any letter case, like the rest of the tag
+    // (deviation M-7: Luxon looks for a lower-case `-u-` only, so there
+    // `en-US-U-nu-arab` prints `Wednesday 15 July 2020`).
     let upper = LocaleOptions::new().locale("EN-us-U-FW-MON");
     assert_eq!(Info::get_start_of_week(&upper), 1);
+    let digits = DateTime::from_iso_with(
+        "2020-07-15T12:00:00Z",
+        &DateTimeOptions::new().locale("en-US-U-nu-arab"),
+    )
+    .unwrap();
+    assert_eq!(
+        digits.to_format("cccc d LLLL yyyy"),
+        "Wednesday ١٥ July ٢٠٢٠"
+    );
     // Explicit week settings win over the keyword.
     let explicit = LocaleOptions::new()
         .locale("en-US-u-fw-mon")

@@ -257,6 +257,7 @@ fn rows_that_differ_are_pinned() {
 }
 
 /// `(exact, all)` rows of a kind for calendars whose name passes `family`.
+#[cfg(feature = "locales")]
 fn rate(all: &[Row<'_>], kind: &str, family: impl Fn(&str) -> bool) -> (usize, usize) {
     let of_kind: Vec<&Row<'_>> = all
         .iter()

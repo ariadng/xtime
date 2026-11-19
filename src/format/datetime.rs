@@ -441,8 +441,14 @@ impl DateTime {
     /// - Text in single quotes is copied; `''` is a quote character. White
     ///   space is copied. Any other run of characters that is not a token
     ///   (`yyyyy`, `Q`, `-`) is copied as it is.
-    /// - Digits follow the numbering system of the value; `y`, `yy` and `G`
-    ///   follow its output calendar.
+    /// - Digits follow the numbering system of the value. With an output
+    ///   calendar other than the Gregorian one, the year, month, day and
+    ///   era tokens (`y…`, `M…`, `L…`, `d`, `dd`, `G…`) and the macro
+    ///   tokens print the date of that calendar, as Luxon does through
+    ///   `Intl`: the numbers unpadded or as the locale's pattern pads them
+    ///   (`yyyy` is `1435`, and `M` is `01` in British English with an
+    ///   Islamic calendar). The ordinal, the quarter, the weekday number
+    ///   and the week tokens stay Gregorian.
     /// - Unlike Luxon, the macro tokens use the same locale as the rest of
     ///   the string, never the locale of the host.
     ///
@@ -478,6 +484,8 @@ impl DateTime {
     /// assert_eq!(dt.to_format_with("yyyy-MM-dd", &arab).unwrap(), "٢٠١٤-٠٨-٠٦");
     /// let buddhist = FormatOverrides::new().output_calendar(Calendar::Buddhist);
     /// assert_eq!(dt.to_format_with("d LLL y G", &buddhist).unwrap(), "6 Aug 2557 BE");
+    /// let islamic = FormatOverrides::new().output_calendar(Calendar::IslamicCivil);
+    /// assert_eq!(dt.to_format_with("d MMMM y G", &islamic).unwrap(), "9 Shawwal 1435 AH");
     /// ```
     pub fn to_format_with(&self, fmt: &str, o: &FormatOverrides) -> Result<String> {
         if fmt.len() > MAX_FORMAT_STRING {
