@@ -8,6 +8,7 @@ pub(crate) mod data;
 pub(crate) mod en;
 pub(crate) mod numbering;
 pub(crate) mod plural;
+mod validate;
 pub(crate) mod week;
 
 use crate::error::{Error, Result, echo};
@@ -384,7 +385,9 @@ impl WeekSettings {
                 return Err(invalid());
             }
             // day - 1 is in 0..=6.
-            mask |= 1u8 << (day - 1);
+            mask |= 1u8
+                .checked_shl(u32::from(day.saturating_sub(1)))
+                .unwrap_or(0);
         }
         Ok(WeekSettings {
             first_day,
@@ -437,7 +440,11 @@ impl WeekSettings {
 
     /// `true` when ISO weekday `iso_weekday` is a weekend day.
     pub(crate) fn is_weekend(self, iso_weekday: u8) -> bool {
-        (1..=7).contains(&iso_weekday) && self.weekend & (1u8 << (iso_weekday - 1)) != 0
+        // The weekday is in 1..=7, so the shift is by 0..=6.
+        let bit = 1u8
+            .checked_shl(u32::from(iso_weekday.saturating_sub(1)))
+            .unwrap_or(0);
+        (1..=7).contains(&iso_weekday) && self.weekend & bit != 0
     }
 }
 
@@ -519,7 +526,8 @@ fn builtin(key: &str) -> Option<&'static LocaleData> {
 }
 
 /// Registered or built-in data for a lower-case tag, dropping subtags from
-/// the right until something matches (`en-au` → `en`).
+/// the right until something matches (`en-au` → `en`). A tag is never both
+/// registered and built in (`Locale::register` refuses built-in tags).
 fn lookup(key_lowercase: &str) -> Option<DataRef> {
     let mut key = key_lowercase;
     // Bounded by the number of subtags (at most MAX_LOCALE_TAG / 2).
@@ -576,11 +584,26 @@ impl Locale {
         }
     }
 
-    /// Adds a locale, or replaces the one with the same tag. Registered
-    /// locales take precedence over built-in ones.
+    /// Adds a locale under its own tag, or replaces the one registered
+    /// under that tag before.
     ///
-    /// Fails with `InvalidArgument` when the tag is malformed or the
-    /// registry already holds 1 024 locales.
+    /// Fails with `InvalidArgument` when
+    ///
+    /// - the tag is malformed;
+    /// - the tag is one of the built-in locales (`en`, `en-US`, `en-GB`
+    ///   and the shipped locale files): what a built-in tag means cannot
+    ///   be changed for the rest of the process, so register your data
+    ///   under a tag of your own, such as `en-x-mine` or `en-AU`;
+    /// - a string is longer than 256 bytes, all strings together are
+    ///   longer than 65 536 bytes, or a string contains a control
+    ///   character;
+    /// - a list pattern does not hold `{0}` and `{1}` exactly once each, a
+    ///   unit or relative-time pattern holds anything but one `{0}`, or a
+    ///   date-time join pattern repeats a placeholder;
+    /// - the registry already holds 1 024 locales.
+    ///
+    /// The data is otherwise trusted: its text is written to output as it
+    /// is. Register locales from your own code, not from user input.
     ///
     /// ```
     /// use xtime::Locale;
@@ -589,18 +612,34 @@ impl Locale {
     /// assert!(Locale::register(data.clone()).is_ok());
     /// assert!(Locale::is_available("tlh"));
     /// data.tag = "not a tag".into();
+    /// assert!(Locale::register(data.clone()).is_err());
+    /// data.tag = "en-US".into(); // built in
+    /// assert!(Locale::register(data.clone()).is_err());
+    /// data.tag = "tlh".into();
+    /// data.lists[0].middle = "{0}, {1}{1}".into(); // repeats a placeholder
     /// assert!(Locale::register(data).is_err());
     /// ```
     pub fn register(data: LocaleData) -> Result<()> {
         let parsed = parse_locale_tag(&data.tag)?;
         let key = parsed.base.to_ascii_lowercase();
+        if builtin(&key).is_some() {
+            return Err(Error::InvalidArgument(format!(
+                "the locale {} is built in and cannot be replaced; register the data under another tag",
+                echo(&parsed.base)
+            )));
+        }
+        validate::validate(&data)?;
+        let new = Arc::new(data);
         let mut registry = write_lock(&REGISTRY);
         if !registry.contains_key(&key) && registry.len() >= MAX_LOCALES {
             return Err(Error::InvalidArgument(
                 "the locale registry is full".to_string(),
             ));
         }
-        registry.insert(key, Arc::new(data));
+        let replaced = registry.insert(key, new);
+        drop(registry);
+        // The replaced data is dropped after the lock is released.
+        drop(replaced);
         Ok(())
     }
 
@@ -785,6 +824,46 @@ pub(crate) fn parse_locale_tag(tag: &str) -> Result<ParsedTag> {
         numbering,
         calendar,
     })
+}
+
+/// The tag without the `ca` keyword of its `-u-` extension when that
+/// keyword names a calendar xtime does not have (`ja-u-ca-japanese` → `ja`).
+/// Every other tag, also a malformed one, comes back unchanged.
+pub(crate) fn without_unsupported_calendar(tag: &str) -> String {
+    let unsupported = parse_locale_tag(tag)
+        .ok()
+        .and_then(|parsed| parsed.calendar)
+        .is_some_and(|name| name.parse::<Calendar>().is_err());
+    if !unsupported {
+        return tag.to_string();
+    }
+    // The tag is well formed and at most MAX_LOCALE_TAG bytes long.
+    let mut kept: Vec<&str> = Vec::new();
+    let mut in_unicode_ext = false;
+    let mut in_calendar = false;
+    for subtag in tag.split('-') {
+        if subtag.eq_ignore_ascii_case("x") && !kept.is_empty() {
+            // Private use: the rest is not part of the tag.
+            break;
+        }
+        if subtag.len() == 1 && !kept.is_empty() {
+            // A `-u` left without keywords is removed again.
+            if in_unicode_ext && kept.last().is_some_and(|s| s.eq_ignore_ascii_case("u")) {
+                kept.pop();
+            }
+            in_unicode_ext = subtag.eq_ignore_ascii_case("u");
+            in_calendar = false;
+        } else if in_unicode_ext && subtag.len() == 2 {
+            in_calendar = subtag.eq_ignore_ascii_case("ca");
+        }
+        if !(in_unicode_ext && in_calendar) {
+            kept.push(subtag);
+        }
+    }
+    if in_unicode_ext && kept.last().is_some_and(|s| s.eq_ignore_ascii_case("u")) {
+        kept.pop();
+    }
+    kept.join("-")
 }
 
 /// Per-value locale configuration carried by `DateTime` and `Duration`

@@ -90,12 +90,19 @@ cases! {
         let d = DateTime::from_iso_with("2016-05-25T09:24:15+02:00[Europe/Paris]", &keep_zone()).unwrap();
         assert_eq!(d.zone_name(), "Europe/Paris");
         assert_eq!(i("2016-05-25T09:24:15[Europe/Paris]"), "2016-05-25T07:24:15.000Z");
-        // Quirk 23: the bracketed zone wins over a numeric offset that disagrees.
-        let odd = DateTime::from_iso_with("2016-05-25T09:24:15+09:00[Europe/Paris]", &keep_zone()).unwrap();
+        // Quirk 23: in Luxon the bracketed zone wins over a numeric offset
+        // that disagrees. xtime gives that reading with `strict_offset(false)`
+        // (or `Disambiguation::LuxonCompat`); by default it follows RFC 9557
+        // and refuses the text.
+        let text = "2016-05-25T09:24:15+09:00[Europe/Paris]";
+        let lenient = keep_zone().strict_offset(false);
+        let odd = DateTime::from_iso_with(text, &lenient).unwrap();
         assert_eq!(odd.to_iso(), "2016-05-25T09:24:15.000+02:00");
-        let strict = keep_zone().strict_offset(true);
-        assert!(DateTime::from_iso_with("2016-05-25T09:24:15+09:00[Europe/Paris]", &strict).is_err());
-        assert!(DateTime::from_iso_with("2016-05-25T09:24:15+02:00[Europe/Paris]", &strict).is_ok());
+        let compat = keep_zone().disambiguation(xtime::Disambiguation::LuxonCompat);
+        let odd = DateTime::from_iso_with(text, &compat).unwrap();
+        assert_eq!(odd.to_iso(), "2016-05-25T09:24:15.000+02:00");
+        reason(DateTime::from_iso_with(text, &keep_zone()), "offset mismatch");
+        assert!(DateTime::from_iso_with("2016-05-25T09:24:15+02:00[Europe/Paris]", &keep_zone()).is_ok());
     }
     "L401" => iso_end_of_day {
         // R§7.5 row 4.

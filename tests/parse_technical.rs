@@ -175,13 +175,16 @@ fn rfc2822_failures() {
     ] {
         assert_eq!(rfc(bad), "ERR unparsable", "{bad:?}");
     }
-    // Offsets beyond ±99:59 are not representable.
-    assert_eq!(
-        DateTime::from_rfc2822("01 Nov 2016 13:23:12 +9960")
-            .unwrap_err()
-            .kind(),
-        ErrorKind::InvalidZoneOffset
-    );
+    // Minutes above 59 are not an offset (Luxon reads +0599 as +06:39).
+    for bad in ["+9960", "+0560", "-0199"] {
+        let text = format!("01 Nov 2016 13:23:12 {bad}");
+        assert_eq!(
+            DateTime::from_rfc2822(&text).unwrap_err().kind(),
+            ErrorKind::Unparsable,
+            "{bad}"
+        );
+    }
+    assert!(DateTime::from_rfc2822("01 Nov 2016 13:23:12 +9959").is_ok());
     let long = format!("01 Nov 2016 13:23:12 +0000 ({})", "c".repeat(1024));
     assert_eq!(
         DateTime::from_rfc2822(&long).unwrap_err().kind(),

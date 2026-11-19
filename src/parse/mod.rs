@@ -51,20 +51,41 @@ const MAX_FRACTION_DIGITS: usize = 30;
 /// Longest component of a zone name the grammars accept, in bytes.
 const MAX_NAME_COMPONENT: usize = 256;
 
-/// Luxon `parseDataToDateTime` (R§5.6): builds the `DateTime` from parsed
-/// fields, applying the zone rules of the string parsers. `None` gives
-/// `Unparsable` with the input and format name of `cp`.
+/// Luxon `parseDataToDateTime` (R§5.6) for the result of the ISO grammar:
+/// builds the `DateTime`, applying the zone rules of the string parsers.
+/// `None` gives `Unparsable` with the input and format name of `cp`.
+///
+/// This is where a numeric offset beside a bracketed zone is judged, for
+/// `from_iso` and for both ends of an interval alike: by default the zone
+/// must have that offset at that wall time ([`build`]), and `Z` means the
+/// UTC instant ([`build_zulu`]); with the lenient option the zone decides
+/// ([`build_with_offset_hint`]).
 pub(crate) fn parse_data_to_date_time(
-    parsed: Option<ParsedFields>,
+    found: Option<iso::IsoParsed>,
     cp: &CreateParams<'_>,
 ) -> Result<DateTime> {
-    build(parsed, cp, None)
+    let Some(found) = found else {
+        return build(None, cp, None);
+    };
+    match found.offset_beside_zone {
+        Some(offset) if cp.opts.resolved_strict_offset(cp.ctx) => {
+            if found.zulu_beside_zone {
+                build_zulu(found.parsed, cp)
+            } else {
+                build(Some(found.parsed), cp, Some(offset))
+            }
+        }
+        Some(offset) => build_with_offset_hint(found.parsed, cp, offset),
+        None => build(Some(found.parsed), cp, None),
+    }
 }
 
-/// [`parse_data_to_date_time`] with the strict offset check of
-/// `DateTimeOptions::strict_offset`: `must_have_offset` is the numeric
-/// offset (seconds) the text gave next to a bracketed zone. It is used as
-/// the offset guess, and the result must have exactly that offset.
+/// Builds the `DateTime` of parsed fields, with the offset check of RFC 9557 (the
+/// default; see `DateTimeOptions::strict_offset`): `must_have_offset` is
+/// the numeric offset (seconds) the text gave next to a bracketed zone. It
+/// is used as the offset guess, and the zone must really have that offset
+/// at that wall time: the result has exactly that offset and the wall
+/// time of the text. Anything else is an "offset mismatch" error.
 pub(super) fn build(
     parsed: Option<ParsedFields>,
     cp: &CreateParams<'_>,
@@ -78,7 +99,9 @@ pub(super) fn build(
     }
     let inst = from_fields(&parsed, cp)?;
     if let Some(expected) = must_have_offset {
-        if inst.offset_seconds() != expected {
+        // A wall time the zone skips was moved to another one: the offset
+        // of the text cannot be right for it either.
+        if inst.offset_seconds() != expected || inst.was_hole() {
             return Err(Error::custom(
                 "offset mismatch",
                 Some(format!(
@@ -102,14 +125,28 @@ fn in_requested_zone(inst: DateTime, cp: &CreateParams<'_>) -> Result<DateTime> 
     }
 }
 
+/// [`parse_data_to_date_time`] for text that ends in `Z[Zone]`. Following
+/// RFC 9557, `Z` says that the clock fields are UTC and nothing about the
+/// local offset: the instant is read in UTC and then expressed in the zone.
+fn build_zulu(mut parsed: ParsedFields, cp: &CreateParams<'_>) -> Result<DateTime> {
+    let zone = parsed.zone.replace(TimeZone::UTC);
+    parsed.specific_offset = None;
+    let inst = from_fields(&parsed, cp)?;
+    let inst = match zone {
+        Some(zone) => inst.set_zone(&zone)?,
+        None => inst,
+    };
+    in_requested_zone(inst, cp)
+}
+
 /// [`parse_data_to_date_time`] for text that has a numeric offset next to
-/// a bracketed zone (`…+10:30[Australia/Lord_Howe]`), outside the strict
-/// mode. The zone decides, as in Luxon, but when the wall time occurs
+/// a bracketed zone (`…+10:30[Australia/Lord_Howe]`), in the lenient mode
+/// (`strict_offset(false)`). The zone decides, as in Luxon, but when the wall time occurs
 /// twice in the zone and the offset names one of the two instants, that
 /// instant is taken, so that `to_iso` with the bracketed zone reads back
 /// to the same instant. An offset the zone does not have at that time is
 /// ignored as before. `Disambiguation::LuxonCompat` keeps Luxon's rule.
-pub(super) fn build_with_offset_hint(
+fn build_with_offset_hint(
     parsed: ParsedFields,
     cp: &CreateParams<'_>,
     hint: i32,
@@ -150,19 +187,23 @@ pub(super) fn untruncate_year(year: i64, ctx: &Ctx) -> i64 {
 }
 
 /// Luxon `signedOffset`: minutes take the sign of the hours, including
-/// `-00`. `hours` and `minutes` are at most two digits each.
-pub(super) fn signed_offset(negative: bool, hours: i64, minutes: i64) -> i32 {
-    let total = hours
-        .clamp(0, 99)
-        .saturating_mul(60)
-        .saturating_add(minutes.clamp(0, 99));
-    // At most 99 * 60 + 99.
-    let total = i32::try_from(total).unwrap_or(0);
-    if negative {
+/// `-00`. The one place where the parts of a numeric offset found in text
+/// become minutes.
+///
+/// `None` when the minutes are above 59 or the hours above 99 (the range
+/// of a fixed zone). Luxon accepts minutes up to 99 and reads `+05:99` as
+/// +06:39; xtime refuses such text in every parser.
+pub(super) fn signed_offset(negative: bool, hours: i64, minutes: i64) -> Option<i32> {
+    if !(0..=99).contains(&hours) || !(0..=59).contains(&minutes) {
+        return None;
+    }
+    // At most 99 * 60 + 59.
+    let total = i32::try_from(hours.saturating_mul(60).saturating_add(minutes)).ok()?;
+    Some(if negative {
         total.saturating_neg()
     } else {
         total
-    }
+    })
 }
 
 /// The fixed zone of an offset in minutes found in text.
@@ -278,7 +319,8 @@ pub(super) fn millis_from_fraction(digits: impl Iterator<Item = u8>) -> i64 {
 }
 
 /// Luxon `offsetRegex`: `(?:([Zz])|([+-]\d\d)(?::?(\d\d))?)`, in minutes.
-/// Consumes nothing when there is no offset.
+/// Consumes nothing when there is no offset, and also when the minutes are
+/// above 59 (the text is then not an offset at all).
 pub(super) fn offset(c: &mut Cursor<'_>) -> Option<i32> {
     if c.eat_any(b"Zz").is_some() {
         return Some(0);
@@ -290,7 +332,11 @@ pub(super) fn offset(c: &mut Cursor<'_>) -> Option<i32> {
         return None;
     };
     let minutes = sep_two_digits(c, b':').unwrap_or(0);
-    Some(signed_offset(sign == b'-', hours, minutes))
+    let found = signed_offset(sign == b'-', hours, minutes);
+    if found.is_none() {
+        c.reset(mark);
+    }
+    found
 }
 
 fn name_first(b: u8) -> bool {
@@ -374,7 +420,11 @@ mod tests {
             ("+5", None, 0),
             ("+05:3", Some(300), 3),
             ("05", None, 0),
-            ("+99:99", Some(6039), 6),
+            ("+99:59", Some(5999), 6),
+            // C10: minutes above 59 are not an offset.
+            ("+99:99", None, 0),
+            ("+05:60", None, 0),
+            ("-0599", None, 0),
         ];
         for (text, want, end) in cases {
             let mut c = Cursor::new(text);
@@ -419,8 +469,12 @@ mod tests {
 
     #[test]
     fn offsets_keep_the_sign_of_zero_hours() {
-        assert_eq!(signed_offset(true, 0, 30), -30);
-        assert_eq!(signed_offset(false, 5, 30), 330);
-        assert_eq!(signed_offset(true, 99, 99), -6039);
+        assert_eq!(signed_offset(true, 0, 30), Some(-30));
+        assert_eq!(signed_offset(false, 5, 30), Some(330));
+        assert_eq!(signed_offset(true, 99, 59), Some(-5999));
+        assert_eq!(signed_offset(true, 99, 99), None);
+        assert_eq!(signed_offset(false, 5, 60), None);
+        assert_eq!(signed_offset(false, 100, 0), None);
+        assert_eq!(signed_offset(false, -1, 0), None);
     }
 }

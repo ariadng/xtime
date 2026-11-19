@@ -43,18 +43,7 @@ impl Mode {
 /// The part of a format string that is used: at most
 /// [`MAX_FORMAT_STRING`] bytes, cut at a character boundary.
 pub(crate) fn capped(fmt: &str) -> &str {
-    if fmt.len() <= MAX_FORMAT_STRING {
-        return fmt;
-    }
-    // `i + len` is the end of a character of `fmt`, so it is at most
-    // `fmt.len()`.
-    let end = fmt
-        .char_indices()
-        .map(|(i, c)| i + c.len_utf8())
-        .take_while(|end| *end <= MAX_FORMAT_STRING)
-        .last()
-        .unwrap_or(0);
-    fmt.get(..end).unwrap_or("")
+    crate::util::prefix_within(fmt, MAX_FORMAT_STRING)
 }
 
 /// Writes an integer left-padded with zeros to `width` digits in the
@@ -143,7 +132,7 @@ fn write_year(out: &mut String, dt: &DateTime, width: usize, loc: &LocaleConfig,
     if mode.intl {
         // `Intl` prints the year of the era: 44 BC is "44".
         // |year| <= 275 760, so the subtraction cannot overflow.
-        let y = if y <= 0 { 1 - y } else { y };
+        let y = if y <= 0 { 1i64.saturating_sub(y) } else { y };
         if width == 2 {
             num(out, y.rem_euclid(100), 2, loc);
         } else {
@@ -363,7 +352,11 @@ impl DateTime {
     /// - Unlike Luxon, the macro tokens use the same locale as the rest of
     ///   the string, never the locale of the host.
     ///
-    /// Only the first 1024 bytes of the format are used.
+    /// Only the first 1024 bytes of the format are used (cut at a
+    /// character boundary); the rest is dropped without notice, because
+    /// this method cannot fail. Use [`DateTime::to_format_with`] to get an
+    /// error for a longer format, or check the length yourself when the
+    /// format comes from outside.
     ///
     /// ```
     /// use xtime::DateTime;
@@ -379,8 +372,10 @@ impl DateTime {
     }
 
     /// [`DateTime::to_format`] with a locale, numbering system or output
-    /// calendar for this call only. Fails only when the locale tag asks for
-    /// a calendar that is not built in.
+    /// calendar for this call only. Fails when the locale tag asks for a
+    /// calendar that is not built in, and with `InputTooLong` when the
+    /// format is longer than 1024 bytes (this method can say so;
+    /// [`DateTime::to_format`] cannot and uses the first 1024 bytes).
     ///
     /// ```
     /// use xtime::{Calendar, DateTime, FormatOverrides, NumberingSystem};
@@ -391,6 +386,12 @@ impl DateTime {
     /// assert_eq!(dt.to_format_with("d LLL y G", &buddhist).unwrap(), "6 Aug 2557 BE");
     /// ```
     pub fn to_format_with(&self, fmt: &str, o: &FormatOverrides) -> Result<String> {
+        if fmt.len() > MAX_FORMAT_STRING {
+            return Err(crate::error::Error::InputTooLong {
+                len: fmt.len(),
+                max: MAX_FORMAT_STRING,
+            });
+        }
         let loc = self.loc().merged(&o.loc, &ctx())?;
         Ok(format_with_tokens(
             self,

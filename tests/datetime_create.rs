@@ -95,14 +95,25 @@ fn week_and_ordinal_forms() {
         "unit out of range",
         Some("you specified 366 (of type number) as a ordinal, which is invalid"),
     );
-    // Luxon tests truthiness: zero week fields count as absent.
-    assert_eq!(fo(obj().weekday(0)), "2020-07-15T12:34:56.789Z");
-    assert_eq!(fo(obj().week_year(0)), "2020-07-15T12:34:56.789Z");
-    assert_eq!(fo(obj().week_number(0)), "2020-07-15T12:34:56.789Z");
-    assert_eq!(
-        fo(DateObject::ymd(2017, 5, 25).weekday(0)),
-        "2017-05-25T00:00:00.000Z"
+    // Luxon tests truthiness, so zero week fields count as absent there.
+    // In xtime a field that is given counts: weekday 0 and week number 0
+    // are out of range, and week year 0 is the week year 0.
+    assert_invalid(
+        DateTime::from_object(obj().weekday(0)),
+        "unit out of range",
+        Some("you specified 0 (of type number) as a weekday, which is invalid"),
     );
+    assert_invalid(
+        DateTime::from_object(obj().week_number(0)),
+        "unit out of range",
+        Some("you specified 0 (of type number) as a week, which is invalid"),
+    );
+    assert_invalid(
+        DateTime::from_object(DateObject::ymd(2017, 5, 25).weekday(0)),
+        "unit out of range",
+        Some("you specified 0 (of type number) as a weekday, which is invalid"),
+    );
+    assert_eq!(fo(obj().week_year(0)), "0000-01-03T00:00:00.000Z");
     assert_invalid(
         DateTime::from_object(obj().week_number(0).weekday(3)),
         "unit out of range",

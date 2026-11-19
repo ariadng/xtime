@@ -8,9 +8,14 @@
 //!   [`validate_zone_name`] accepted it.
 //! - A file is read only when its canonical path lies under the canonical
 //!   root, it is a regular file, and it is no larger than `MAX_TZIF_FILE`.
-//! - The cache lock is never held while a file is read or data is parsed.
-//! - Only successful loads are cached, and the cache stops growing at
-//!   `MAX_ZONE_CACHE` entries.
+//!   These checks are made on the name before the file is opened and again
+//!   on the open handle (`verify_opened`); the bytes are read through that
+//!   handle only.
+//! - `TzSource::Embedded` reads no file and no environment variable.
+//! - The cache lock is never held while a file is read or data is parsed,
+//!   and nothing is dropped while it is held.
+//! - Only successful loads are cached, under the canonical name that was
+//!   resolved, and the cache stops growing at `MAX_ZONE_CACHE` entries.
 
 use super::iana::TzInfo;
 use super::{TzDataSource, TzSource, embedded, tzif};
@@ -49,8 +54,10 @@ enum SourceKind {
     Dir,
 }
 
-/// Cache key: the source (with the directory it reads), then the name in
-/// lower case.
+/// Cache key: the source (with the directory it reads), then the canonical
+/// name of the zone exactly as the source spells it. A request in another
+/// case is first resolved to that spelling (see [`load_zone`]), so two
+/// files whose names differ only in case never share an entry.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct CacheKey {
     kind: SourceKind,
@@ -80,6 +87,7 @@ pub(crate) fn validate_zone_name(name: &str) -> Result<(), TzDataError> {
             || !component
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'+' | b'-'))
+            || is_device_name(component)
         {
             return Err(TzDataError::InvalidName);
         }
@@ -99,6 +107,30 @@ pub(crate) fn validate_zone_name(name: &str) -> Result<(), TzDataError> {
         return Err(TzDataError::InvalidName);
     }
     Ok(())
+}
+
+/// `true` for the names Windows reserves for devices in every directory:
+/// `CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`, in any case,
+/// with or without an extension (`nul.txt` is the device too). No zone has
+/// such a name; they are refused on every platform so that a name means
+/// the same everywhere.
+fn is_device_name(component: &str) -> bool {
+    let stem = component.split('.').next().unwrap_or(component);
+    if stem.eq_ignore_ascii_case("con")
+        || stem.eq_ignore_ascii_case("prn")
+        || stem.eq_ignore_ascii_case("aux")
+        || stem.eq_ignore_ascii_case("nul")
+    {
+        return true;
+    }
+    let mut bytes = stem.bytes();
+    let prefix =
+        [bytes.next(), bytes.next(), bytes.next()].map(|b| b.map(|b| b.to_ascii_lowercase()));
+    let numbered = matches!(
+        prefix,
+        [Some(b'c'), Some(b'o'), Some(b'm')] | [Some(b'l'), Some(b'p'), Some(b't')]
+    );
+    numbered && matches!(bytes.next(), Some(b'1'..=b'9')) && bytes.next().is_none()
 }
 
 /// `TZDIR` when it is an absolute path. The value is hostile until proven
@@ -138,9 +170,41 @@ fn io_error(e: &io::Error) -> TzDataError {
     }
 }
 
-/// Reads a regular file of at most `max` bytes. Anything else (directory,
-/// FIFO, device, larger file) is refused before or while reading.
-pub(crate) fn read_bounded(path: &Path, max: usize) -> Result<Vec<u8>, TzDataError> {
+/// Opens a file for reading. Where the flag is known for the target, the
+/// file is opened with `O_NONBLOCK`, so that opening a FIFO that was put in
+/// place of a zone file returns at once (and is then refused as "not a
+/// regular file") instead of waiting for a writer. The flag changes nothing
+/// for a regular file.
+fn open_for_reading(path: &Path) -> io::Result<fs::File> {
+    let mut options = fs::OpenOptions::new();
+    options.read(true);
+    // 0o4000 is O_NONBLOCK in the Linux `asm-generic/fcntl.h`, which these
+    // architectures use unchanged (checked against the kernel headers).
+    // Other Linux architectures (mips, sparc, alpha, parisc) and other
+    // systems have other values and get no flag.
+    #[cfg(all(
+        target_os = "linux",
+        any(
+            target_arch = "x86_64",
+            target_arch = "x86",
+            target_arch = "aarch64",
+            target_arch = "arm",
+            target_arch = "riscv64"
+        )
+    ))]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.custom_flags(0o4000);
+    }
+    options.open(path)
+}
+
+/// Opens a regular file of at most `max` bytes and returns the handle with
+/// its metadata. Anything else (directory, FIFO, device, larger file) is
+/// refused: by name before opening, so that a special file is not opened
+/// at all in the ordinary case, and again on the open handle, which is
+/// what counts.
+fn open_regular(path: &Path, max: usize) -> Result<(fs::File, fs::Metadata), TzDataError> {
     let limit = u64::try_from(max).unwrap_or(u64::MAX);
     let check = |meta: &fs::Metadata| {
         if !meta.is_file() {
@@ -151,11 +215,16 @@ pub(crate) fn read_bounded(path: &Path, max: usize) -> Result<Vec<u8>, TzDataErr
             Ok(())
         }
     };
-    // Checked before opening, so that a FIFO is never opened, and again on
-    // the open handle.
     check(&fs::metadata(path).map_err(|e| io_error(&e))?)?;
-    let file = fs::File::open(path).map_err(|e| io_error(&e))?;
-    check(&file.metadata().map_err(|e| io_error(&e))?)?;
+    let file = open_for_reading(path).map_err(|e| io_error(&e))?;
+    let meta = file.metadata().map_err(|e| io_error(&e))?;
+    check(&meta)?;
+    Ok((file, meta))
+}
+
+/// Reads at most `max` bytes from an open file; a longer file is refused.
+fn read_handle(file: fs::File, max: usize) -> Result<Vec<u8>, TzDataError> {
+    let limit = u64::try_from(max).unwrap_or(u64::MAX);
     let mut bytes = Vec::new();
     file.take(limit.saturating_add(1))
         .read_to_end(&mut bytes)
@@ -164,6 +233,70 @@ pub(crate) fn read_bounded(path: &Path, max: usize) -> Result<Vec<u8>, TzDataErr
         return Err(TzDataError::TooLarge);
     }
     Ok(bytes)
+}
+
+/// Reads a regular file of at most `max` bytes. Anything else (directory,
+/// FIFO, device, larger file) is refused before or while reading.
+pub(crate) fn read_bounded(path: &Path, max: usize) -> Result<Vec<u8>, TzDataError> {
+    let (file, _) = open_regular(path, max)?;
+    read_handle(file, max)
+}
+
+/// Checks that the handle that was opened under the name `real` is a file
+/// inside `root`. `root` and `real` are canonical paths.
+///
+/// The name was checked before the file was opened, but the directory may
+/// have changed in between (a link swapped in). So the handle is compared
+/// with the name once more:
+///
+/// - the name must still be canonical, lie under the root, and be a regular
+///   file itself, not a link;
+/// - on Unix, the device and inode of the handle must be those of the name;
+/// - on Linux, the path the kernel records for the handle must lie under
+///   the root.
+fn verify_opened(
+    root: &Path,
+    real: &Path,
+    file: &fs::File,
+    opened: &fs::Metadata,
+) -> Result<(), TzDataError> {
+    let denied = || TzDataError::Io(io::ErrorKind::PermissionDenied);
+    let again = fs::canonicalize(real).map_err(|e| io_error(&e))?;
+    if again != real || !again.starts_with(root) {
+        return Err(denied());
+    }
+    let named = fs::symlink_metadata(real).map_err(|e| io_error(&e))?;
+    if !named.file_type().is_file() {
+        return Err(denied());
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if named.dev() != opened.dev() || named.ino() != opened.ino() {
+            return Err(denied());
+        }
+    }
+    #[cfg(target_os = "linux")]
+    {
+        use std::os::fd::AsRawFd;
+        // Without /proc this check is skipped; the inode check stands.
+        let link = format!("/proc/self/fd/{}", file.as_raw_fd());
+        if let Ok(actual) = fs::read_link(link) {
+            if !actual.starts_with(root) {
+                return Err(denied());
+            }
+        }
+    }
+    let _ = (file, opened);
+    Ok(())
+}
+
+/// Opens the regular file `real` (a canonical path) of at most `max` bytes
+/// and verifies that what was opened lies inside the canonical `root`.
+fn open_inside(root: &Path, real: &Path, max: usize) -> Result<fs::File, TzDataError> {
+    let (file, meta) = open_regular(real, max)?;
+    verify_opened(root, real, &file, &meta)?;
+    Ok(file)
 }
 
 /// Finds the entry of `dir` whose name equals `wanted` ignoring ASCII case.
@@ -190,8 +323,53 @@ fn find_entry(dir: &Path, wanted: &str) -> Result<String, TzDataError> {
     best.ok_or(TzDataError::NotFound)
 }
 
-/// Loads a zone from a directory. `name` has passed `validate_zone_name`.
-fn load_from_dir(root: &Path, name: &str) -> Result<Loaded, TzDataError> {
+/// A zone that was located in a source but not read yet.
+enum Found {
+    /// A file: canonical root, canonical path, canonical zone name.
+    File {
+        root: PathBuf,
+        real: PathBuf,
+        canonical: String,
+    },
+    /// An entry of the embedded database.
+    Embedded {
+        canonical: &'static str,
+        bytes: &'static [u8],
+    },
+}
+
+impl Found {
+    /// The name of the zone as the source spells it.
+    fn canonical(&self) -> &str {
+        match self {
+            Found::File { canonical, .. } => canonical,
+            Found::Embedded { canonical, .. } => canonical,
+        }
+    }
+
+    /// Reads and parses the zone.
+    fn load(self) -> Result<Loaded, TzDataError> {
+        match self {
+            Found::File {
+                root,
+                real,
+                canonical,
+            } => {
+                let file = open_inside(&root, &real, MAX_TZIF_FILE)?;
+                let bytes = read_handle(file, MAX_TZIF_FILE)?;
+                let info = tzif::parse_tzif(&bytes)?;
+                Ok((canonical.into(), Arc::new(info), TzDataSource::System))
+            }
+            Found::Embedded { canonical, bytes } => {
+                let info = tzif::parse_tzif(bytes)?;
+                Ok((canonical.into(), Arc::new(info), TzDataSource::Embedded))
+            }
+        }
+    }
+}
+
+/// Locates a zone in a directory. `name` has passed `validate_zone_name`.
+fn find_in_dir(root: &Path, name: &str) -> Result<Found, TzDataError> {
     let root = match fs::canonicalize(root) {
         Ok(path) if path.is_dir() => path,
         _ => return Err(TzDataError::NoDatabase),
@@ -216,90 +394,115 @@ fn load_from_dir(root: &Path, name: &str) -> Result<Loaded, TzDataError> {
     // The directory may spell a component in a way the grammar refuses.
     validate_zone_name(&canonical)?;
     // Symbolic links may lead anywhere: the real path must stay inside.
+    // The open handle is checked again in `Found::load`.
     let real = fs::canonicalize(&path).map_err(|e| io_error(&e))?;
     if !real.starts_with(&root) {
         return Err(TzDataError::Io(io::ErrorKind::PermissionDenied));
     }
-    let bytes = read_bounded(&real, MAX_TZIF_FILE)?;
-    let info = tzif::parse_tzif(&bytes)?;
-    Ok((canonical.into(), Arc::new(info), TzDataSource::System))
+    Ok(Found::File {
+        root,
+        real,
+        canonical,
+    })
 }
 
-/// Loads a zone from the embedded database.
-fn load_embedded(name: &str) -> Result<Loaded, TzDataError> {
+/// Locates a zone in the embedded database.
+fn find_embedded(name: &str) -> Result<Found, TzDataError> {
     if !embedded::is_available() {
         return Err(TzDataError::NoDatabase);
     }
     let (canonical, bytes) = embedded::find(name).ok_or(TzDataError::NotFound)?;
-    let info = tzif::parse_tzif(bytes)?;
-    Ok((canonical.into(), Arc::new(info), TzDataSource::Embedded))
+    Ok(Found::Embedded { canonical, bytes })
 }
 
 /// Loads (or fetches from the cache) a zone by name from a source. Returns
 /// the canonical name, the data and where it came from.
+///
+/// The cache is keyed by the canonical name. A request that is spelled
+/// exactly like a cached canonical name is answered from the cache at
+/// once. Any other spelling is first located in the source (directory
+/// listings or the embedded index, no file read), which yields the
+/// canonical name; the cache is then asked for that name before the file
+/// is read. So what a name resolves to never depends on what was loaded
+/// before, also in a directory whose entries differ only in case.
 pub(crate) fn load_zone(
     name: &str,
     source: &TzSource,
 ) -> Result<(Arc<str>, Arc<TzInfo>, TzDataSource), TzDataError> {
     validate_zone_name(name)?;
+    // The embedded source reads no environment variable.
     let (kind, dir) = match source {
         TzSource::Auto => (SourceKind::Auto, tzdir_env()),
         TzSource::System => (SourceKind::System, tzdir_env()),
         TzSource::Embedded => (SourceKind::Embedded, None),
         TzSource::Dir(dir) => (SourceKind::Dir, Some(dir.clone())),
     };
-    let key = CacheKey {
-        kind,
-        dir,
-        name: name.to_ascii_lowercase(),
+    let key_for = |name: &str| CacheKey {
+        kind: kind.clone(),
+        dir: dir.clone(),
+        name: name.to_string(),
     };
-    let cached = read_lock(&CACHE).get(&key).cloned();
+    let cached = read_lock(&CACHE).get(&key_for(name)).cloned();
     if let Some(hit) = cached {
         return Ok(hit);
     }
 
-    // No lock is held from here until the result is stored.
-    let loaded = match source {
-        TzSource::Embedded => load_embedded(name)?,
-        TzSource::Dir(dir) => load_from_dir(dir, name)?,
+    // No lock is held while a source is searched, read or parsed.
+    let load = |found: Found| -> Result<Loaded, TzDataError> {
+        let key = key_for(found.canonical());
+        if found.canonical() != name {
+            let cached = read_lock(&CACHE).get(&key).cloned();
+            if let Some(hit) = cached {
+                return Ok(hit);
+            }
+        }
+        let loaded = found.load()?;
+        let displaced = insert_capped(&mut write_lock(&CACHE), key, &loaded, MAX_ZONE_CACHE);
+        // Dropped after the lock is released.
+        drop(displaced);
+        Ok(loaded)
+    };
+    match source {
+        TzSource::Embedded => load(find_embedded(name)?),
+        TzSource::Dir(root) => load(find_in_dir(root, name)?),
         TzSource::System => {
-            let root = system_root(key.dir.as_deref()).ok_or(TzDataError::NoDatabase)?;
-            load_from_dir(&root, name)?
+            let root = system_root(dir.as_deref()).ok_or(TzDataError::NoDatabase)?;
+            load(find_in_dir(&root, name)?)
         }
         TzSource::Auto => {
-            let from_system = match system_root(key.dir.as_deref()) {
-                Some(root) => load_from_dir(&root, name),
+            let from_system = match system_root(dir.as_deref()) {
+                Some(root) => find_in_dir(&root, name).and_then(&load),
                 None => Err(TzDataError::NoDatabase),
             };
             match from_system {
-                Ok(loaded) => loaded,
-                Err(system_error) if !embedded::is_available() => return Err(system_error),
-                Err(_) => load_embedded(name)?,
+                Ok(loaded) => Ok(loaded),
+                Err(system_error) if !embedded::is_available() => Err(system_error),
+                Err(_) => load(find_embedded(name)?),
             }
         }
-    };
-
-    insert_capped(&mut write_lock(&CACHE), key, &loaded, MAX_ZONE_CACHE);
-    Ok(loaded)
+    }
 }
 
 /// Stores a loaded zone unless the cache is full; a full cache simply
-/// stops growing.
-fn insert_capped(cache: &mut HashMap<CacheKey, Loaded>, key: CacheKey, value: &Loaded, cap: usize) {
+/// stops growing. Returns the entry that was replaced, for the caller to
+/// drop once the lock is released.
+fn insert_capped(
+    cache: &mut HashMap<CacheKey, Loaded>,
+    key: CacheKey,
+    value: &Loaded,
+    cap: usize,
+) -> Option<Loaded> {
     if cache.len() < cap || cache.contains_key(&key) {
-        cache.insert(key, value.clone());
+        cache.insert(key, value.clone())
+    } else {
+        None
     }
 }
 
-/// `true` when the file starts with the TZif magic.
-fn has_tzif_magic(path: &Path) -> bool {
-    let Ok(meta) = fs::metadata(path) else {
-        return false;
-    };
-    if !meta.is_file() {
-        return false;
-    }
-    let Ok(file) = fs::File::open(path) else {
+/// `true` when the file (a canonical path inside the canonical `root`)
+/// starts with the TZif magic.
+fn has_tzif_magic(root: &Path, path: &Path) -> bool {
+    let Ok(file) = open_inside(root, path, MAX_TZIF_FILE) else {
         return false;
     };
     let mut magic = Vec::with_capacity(4);
@@ -350,7 +553,7 @@ fn list_dir(root: &Path, max: usize, out: &mut BTreeSet<String>) {
                 if depth < MAX_ZONE_COMPONENTS && entry.file_type().is_ok_and(|t| t.is_dir()) {
                     pending.push((path, name, depth.saturating_add(1)));
                 }
-            } else if has_tzif_magic(&real) {
+            } else if has_tzif_magic(&root, &real) {
                 out.insert(name);
             }
         }
@@ -371,7 +574,9 @@ pub(crate) fn list_zones(source: &TzSource, max: usize) -> Vec<String> {
 
 /// Empties the zone cache and forgets the detected system zone.
 pub(crate) fn reset_cache() {
-    write_lock(&CACHE).clear();
+    let old = std::mem::take(&mut *write_lock(&CACHE));
+    // Dropped after the lock is released.
+    drop(old);
     super::system::reset_detection();
 }
 

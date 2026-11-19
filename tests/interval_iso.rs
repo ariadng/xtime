@@ -25,6 +25,21 @@ fn show(result: xtime::Result<Interval>) -> String {
     }
 }
 
+/// `true` when the text has more than one `/` outside `[...]`.
+fn has_second_separator(input: &str) -> bool {
+    let mut in_brackets = false;
+    let mut separators = 0;
+    for c in input.chars() {
+        match c {
+            '[' => in_brackets = true,
+            ']' => in_brackets = false,
+            '/' if !in_brackets => separators += 1,
+            _ => {}
+        }
+    }
+    separators > 1
+}
+
 #[test]
 fn luxon_vectors() {
     let tz = common::tz_available();
@@ -60,6 +75,12 @@ fn luxon_vectors() {
         }
         let actual = show(Interval::from_iso_with(input, &opts));
         ran += 1;
+        // Documented difference (docs/plan/deviations.md): Luxon ignores
+        // everything after a second `/`; xtime refuses the text.
+        if has_second_separator(input) {
+            assert!(actual.starts_with("!unparsable"), "{input:?}: {actual}");
+            continue;
+        }
         if actual != expected {
             failures.push(format!(
                 "[{zone} {code}] {input:?}\n   luxon: {expected}\n   xtime: {actual}"

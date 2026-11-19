@@ -3,7 +3,7 @@
 #![deny(clippy::arithmetic_side_effects)]
 
 use super::tokens::{Explain, MERIDIEM_CONFLICT, Outcome, TokenParser, parse_locale};
-use super::{build, build_with_offset_hint, check_len, http, iso, rfc2822, sql};
+use super::{build, check_len, http, iso, parse_data_to_date_time, rfc2822, sql};
 use crate::datetime::DateTime;
 use crate::datetime::create::{CreateParams, ParsedFields};
 use crate::error::{Error, Result, echo};
@@ -52,7 +52,16 @@ pub(super) fn parse_with_tokens(
         input: text,
     };
     let parsed = parser.run(text, ctx).into_parsed()?;
-    build(parsed, &cp, None)
+    // Text with both a zone name (`z`) and a numeric offset (`Z`) is held
+    // to the same rule as ISO text with `±hh:mm[Zone]`: by default the
+    // zone must have that offset at that wall time. A fixed zone here is
+    // the offset itself, so there is nothing to check.
+    let offset_beside_zone = parsed
+        .as_ref()
+        .filter(|p| p.zone.as_ref().is_some_and(|z| z.as_fixed().is_none()))
+        .and_then(|p| p.specific_offset)
+        .filter(|_| opts.resolved_strict_offset(ctx));
+    build(parsed, &cp, offset_beside_zone)
 }
 
 /// An `Explain` that only reports an error.
@@ -82,8 +91,9 @@ impl DateTime {
     /// (`2016-200`), an optional time after `T` (`09`, `09:24`,
     /// `09:24:15.123`, also without colons), an offset (`Z`, `+05:30`,
     /// `+0530`, `+05`), a zone in brackets (`[Europe/Paris]`), and a time
-    /// alone. A fraction is cut to milliseconds. A bracketed zone wins
-    /// over an offset.
+    /// alone. A fraction is cut to milliseconds. An offset beside a
+    /// bracketed zone must be one the zone has at that time (see
+    /// [`DateTime::from_iso_with`]).
     ///
     /// Text without an offset is read in the default zone, and the result
     /// is expressed in the default zone.
@@ -109,14 +119,22 @@ impl DateTime {
     /// [`DateTime::from_iso`] with options: the zone to read zone-less
     /// text in and to express the result in, `set_zone(true)` to keep the
     /// zone of the text, the locale, the treatment of `:60`
-    /// ([`crate::LeapSecondPolicy`]), and `strict_offset(true)` to reject
-    /// an offset that disagrees with a bracketed zone.
+    /// ([`crate::LeapSecondPolicy`]), and `strict_offset(false)` to
+    /// accept an offset that disagrees with a bracketed zone.
     ///
-    /// When the text has both an offset and a bracketed zone, the zone
-    /// decides (as in Luxon). The offset is used only to choose between
-    /// the two instants of a repeated wall time (clocks moved back), so
-    /// that `to_iso_with` with `extended_zone(true)` always reads back to
-    /// the same instant.
+    /// When the text has both an offset and a bracketed zone
+    /// (`…-05:00[America/New_York]`), the two must agree, as RFC 9557
+    /// asks: the zone must have that offset at that wall time, and the
+    /// offset then picks the instant (also between the two instants of a
+    /// repeated wall time, so `to_iso_with` with `extended_zone(true)`
+    /// always reads back to the same instant). Text whose offset the zone
+    /// does not have there is an error with the reason `offset mismatch`.
+    /// `Z[Zone]` is the UTC instant, expressed in the zone. Luxon ignores
+    /// the offset in all these cases; `strict_offset(false)` gives that
+    /// lenient reading (see [`DateTimeOptions::strict_offset`]).
+    ///
+    /// A numeric offset has minutes from 00 to 59; `+05:99` is not parsed
+    /// (Luxon reads it as +06:39).
     ///
     /// ```
     /// use xtime::{DateTime, DateTimeOptions, LeapSecondPolicy};
@@ -141,14 +159,7 @@ impl DateTime {
             format_name: "ISO 8601",
             input: text,
         };
-        match iso::parse_iso(text, &ctx)? {
-            Some(found) => match found.offset_beside_zone {
-                Some(offset) if opts.strict_offset => build(Some(found.parsed), &cp, Some(offset)),
-                Some(offset) => build_with_offset_hint(found.parsed, &cp, offset),
-                None => build(Some(found.parsed), &cp, None),
-            },
-            None => build(None, &cp, None),
-        }
+        parse_data_to_date_time(iso::parse_iso(text, &ctx)?, &cp)
     }
 
     /// Luxon `DateTime.fromRFC2822`: parses an RFC 2822 date such as
@@ -251,6 +262,12 @@ impl DateTime {
     /// `Z ZZ ZZZ` offset, `z` zone name, and the macro tokens `D` … `FFFF`.
     /// Anything else, and text in single quotes, must appear literally.
     /// Letters match without regard to case.
+    ///
+    /// An offset has minutes from 00 to 59, and weekday and week numbers
+    /// start at 1 (Luxon accepts `+05:99` and ignores a 0). When the text
+    /// has both a zone name (`z`) and an offset (`Z`), the zone must have
+    /// that offset at that time, as in [`DateTime::from_iso_with`];
+    /// `strict_offset(false)` gives Luxon's reading, where the zone wins.
     ///
     /// ```
     /// use xtime::{DateTime, Settings, SettingsOverride};

@@ -98,7 +98,7 @@ fn zone(c: &mut Cursor<'_>) -> Option<i32> {
     let sign = c.eat_any(b"+-")?;
     let hours = c.digits_exact(2)?;
     let minutes = c.digits_exact(2)?;
-    Some(signed_offset(sign == b'-', hours, minutes))
+    signed_offset(sign == b'-', hours, minutes)
 }
 
 /// The grammar on preprocessed text. Returns the fields and the offset in

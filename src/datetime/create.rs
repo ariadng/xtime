@@ -71,11 +71,6 @@ impl WeekFields {
     }
 }
 
-/// JavaScript truthiness of an optional number: present and not zero.
-fn truthy(v: Option<i64>) -> bool {
-    v.is_some_and(|v| v != 0)
-}
-
 /// Luxon `usesLocalWeekValues` followed by the two conflict checks shared
 /// by `fromObject` and `set` (R§3.4 steps 3 and 6).
 pub(super) fn week_fields(f: &DateObject, loc: &LocaleConfig) -> Result<WeekFields> {
@@ -109,9 +104,10 @@ pub(super) fn week_fields(f: &DateObject, loc: &LocaleConfig) -> Result<WeekFiel
     };
     let contains_gregor_md = f.month.is_some() || f.day.is_some();
     let contains_gregor = f.year.is_some() || contains_gregor_md;
-    // Luxon tests truthiness here: a week year or week number of 0 does not
-    // count as given.
-    let definite_week_def = truthy(week.week_year) || truthy(week.week_number);
+    // A week field that is given counts, whatever its value. (Luxon tests
+    // truthiness, so its week year 0 and week number 0 pass as "not
+    // given" and are then ignored.)
+    let definite_week_def = week.week_year.is_some() || week.week_number.is_some();
     if (contains_gregor || f.ordinal.is_some()) && definite_week_def {
         return Err(Error::ConflictingSpecification(
             "Can't mix weekYear/weekNumber units with year/month/day or ordinals",
@@ -162,15 +158,41 @@ pub(crate) fn from_fields(p: &ParsedFields, cp: &CreateParams<'_>) -> Result<Dat
         f.second = Some(59);
     }
     let week = week_fields(&f, &loc)?;
+    // A weekday is 1..=7 wherever it appears; 0 is not "no weekday".
+    if let Some(weekday) = week.weekday {
+        if !(1..=7).contains(&weekday) {
+            return Err(Error::out_of_range("weekday", weekday));
+        }
+    }
 
+    let contains_ordinal = f.ordinal.is_some();
+    let contains_gregor = f.year.is_some() || f.month.is_some() || f.day.is_some();
+    let definite_week_def = week.week_year.is_some() || week.week_number.is_some();
+    let use_week_data = definite_week_def || (week.weekday.is_some() && !contains_gregor);
+
+    let policy = cp.opts.resolved_disambiguation(ctx);
+    // "Now" fills the units before the first given one, and under
+    // `LuxonCompat` its offset is the guess for the local time. When the
+    // largest unit of the reading is given and no such guess is needed,
+    // nothing depends on the current time, and the clock (which may be
+    // user code) is not called at all.
+    let leading_given = if use_week_data {
+        week.week_year.is_some()
+    } else {
+        f.year.is_some()
+    };
+    let needs_guess = p.specific_offset.is_none() && policy == Disambiguation::LuxonCompat;
+    // The offset of a universal zone is the same at every instant.
+    let needs_now = !leading_given || (needs_guess && !zone.is_universal());
     let ts_now = match cp.override_now {
         Some(ts) => ts.clamp(-MAX_TS, MAX_TS),
-        None => ctx.now(),
+        None if needs_now => ctx.now(),
+        None => 0,
     };
-    let policy = cp.opts.resolved_disambiguation(ctx);
     let offset_provis = match p.specific_offset {
         Some(offset) => offset,
-        None => zone.offset_checked(ts_now)?,
+        None if needs_now || needs_guess => zone.offset_checked(ts_now)?,
+        None => 0,
     };
     let guess = match p.specific_offset {
         Some(offset) => Some(offset),
@@ -179,16 +201,12 @@ pub(crate) fn from_fields(p: &ParsedFields, cp: &CreateParams<'_>) -> Result<Dat
     };
     // |ts_now| <= MAX_TS and |offset * 1000| < 2.2e12: no overflow; the
     // calendar function clamps what lies beyond its domain.
-    let now = civil_from_local_ms(ts_now + i64::from(offset_provis) * 1000);
+    let now =
+        civil_from_local_ms(ts_now.saturating_add(i64::from(offset_provis).saturating_mul(1000)));
     let now_h = i64::from(now.hour);
     let now_mi = i64::from(now.minute);
     let now_s = i64::from(now.second);
     let now_ms = i64::from(now.millisecond);
-
-    let contains_ordinal = f.ordinal.is_some();
-    let contains_gregor = f.year.is_some() || f.month.is_some() || f.day.is_some();
-    let definite_week_def = truthy(week.week_year) || truthy(week.week_number);
-    let use_week_data = definite_week_def || (truthy(week.weekday) && !contains_gregor);
 
     // Fill, validate and convert to (year, month, day), where the day may
     // be an ordinal with month 1 (`local_ms_from_raw` rolls it over).
@@ -292,7 +310,7 @@ pub(crate) fn from_fields(p: &ParsedFields, cp: &CreateParams<'_>) -> Result<Dat
     // A weekday next to a calendar date or an ordinal with a year only
     // validates. (Luxon compares a locale weekday with the ISO weekday here
     // and so always reports a mismatch; xtime compares like with like.)
-    if let Some(weekday) = week.weekday.filter(|wd| *wd != 0) {
+    if let Some(weekday) = week.weekday {
         if contains_gregor && !use_week_data {
             let actual = if week.local {
                 iso_weekday_to_local(inst.weekday(), week.start_of_week)

@@ -67,8 +67,13 @@ fn long_format_strings_are_capped() {
         assert!(out.len() <= 1024 * 64, "{unit}: {}", out.len());
     }
     let overrides = FormatOverrides::new();
+    // The fallible form reports a format over the cap instead of cutting.
     assert_eq!(
-        dt.to_format_with(&long, &overrides).unwrap(),
+        dt.to_format_with(&long, &overrides).unwrap_err().kind(),
+        xtime::ErrorKind::InputTooLong
+    );
+    assert_eq!(
+        dt.to_format_with(&"d ".repeat(512), &overrides).unwrap(),
         "6 ".repeat(512)
     );
     assert_eq!(

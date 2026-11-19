@@ -50,7 +50,8 @@ impl FixedOffsetZone {
     }
 
     /// Luxon `FixedOffsetZone.parseSpecifier`: `UTC`, `UTC+6`, `UTC-05:30`
-    /// (any case; one or two hour digits; exactly two minute digits).
+    /// (any case; one or two hour digits; exactly two minute digits, at
+    /// most 59).
     /// Returns `None` for anything else, including `UTC+6:30:00`.
     ///
     /// ```
@@ -58,6 +59,7 @@ impl FixedOffsetZone {
     /// assert_eq!(FixedOffsetZone::parse_specifier("UTC+5:30").unwrap().offset_minutes(), 330);
     /// assert_eq!(FixedOffsetZone::parse_specifier("utc").unwrap(), FixedOffsetZone::UTC);
     /// assert_eq!(FixedOffsetZone::parse_specifier("UTC+6:30:00"), None);
+    /// assert_eq!(FixedOffsetZone::parse_specifier("UTC+5:60"), None);
     /// assert_eq!(FixedOffsetZone::parse_specifier("Europe/Paris"), None);
     /// ```
     pub fn parse_specifier(s: &str) -> Option<FixedOffsetZone> {
@@ -75,12 +77,17 @@ impl FixedOffsetZone {
         let sign = c.eat_any(b"+-")?;
         let (hours, _) = c.digits_range(1, 2)?;
         let minutes = if c.eat(b':') { c.digits_exact(2)? } else { 0 };
-        if !c.is_eof() {
+        // Minutes above 59 are refused (Luxon reads `UTC+5:99` as +6:39).
+        if !c.is_eof() || minutes > 59 {
             return None;
         }
-        // hours <= 99 and minutes <= 99.
-        let total = i32::try_from(hours * 60 + minutes).ok()?;
-        let signed = if sign == b'-' { -total } else { total };
+        // hours <= 99 and minutes <= 59.
+        let total = i32::try_from(hours.saturating_mul(60).saturating_add(minutes)).ok()?;
+        let signed = if sign == b'-' {
+            total.saturating_neg()
+        } else {
+            total
+        };
         FixedOffsetZone::instance(signed).ok()
     }
 
@@ -127,7 +134,11 @@ impl Zone for FixedOffsetZone {
         let mut out = String::new();
         if self.minutes % 60 == 0 && (-12 * 60..=14 * 60).contains(&self.minutes) {
             out.push_str("Etc/GMT");
-            write_offset(&mut out, -self.seconds(), OffsetStyle::Narrow);
+            write_offset(
+                &mut out,
+                self.seconds().saturating_neg(),
+                OffsetStyle::Narrow,
+            );
         } else {
             write_offset(&mut out, self.seconds(), OffsetStyle::Short);
         }

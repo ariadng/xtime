@@ -279,7 +279,7 @@ impl Interval {
         let to_int = crate::util::num::f64_to_i64_trunc;
         let whole = match (to_int(half), to_int(rest)) {
             // |half| <= 9.0e15 and |rest| <= 1: no overflow.
-            (Some(half), Some(rest)) => half * 2 + rest,
+            (Some(half), Some(rest)) => half.saturating_mul(2).saturating_add(rest),
             _ => return Err(Error::InvalidInput),
         };
         Ok(whole.saturating_add(i64::from(end.ts() != self.e.ts())))

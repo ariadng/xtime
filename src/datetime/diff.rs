@@ -45,18 +45,25 @@ enum HighWater {
 /// Luxon `dayDiff`: the difference of the local calendar dates in days.
 fn day_diff(a: &DateTime, b: &DateTime) -> i64 {
     // Both day numbers are below 1.1e8 in magnitude.
-    days_from_civil(i64::from(b.c.year), b.c.month, b.c.day)
-        - days_from_civil(i64::from(a.c.year), a.c.month, a.c.day)
+    days_from_civil(i64::from(b.c.year), b.c.month, b.c.day).saturating_sub(days_from_civil(
+        i64::from(a.c.year),
+        a.c.month,
+        a.c.day,
+    ))
 }
 
 /// The Luxon "differ" of a calendar unit, on local fields.
 fn differ(unit: Unit, a: &DateTime, b: &DateTime) -> i64 {
     // Years are below 3e5 in magnitude: nothing here can overflow.
-    let years = i64::from(b.c.year) - i64::from(a.c.year);
+    let years = i64::from(b.c.year).saturating_sub(i64::from(a.c.year));
     match unit {
         Unit::Year => years,
-        Unit::Quarter => i64::from(b.quarter()) - i64::from(a.quarter()) + years * 4,
-        Unit::Month => i64::from(b.c.month) - i64::from(a.c.month) + years * 12,
+        Unit::Quarter => i64::from(b.quarter())
+            .saturating_sub(i64::from(a.quarter()))
+            .saturating_add(years.saturating_mul(4)),
+        Unit::Month => i64::from(b.c.month)
+            .saturating_sub(i64::from(a.c.month))
+            .saturating_add(years.saturating_mul(12)),
         Unit::Week => day_diff(a, b) / 7,
         _ => day_diff(a, b),
     }
@@ -138,7 +145,7 @@ fn diff_impl(earlier: &DateTime, later: &DateTime, units: UnitSet) -> Result<[Op
                 high_water = overshoot.map_or(HighWater::Beyond, |dt| HighWater::At(dt.ts));
                 // Backtrack by one.
                 if let Some(slot) = results.get_mut(unit.index()) {
-                    *slot = slot.map(|v| v - 1);
+                    *slot = slot.map(|v| v.saturating_sub(1));
                 }
                 cursor = plus_results(earlier, &results)?;
                 // Still past the end: this happens with values in
@@ -146,7 +153,7 @@ fn diff_impl(earlier: &DateTime, later: &DateTime, units: UnitSet) -> Result<[Op
                 if cursor.ts > later.ts {
                     high_water = HighWater::At(cursor.ts);
                     if let Some(slot) = results.get_mut(unit.index()) {
-                        *slot = slot.map(|v| v - 1);
+                        *slot = slot.map(|v| v.saturating_sub(1));
                     }
                     cursor = plus_results(earlier, &results)?;
                 }
@@ -156,7 +163,7 @@ fn diff_impl(earlier: &DateTime, later: &DateTime, units: UnitSet) -> Result<[Op
 
     // Both instants are within ±8.64e15: the difference fits. Rounded to
     // the nearest f64 above 2^53, as the JavaScript subtraction is.
-    let remaining = (later.ts - cursor.ts) as f64;
+    let remaining = later.ts.saturating_sub(cursor.ts) as f64;
     let mut values = results.map(|v| v.map(|v| v as f64));
     let lower = LOW_ORDER
         .iter()
@@ -185,7 +192,7 @@ fn diff_impl(earlier: &DateTime, later: &DateTime, units: UnitSet) -> Result<[Op
         }
     };
     if let Some(high_ts) = high_ts {
-        let span = (high_ts - cursor.ts) as f64;
+        let span = high_ts.saturating_sub(cursor.ts) as f64;
         if span != 0.0 {
             if let Some(slot) = values.get_mut(lowest.index()) {
                 *slot = Some(slot.unwrap_or(0.0) + remaining / span);
@@ -264,7 +271,7 @@ impl DateTime {
         let mut values = [None; 9];
         if let Some(slot) = values.get_mut(Unit::Millisecond.index()) {
             // Both instants are within ±8.64e15: the difference fits.
-            *slot = Some((self.ts - other.ts) as f64);
+            *slot = Some(self.ts.saturating_sub(other.ts) as f64);
         }
         self.diff_duration(values, &DiffOptions::default(), &ctx())
     }

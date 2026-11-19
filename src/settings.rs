@@ -73,7 +73,7 @@ impl ClockCall {
                     return None;
                 }
                 // current < MAX_CLOCK_DEPTH, so the sum cannot overflow.
-                depth.set(current + 1);
+                depth.set(current.saturating_add(1));
                 Some(ClockCall)
             })
             .ok()
@@ -91,7 +91,7 @@ fn system_now() -> i64 {
     match SystemTime::now().duration_since(UNIX_EPOCH) {
         Ok(d) => i64::try_from(d.as_millis()).unwrap_or(i64::MAX),
         Err(e) => i64::try_from(e.duration().as_millis())
-            .map(|ms| -ms)
+            .map(i64::saturating_neg)
             .unwrap_or(i64::MIN),
     }
 }
@@ -176,26 +176,49 @@ impl SettingsData {
 static GLOBAL: RwLock<SettingsData> = RwLock::new(SettingsData::BUILTIN);
 
 thread_local! {
-    static SCOPES: RefCell<Vec<SettingsOverride>> = const { RefCell::new(Vec::new()) };
+    /// The active scopes of this thread, oldest first, each with the id of
+    /// its guard.
+    static SCOPES: RefCell<Vec<(u64, SettingsOverride)>> = const { RefCell::new(Vec::new()) };
+    /// The id the next scope of this thread gets. Ids are never reused.
+    static NEXT_SCOPE_ID: Cell<u64> = const { Cell::new(1) };
 }
 
-/// Most nested scopes that take effect on one thread. Deeper scopes are
-/// ignored, which bounds memory if guards are leaked in a loop.
+/// Most nested scopes that take effect on one thread. A deeper scope is not
+/// installed and its guard reports `is_active() == false`, which bounds
+/// memory if guards are leaked in a loop.
 const MAX_SCOPE_DEPTH: usize = 1024;
 
+/// Runs `change` on the process settings under the write lock and returns
+/// what it returns, after the lock is released.
+///
+/// Every setter hands the value it displaces back through this function,
+/// so a user-owned value (a clock closure, a custom zone) is dropped only
+/// when no lock is held. Its `Drop` may then use xtime freely.
+fn swap_global<T>(change: impl FnOnce(&mut SettingsData) -> T) -> T {
+    let mut guard = write_lock(&GLOBAL);
+    let displaced = change(&mut guard);
+    drop(guard);
+    displaced
+}
+
 /// The settings in effect for the current thread: global layer plus every
-/// active scope. Takes the global read lock only while cloning.
+/// active scope. Takes the global read lock only while cloning, and drops
+/// nothing while the lock or the scope list is borrowed.
 fn effective() -> SettingsData {
     let mut data = read_lock(&GLOBAL).clone();
+    // The newest scope that sets a value wins, so one merged override is
+    // collected under the borrow (clones only) and applied after it.
+    let mut merged = SettingsOverride::default();
     // `try_with` fails only during thread teardown; the global layer is
     // used then.
     let _ = SCOPES.try_with(|scopes| {
         if let Ok(scopes) = scopes.try_borrow() {
-            for scope in scopes.iter() {
-                data.apply(scope);
+            for (_, scope) in scopes.iter().rev() {
+                merged.fill_missing_from(scope);
             }
         }
     });
+    data.apply(&merged);
     data
 }
 
@@ -277,6 +300,17 @@ fn locale_from_env_value(value: &str) -> Option<String> {
     parse_locale_tag(&tag).ok().map(|parsed| parsed.tag)
 }
 
+/// The tag stored as a default locale: capped like every locale option,
+/// and without a `-u-ca-` calendar xtime does not have. Such a calendar
+/// would otherwise make every later parser and constructor fail.
+fn default_locale_tag(tag: &str) -> String {
+    let capped = crate::options::LocaleOptions::new()
+        .locale(tag)
+        .locale
+        .unwrap_or_default();
+    crate::locale::without_unsupported_calendar(&capped)
+}
+
 impl Settings {
     /// The current time in epoch milliseconds, from the configured clock,
     /// clamped to the valid range.
@@ -296,7 +330,10 @@ impl Settings {
     /// xtime::Settings::reset_now();
     /// ```
     pub fn set_now(clock: impl Fn() -> i64 + Send + Sync + 'static) {
-        write_lock(&GLOBAL).clock = Clock::Custom(Arc::new(clock));
+        let new = Clock::Custom(Arc::new(clock));
+        let old = swap_global(|global| std::mem::replace(&mut global.clock, new));
+        // No lock is held any more: the old clock's `Drop` may call xtime.
+        drop(old);
     }
 
     /// Restores the system clock.
@@ -305,7 +342,8 @@ impl Settings {
     /// xtime::Settings::reset_now();
     /// ```
     pub fn reset_now() {
-        write_lock(&GLOBAL).clock = Clock::System;
+        let old = swap_global(|global| std::mem::replace(&mut global.clock, Clock::System));
+        drop(old);
     }
 
     /// The default zone (the system zone unless changed).
@@ -334,7 +372,9 @@ impl Settings {
         } else {
             Some(zone)
         };
-        write_lock(&GLOBAL).zone = stored;
+        let old = swap_global(|global| std::mem::replace(&mut global.zone, stored));
+        // A custom zone is dropped here, with no lock held.
+        drop(old);
         Ok(())
     }
 
@@ -351,18 +391,19 @@ impl Settings {
 
     /// Sets or clears the process default locale.
     ///
+    /// A `-u-ca-` calendar that xtime does not have (for example
+    /// `ja-u-ca-japanese`) is removed from the tag before it is stored, so
+    /// a default locale can never make later calls fail with
+    /// `UnsupportedCalendar`. Pass such a tag per call to get the error.
+    ///
     /// ```no_run
     /// xtime::Settings::set_default_locale(Some("fr"));
     /// xtime::Settings::set_default_locale(None);
     /// ```
     pub fn set_default_locale(tag: Option<&str>) {
-        let stored = tag.map(|t| {
-            crate::options::LocaleOptions::new()
-                .locale(t)
-                .locale
-                .unwrap_or_default()
-        });
-        write_lock(&GLOBAL).locale = stored;
+        let stored = tag.map(default_locale_tag);
+        let old = swap_global(|global| std::mem::replace(&mut global.locale, stored));
+        drop(old);
     }
 
     /// Sets the process default locale from the environment (`LC_ALL`, then
@@ -379,8 +420,10 @@ impl Settings {
             .into_iter()
             .filter_map(env_var)
             .find_map(|value| locale_from_env_value(&value))?;
-        write_lock(&GLOBAL).locale = Some(tag.clone());
-        Some(tag)
+        let stored = Some(default_locale_tag(&tag));
+        let old = swap_global(|global| std::mem::replace(&mut global.locale, stored.clone()));
+        drop(old);
+        stored
     }
 
     /// The default numbering system, when one is set.
@@ -400,7 +443,7 @@ impl Settings {
     /// xtime::Settings::set_default_numbering_system(Some(xtime::NumberingSystem::Beng));
     /// ```
     pub fn set_default_numbering_system(ns: Option<NumberingSystem>) {
-        write_lock(&GLOBAL).numbering = ns;
+        swap_global(|global| global.numbering = ns);
     }
 
     /// The default output calendar, when one is set.
@@ -420,7 +463,7 @@ impl Settings {
     /// xtime::Settings::set_default_output_calendar(Some(xtime::Calendar::Roc));
     /// ```
     pub fn set_default_output_calendar(cal: Option<Calendar>) {
-        write_lock(&GLOBAL).calendar = cal;
+        swap_global(|global| global.calendar = cal);
     }
 
     /// The default week settings, when set.
@@ -440,7 +483,7 @@ impl Settings {
     /// xtime::Settings::set_default_week_settings(Some(xtime::WeekSettings::ISO));
     /// ```
     pub fn set_default_week_settings(ws: Option<WeekSettings>) {
-        write_lock(&GLOBAL).week = ws;
+        swap_global(|global| global.week = ws);
     }
 
     /// The cutoff for two-digit years: values above it are read as 19xx,
@@ -462,7 +505,8 @@ impl Settings {
     /// xtime::Settings::set_two_digit_cutoff_year(70);
     /// ```
     pub fn set_two_digit_cutoff_year(year: i32) {
-        write_lock(&GLOBAL).cutoff_year = cutoff_from_year(year);
+        let cutoff = cutoff_from_year(year);
+        swap_global(|global| global.cutoff_year = cutoff);
     }
 
     /// Always `true`: xtime reports every failure as an `Err` and has no
@@ -493,7 +537,7 @@ impl Settings {
     /// xtime::Settings::set_default_disambiguation(xtime::Disambiguation::Reject);
     /// ```
     pub fn set_default_disambiguation(d: Disambiguation) {
-        write_lock(&GLOBAL).disambiguation = d;
+        swap_global(|global| global.disambiguation = d);
     }
 
     /// Where IANA zone data is looked up (extension).
@@ -513,7 +557,8 @@ impl Settings {
     /// xtime::Settings::set_tz_source(xtime::TzSource::Embedded);
     /// ```
     pub fn set_tz_source(src: TzSource) {
-        write_lock(&GLOBAL).tz_source = src;
+        let old = swap_global(|global| std::mem::replace(&mut global.tz_source, src));
+        drop(old);
     }
 
     /// Luxon `Settings.resetCaches`: empties the zone cache.
@@ -532,11 +577,19 @@ impl Settings {
     /// xtime::Settings::reset();
     /// ```
     pub fn reset() {
-        *write_lock(&GLOBAL) = SettingsData::BUILTIN;
+        let old = swap_global(|global| std::mem::replace(global, SettingsData::BUILTIN));
+        // The old clock and zone are dropped here, with no lock held.
+        drop(old);
     }
 
     /// Overrides settings for the current thread until the returned guard
-    /// is dropped (extension). Scopes nest; inner ones win.
+    /// is dropped (extension). Scopes nest; newer ones win. Each guard
+    /// removes only its own scope, in whatever order guards are dropped.
+    ///
+    /// At most 1 024 scopes can be active on one thread. Past that the
+    /// override is not installed and the returned guard reports
+    /// [`SettingsGuard::is_active`]` == false`. See [`SettingsGuard`] for
+    /// what a leaked guard and a guard held across an `.await` do.
     ///
     /// This is what makes tests deterministic under the parallel test
     /// runner, and what lets a library pin behaviour without touching the
@@ -556,20 +609,31 @@ impl Settings {
     /// assert_ne!(Settings::now(), 1000);
     /// ```
     pub fn scoped(overrides: SettingsOverride) -> SettingsGuard {
-        let depth = SCOPES
-            .try_with(|scopes| match scopes.try_borrow_mut() {
-                Ok(mut scopes) => {
-                    let depth = scopes.len();
-                    if depth < MAX_SCOPE_DEPTH {
-                        scopes.push(overrides);
-                    }
-                    depth
+        let mut rejected = Some(overrides);
+        let id = SCOPES
+            .try_with(|scopes| {
+                let mut scopes = scopes.try_borrow_mut().ok()?;
+                if scopes.len() >= MAX_SCOPE_DEPTH {
+                    return None;
                 }
-                Err(_) => usize::MAX,
+                let id = NEXT_SCOPE_ID
+                    .try_with(|next| {
+                        let id = next.get();
+                        // 2^64 scopes cannot be opened in the life of a thread.
+                        next.set(id.saturating_add(1));
+                        id
+                    })
+                    .ok()?;
+                scopes.push((id, rejected.take()?));
+                Some(id)
             })
-            .unwrap_or(usize::MAX);
+            .ok()
+            .flatten();
+        // An override that was not installed is dropped here, outside the
+        // borrow of the scope list.
+        drop(rejected);
         SettingsGuard {
-            depth,
+            id,
             _not_send: PhantomData,
         }
     }
@@ -620,6 +684,28 @@ impl fmt::Debug for SettingsOverride {
 }
 
 impl SettingsOverride {
+    /// Copies from `older` every value this override does not set. Clones
+    /// only; nothing is dropped.
+    fn fill_missing_from(&mut self, older: &SettingsOverride) {
+        if self.clock.is_none() {
+            self.clock.clone_from(&older.clock);
+        }
+        if self.zone.is_none() {
+            self.zone.clone_from(&older.zone);
+        }
+        if self.locale.is_none() {
+            self.locale.clone_from(&older.locale);
+        }
+        self.numbering = self.numbering.or(older.numbering);
+        self.calendar = self.calendar.or(older.calendar);
+        self.week = self.week.or(older.week);
+        self.cutoff_year = self.cutoff_year.or(older.cutoff_year);
+        self.disambiguation = self.disambiguation.or(older.disambiguation);
+        if self.tz_source.is_none() {
+            self.tz_source.clone_from(&older.tz_source);
+        }
+    }
+
     /// No overrides.
     ///
     /// ```
@@ -701,10 +787,20 @@ impl SettingsOverride {
     /// ```
     pub fn zone(mut self, zone: impl ToZone) -> Result<Self> {
         let resolved = {
-            let _source_scope = self
+            let source_scope = self
                 .tz_source
                 .clone()
                 .map(|source| Settings::scoped(SettingsOverride::new().tz_source(source)));
+            // Past the scope depth cap the tz source would not be in
+            // effect, and the zone would be looked up somewhere else.
+            if source_scope
+                .as_ref()
+                .is_some_and(|scope| !scope.is_active())
+            {
+                return Err(crate::error::Error::InvalidArgument(
+                    "too many nested settings scopes on this thread".to_string(),
+                ));
+            }
             zone.to_zone()?
         };
         self.zone = Some(if resolved.kind() == ZoneKind::System {
@@ -715,14 +811,16 @@ impl SettingsOverride {
         Ok(self)
     }
 
-    /// Overrides the default locale.
+    /// Overrides the default locale. A `-u-ca-` calendar xtime does not
+    /// have is removed from the tag, as in
+    /// [`Settings::set_default_locale`].
     ///
     /// ```
     /// let _ = xtime::SettingsOverride::new().locale("en-GB");
     /// ```
     #[must_use]
     pub fn locale(mut self, tag: &str) -> Self {
-        self.locale = Some(crate::options::LocaleOptions::new().locale(tag).locale);
+        self.locale = Some(Some(default_locale_tag(tag)));
         self
     }
 
@@ -796,44 +894,84 @@ impl SettingsOverride {
 /// Undoes a [`Settings::scoped`] override when dropped. Not `Send`: it
 /// belongs to the thread that created it.
 ///
-/// Guards dropped out of order are handled: dropping a guard removes its
-/// scope and every scope opened after it.
+/// Each guard removes exactly its own scope, whatever the order in which
+/// guards are dropped; the scopes of other live guards stay in effect.
+///
+/// Three things to know:
+///
+/// - **Depth cap.** At most 1 024 scopes are active on one thread. A scope
+///   past the cap is not installed; its guard is inert and
+///   [`SettingsGuard::is_active`] returns `false`.
+/// - **Leaked guards.** `std::mem::forget(guard)` leaves the override in
+///   effect on that thread for as long as the thread lives. On a thread
+///   pool this reaches whatever runs on the thread next.
+/// - **Async code.** The override belongs to the thread, not to a task. A
+///   guard held across an `.await` on a single-threaded executor is seen by
+///   every other task that runs on that thread in the meantime. Do not
+///   hold a guard across an `.await`; pass options per call instead.
 ///
 /// ```
 /// use xtime::{Settings, SettingsOverride};
 /// let guard = Settings::scoped(SettingsOverride::new().now(7));
+/// assert!(guard.is_active());
 /// assert_eq!(Settings::now(), 7);
 /// drop(guard);
 /// assert_ne!(Settings::now(), 7);
 /// ```
 #[must_use = "the override ends when the guard is dropped"]
 pub struct SettingsGuard {
-    depth: usize,
+    /// The id of the scope this guard owns; `None` for an inert guard.
+    id: Option<u64>,
     _not_send: PhantomData<*const ()>,
+}
+
+impl SettingsGuard {
+    /// `true` when the override of this guard was installed. `false` only
+    /// when [`Settings::scoped`] was called with 1 024 scopes already
+    /// active on the thread (or while the thread was shutting down): the
+    /// override is then not in effect and dropping the guard does nothing.
+    ///
+    /// ```
+    /// use xtime::{Settings, SettingsOverride};
+    /// let guard = Settings::scoped(SettingsOverride::new().now(1));
+    /// assert!(guard.is_active());
+    /// ```
+    pub fn is_active(&self) -> bool {
+        self.id.is_some()
+    }
 }
 
 impl fmt::Debug for SettingsGuard {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("SettingsGuard")
-            .field("depth", &self.depth)
+            .field("active", &self.id.is_some())
             .finish()
     }
 }
 
 impl Drop for SettingsGuard {
     fn drop(&mut self) {
-        let depth = self.depth;
-        let _ = SCOPES.try_with(|scopes| {
-            if let Ok(mut scopes) = scopes.try_borrow_mut() {
-                scopes.truncate(depth);
-            }
-        });
+        let Some(id) = self.id else {
+            return;
+        };
+        // The scope is taken out under the borrow and dropped after it, so
+        // a clock or zone whose `Drop` uses xtime sees a consistent list.
+        let removed = SCOPES
+            .try_with(|scopes| {
+                let mut scopes = scopes.try_borrow_mut().ok()?;
+                let at = scopes.iter().rposition(|(scope_id, _)| *scope_id == id)?;
+                Some(scopes.remove(at))
+            })
+            .ok()
+            .flatten();
+        drop(removed);
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::locale::LocaleConfig;
     use crate::zone::Zone;
 
     // These tests never write the global layer: the test runner is parallel
@@ -893,14 +1031,70 @@ mod tests {
         let b = Settings::scoped(SettingsOverride::new().now(2));
         let c = Settings::scoped(SettingsOverride::new().now(3));
         assert_eq!(Settings::now(), 3);
-        drop(a); // removes a, b and c
-        assert_ne!(Settings::now(), 3);
-        assert_ne!(Settings::now(), 1);
-        drop(c);
-        drop(b);
+        drop(a); // removes only a: b and c are still alive
+        assert_eq!(Settings::now(), 3);
         let d = Settings::scoped(SettingsOverride::new().now(4));
+        drop(b); // a stale guard does not remove the newer scopes
         assert_eq!(Settings::now(), 4);
         drop(d);
+        assert_eq!(Settings::now(), 3);
+        drop(c);
+        assert_ne!(Settings::now(), 3);
+        assert_eq!(SCOPES.with(|s| s.borrow().len()), 0);
+    }
+
+    #[test]
+    fn scope_past_the_depth_cap_is_inert_and_says_so() {
+        let handle = std::thread::spawn(|| {
+            let guards: Vec<SettingsGuard> = (0..MAX_SCOPE_DEPTH)
+                .map(|i| Settings::scoped(SettingsOverride::new().now(i as i64)))
+                .collect();
+            assert!(guards.iter().all(SettingsGuard::is_active));
+            let extra = Settings::scoped(SettingsOverride::new().now(-5));
+            assert!(!extra.is_active());
+            assert_eq!(Settings::now(), MAX_SCOPE_DEPTH as i64 - 1);
+            drop(extra); // removes nothing
+            assert_eq!(SCOPES.with(|s| s.borrow().len()), MAX_SCOPE_DEPTH);
+            drop(guards);
+            SCOPES.with(|s| s.borrow().len())
+        });
+        assert_eq!(handle.join().unwrap(), 0);
+    }
+
+    #[test]
+    fn dropping_a_scope_runs_user_drop_outside_the_borrow() {
+        struct UsesXtimeOnDrop(std::sync::mpsc::Sender<(i64, bool)>);
+        impl Drop for UsesXtimeOnDrop {
+            fn drop(&mut self) {
+                // Both need the scope list: a read and a write.
+                let inner = Settings::scoped(SettingsOverride::new().now(99));
+                let _ = self.0.send((Settings::now(), inner.is_active()));
+            }
+        }
+        let (tx, rx) = std::sync::mpsc::channel();
+        let payload = UsesXtimeOnDrop(tx);
+        let guard = Settings::scoped(SettingsOverride::new().clock(move || {
+            let _keep = &payload;
+            7
+        }));
+        assert_eq!(Settings::now(), 7);
+        drop(guard);
+        assert_eq!(rx.try_recv().unwrap(), (99, true));
+        assert_eq!(SCOPES.with(|s| s.borrow().len()), 0);
+    }
+
+    #[test]
+    fn default_locale_drops_an_unsupported_calendar() {
+        // G7: such a tag used to make every parser fail.
+        let _g = Settings::scoped(SettingsOverride::new().locale("ja-u-ca-japanese-nu-latn"));
+        assert_eq!(Settings::default_locale().as_deref(), Some("ja-u-nu-latn"));
+        assert!(LocaleConfig::from_options(&Default::default(), &ctx()).is_ok());
+        let _g = Settings::scoped(SettingsOverride::new().locale("th-u-ca-buddhist"));
+        assert_eq!(
+            Settings::default_locale().as_deref(),
+            Some("th-u-ca-buddhist")
+        );
+        assert_eq!(default_locale_tag("ja-u-ca-japanese"), "ja");
     }
 
     #[test]

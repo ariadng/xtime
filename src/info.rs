@@ -32,7 +32,9 @@ pub struct Features {
     pub locale_week: bool,
     /// The embedded time zone database is compiled in.
     pub embedded_tzdb: bool,
-    /// A system zoneinfo directory was found.
+    /// A system zoneinfo directory was found. Always `false` while the tz
+    /// source is `TzSource::Embedded`, which looks at no directory and no
+    /// environment variable.
     pub system_tzdb: bool,
 }
 
@@ -346,7 +348,13 @@ impl Info {
             relative: true,
             locale_week: true,
             embedded_tzdb: crate::zone::embedded::is_available(),
-            system_tzdb: crate::zone::db::fs_root(&TzSource::System).is_some(),
+            // The embedded source is hermetic: no environment variable is
+            // read and no directory is looked at, so no system database is
+            // reported.
+            system_tzdb: match ctx().tz_source {
+                TzSource::Embedded => false,
+                _ => crate::zone::db::fs_root(&TzSource::System).is_some(),
+            },
         }
     }
 

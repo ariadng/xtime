@@ -78,7 +78,8 @@ fn glue(loc: &LocaleConfig, date: &str, times: &str) -> String {
     let pattern: &str = &loc.data().patterns.datetime_join_med;
     let usable = pattern.contains("{0}") && pattern.contains("{1}") && !pattern.contains('\'');
     let pattern = if usable { pattern } else { DEFAULT_GLUE };
-    pattern.replace("{1}", date).replace("{0}", times)
+    // One pass, each placeholder once: neither text is scanned again.
+    crate::util::fill_pattern(pattern, times, date)
 }
 
 /// The range text of two values that are in the same zone.

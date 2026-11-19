@@ -7,7 +7,7 @@ use crate::datetime::DateTime;
 use crate::datetime::create::CreateParams;
 use crate::duration::{Duration, DurationOptions};
 use crate::error::{Error, Result};
-use crate::limits::MAX_INTERVAL_INPUT;
+use crate::limits::{MAX_INTERVAL_INPUT, MAX_SEPARATOR};
 use crate::options::{DateTimeOptions, IsoOptions};
 use crate::parse::iso::parse_iso_interval_end;
 use crate::parse::parse_data_to_date_time;
@@ -15,25 +15,24 @@ use crate::settings::{Ctx, ctx};
 use std::fmt;
 use std::str::FromStr;
 
-/// Luxon `text.split("/", 2)`, except that a `/` inside `[...]` (a zone
-/// name such as `[Europe/Paris]`) does not split (quirk 11). Returns the
-/// first two pieces; like Luxon, anything after a second separator is
-/// ignored. `None` when there is no separator.
+/// Splits interval text at its one `/`. A `/` inside `[...]` (a zone name
+/// such as `[Europe/Paris]`) does not split (quirk 11).
+///
+/// `None` when there is no separator, and also when there is a second one:
+/// the whole text must be the interval. (Luxon uses `text.split("/", 2)`
+/// and ignores everything after a second separator.)
 fn split_interval(text: &str) -> Option<(&str, &str)> {
     let mut in_brackets = false;
     let mut first: Option<usize> = None;
-    let mut second: Option<usize> = None;
     for (i, b) in text.bytes().enumerate() {
         match b {
             b'[' => in_brackets = true,
             b']' => in_brackets = false,
             b'/' if !in_brackets => {
-                if first.is_none() {
-                    first = Some(i);
-                } else {
-                    second = Some(i);
-                    break;
+                if first.is_some() {
+                    return None;
                 }
+                first = Some(i);
             }
             _ => {}
         }
@@ -42,11 +41,7 @@ fn split_interval(text: &str) -> Option<(&str, &str)> {
     let start = text.get(..first)?;
     // `/` is one byte, so `first + 1` is a character boundary within the
     // text (or its end).
-    let end_from = first.checked_add(1)?;
-    let end = match second {
-        Some(second) => text.get(end_from..second)?,
-        None => text.get(end_from..)?,
-    };
+    let end = text.get(first.checked_add(1)?..)?;
     Some((start, end))
 }
 
@@ -265,7 +260,8 @@ impl Interval {
     }
 
     /// Luxon `toFormat(fmt)`: both endpoints formatted with a token string
-    /// and joined with `" – "` (an en dash between spaces).
+    /// and joined with `" – "` (an en dash between spaces). Only the first
+    /// 1024 bytes of the format are used.
     ///
     /// ```
     /// use xtime::{DateTime, Interval};
@@ -280,6 +276,11 @@ impl Interval {
 
     /// [`Interval::to_format`] with another separator.
     ///
+    /// Only the first 64 bytes of the separator are used (cut at a
+    /// character boundary), and only the first 1024 bytes of the format,
+    /// as in [`DateTime::to_format`]. Nothing reports the cut: check the
+    /// lengths yourself when they come from outside.
+    ///
     /// ```
     /// use xtime::{DateTime, Interval};
     /// let a = DateTime::utc_ymd(2017, 1, 1).unwrap();
@@ -289,7 +290,7 @@ impl Interval {
     /// ```
     pub fn to_format_with(&self, fmt: &str, separator: &str) -> String {
         let mut out = self.start().to_format(fmt);
-        out.push_str(separator);
+        out.push_str(crate::util::prefix_within(separator, MAX_SEPARATOR));
         out.push_str(&self.end().to_format(fmt));
         out
     }
@@ -335,7 +336,11 @@ mod tests {
     #[test]
     fn splits_outside_brackets_only() {
         assert_eq!(split_interval("a/b"), Some(("a", "b")));
-        assert_eq!(split_interval("a/b/c"), Some(("a", "b")));
+        // C8: a second separator is not ignored.
+        assert_eq!(split_interval("a/b/c"), None);
+        assert_eq!(split_interval("a/b/"), None);
+        assert_eq!(split_interval("a//b"), None);
+        assert_eq!(split_interval("a[x/y]/b[/]"), Some(("a[x/y]", "b[/]")));
         assert_eq!(split_interval("a/"), Some(("a", "")));
         assert_eq!(split_interval("/b"), Some(("", "b")));
         assert_eq!(split_interval("ab"), None);

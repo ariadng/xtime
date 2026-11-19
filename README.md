@@ -273,12 +273,12 @@ xtime reads compiled time zone files (TZif) and POSIX TZ rules. `Settings::set_t
 |---|---|
 | `Auto` (default) | the system zoneinfo directory first, then the embedded copy |
 | `System` | the system zoneinfo directory only (`TZDIR`, or `/usr/share/zoneinfo` and similar) |
-| `Embedded` | the embedded copy only; no files are read |
+| `Embedded` | the embedded copy only; no file and no environment variable is read, and the system zone is UTC |
 | `Dir(path)` | a directory you name |
 
 - The embedded copy is tzdata **2026e** (`xtime::TZDB_VERSION`). It adds about 0.3 MB.
 - UTC and fixed offsets (`"utc+5:30"`) always work, with or without data.
-- The system zone comes from `TZ`, then `/etc/localtime`, then `/etc/timezone`, then UTC. On Windows it is `TZ` or UTC. `SystemZone::detection()` says which one was used.
+- With `Auto`, `System` and `Dir`, the system zone comes from `TZ`, then `/etc/localtime`, then `/etc/timezone`, then UTC. With `Embedded` nothing is detected: the system zone is UTC until you set a default zone. On Windows it is `TZ` or UTC. `SystemZone::detection()` says which one was used.
 - You can also build a zone from bytes (`IanaZone::from_tzif_bytes`) or from a POSIX rule (`IanaZone::from_posix_tz`).
 - Zone names are checked strictly before any file is touched. See `docs/security.md`.
 
@@ -287,7 +287,7 @@ xtime reads compiled time zone files (TZif) and POSIX TZ rules. `Settings::set_t
 - `en-US` and `en-GB` are always built in. With the `locales` feature: `de`, `fr`, `es`, `it`, `pt-BR`, `nl`, `ru`, `ja`.
 - The default locale is `en-US`. xtime never reads the host locale unless you call `Settings::set_default_locale_from_env()`.
 - An unknown locale falls back to `en-US` data. `Locale::is_available(tag)` tells you in advance.
-- `Locale::register(data)` adds your own locale. Start from a copy of an existing one: `Locale::resolve("en-US").data().clone()`.
+- `Locale::register(data)` adds your own locale under a tag of your own. Start from a copy of an existing one: `Locale::resolve("en-US").data().clone()`. Built-in tags cannot be replaced, strings are capped at 256 bytes, and a pattern may use each of its placeholders once.
 - 21 numbering systems (`arab`, `deva`, `thai`, `hanidec`, …) work with every locale. Output calendars: `gregory`, `iso8601`, `buddhist`, `roc`.
 
 ## Features
@@ -307,13 +307,24 @@ Both only add data. `default-features = false` gives a smaller build with UTC, f
 - **Offset names are simpler.** `ZZZZ` and `ZZZZZ` use the abbreviations of the time zone database (`EST`, `CEST`) and an English table of long names, not the full CLDR names for every locale.
 - **`dt.offset()` is whole minutes** (`i32`). `dt.offset_seconds()` is exact, for the old zones whose offset has seconds.
 - **`end_of` is right next to a skipped day.** A few zones skipped a whole calendar day; xtime returns the end of the period the value is in.
-- **An ISO offset next to a `[Zone]` picks between two repeated instants.** Luxon ignores the offset. `strict_offset(true)` rejects text whose offset and zone disagree.
+- **An ISO offset next to a `[Zone]` must fit the zone** (RFC 9557). `2016-11-06T01:30-05:00[America/New_York]` is the second 01:30 of that night; `…+05:00[Europe/Paris]` is an error ("offset mismatch"); `…Z[Europe/Paris]` is that UTC instant, shown in Paris time. Luxon ignores the offset in all three. The same rule applies to `z` next to `Z` in `from_format`. For Luxon's reading pass `DateTimeOptions::strict_offset(false)`; `Disambiguation::LuxonCompat` implies it.
+- **Offset minutes are 00 to 59.** `+05:99` and `UTC+5:99` are not parsed. Luxon reads them as +06:39.
+- **Weekday 0 and week number 0 are out of range.** Luxon ignores them (`fromFormat("0", "E")` succeeds there).
+- **`Interval::from_iso` reads the whole text.** A second `/` is an error. Luxon ignores everything after it.
 - **Some Luxon quirks are fixed.** For example `DateObject::from_pairs` refuses `quarter`, and durations never print exponents in ISO text.
 - **Not included:** the deprecated aliases, calendars other than the Gregorian family, and free-form `Intl` option bags beyond the fields of `FormatOptions`.
 
 ## Security
 
-xtime is written for input you do not trust: length limits on every text input, checked arithmetic, bounded parsing time, strict zone-name checks, a hardened TZif reader. The threat model, the limits and the known gaps are in [`docs/security.md`](docs/security.md).
+xtime is written for input you do not trust: length limits on every text input, checked arithmetic, bounded parsing time, strict zone-name checks, a hardened TZif reader, and strict defaults where two readers could disagree about a string. With `TzSource::Embedded` it reads no file and no environment variable.
+
+- The threat model, the limits, the cache behaviour and the residual risks are in [`docs/security.md`](docs/security.md).
+- An independent review, with what was done about each finding, is in [`docs/security-review.md`](docs/security-review.md).
+
+Two things to keep in mind when you use the crate:
+
+- `Settings::scoped` is per thread. Do not hold its guard across an `.await`, and do not `mem::forget` it. `SettingsGuard::is_active()` tells you whether the override was installed (at most 1 024 can be nested).
+- `to_format` uses the first 1 024 bytes of a format string and cannot report that it cut one; `DateTime::to_format_with` returns an error instead.
 
 ## Checks
 

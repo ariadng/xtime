@@ -126,13 +126,15 @@ pub(crate) fn days_in_month(year: i64, month: i64) -> Option<i64> {
 ///
 /// Domain: `|year| <= 400_000` and `month` in 1..=12; values outside are
 /// clamped. `day` may be any `u8` (it is simply added).
+// Range proof: after the clamps |year| <= 400 000, 1 <= m <= 12 and
+// 0 <= d <= 255, so |era| <= 1001, 0 <= yoe <= 399, 0 <= mp <= 11,
+// 0 <= doy <= 591, 0 <= doe <= 146 322, and every product and sum, the
+// result included, is below 1.5e8 in magnitude.
+#[allow(clippy::arithmetic_side_effects)]
 pub(crate) fn days_from_civil(year: i64, month: u8, day: u8) -> i64 {
     let year = year.clamp(-MAX_MATH_YEAR, MAX_MATH_YEAR);
     let m = i64::from(month.clamp(1, 12));
     let d = i64::from(day);
-    // All values below are bounded by |year| <= 400 000: |era| <= 1001,
-    // 0 <= yoe <= 399, 0 <= doy <= 620, 0 <= doe <= 146 351, and the result
-    // is below 1.5e8 in magnitude.
     let y = if m <= 2 { year - 1 } else { year };
     let era = floor_div(y, 400);
     let yoe = y - era * 400;
@@ -146,8 +148,11 @@ pub(crate) fn days_from_civil(year: i64, month: u8, day: u8) -> i64 {
 ///
 /// Domain: `|days| <= 147_000_000` (which covers every year within
 /// ±400 000); values outside are clamped.
+// Range proof: |z| < 1.5e8 after the clamp, so |era| <= 1007 and
+// 0 <= doe <= 146 096; the other values have the ranges noted beside
+// them, and every product stays under 1e9.
+#[allow(clippy::arithmetic_side_effects)]
 pub(crate) fn civil_from_days(days: i64) -> (i64, u8, u8) {
-    // |z| < 1.5e8 after the clamp; every product below stays under 1e9.
     let z = days.clamp(-MAX_DAYS, MAX_DAYS) + DAYS_TO_EPOCH;
     let era = floor_div(z, DAYS_IN_400_YEARS);
     let doe = z - era * DAYS_IN_400_YEARS; // 0..=146096
@@ -163,9 +168,12 @@ pub(crate) fn civil_from_days(days: i64) -> (i64, u8, u8) {
 /// `Date.UTC` semantics: every field may be out of range and rolls over.
 /// The sum is formed in `i128`. `None` if the result is outside
 /// ±[`MAX_LOCAL_MS`] (Luxon's "invalid input").
+// Range proof: each input is an i64 widened to i128, so every product
+// below is under 2^95 in magnitude and a sum of five of them is under
+// 2^98; nothing can overflow an i128. The results are range-checked
+// before they are narrowed.
+#[allow(clippy::arithmetic_side_effects)]
 pub(crate) fn local_ms_from_raw(f: &RawFields) -> Option<i64> {
-    // Each input is an i64, so every term below is under 2^95 in magnitude
-    // and the i128 sums cannot overflow.
     let ym: i128 = i128::from(f.year) * 12 + (i128::from(f.month) - 1);
     let y = ym.div_euclid(12);
     let m = ym.rem_euclid(12) + 1;
@@ -187,8 +195,10 @@ pub(crate) fn local_ms_from_raw(f: &RawFields) -> Option<i64> {
 }
 
 /// Local milliseconds of valid civil fields.
+// Range proof: |days| < 1.5e8, so |days * MS_PER_DAY| < 1.3e16; the
+// fields are u8 and u16, so the time part is below 9.5e8.
+#[allow(clippy::arithmetic_side_effects)]
 pub(crate) fn local_ms_from_civil(c: &Civil) -> i64 {
-    // |days| < 1.5e8, so days * MS_PER_DAY < 1.3e16; the time part is < 1e8.
     days_from_civil(i64::from(c.year), c.month, c.day) * MS_PER_DAY
         + i64::from(c.hour) * 3_600_000
         + i64::from(c.minute) * 60_000
@@ -218,10 +228,11 @@ pub(crate) fn civil_from_local_ms(local_ms: i64) -> Civil {
 /// ISO weekday of a civil date: 1 = Monday … 7 = Sunday. Works for any year
 /// (the Gregorian calendar repeats every 400 years, a whole number of weeks).
 pub(crate) fn day_of_week(year: i64, month: u8, day: u8) -> u8 {
-    let y = floor_mod(year, 400) + 2000;
+    // y is in 2000..=2399, |days| < 1.5e8, and the remainder is in 0..=6.
+    let y = floor_mod(year, 400).saturating_add(2000);
     let days = days_from_civil(y, month, day);
     // 1970-01-01 was a Thursday (4).
-    to_u8(floor_mod(days + 3, 7) + 1)
+    to_u8(floor_mod(days.saturating_add(3), 7).saturating_add(1))
 }
 
 fn ladder(year: i64) -> &'static [u16; 12] {
@@ -234,10 +245,10 @@ fn ladder(year: i64) -> &'static [u16; 12] {
 
 /// Day of the year, 1..=366, of a valid civil date.
 pub(crate) fn ordinal(year: i64, month: u8, day: u8) -> u16 {
-    let idx = usize::from(month.clamp(1, 12)) - 1;
+    let idx = usize::from(month.clamp(1, 12)).saturating_sub(1);
     let base = ladder(year).get(idx).copied().unwrap_or(0);
     // base <= 335 and day <= 255.
-    base + u16::from(day)
+    base.saturating_add(u16::from(day))
 }
 
 /// Month and day of an ordinal: the largest month whose cumulative offset is
@@ -248,8 +259,8 @@ pub(crate) fn month_day_from_ordinal(year: i64, ordinal: u16) -> (u8, u8) {
         if *base < ordinal {
             // idx <= 11; ordinal - base is in 1..=31.
             return (
-                to_u8(i64::try_from(idx).unwrap_or(0) + 1),
-                to_u8(i64::from(ordinal - *base)),
+                to_u8(i64::try_from(idx).unwrap_or(0).saturating_add(1)),
+                to_u8(i64::from(ordinal.saturating_sub(*base))),
             );
         }
     }
@@ -261,8 +272,8 @@ pub(crate) fn month_day_from_ordinal(year: i64, ordinal: u16) -> (u8, u8) {
 pub(crate) fn iso_weekday_to_local(iso_weekday: u8, start_of_week: u8) -> u8 {
     let wd = iso_weekday.clamp(1, 7);
     let sow = start_of_week.clamp(1, 7);
-    // wd + 7 - sow is in 1..=13.
-    (wd + 7 - sow) % 7 + 1
+    // wd + 7 is in 8..=14 and sow in 1..=7, so the difference is in 1..=13.
+    (wd.saturating_add(7).saturating_sub(sow) % 7).saturating_add(1)
 }
 
 /// Luxon `firstWeekOffset`.
@@ -270,16 +281,19 @@ pub(crate) fn first_week_offset(year: i64, min_days: u8, start_of_week: u8) -> i
     let min_days = min_days.clamp(1, 7);
     let first = iso_weekday_to_local(day_of_week(year, 1, min_days), start_of_week);
     // Result in -7..=5.
-    -i64::from(first) + i64::from(min_days) - 1
+    i64::from(min_days)
+        .saturating_sub(i64::from(first))
+        .saturating_sub(1)
 }
 
 /// Luxon `weeksInWeekYear`: 52 or 53 (or 54 for unusual week settings).
 pub(crate) fn weeks_in_week_year(week_year: i64, min_days: u8, start_of_week: u8) -> u8 {
     // Reduce into one 400-year cycle so that `y + 1` cannot overflow.
-    let y = floor_mod(week_year, 400) + 2000;
+    let y = floor_mod(week_year, 400).saturating_add(2000);
     let this = first_week_offset(y, min_days, start_of_week);
-    let next = first_week_offset(y + 1, min_days, start_of_week);
-    to_u8((days_in_year(y) - this + next) / 7)
+    let next = first_week_offset(y.saturating_add(1), min_days, start_of_week);
+    // 365 or 366, minus and plus an offset in -7..=5.
+    to_u8(days_in_year(y).saturating_sub(this).saturating_add(next) / 7)
 }
 
 /// Luxon `gregorianToWeek`. With `min_days = 4, start_of_week = 1` this is
@@ -298,7 +312,11 @@ pub(crate) fn gregorian_to_week(
         start_of_week,
     ));
     // ord <= 590, so the numerator is in -6..=603.
-    let mut week_number = floor_div(ord - weekday + 14 - i64::from(min_days), 7);
+    let numerator = ord
+        .saturating_sub(weekday)
+        .saturating_add(14)
+        .saturating_sub(i64::from(min_days));
+    let mut week_number = floor_div(numerator, 7);
     let week_year;
     if week_number < 1 {
         week_year = year.saturating_sub(1);
@@ -362,7 +380,7 @@ pub(crate) fn validate_gregorian(year: i64, month: i64, day: i64) -> Result<(), 
     let max_day = if month == 2 {
         if is_leap_year(year) { 29 } else { 28 }
     } else {
-        usize::try_from(month - 1)
+        usize::try_from(month.saturating_sub(1))
             .ok()
             .and_then(|i| MONTH_LENGTHS.get(i))
             .copied()

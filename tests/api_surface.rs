@@ -511,6 +511,7 @@ fn zones() -> R {
         SystemZoneDetection::EtcTimezone,
         SystemZoneDetection::LocaltimeBytes,
         SystemZoneDetection::FallbackUtc,
+        SystemZoneDetection::Disabled,
     ];
     assert!(detections.contains(&SystemZone::detection()));
 
@@ -519,6 +520,9 @@ fn zones() -> R {
     assert_eq!(rule.offset_seconds(1_594_816_496_789), -4 * 3600);
     assert_eq!(rule.source(), TzDataSource::User);
     assert!(!rule.is_universal());
+    // `IanaZone: PartialEq + Eq`: same name and same rules.
+    assert_eq!(rule, IanaZone::from_posix_tz("EST5EDT,M3.2.0,M11.1.0")?);
+    assert_ne!(rule, IanaZone::from_posix_tz("EST5")?);
     assert_eq!(rule.kind(), ZoneKind::Iana);
     assert_eq!(
         rule.offset_name(1_594_816_496_789, OffsetNameFormat::Short, &en)
@@ -1453,6 +1457,7 @@ fn settings() -> R {
             format!("{overrides:?}"),
         );
         let guard: SettingsGuard = Settings::scoped(overrides);
+        assert!(guard.is_active());
         assert_eq!(Settings::now(), 6);
         assert_eq!(Settings::default_zone().name(), "UTC+1");
         assert_eq!(Settings::default_locale().as_deref(), Some("en-GB"));

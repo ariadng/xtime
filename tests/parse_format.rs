@@ -405,13 +405,21 @@ fn offset_tokens() {
     assert_eq!(ff("+05:30", "Z"), "2020-07-15T12:34:56.789Z");
     let dt = DateTime::from_format_with("5 +05:30", "d Z", &keep()).unwrap();
     assert_eq!(iso(&dt), "2020-07-05T00:00:00.000+05:30");
-    // Offsets beyond ±99:59 are not representable.
-    assert_eq!(
-        DateTime::from_format("2014 +9960", "yyyy ZZZ")
-            .unwrap_err()
-            .kind(),
-        ErrorKind::InvalidZoneOffset
-    );
+    // Minutes above 59 are not an offset (Luxon reads +9960 as +100:00).
+    for (text, fmt) in [
+        ("2014 +9960", "yyyy ZZZ"),
+        ("2014 +05:60", "yyyy ZZ"),
+        ("2014 -5:99", "yyyy Z"),
+        ("2014 +0599", "yyyy ZZZ"),
+    ] {
+        assert_eq!(
+            DateTime::from_format(text, fmt).unwrap_err().kind(),
+            ErrorKind::Unparsable,
+            "{text}"
+        );
+    }
+    let dt = DateTime::from_format_with("2014 +9959", "yyyy ZZZ", &keep()).unwrap();
+    assert_eq!(dt.offset(), 5999);
 }
 
 #[test]

@@ -518,7 +518,7 @@ impl DateTime {
                 if opts.use_locale_weeks {
                     let start_of_week = self.loc.week_settings().first_day();
                     if self.weekday() < start_of_week {
-                        o.week_number = Some(i64::from(self.week_number()) - 1);
+                        o.week_number = Some(i64::from(self.week_number()).saturating_sub(1));
                     }
                     o.weekday = Some(i64::from(start_of_week));
                 } else {
@@ -527,7 +527,8 @@ impl DateTime {
             }
             Unit::Quarter => {
                 // quarter is 1..=4.
-                o.month = Some((i64::from(self.quarter()) - 1) * 3 + 1);
+                let quarter0 = i64::from(self.quarter()).saturating_sub(1);
+                o.month = Some(quarter0.saturating_mul(3).saturating_add(1));
             }
             _ => {}
         }

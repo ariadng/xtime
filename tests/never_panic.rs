@@ -3241,11 +3241,22 @@ fn many(n: f64) -> PluralCategory {
     }
 }
 
-/// Registers locale data whose every string is `text`, under `tag`.
-fn register_hostile_locale(tag: &'static str, text: &str, pattern: &str) {
+/// Registers locale data under `tag`: every name is `text`, every preset
+/// and join pattern is `pattern`, every unit and relative-time pattern is
+/// `unit`, every list pattern is `list`. Returns what `Locale::register`
+/// said.
+fn register_hostile_locale(
+    tag: &'static str,
+    text: &str,
+    pattern: &str,
+    unit: &str,
+    list: &str,
+) -> Result<(), xtime::Error> {
     let mut data = Locale::resolve("en-US").data().clone();
     let s = || std::borrow::Cow::Owned(text.to_string());
     let p = || std::borrow::Cow::Owned(pattern.to_string());
+    let u = || std::borrow::Cow::Owned(unit.to_string());
+    let l = || std::borrow::Cow::Owned(list.to_string());
     data.tag = tag.into();
     for widths in [&mut data.months.format, &mut data.months.standalone] {
         for names in [&mut widths.long, &mut widths.short, &mut widths.narrow] {
@@ -3265,7 +3276,7 @@ fn register_hostile_locale(tag: &'static str, text: &str, pattern: &str) {
     for era in data.eras.iter_mut() {
         *era = [s(), s()];
     }
-    data.decimal_separator = text.chars().next().unwrap_or('\0');
+    data.decimal_separator = text.chars().next().unwrap_or('.');
     data.group_separator = s();
     data.min_grouping_digits = if text.len() % 2 == 0 { 0 } else { 255 };
     data.plural = PluralRule::Custom(many);
@@ -3295,12 +3306,12 @@ fn register_hostile_locale(tag: &'static str, text: &str, pattern: &str) {
         *slot = p();
     }
     let forms = |forms: &mut xtime::PluralForms| {
-        forms.zero = Some(p());
+        forms.zero = Some(u());
         forms.one = None;
-        forms.two = Some(s());
-        forms.few = Some(p());
+        forms.two = Some(u());
+        forms.few = Some(u());
         forms.many = None;
-        forms.other = p();
+        forms.other = u();
     };
     for per_unit in data
         .relative
@@ -3315,7 +3326,7 @@ fn register_hostile_locale(tag: &'static str, text: &str, pattern: &str) {
     for per_unit in data.relative.auto.iter_mut() {
         for per_width in per_unit.iter_mut() {
             for word in per_width.iter_mut() {
-                *word = Some(p());
+                *word = Some(s());
             }
         }
     }
@@ -3325,12 +3336,12 @@ fn register_hostile_locale(tag: &'static str, text: &str, pattern: &str) {
         }
     }
     for list in data.lists.iter_mut() {
-        list.pair = p();
-        list.start = p();
-        list.middle = p();
-        list.end = p();
+        list.pair = l();
+        list.start = l();
+        list.middle = l();
+        list.end = l();
     }
-    Locale::register(data).expect("the tag is well formed");
+    Locale::register(data)
 }
 
 #[test]
@@ -3341,34 +3352,100 @@ fn hostile_locale_data() {
     let zones = sane_zones();
     // Private-use language subtags: no other test resolves these.
     let big = "y".repeat(20_000);
-    let cases: [(&'static str, &str, &str); 9] = [
-        ("qaa", "", ""),
-        ("qab", "x", "{0}"),
-        ("qac", "1", "{0}{1}{0}{1}{0}{1}{0}{1}"),
+    // One byte over the per-string cap.
+    let wide = "y".repeat(257);
+    // As long as the total cap allows for a locale filled with one string.
+    let full = "é".repeat(40);
+    // (tag, names, preset and join patterns, unit patterns, list patterns,
+    // accepted by `Locale::register`).
+    let cases: [(&'static str, &str, &str, &str, &str, bool); 16] = [
+        ("qaa", "", "", "", "{0}{1}", true),
+        ("qab", "x", "{0}", "{0}", "{1}{0}", true),
         (
             "qad",
             "yyyy MMMM",
             "D DD DDD DDDD t tt ttt tttt T TT TTT TTTT f ff fff ffff F FF FFF FFFF",
+            "{0} D DD yyyy",
+            "{0} yyyy {1}",
+            true,
         ),
-        ("qae", "'", "'{0}' ''' {1} 'yyyy"),
         (
-            "qaf",
-            "\0\n\u{202e}\u{301}",
-            "{0}\0{1}\u{301}{{{0}}}{9}{-1}{",
+            "qae",
+            "'",
+            "'{0}' ''' {1} 'yyyy",
+            "'{0}",
+            "'{0}' ''' {1} '",
+            true,
         ),
         (
             "qag",
             "٣",
             "yyyy{0}MM{1}dd HH:mm:ss.SSS ZZZZZ z a G EEEE {2} {00} {0",
+            "٣{0}٣",
+            "{1}٣{0}",
+            true,
         ),
-        ("qah", &big, &big),
-        ("qai", "0123456789", "0123456789 {0} h hh H HH a"),
+        (
+            "qai",
+            "0123456789",
+            "0123456789 {0} h hh H HH a",
+            "0",
+            "{0}{1}",
+            true,
+        ),
+        ("qaj", &full, &full, &full, "{0}{1}", true),
+        (
+            "qak",
+            "\u{202e}\u{301}\u{200f}",
+            "\u{202e}{1}\u{301}{0}",
+            "\u{202e}{0}",
+            "{1}\u{202e}{0}",
+            true,
+        ),
+        // Refused: repeated or malformed placeholders (C3), control
+        // characters, strings over the caps.
+        (
+            "qac",
+            "1",
+            "{0}{1}{0}{1}{0}{1}{0}{1}",
+            "{0}",
+            "{0}{1}",
+            false,
+        ),
+        (
+            "qal",
+            "1",
+            "{0} {1}",
+            "{0}",
+            "{0} {1}{1}{1}{1}{1}{1}{1}",
+            false,
+        ),
+        ("qam", "1", "{0} {1}", "{0}{0}", "{0} {1}", false),
+        ("qan", "1", "{0} {1}", "{0}", "{0} {1} {2}", false),
+        (
+            "qaf",
+            "\0\n\u{202e}\u{301}",
+            "{0}\0{1}\u{301}{{{0}}}{9}{-1}{",
+            "{0}",
+            "{0}{1}",
+            false,
+        ),
+        ("qah", &big, &big, "{0}", "{0}{1}", false),
+        ("qao", &wide, "{0} {1}", "{0}", "{0}{1}", false),
+        ("qap", "x", "y", "{0}", "", false),
     ];
-    for (tag, text, pattern) in cases {
-        register_hostile_locale(tag, text, pattern);
-        assert!(Locale::is_available(tag));
+    let mut tags: Vec<&str> = Vec::new();
+    for (tag, text, pattern, unit, list, accepted) in cases {
+        let outcome = register_hostile_locale(tag, text, pattern, unit, list);
+        if let Err(e) = &outcome {
+            check_error(e);
+        }
+        assert_eq!(outcome.is_ok(), accepted, "{tag}: {outcome:?}");
+        assert_eq!(Locale::is_available(tag), accepted, "{tag}");
+        if accepted {
+            tags.push(tag);
+        }
     }
-    let tags: Vec<&str> = cases.iter().map(|c| c.0).collect();
     let mut spent = vec![StdDuration::ZERO; tags.len()];
     for i in 0..scaled(200) {
         let which = i % tags.len();
@@ -3511,6 +3588,7 @@ fn clocks_that_misbehave() {
                 Settings::two_digit_cutoff_year(),
             );
             let inner = Settings::scoped(SettingsOverride::new().now(1_000));
+            let _ = inner.is_active();
             let now = DateTime::now().to_millis();
             drop(inner);
             let _ = IanaZone::create("Europe/Paris");

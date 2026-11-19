@@ -208,34 +208,13 @@ impl UnitDisplay {
     }
 }
 
-/// Fills `{0}` and `{1}` of a CLDR pattern. Inserted text is not scanned
-/// again, and a placeholder without an argument is dropped.
+/// Fills `{0}` and `{1}` of a CLDR pattern, each at most once. Inserted
+/// text is not scanned again, and a repeated placeholder is dropped, so the
+/// output of a list of n items grows by at most one pattern per item
+/// whatever the locale data says.
 fn fill(pattern: &str, args: [&str; 2]) -> String {
     let [first, second] = args;
-    let mut out = String::with_capacity(
-        pattern
-            .len()
-            .saturating_add(first.len())
-            .saturating_add(second.len()),
-    );
-    let mut rest = pattern;
-    // Every round consumes at least the three bytes of a placeholder.
-    while let Some(at) = rest.find('{') {
-        let (before, tail) = rest.split_at_checked(at).unwrap_or((rest, ""));
-        out.push_str(before);
-        if let Some(after) = tail.strip_prefix("{0}") {
-            out.push_str(first);
-            rest = after;
-        } else if let Some(after) = tail.strip_prefix("{1}") {
-            out.push_str(second);
-            rest = after;
-        } else {
-            out.push('{');
-            rest = tail.strip_prefix('{').unwrap_or("");
-        }
-    }
-    out.push_str(rest);
-    out
+    crate::util::fill_pattern(pattern, first, second)
 }
 
 /// The pattern of a plural category; a missing category uses `other`.
@@ -384,7 +363,7 @@ mod tests {
     fn pattern_fill() {
         assert_eq!(fill("{0} and {1}", ["a", "b"]), "a and b");
         assert_eq!(fill("{1}, {0}", ["a", "b"]), "b, a");
-        assert_eq!(fill("{0}{0}", ["{1}", "x"]), "{1}{1}");
+        assert_eq!(fill("{0}{0}", ["{1}", "x"]), "{1}");
         assert_eq!(fill("no placeholder", ["a", "b"]), "no placeholder");
         assert_eq!(fill("{2} {x} { {0", ["a", "b"]), "{2} {x} { {0");
         assert_eq!(fill("", ["a", "b"]), "");

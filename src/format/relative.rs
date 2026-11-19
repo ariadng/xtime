@@ -96,7 +96,7 @@ fn intl_number(magnitude: f64, loc: &LocaleConfig) -> String {
     let mut out = String::with_capacity(plain.len().saturating_add(8));
     for (i, b) in int_part.bytes().enumerate() {
         // `i < len`, so the subtraction cannot wrap.
-        if grouped && i > 0 && (len - i) % 3 == 0 {
+        if grouped && i > 0 && len.saturating_sub(i) % 3 == 0 {
             out.push_str(group);
         }
         out.push(digit_char(&digits, b.wrapping_sub(b'0')));

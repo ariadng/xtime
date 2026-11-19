@@ -7,6 +7,20 @@
 //! (offsets beyond ±99:59, fractions Luxon rounds through a float,
 //! Luxon's broken `fullwide` digits 8 and 9, named zones outside
 //! 1975–2024).
+//!
+//! Two differences were introduced after the files were generated, for
+//! security (docs/plan/deviations.md, "Security review"). Their vectors
+//! stay in the files; `documented_difference` says what xtime must answer
+//! for them instead of Luxon's answer:
+//!
+//! - a numeric offset with minutes above 59 (`+05:60`, `-0199`) is not an
+//!   offset, so the text is unparsable (Luxon reads it as hours plus up to
+//!   99 minutes);
+//! - weekday 0 and week number 0 are out of range (Luxon ignores them).
+//!
+//! Text with an offset that disagrees with a `[zone]` is refused by
+//! default; the vectors run with `strict_offset(false)`, which is the
+//! Luxon reading.
 
 #[macro_use]
 mod common;
@@ -20,6 +34,7 @@ fn options(v: &Vector) -> DateTimeOptions {
     // Luxon resolves a repeated local time by the offset in effect "now".
     let mut opts = DateTimeOptions::new()
         .set_zone(true)
+        .strict_offset(false)
         .disambiguation(Disambiguation::LuxonCompat);
     if let Some(tag) = &v.locale {
         opts = opts.locale(tag);
@@ -30,11 +45,44 @@ fn options(v: &Vector) -> DateTimeOptions {
     opts
 }
 
+/// `true` when the text ends in a numeric offset whose minutes are above
+/// 59: a sign, two digits, an optional colon, and two digits from 60 up
+/// (a `[zone]` may follow).
+fn ends_in_offset_minutes_above_59(input: &str) -> bool {
+    let input = match (input.rfind('['), input.ends_with(']')) {
+        (Some(at), true) => &input[..at],
+        _ => input,
+    };
+    let b = input.as_bytes();
+    let n = b.len();
+    if n < 5 || !b[n - 1].is_ascii_digit() || !(b'6'..=b'9').contains(&b[n - 2]) {
+        return false;
+    }
+    let hours_end = if b[n - 3] == b':' { n - 3 } else { n - 2 };
+    hours_end >= 3
+        && b[hours_end - 1].is_ascii_digit()
+        && b[hours_end - 2].is_ascii_digit()
+        && matches!(b[hours_end - 3], b'+' | b'-')
+}
+
+/// The reason xtime must give where it deliberately differs from Luxon
+/// (see the head of this file); `None` when the vector must agree.
+fn documented_difference(v: &Vector) -> Option<&'static str> {
+    if ends_in_offset_minutes_above_59(&v.input) {
+        return Some("unparsable");
+    }
+    if v.input == "0" && matches!(v.format.as_str(), "E" | "c" | "W") {
+        return Some("unit out of range");
+    }
+    None
+}
+
 fn check(data: &str, call: impl Fn(&Vector, &DateTimeOptions) -> xtime::Result<DateTime>) {
     let _guard = common::fixed_ctx_utc();
     let tz = common::tz_available();
     let mut ran = 0usize;
     let mut skipped = 0usize;
+    let mut different = 0usize;
     let mut failures: Vec<String> = Vec::new();
     for v in vectors(data) {
         let locale_ok = v
@@ -47,6 +95,16 @@ fn check(data: &str, call: impl Fn(&Vector, &DateTimeOptions) -> xtime::Result<D
         }
         ran += 1;
         let got = actual(call(&v, &options(&v)));
+        if let Some(wanted) = documented_difference(&v) {
+            // Never a silent pass: the answer is Luxon's, or exactly the
+            // documented one.
+            let documented = matches!(&got, Expected::Invalid { reason, .. } if reason == wanted);
+            let same = agrees(&v, &got);
+            if same || documented {
+                different += usize::from(!same);
+                continue;
+            }
+        }
         if !agrees(&v, &got) {
             failures.push(format!(
                 "line {} [{}] input {:?} format {:?} locale {:?} numbering {:?}\n    luxon: {:?}\n    xtime: {:?}",
@@ -54,7 +112,7 @@ fn check(data: &str, call: impl Fn(&Vector, &DateTimeOptions) -> xtime::Result<D
             ));
         }
     }
-    println!("{ran} vectors checked, {skipped} skipped");
+    println!("{ran} vectors checked, {skipped} skipped, {different} differ as documented");
     assert!(ran > 0);
     if !failures.is_empty() {
         for f in failures.iter().take(25) {
