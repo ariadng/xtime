@@ -10,7 +10,10 @@
 //! `rescale`, and through them `as_unit`, `to_format`, `diff` and
 //! `Interval::to_duration`, can return other numbers than
 //! `npm i luxon@3.7.2` does. `docs/plan/deviations.md` lists the
-//! differences.
+//! differences. `shift_values_release` and `normalize_values_release`
+//! are the release's algorithms, ported from the tag (`4262a38`,
+//! `src/duration.js`); they run when the setting
+//! `LuxonReference::Release372` is in effect.
 //!
 //! The results are bit-identical to that commit for units given in the
 //! canonical order (years first). Luxon sums its working object in the
@@ -253,6 +256,134 @@ fn shift_values(
     built
 }
 
+/// `normalizeValues` of the published Luxon 3.7.2 release (tag commit
+/// `4262a38`, `src/duration.js`), operation for operation: with the sign
+/// of the whole as a factor, every unit rolls whole multiples up into the
+/// next larger unit that is set (rounded with `floor`), then every
+/// fraction is pushed down into the next smaller unit that is set.
+fn normalize_values_release(matrix: &ConversionMatrix, vals: &mut [Option<f64>; 9]) {
+    let factor = if millis_with(matrix, vals) < 0.0 {
+        -1.0
+    } else {
+        1.0
+    };
+    // `orderedUnits.reduceRight`: smallest unit first.
+    let mut previous: Option<Unit> = None;
+    for current in Unit::ALL.into_iter().rev() {
+        if slot(vals, current).is_none() {
+            continue;
+        }
+        if let Some(prev) = previous {
+            let previous_val = slot(vals, prev).unwrap_or(0.0) * factor;
+            let conv = matrix.conv(current, prev);
+            let roll_up = (previous_val / conv).floor();
+            add_to(vals, current, roll_up * factor);
+            add_to(vals, prev, -(roll_up * conv * factor));
+        }
+        previous = Some(current);
+    }
+    // `orderedUnits.reduce`: largest unit first.
+    let mut previous: Option<Unit> = None;
+    for current in Unit::ALL {
+        if slot(vals, current).is_none() {
+            continue;
+        }
+        if let Some(prev) = previous {
+            let fraction = slot(vals, prev).unwrap_or(0.0) % 1.0;
+            add_to(vals, prev, -fraction);
+            add_to(vals, current, fraction * matrix.conv(prev, current));
+        }
+        previous = Some(current);
+    }
+}
+
+/// `Duration#shiftTo` of the published Luxon 3.7.2 release (tag commit
+/// `4262a38`), operation for operation: everything is boiled down into
+/// the target units, largest first, and the result goes through
+/// `normalizeValues`. Nothing is snapped. `units` must not be empty.
+fn shift_values_release(
+    values: &[Option<f64>; 9],
+    units: UnitSet,
+    matrix: &ConversionMatrix,
+) -> [Option<f64>; 9] {
+    let mut built: [Option<f64>; 9] = [None; 9];
+    let mut accumulated: [Option<f64>; 9] = [None; 9];
+    let mut last_unit: Option<Unit> = None;
+    for k in Unit::ALL {
+        let own_value = slot(values, k);
+        if units.contains(k) {
+            last_unit = Some(k);
+            let mut own = 0.0_f64;
+            // Everything not boiled down yet is boiled down to this unit.
+            // Only larger units are in `accumulated` at this point.
+            for ak in Unit::ALL {
+                if let Some(av) = slot(&accumulated, ak) {
+                    own += matrix.conv(ak, k) * av;
+                    put(&mut accumulated, ak, 0.0);
+                }
+            }
+            if let Some(v) = own_value {
+                own += v;
+            }
+            let whole = own.trunc();
+            put(&mut built, k, whole);
+            put(
+                &mut accumulated,
+                k,
+                (own * 1000.0 - whole * 1000.0) / 1000.0,
+            );
+        } else if let Some(v) = own_value {
+            put(&mut accumulated, k, v);
+        }
+    }
+    let Some(last_unit) = last_unit else {
+        return *values;
+    };
+    // Anything left over becomes the decimal of the last unit.
+    for key in Unit::ALL {
+        if let Some(value) = slot(&accumulated, key) {
+            if value != 0.0 {
+                let to_add = if key == last_unit {
+                    value
+                } else {
+                    value / matrix.conv(last_unit, key)
+                };
+                add_to(&mut built, last_unit, to_add);
+            }
+        }
+    }
+    normalize_values_release(matrix, &mut built);
+    for v in built.iter_mut().flatten() {
+        *v = finite(*v);
+    }
+    built
+}
+
+/// `Duration.fromObject(values).as("milliseconds")` with the casual
+/// matrix as the published 3.7.2 release computes it (no snapping). Used
+/// by `DateTime::plus` for the fractional part under
+/// `LuxonReference::Release372`.
+pub(crate) fn release_casual_millis(values: &[Option<f64>; 9]) -> f64 {
+    let shifted = shift_values_release(
+        values,
+        UnitSet::EMPTY.with(Unit::Millisecond),
+        &ConversionMatrix::CASUAL,
+    );
+    slot(&shifted, Unit::Millisecond).unwrap_or(0.0)
+}
+
+/// `Duration.fromMillis(ms).shiftTo(...units)` of the published 3.7.2
+/// release with the casual matrix. Used by `DateTime::diff` for the time
+/// units under `LuxonReference::Release372`.
+pub(crate) fn release_shift_millis(ms: f64, units: UnitSet) -> [Option<f64>; 9] {
+    let mut values: [Option<f64>; 9] = [None; 9];
+    put(&mut values, Unit::Millisecond, ms);
+    if units.is_empty() {
+        return values;
+    }
+    shift_values_release(&values, units, &ConversionMatrix::CASUAL)
+}
+
 impl Duration {
     /// The units that are set.
     fn unit_set(&self) -> UnitSet {
@@ -263,6 +394,11 @@ impl Duration {
     }
 
     /// Luxon `Duration#as`: the whole duration expressed in one unit.
+    ///
+    /// A result within a few ulps of a whole number is that whole number
+    /// (Luxon master). Under
+    /// [`LuxonReference::Release372`](crate::LuxonReference) nothing is
+    /// snapped, as in the published release.
     ///
     /// ```
     /// use xtime::{Duration, DurationObject, Unit};
@@ -291,7 +427,10 @@ impl Duration {
     /// - The algorithm is that of Luxon master at commit `f427515`, which
     ///   is later than the published 3.7.2 release; the release returns
     ///   other values for some inputs (`{weeks: 66}` shifted to years and
-    ///   seconds has 8 467 200 seconds here and 8 380 800 there).
+    ///   seconds has 8 467 200 seconds here and 8 380 800 there). Under
+    ///   [`LuxonReference::Release372`](crate::LuxonReference) the
+    ///   release's algorithm runs instead, and an empty set returns the
+    ///   duration unchanged.
     ///
     /// ```
     /// use xtime::{Duration, DurationObject, Unit};
@@ -306,6 +445,13 @@ impl Duration {
     /// ```
     pub fn shift_to(&self, units: impl Into<UnitSet>) -> Duration {
         let mut units: UnitSet = units.into();
+        if crate::settings::release372() {
+            // The published release: `shiftTo()` returns the duration.
+            if units.is_empty() {
+                return self.clone();
+            }
+            return self.with_values(shift_values_release(self.values(), units, self.matrix()));
+        }
         if units.is_empty() {
             units = self.unit_set();
         }
@@ -334,7 +480,8 @@ impl Duration {
     /// Luxon master (`f427515`), so the same exception applies: an
     /// opposite-sign remainder smaller than one unit is kept
     /// (`{minutes: 1, seconds: -0.5}` stays; the published 3.7.2 release
-    /// returns `{minutes: 0, seconds: 59.5}`).
+    /// returns `{minutes: 0, seconds: 59.5}`, and so does this function
+    /// under [`LuxonReference::Release372`](crate::LuxonReference)).
     ///
     /// ```
     /// use xtime::{Duration, DurationObject};
@@ -344,12 +491,21 @@ impl Duration {
     /// assert_eq!(d.normalize().to_object(), DurationObject::new().hours(11).minutes(15));
     /// ```
     pub fn normalize(&self) -> Duration {
+        if crate::settings::release372() {
+            let mut values = *self.values();
+            normalize_values_release(self.matrix(), &mut values);
+            for v in values.iter_mut().flatten() {
+                *v = finite(*v);
+            }
+            return self.with_values(values);
+        }
         self.shift_to(UnitSet::EMPTY)
     }
 
     /// Luxon `Duration#rescale`: shifted to all units, then the zero units
     /// removed (the definition of Luxon master, `f427515`; the published
-    /// 3.7.2 release normalizes first and can give another split).
+    /// 3.7.2 release normalizes first and can give another split, which
+    /// [`LuxonReference::Release372`](crate::LuxonReference) selects).
     ///
     /// ```
     /// use xtime::{Duration, DurationObject};
@@ -357,6 +513,9 @@ impl Duration {
     /// assert_eq!(d.to_object(), DurationObject::new().minutes(1).seconds(30));
     /// ```
     pub fn rescale(&self) -> Duration {
+        if crate::settings::release372() {
+            return self.normalize().shift_to_all().remove_zeros();
+        }
         self.shift_to_all().remove_zeros()
     }
 

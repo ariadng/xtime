@@ -4,12 +4,16 @@
 //! `docs/research/luxon-research-audit.md` by
 //! `tests/audit_vectors/extract.py`: every row is a JavaScript expression
 //! and the text the audit's harness printed for it on Luxon master f427515
-//! (and, where the two builds differ, on the published 3.7.2 tag; the
-//! master value is the expected one). This file holds the Rust form of
-//! each expression for the Duration, Interval, Info and formatting rows;
-//! the rows of the other areas are in `tests/audit_cases_pending.tsv`.
+//! (and, where the two builds differ, on the published 3.7.2 tag). This
+//! file holds the Rust form of each expression for the Duration, Interval,
+//! Info and formatting rows; the rows of the other areas are in
+//! `tests/audit_vectors/core.tsv` and run in `tests/audit_cases_core.rs`.
 //!
-//! Every row has one of four outcomes:
+//! Every row runs under the default reference and is compared with the
+//! master text. A row on which the two builds differ runs a second time
+//! under `LuxonReference::Release372` and is compared with the tag text.
+//!
+//! Every run has one of four outcomes:
 //!
 //! - `Same`: the Rust form prints exactly the audit's text.
 //! - `Partial`: the part of the expression that exists in Rust prints the
@@ -28,8 +32,8 @@ use xtime::{
     ConversionAccuracy, ConversionMatrix, DateTime, DateTimeOptions, Duration,
     DurationFormatOptions, DurationObject, DurationOptions, ErrorKind, FormatOptions,
     FormatOverrides, HumanOptions, Info, Interval, IsoFormat, IsoOptions, ListStyle, LocaleOptions,
-    MonthWidth, NumWidth, Settings, SettingsOverride, SignMode, StartOfOptions, TextWidth, Unit,
-    UnitDisplay, UnitSet,
+    LuxonReference, MonthWidth, NumWidth, Settings, SettingsOverride, SignMode, StartOfOptions,
+    TextWidth, Unit, UnitDisplay, UnitSet,
 };
 
 const CASES: &str = include_str!("audit_vectors/cases.tsv");
@@ -117,10 +121,18 @@ fn reason<T>(result: xtime::Result<T>) -> String {
     }
 }
 
+/// An interval as the audit prints it: `toISO()` or
+/// `INVALID(reason / explanation)`.
 fn parsed(text: &str, opts: &DateTimeOptions) -> String {
     Interval::from_iso_with(text, opts)
         .map(|i| i.to_iso())
-        .unwrap_or_else(|e| format!("INVALID({})", e.reason()))
+        .unwrap_or_else(|e| {
+            format!(
+                "INVALID({} / {})",
+                e.reason(),
+                e.explanation().unwrap_or_else(|| "undefined".to_string())
+            )
+        })
 }
 
 fn local_opts() -> DateTimeOptions {
@@ -790,6 +802,33 @@ fn needs(id: &str) -> (bool, bool) {
     (tz, locales)
 }
 
+/// The Rust form under `LuxonReference::Release372`, for the rows on which
+/// the two Luxon builds differ. `Same` is compared with the tag's text; a
+/// `Deviation` is something the published release does that xtime does not
+/// copy under either reference.
+fn run_release(id: &str) -> Outcome {
+    let kept = |why: &'static str| match run(id) {
+        Same(got) | Deviation(got, _) | Partial(got, _) => Deviation(got, why),
+        other => other,
+    };
+    let d12 = "D12: no exponent notation in ISO durations under either reference (the release prints `String(v)`, which no ISO parser reads)";
+    let d14 = "D14: quarters in `to_human` are folded into months under both references (the release throws a RangeError)";
+    match id {
+        "E066" => kept(
+            "the values are the release's (1 hour, 1 minute); it lists them in the caller's key order, and a Duration has the canonical order only",
+        ),
+        "E077" | "E078" => kept(d12),
+        "E087" | "E088" | "E103" => kept(d14),
+        // The release cannot read `2017-W01-1/0` at all, so the weekday 0
+        // of S-6 does not come into it.
+        "E118" => Same(list(&[
+            parsed("2017-W01-1/0", &utc()),
+            reason(Interval::from_iso_with("2017-W01-1/8", &utc())),
+        ])),
+        _ => run(id),
+    }
+}
+
 #[test]
 fn audit_edge_cases() {
     let have_tz = common::zones_available();
@@ -799,6 +838,9 @@ fn audit_edge_cases() {
     let mut problems: Vec<String> = Vec::new();
     let mut reasons: std::collections::BTreeMap<&'static str, Vec<String>> = Default::default();
     let mut rows = 0usize;
+    // (same, deviations) of the second pass, under Release372.
+    let mut release = (0usize, 0usize);
+    let mut passes: Vec<(&str, &str, Outcome)> = Vec::new();
     for line in CASES.lines().filter(|l| !l.is_empty()) {
         let cols: Vec<&str> = line.split('\t').collect();
         let (id, expected) = (cols[0], cols[5]);
@@ -812,6 +854,41 @@ fn audit_edge_cases() {
             let _guard = common::zoned_ctx();
             run(id)
         };
+        passes.push((id, expected, outcome));
+        if cols[2] == "differ" {
+            let outcome = {
+                let _guard = common::zoned_ctx();
+                let _release = Settings::scoped(
+                    SettingsOverride::new().luxon_reference(LuxonReference::Release372),
+                );
+                run_release(id)
+            };
+            match outcome {
+                Same(got) => {
+                    release.0 += 1;
+                    if got != cols[6] {
+                        problems.push(format!(
+                            "{id} under Release372: got {got}, the published release has {}",
+                            cols[6]
+                        ));
+                    }
+                }
+                Deviation(got, why) => {
+                    release.1 += 1;
+                    if got == cols[6] {
+                        problems.push(format!(
+                            "{id} under Release372: marked as a deviation but equal to the published release ({why})"
+                        ));
+                    }
+                    println!("deviation {id} (3.7.2): {got}  [audit: {}]  {why}", cols[6]);
+                }
+                Partial(..) | Skip(_) => problems.push(format!(
+                    "{id} under Release372: a row on which the builds differ needs a full answer"
+                )),
+            }
+        }
+    }
+    for (id, expected, outcome) in passes {
         match outcome {
             Same(got) => {
                 same += 1;
@@ -850,6 +927,12 @@ fn audit_edge_cases() {
     }
     println!(
         "AUDIT rows={rows} same={same} partial={partial} deviations={deviations} skipped={skipped} unavailable={unavailable}"
+    );
+    println!(
+        "AUDIT under Release372: rows={} same={} deviations={}",
+        release.0 + release.1,
+        release.0,
+        release.1
     );
     assert_eq!(rows, 123);
     assert!(

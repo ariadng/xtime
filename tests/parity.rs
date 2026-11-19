@@ -16,6 +16,12 @@
 //! apart. Run it with `cargo test --test parity -- --nocapture` to see the
 //! scores. `tests/parity_published.rs` holds the evidence for the marks of
 //! the "3.7.2" column.
+//!
+//! A case has a mode. The cases of `tests/parity/release372.rs` run inside
+//! a scope with `LuxonReference::Release372` and assert the answers of the
+//! published release; a row marked `c` ("both available") must have at
+//! least one such case that ran and passed, and then counts in full in the
+//! readings against the release.
 
 #[macro_use]
 mod common;
@@ -40,6 +46,8 @@ mod l272_l323;
 mod l324_l394;
 #[path = "parity/l395_l422.rs"]
 mod l395_l422;
+#[path = "parity/release372.rs"]
+mod release372;
 
 use std::collections::BTreeMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -158,8 +166,13 @@ enum Published {
     /// invalid, prints garbage or lacks the API. Keeps its score.
     Addition,
     /// `b`: for input both builds accept, xtime gives master's answer and
-    /// the release another valid one. Counts at most 0.5.
+    /// the release another valid one, and no setting changes that. Counts
+    /// at most 0.5.
     Differs,
+    /// `c`: both available. The default follows master, and
+    /// `LuxonReference::Release372` reproduces the published release, as
+    /// a case run in that mode proves. Keeps its score.
+    Both,
 }
 
 struct Row {
@@ -222,6 +235,7 @@ fn parse_matrix(problems: &mut Vec<String>) -> BTreeMap<usize, Row> {
             "" => Published::Same,
             "a" => Published::Addition,
             "b" => Published::Differs,
+            "c" => Published::Both,
             other => {
                 problems.push(format!("{}: unknown 3.7.2 mark {other:?}", cells[0]));
                 continue;
@@ -275,7 +289,7 @@ fn parity_matrix() {
     let mut problems: Vec<String> = Vec::new();
     let rows = parse_matrix(&mut problems);
 
-    let modules: [&[support::Case]; 8] = [
+    let modules: [&[support::Case]; 9] = [
         l001_l049::CASES,
         l050_l114::CASES,
         l115_l175::CASES,
@@ -284,13 +298,19 @@ fn parity_matrix() {
         l272_l323::CASES,
         l324_l394::CASES,
         l395_l422::CASES,
+        release372::CASES,
     ];
 
     // Run every case in the pinned context, catching panics per case.
+    // Cases in `Mode::Release372` run with the published release as the
+    // reference and are tallied apart: they are the proof of a `c` mark,
+    // not of the row's status.
     let mut tallies: BTreeMap<usize, Tally> = BTreeMap::new();
+    let mut release_tallies: BTreeMap<usize, Tally> = BTreeMap::new();
     let mut cases = 0usize;
+    let mut release_cases = 0usize;
     let mut skipped_cases = 0usize;
-    for (label, case) in modules.iter().flat_map(|m| m.iter()) {
+    for (label, mode, case) in modules.iter().flat_map(|m| m.iter()) {
         let Some(id) = parse_id(label).filter(|id| (1..=ITEMS).contains(id)) else {
             problems.push(format!("case with a malformed ID {label:?}"));
             continue;
@@ -299,12 +319,36 @@ fn parity_matrix() {
         support::clear_skipped();
         let outcome = catch_unwind(AssertUnwindSafe(|| {
             let _guard = common::zoned_ctx();
+            let _reference = match mode {
+                support::Mode::Master => None,
+                support::Mode::Release372 => Some(xtime::Settings::scoped(
+                    xtime::SettingsOverride::new()
+                        .luxon_reference(xtime::LuxonReference::Release372),
+                )),
+            };
+            assert_eq!(
+                xtime::Settings::luxon_reference() == xtime::LuxonReference::Release372,
+                *mode == support::Mode::Release372,
+                "the reference of the case"
+            );
             case();
         }));
-        let tally = tallies.entry(id).or_default();
+        let tally = match mode {
+            support::Mode::Master => tallies.entry(id).or_default(),
+            support::Mode::Release372 => {
+                release_cases += 1;
+                release_tallies.entry(id).or_default()
+            }
+        };
         if outcome.is_err() {
             tally.failed += 1;
-            problems.push(format!("{label}: a case failed (see the panic above)"));
+            problems.push(format!(
+                "{label}: a case failed{} (see the panic above)",
+                match mode {
+                    support::Mode::Master => "",
+                    support::Mode::Release372 => " under LuxonReference::Release372",
+                }
+            ));
         } else if support::was_skipped() {
             tally.skipped += 1;
             skipped_cases += 1;
@@ -332,6 +376,31 @@ fn parity_matrix() {
                 } else {
                     ""
                 }
+            ));
+        }
+        // A `c` mark is a claim about `LuxonReference::Release372`: it
+        // needs a case that ran in that mode and passed. A case that
+        // skipped itself counts only in a build that lacks the feature.
+        let release = release_tallies.get(id).copied().unwrap_or_default();
+        if row.published == Published::Both {
+            let proven = if full_build {
+                release.passed
+            } else {
+                release.passed + release.skipped
+            };
+            if release.failed > 0 || proven == 0 {
+                problems.push(format!(
+                    "L{id:03}: marked `c` but {} under LuxonReference::Release372",
+                    if release.failed > 0 {
+                        "a case fails"
+                    } else {
+                        "no case ran"
+                    }
+                ));
+            }
+        } else if row.published == Published::Same && release.passed + release.failed > 0 {
+            problems.push(format!(
+                "L{id:03}: has a Release372 case but the two Luxon builds agree on this row"
             ));
         }
         if row.status.class() != planned_class(*id) && row.note.is_empty() {
@@ -366,7 +435,7 @@ fn parity_matrix() {
     // it shows the effect of the Luxon build alone) and on the strict
     // weights (everything at once).
     let mut published_points = [0.0f64; 2];
-    let mut marks = [0usize; 2];
+    let mut marks = [0usize; 3];
     for row in rows.values() {
         let [nominal_weight, _, strict_weight] = row.status.weights();
         let cap = match row.published {
@@ -378,13 +447,30 @@ fn parity_matrix() {
         match row.published {
             Published::Addition => marks[0] += 1,
             Published::Differs => marks[1] += 1,
+            Published::Both => marks[2] += 1,
             Published::Same => {}
         }
     }
     let [published, published_strict] = published_points.map(|p| percent(p, ITEMS));
+    // The same two readings for a user who never sets the reference: the
+    // `c` rows then give master's answer too, and count 0.5 like `b`.
+    let mut default_points = [0.0f64; 2];
+    for row in rows.values() {
+        let [nominal_weight, _, strict_weight] = row.status.weights();
+        let cap = match row.published {
+            Published::Differs | Published::Both => 0.5,
+            _ => 1.0,
+        };
+        default_points[0] += nominal_weight.min(cap);
+        default_points[1] += strict_weight.min(cap);
+    }
+    let [published_default, published_default_strict] = default_points.map(|p| percent(p, ITEMS));
 
     println!();
-    println!("Parity with Luxon master f427515 ({ITEMS} inventory items, {cases} cases)");
+    println!(
+        "Parity with Luxon master f427515 ({ITEMS} inventory items, {cases} cases, \
+         {release_cases} of them under LuxonReference::Release372)"
+    );
     println!(
         "  {:<28} {:>5} {:>3} {:>3} {:>3} {:>3} {:>3} {:>3} {:>8} {:>6}",
         "group", "items", "F", "A", "V", "D", "P", "N", "strict", "cases"
@@ -421,10 +507,19 @@ fn parity_matrix() {
     println!("  conservative (D counts 0.5):       {conservative:.1}%");
     println!("  strict       (D and V count 0.5):  {strict:.1}%");
     println!(
-        "  published    (nominal; the {} rows that follow master count 0.5): {published:.1}%",
+        "  published    (nominal; the {} rows marked b count 0.5): {published:.1}%",
         marks[1]
     );
     println!("  published and strict together:     {published_strict:.1}%");
+    println!(
+        "  with the default reference only (the {} rows marked b or c count 0.5): \
+         {published_default:.1}%, and strict {published_default_strict:.1}%",
+        marks[1] + marks[2]
+    );
+    println!(
+        "  marks against the published release: a={} b={} c={}",
+        marks[0], marks[1], marks[2]
+    );
     if skipped_cases > 0 {
         println!(
             "  {skipped_cases} cases skipped: zone data or optional locales are not in this build"
@@ -433,13 +528,19 @@ fn parity_matrix() {
     println!(
         "PARITY nominal={nominal:.1}% conservative={conservative:.1}% strict={strict:.1}% \
          published={published:.1}% published_strict={published_strict:.1}% \
-         full={} adapted={} validity={} data={} partial={} none={} cases={cases}",
+         published_default={published_default:.1}% \
+         published_default_strict={published_default_strict:.1}% \
+         full={} adapted={} validity={} data={} partial={} none={} \
+         mark_a={} mark_b={} mark_c={} cases={cases} release372_cases={release_cases}",
         count(Status::F),
         count(Status::A),
         count(Status::V),
         count(Status::D),
         count(Status::P),
         count(Status::N),
+        marks[0],
+        marks[1],
+        marks[2],
     );
 
     // The summary at the top of the file must be the computed one.
@@ -455,8 +556,15 @@ fn parity_matrix() {
             "| Published and strict together | Strict, and the rows marked `b` count half | {published_strict:.1}% |"
         ),
         format!(
-            "Marks against the published release: {} rows `a`, {} rows `b`.",
-            marks[0], marks[1]
+            "| Published, default reference only | Nominal, and the {} rows marked `b` or `c` count half | {published_default:.1}% |",
+            marks[1] + marks[2]
+        ),
+        format!(
+            "| Published and strict, default reference only | Strict, and the rows marked `b` or `c` count half | {published_default_strict:.1}% |"
+        ),
+        format!(
+            "Marks against the published release: {} rows `a`, {} rows `b`, {} rows `c`.",
+            marks[0], marks[1], marks[2]
         ),
         format!(
             "Counts: {} full, {} adapted, {} validity model, {} data-limited, {} partial, {} not offered.",
@@ -484,6 +592,11 @@ fn parity_matrix() {
     if published < 90.0 {
         problems.push(format!(
             "the score against the published release {published:.1}% is below the 90% floor"
+        ));
+    }
+    if published_strict < 90.0 {
+        problems.push(format!(
+            "the published and strict score {published_strict:.1}% is below the 90% floor"
         ));
     }
     assert!(

@@ -175,6 +175,16 @@ fn diff_impl(earlier: &DateTime, later: &DateTime, units: UnitSet) -> Result<[Op
         .fold(UnitSet::EMPTY, |set, (unit, _)| set.with(*unit));
 
     if !lower.is_empty() {
+        if crate::settings::release372() {
+            // The published release: its own `shiftTo`, then `plus`.
+            let shifted = crate::duration::shift::release_shift_millis(remaining, lower);
+            for (slot, part) in values.iter_mut().zip(shifted) {
+                if let Some(part) = part {
+                    *slot = Some(part + slot.unwrap_or(0.0));
+                }
+            }
+            return Ok(values);
+        }
         shift_millis(remaining, lower, &mut values);
         return Ok(values);
     }

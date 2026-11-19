@@ -8,22 +8,25 @@ Development-time tool; nothing in `cargo build` or `cargo test` runs it.
 Reads section 4 of docs/research/luxon-research-audit.md (271 rows, each
 verified on Luxon master f427515 and on the published 3.7.2 tag) and writes
 
-    tests/audit_vectors/cases.tsv     the rows tests/audit_cases.rs covers
-    tests/audit_cases_pending.tsv     the rows of the other areas
+    tests/audit_vectors/cases.tsv     Duration, Interval, Info and formatting
+                                      output (tests/audit_cases.rs)
+    tests/audit_vectors/core.tsv      DateTime core, zones, settings, parsing
+                                      and validity (tests/audit_cases_core.rs)
 
 Columns: id, area, build (`both` or `differ`), deps, expression, expected.
 For a row whose two builds differ, `expected` is the answer of master (the
-build xtime follows); the answer of the published tag follows as a seventh
-column. Tabs and line breaks do not occur in the table.
+default reference of xtime); the answer of the published tag follows as a
+seventh column, and the tests compare it with xtime under
+`LuxonReference::Release372`. Tabs and line breaks do not occur in the table.
 """
 import re
 import sys
 
 SOURCE = "docs/research/luxon-research-audit.md"
-# Rows covered by tests/audit_cases.rs: Duration, Interval, the Info rows
-# and the formatting-output rows.
-COVERED_AREAS = {"Duration", "Interval"}
-COVERED_IDS = set(range(180, 187)) | set(range(225, 236))
+# Rows of tests/audit_cases.rs: Duration, Interval, the Info rows and the
+# formatting-output rows. Every other row goes to tests/audit_cases_core.rs.
+CASES_AREAS = {"Duration", "Interval"}
+CASES_IDS = set(range(180, 187)) | set(range(225, 236))
 
 
 def cells(line):
@@ -60,25 +63,14 @@ def main():
         rows.append(row)
     if len(rows) != 271:
         sys.exit(f"expected 271 rows, found {len(rows)}")
-    covered, pending = [], []
+    cases, core = [], []
     for row in rows:
         number = int(row[0][1:])
-        (covered if row[1] in COVERED_AREAS or number in COVERED_IDS else pending).append(row)
-    with open("tests/audit_vectors/cases.tsv", "w", encoding="utf-8") as out:
-        for row in covered:
-            out.write("\t".join(row) + "\n")
-    with open("tests/audit_cases_pending.tsv", "w", encoding="utf-8") as out:
-        out.write(
-            "# README: edge cases of docs/research/luxon-research-audit.md (section 4) that no test covers yet. "
-            "They belong to DateTime core, zones, settings, parsing and validity; the Duration, Interval, Info and "
-            "formatting rows are in tests/audit_vectors/cases.tsv and run in tests/audit_cases.rs. Columns: id, area, "
-            "build, deps, expression, expected (master f427515), expected on the published 3.7.2 tag when the builds differ. "
-            "To adopt a row: move it to tests/audit_vectors/cases.tsv (or extend COVERED_IDS in tests/audit_vectors/extract.py) "
-            "and add its case to tests/audit_cases.rs.\n"
-        )
-        for row in pending:
-            out.write("\t".join(row) + "\n")
-    print(f"{len(covered)} covered, {len(pending)} pending")
-
+        (cases if row[1] in CASES_AREAS or number in CASES_IDS else core).append(row)
+    for path, part in (("tests/audit_vectors/cases.tsv", cases), ("tests/audit_vectors/core.tsv", core)):
+        with open(path, "w", encoding="utf-8") as out:
+            for row in part:
+                out.write("\t".join(row) + "\n")
+    print(f"{len(cases)} rows in cases.tsv, {len(core)} rows in core.tsv")
 
 main()

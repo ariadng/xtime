@@ -118,7 +118,11 @@ fn format_relative(
         RelativeStyle::Narrow => 2,
     };
     let data = loc.data();
-    let english = data.tag.eq_ignore_ascii_case("en-US");
+    // Luxon takes its own English text only for the plain tags `en` and
+    // `en-US`. A tag with a `-u-` extension (`en-US-u-nu-arab`) goes to
+    // `Intl.RelativeTimeFormat`, which prints the digits the tag asks for.
+    let english = data.tag.eq_ignore_ascii_case("en-US")
+        && !loc.locale.tag().to_ascii_lowercase().contains("-u-");
     let has_patterns = |rel: &RelativeData| {
         rel.future
             .first()

@@ -85,9 +85,16 @@ fn preprocess(text: &str) -> String {
 }
 
 /// The zone: an obsolete name, `Z`, or `±hhmm`, in minutes.
-fn zone(c: &mut Cursor<'_>) -> Option<i32> {
+///
+/// With `release` (the published Luxon 3.7.2) `UT` is not a zone: the
+/// release matches the name but has no offset for it and reports the
+/// text as invalid.
+fn zone(c: &mut Cursor<'_>, release: bool) -> Option<i32> {
     for (name, minutes) in OBSOLETE_ZONES {
         if c.rest().starts_with(name.as_bytes()) {
+            if release && name == "UT" {
+                return None;
+            }
             c.reset(c.pos().saturating_add(name.len()));
             return Some(minutes);
         }
@@ -137,7 +144,7 @@ fn scan(text: &str, ctx: &Ctx) -> Option<(DateObject, i32)> {
     if !c.eat(b' ') {
         return None;
     }
-    let offset = zone(&mut c)?;
+    let offset = zone(&mut c, ctx.reference.is_release())?;
     if !c.is_eof() {
         return None;
     }

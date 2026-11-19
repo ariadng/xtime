@@ -115,6 +115,85 @@ impl Clock {
     }
 }
 
+/// Which Luxon build xtime reproduces where two builds differ (extension).
+///
+/// xtime follows the upstream source of Luxon (moment/luxon `master` at
+/// commit `f427515`), which is later than the published 3.7.2 release
+/// (tag commit `4262a38`, what `npm i luxon@3.7.2` installs). The two
+/// builds differ in nineteen behaviours (D1 to D19 of
+/// `docs/research/luxon-research-audit.md`). This setting chooses the
+/// answer xtime gives where both builds have a valid one.
+///
+/// Set it for the process with [`Settings::set_luxon_reference`] or for
+/// the current thread with [`SettingsOverride::luxon_reference`]. It is
+/// read when a function is called: a value created under one reference
+/// keeps its content when the reference changes later.
+///
+/// What [`LuxonReference::Release372`] changes:
+///
+/// | Area | `Master` (default) | `Release372` |
+/// |---|---|---|
+/// | `Duration::shift_to` | four-pass algorithm with snapping of near-integers | the older "boil down, then normalize" algorithm: `{days: 396}` to years, months, hours has 144 hours, not 24 |
+/// | `Duration::shift_to` with an empty set | the duration's own units | the duration unchanged |
+/// | `Duration::normalize` | `shift_to` with the own units | sign-factor roll-up with floor, then fractions pushed down: `{minutes: 1, seconds: -0.5}` is `{minutes: 0, seconds: 59.5}` |
+/// | `Duration::rescale` | `shift_to_all`, zeros removed | `normalize`, `shift_to_all`, zeros removed |
+/// | `Duration::as_unit` | near-integers are snapped | not snapped: one longterm year is 31556951999.999996 ms |
+/// | `Duration::to_format`, `DateTime::diff`, `Interval::to_duration`, `Interval::count`, relative formatting, fractional `plus`/`minus` | built on the above | built on the above, so float digits follow the release |
+/// | `SignMode::NegativeLargestOnly` with a zero largest unit | `-0:30` | `0:30` |
+/// | `Interval::has_same` on an empty interval | compares the two ends | always `true` |
+/// | `IsoFormat::Basic` offsets | `-0400` | `-04:00` |
+/// | `Interval::from_iso` | the end is read relative to the start (abbreviated ends, inherited offset) | both halves are read on their own: missing parts of the end come from now, `2007-12-14T13:30/15:30` ends today, abbreviated date forms are `Unparsable` |
+/// | `DateTime::reconfigure` with week settings | applied | ignored |
+/// | `from_format` with `h` and `a` | an hour outside 1 to 12 is an error | accepted: `13:07 PM` is 13:07, `00 AM` is 00:00 |
+/// | White space inside a localized name in `from_format` | any white space matches | only a space and U+00A0 are interchangeable |
+/// | RFC 2822 zone `UT` | UTC | an error, as every unknown zone name |
+/// | IANA zone names | stored in the canonical spelling | stored as typed, and two spellings of one zone are not equal |
+///
+/// What it does **not** change, because the release throws, returns an
+/// invalid object or prints text it cannot read back, or because xtime
+/// is stricter on purpose:
+///
+/// - `DateTime::was_hole` and `IanaZone::normalize_zone` stay available
+///   (the release has neither);
+/// - `Duration::to_human` with quarters prints months (the release
+///   throws);
+/// - `Duration::to_iso` never prints exponent notation (the release
+///   prints `P1e-7Y`, which no parser reads);
+/// - the explanation of a failed `from_http` names the input (the
+///   release prints `[object Object]`);
+/// - fixed offsets are whole minutes by type;
+/// - the security defaults of `docs/plan/deviations.md` (S-1 to S-6):
+///   a second `/` in interval text, offset minutes above 59, weekday 0,
+///   week 0 and an offset that contradicts a `[Zone]` are errors under
+///   both references.
+///
+/// ```
+/// use xtime::{Duration, DurationObject, LuxonReference, Settings, SettingsOverride, Unit};
+/// let d = Duration::from_object(DurationObject::new().weeks(5)).unwrap();
+/// let units = Unit::Month | Unit::Day;
+/// assert_eq!(d.shift_to(units).days(), 7.0);
+/// let _guard = Settings::scoped(
+///     SettingsOverride::new().luxon_reference(LuxonReference::Release372),
+/// );
+/// assert_eq!(d.shift_to(units).days(), 5.0);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
+pub enum LuxonReference {
+    /// moment/luxon `master` at commit `f427515` (the default).
+    #[default]
+    Master,
+    /// The published release 3.7.2 (tag commit `4262a38`).
+    Release372,
+}
+
+impl LuxonReference {
+    /// `true` for [`LuxonReference::Release372`].
+    pub(crate) fn is_release(self) -> bool {
+        self == LuxonReference::Release372
+    }
+}
+
 #[derive(Clone)]
 struct SettingsData {
     clock: Clock,
@@ -127,6 +206,7 @@ struct SettingsData {
     cutoff_year: u8,
     disambiguation: Disambiguation,
     tz_source: TzSource,
+    reference: LuxonReference,
 }
 
 impl SettingsData {
@@ -140,6 +220,7 @@ impl SettingsData {
         cutoff_year: 60,
         disambiguation: Disambiguation::Earlier,
         tz_source: TzSource::Auto,
+        reference: LuxonReference::Master,
     };
 
     fn apply(&mut self, o: &SettingsOverride) {
@@ -169,6 +250,9 @@ impl SettingsData {
         }
         if let Some(source) = &o.tz_source {
             self.tz_source = source.clone();
+        }
+        if let Some(reference) = o.reference {
+            self.reference = reference;
         }
     }
 }
@@ -243,6 +327,8 @@ pub(crate) struct Ctx {
     pub disambiguation: Disambiguation,
     /// Where IANA zone data is looked up.
     pub tz_source: TzSource,
+    /// Which Luxon build is reproduced where two builds differ.
+    pub reference: LuxonReference,
 }
 
 impl Ctx {
@@ -274,6 +360,28 @@ pub(crate) fn disambiguation() -> Disambiguation {
     }
 }
 
+/// The Luxon reference in effect for the current thread: the newest scope
+/// that sets one, else the process setting. Reads one `Copy` value, so
+/// the pure `Duration` functions can ask on every call.
+pub(crate) fn luxon_reference() -> LuxonReference {
+    let scoped = SCOPES
+        .try_with(|scopes| {
+            let scopes = scopes.try_borrow().ok()?;
+            scopes.iter().rev().find_map(|(_, scope)| scope.reference)
+        })
+        .ok()
+        .flatten();
+    match scoped {
+        Some(reference) => reference,
+        None => read_lock(&GLOBAL).reference,
+    }
+}
+
+/// `true` when the published 3.7.2 release is the reference.
+pub(crate) fn release372() -> bool {
+    luxon_reference().is_release()
+}
+
 /// The settings snapshot for the current call: thread scope, then global,
 /// then built-in defaults.
 pub(crate) fn ctx() -> Ctx {
@@ -288,6 +396,7 @@ pub(crate) fn ctx() -> Ctx {
         cutoff_year: data.cutoff_year,
         disambiguation: data.disambiguation,
         tz_source: data.tz_source,
+        reference: data.reference,
     }
 }
 
@@ -598,6 +707,32 @@ impl Settings {
         drop(old);
     }
 
+    /// Which Luxon build xtime reproduces where the upstream source and
+    /// the published release differ (extension). The default is
+    /// [`LuxonReference::Master`].
+    ///
+    /// ```
+    /// use xtime::{LuxonReference, Settings, SettingsOverride};
+    /// assert_eq!(LuxonReference::default(), LuxonReference::Master);
+    /// let _guard = Settings::scoped(
+    ///     SettingsOverride::new().luxon_reference(LuxonReference::Release372),
+    /// );
+    /// assert_eq!(Settings::luxon_reference(), LuxonReference::Release372);
+    /// ```
+    pub fn luxon_reference() -> LuxonReference {
+        luxon_reference()
+    }
+
+    /// Sets the Luxon reference of the process (extension). See
+    /// [`LuxonReference`] for what changes.
+    ///
+    /// ```no_run
+    /// xtime::Settings::set_luxon_reference(xtime::LuxonReference::Release372);
+    /// ```
+    pub fn set_luxon_reference(reference: LuxonReference) {
+        swap_global(|global| global.reference = reference);
+    }
+
     /// Luxon `Settings.resetCaches`: empties the zone cache.
     ///
     /// ```
@@ -702,6 +837,7 @@ pub struct SettingsOverride {
     cutoff_year: Option<u8>,
     disambiguation: Option<Disambiguation>,
     tz_source: Option<TzSource>,
+    reference: Option<LuxonReference>,
 }
 
 impl fmt::Debug for SettingsOverride {
@@ -716,6 +852,7 @@ impl fmt::Debug for SettingsOverride {
             .field("cutoff_year", &self.cutoff_year)
             .field("disambiguation", &self.disambiguation)
             .field("tz_source", &self.tz_source)
+            .field("reference", &self.reference)
             .finish()
     }
 }
@@ -741,6 +878,7 @@ impl SettingsOverride {
         if self.tz_source.is_none() {
             self.tz_source.clone_from(&older.tz_source);
         }
+        self.reference = self.reference.or(older.reference);
     }
 
     /// No overrides.
@@ -777,6 +915,7 @@ impl SettingsOverride {
             cutoff_year: Some(d.cutoff_year),
             disambiguation: Some(d.disambiguation),
             tz_source: Some(d.tz_source),
+            reference: Some(d.reference),
         }
     }
 
@@ -932,6 +1071,19 @@ impl SettingsOverride {
     #[must_use]
     pub fn tz_source(mut self, src: TzSource) -> Self {
         self.tz_source = Some(src);
+        self
+    }
+
+    /// Overrides which Luxon build is reproduced where the upstream
+    /// source and the published release differ. See [`LuxonReference`].
+    ///
+    /// ```
+    /// use xtime::{LuxonReference, SettingsOverride};
+    /// let _ = SettingsOverride::new().luxon_reference(LuxonReference::Release372);
+    /// ```
+    #[must_use]
+    pub fn luxon_reference(mut self, reference: LuxonReference) -> Self {
+        self.reference = Some(reference);
         self
     }
 }
@@ -1268,5 +1420,38 @@ mod tests {
         assert_eq!(locale_from_env_value("../../etc/passwd"), None);
         assert_eq!(locale_from_env_value("en_US\n"), None);
         assert_eq!(locale_from_env_value(&"a".repeat(5000)), None);
+    }
+
+    #[test]
+    fn luxon_reference_is_scoped_and_per_thread() {
+        let _base = Settings::scoped(SettingsOverride::builtin());
+        assert_eq!(luxon_reference(), LuxonReference::Master);
+        assert_eq!(ctx().reference, LuxonReference::Master);
+        assert!(!release372());
+        {
+            let _scope = Settings::scoped(
+                SettingsOverride::new().luxon_reference(LuxonReference::Release372),
+            );
+            assert_eq!(Settings::luxon_reference(), LuxonReference::Release372);
+            assert_eq!(ctx().reference, LuxonReference::Release372);
+            assert!(release372());
+            // An inner scope that sets something else keeps it.
+            let _inner = Settings::scoped(SettingsOverride::new().now(1));
+            assert!(release372());
+            // Another thread does not see the scope.
+            let other = std::thread::spawn(|| {
+                let _base = Settings::scoped(SettingsOverride::builtin());
+                release372()
+            });
+            assert!(!other.join().unwrap());
+        }
+        assert!(!release372());
+        assert!(LuxonReference::Release372.is_release());
+        assert!(!LuxonReference::default().is_release());
+        let text = format!(
+            "{:?}",
+            SettingsOverride::new().luxon_reference(LuxonReference::Release372)
+        );
+        assert!(text.contains("Release372"), "{text}");
     }
 }

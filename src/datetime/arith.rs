@@ -233,7 +233,15 @@ impl DateTime {
     /// assert!(other == dt && !other.equals(&dt));
     /// ```
     pub fn reconfigure(&self, opts: &LocaleOptions) -> Result<DateTime> {
-        let loc = self.loc.merged(opts, &ctx())?;
+        let ctx = ctx();
+        let loc = if ctx.reference.is_release() && opts.week_settings.is_some() {
+            // The published 3.7.2 release ignores week settings here.
+            let mut without_weeks = opts.clone();
+            without_weeks.week_settings = None;
+            self.loc.merged(&without_weeks, &ctx)?
+        } else {
+            self.loc.merged(opts, &ctx)?
+        };
         Ok(self.with_loc(loc))
     }
 
@@ -488,7 +496,7 @@ impl DateTime {
         let (ts, offset, was_hole) =
             resolve_moved(&self.zone, local_ms, self.offset, self.offset, policy)?;
 
-        let millis_to_add = casual_millis(&[
+        let fractional = [
             years_frac,
             quarters_frac,
             months_frac,
@@ -498,7 +506,13 @@ impl DateTime {
             minutes,
             seconds,
             milliseconds,
-        ]);
+        ];
+        let millis_to_add = if crate::settings::release372() {
+            // The published release: the same sum without snapping.
+            crate::duration::shift::release_casual_millis(&fractional.map(Some))
+        } else {
+            casual_millis(&fractional)
+        };
         if millis_to_add == 0.0 {
             return self.at(ts, offset, was_hole);
         }

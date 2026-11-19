@@ -11,8 +11,18 @@ use xtime::{
     DateObject, DateTime, DateTimeOptions, DurationObject, Error, Interval, LocaleOptions,
 };
 
-/// An inventory ID and a case that covers it.
-pub type Case = (&'static str, fn());
+/// The Luxon build a case speaks for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mode {
+    /// The default: Luxon master `f427515`.
+    Master,
+    /// The published 3.7.2 release: the driver runs the case inside a
+    /// scope with `LuxonReference::Release372`.
+    Release372,
+}
+
+/// An inventory ID, the mode the case runs in, and the case.
+pub type Case = (&'static str, Mode, fn());
 
 thread_local! {
     static SKIPPED: Cell<bool> = const { Cell::new(false) };
@@ -74,7 +84,20 @@ macro_rules! cases {
         $( fn $name() $body )*
 
         /// Every case of this module with the inventory ID it covers.
-        pub const CASES: &[$crate::support::Case] = &[ $( ($id, $name as fn()) ),* ];
+        pub const CASES: &[$crate::support::Case] =
+            &[ $( ($id, $crate::support::Mode::Master, $name as fn()) ),* ];
+    };
+}
+
+/// Like `cases!`, for cases the driver runs under
+/// `LuxonReference::Release372`.
+macro_rules! release_cases {
+    ($( $id:literal => $name:ident $body:block )*) => {
+        $( fn $name() $body )*
+
+        /// Every case of this module with the inventory ID it covers.
+        pub const CASES: &[$crate::support::Case] =
+            &[ $( ($id, $crate::support::Mode::Release372, $name as fn()) ),* ];
     };
 }
 

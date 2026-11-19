@@ -64,7 +64,9 @@ fn write_iso_time(out: &mut String, dt: &DateTime, o: &IsoOptions, precision: Pr
         if dt.is_offset_fixed() && dt.offset_seconds() == 0 && !o.extended_zone {
             out.push('Z');
         } else {
-            let style = if extended {
+            // The published 3.7.2 release prints the colon in the basic
+            // format too (`-04:00`); master prints `-0400`.
+            let style = if extended || crate::settings::release372() {
                 OffsetStyle::Short
             } else {
                 OffsetStyle::Techie
