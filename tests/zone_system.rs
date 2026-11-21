@@ -23,7 +23,16 @@ fn system_zone_basics() {
     assert!(!zone.is_universal());
     assert!(zone.is_valid());
     assert!(!zone.name().is_empty());
-    assert_eq!(zone.iana_name(), zone.name());
+    if SystemZone::detection() == SystemZoneDetection::FallbackUtc {
+        // Nothing was detected: the fixed UTC zone, which an ISO bracket
+        // names `Etc/UTC`.
+        assert_eq!(
+            (zone.name().as_str(), zone.iana_name().as_str()),
+            ("UTC", "Etc/UTC")
+        );
+    } else {
+        assert_eq!(zone.iana_name(), zone.name());
+    }
     // Every system zone equals every other, and nothing else.
     assert!(zone.equals(&SystemZone));
     assert!(zone.equals(&TimeZone::system()));
