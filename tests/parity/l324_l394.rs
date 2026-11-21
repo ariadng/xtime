@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! L324–L394: `toFormat` tokens, `fromFormat` tokens and Duration tokens.
 //!
 //! The sample value is 2014-08-06T13:07:04.054 (a Wednesday). Expected

@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Helpers shared by the `datetime_*` integration tests: an ISO text
 //! writer built on the public getters (the real `to_iso` belongs to the
 //! formatting package), custom zones that model real daylight saving

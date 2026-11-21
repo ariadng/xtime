@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: WP2
 //! Local time to instant: Luxon `fixOffset` plus the disambiguation policy.
 #![deny(clippy::arithmetic_side_effects)]

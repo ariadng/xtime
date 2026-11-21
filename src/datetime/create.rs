@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: WP2
 //! Creation: `now`, `local`, `utc`, `from_millis`, `from_seconds`,
 //! `from_object` and the shared `from_fields` engine (R§3.4).

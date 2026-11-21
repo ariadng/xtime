@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Regression tests for the findings of the formatting and locale review
 //! (`docs/review/format-locale.md`). Each test failed before its fix. The
 //! expected values are what Luxon prints (Node 22, ICU 78), as quoted in

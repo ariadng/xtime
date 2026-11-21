@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: WP1
 //! POSIX TZ string parser and evaluator (`EST5EDT,M3.2.0,M11.1.0`).
 //!

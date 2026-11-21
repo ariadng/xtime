@@ -398,4 +398,4 @@ The script fails when clippy or rustfmt is not installed (pass `--allow-missing-
 
 ## Licence
 
-GPL-3.0-only. See [`LICENSE`](LICENSE). Notices for the bundled time zone and locale data are in [`NOTICE`](NOTICE).
+Mozilla Public License 2.0 (`MPL-2.0`). See [`LICENSE`](LICENSE). You can use xtime in any program, open or closed; if you change xtime's own files and distribute the result, you publish those files under the same licence. Notices for the bundled time zone and locale data are in [`NOTICE`](NOTICE).

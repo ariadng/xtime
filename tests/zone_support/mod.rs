@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Helpers shared by the zone integration tests: a TZif writer that can
 //! also write broken files, an independent reader of the embedded blob, a
 //! temporary directory and a few time helpers.

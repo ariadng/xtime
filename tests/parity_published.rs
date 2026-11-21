@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Where the Luxon build xtime follows differs from the published release.
 //!
 //! xtime follows moment/luxon **master at commit f427515** (later than the

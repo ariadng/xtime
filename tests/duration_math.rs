@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Duration values, arithmetic and unit conversion (R§4.1 to R§4.6, R§7.7).
 //!
 //! Every expected value in the tables at the end of this file is the output

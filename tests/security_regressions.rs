@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Regression tests for the findings of docs/security-review.md. Each
 //! test is named after the finding it guards (C1 to C20, S1 to S4, and the
 //! gaps G1 to G7 of docs/security.md) and started as the reviewer's probe.

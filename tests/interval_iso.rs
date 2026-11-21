@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `Interval::from_iso`: the three ISO forms, abbreviated ends, zones,
 //! failures, and a never-panic loop.
 //!

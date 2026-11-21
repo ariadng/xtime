@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Compile-time checks of the thread-safety promises (proposal section
 //! 9.8): the value types are `Clone + Send + Sync`, and so is everything a
 //! caller may want to share between threads. If a type loses one of these

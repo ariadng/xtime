@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The embedded time zone database: its index, every zone in it, and its
 //! agreement with the system files when they are the same tzdata version.
 #![cfg(feature = "embedded-tzdb")]

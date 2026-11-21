@@ -52,6 +52,10 @@ The first release.
 - The library code has no `unsafe`, no `unwrap`, `expect` or `panic!`, no slice indexing and no string slicing; `tools/check.sh` enforces it, with clippy and a self-test of the script.
 - The threat model, the limits and the residual risks are in [`docs/security.md`](docs/security.md); an independent review and what was done about each finding is in [`docs/security-review.md`](docs/security-review.md).
 
+### Licence
+
+- Mozilla Public License 2.0 (`MPL-2.0`). xtime can be used in any program, open or closed; changes to xtime's own files are published under the same licence when distributed.
+
 ### Platform support
 
 - **Tested on Linux only.** macOS and Windows are expected to work through the embedded time zone database but are untested in this release; see "Planned: 2026.11.1" above.

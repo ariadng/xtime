@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! One use of every public item of the crate (proposal section 9.8), so
 //! that a removed or renamed item fails to compile. (The examples of
 //! `README.md` are in `tests/readme.rs`, which a test compares with the

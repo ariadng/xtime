@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! DST behaviour against custom zones that model real rules, and the same
 //! expectations against the real IANA zones (skipped when neither the
 //! embedded database nor system zone files are available).

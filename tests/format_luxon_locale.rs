@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `to_locale_string`, `to_locale_parts`, `expand_format` and `parse_format_for_opts`.
 //!
 //! Generated at development time: every expected value is the output of

@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Sanity checks for every shipped locale, and spot checks of the generated
 //! locales against `Intl` of ICU 78 (research report R§3.11, R§4.10, R§6.2).
 

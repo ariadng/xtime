@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `DateTime::from_iso`: every ISO row of the research report (R§5.5,
 //! R§5.6, R§7.5) with exact results and failure reasons, plus the xtime
 //! extensions (`[+05:30]`, strict offsets, leap-second policy).

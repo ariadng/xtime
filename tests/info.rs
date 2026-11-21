@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `Info`: zone checks, week queries, name lists and features (R 1.17,
 //! R 6.2). `tests/info_vectors/luxon.tsv` holds the lists real Luxon master f427515
 //! (ICU 78) returns for the built-in locales; it was produced at

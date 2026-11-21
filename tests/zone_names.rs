@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Long offset names of IANA zones against ICU.
 //!
 //! `tests/zone_vectors/long_names.tsv` holds what `Intl.DateTimeFormat`

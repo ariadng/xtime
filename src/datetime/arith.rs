@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: WP2
 //! `set`, `plus`, `minus`, `start_of`, `end_of`, zone changes and
 //! `reconfigure` (R§3.5 to R§3.7, R§3.13).

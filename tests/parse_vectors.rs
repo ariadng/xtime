@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Differential tests: every line of `tests/parse_vectors/*.tsv` is an
 //! input with the answer real Luxon gave for it (default zone UTC,
 //! now = 2020-07-15T12:34:56.789Z, `setZone: true`). The files were

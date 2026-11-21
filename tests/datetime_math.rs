@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Getters, week data, `set`, `plus`/`minus`, `start_of`/`end_of`, zone
 //! changes and the std traits, in UTC and fixed zones. Expected values are
 //! real Luxon output (R§3.5 to R§3.7, R§3.10, R§7.3).

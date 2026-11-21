@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: P0 (foundation; complete, change only through the orchestrator)
 //! Small shared helpers: number formatting, the byte cursor, ASCII helpers,
 //! poison-tolerant locking and the environment reader.

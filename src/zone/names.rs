@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: WP7
 //! Offset names of IANA zones: tzdata abbreviations for the short form, an
 //! English long-name table for the long form, `GMT±h:mm` forms for the rest.

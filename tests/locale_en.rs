@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `en-US` and `en-GB` locale data against the values of the research
 //! report (real Luxon master f427515 on ICU 78).
 //!

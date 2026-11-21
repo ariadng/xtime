@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `DateTime::from_format`, `from_format_explain`, `TokenParser` and
 //! `from_format_parser`: the parse token table (R§5.3, L369–L385) and the
 //! edge cases of R§7.5 with exact results and failure reasons.

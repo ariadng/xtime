@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Never-panic loops over every parsing entry point: random, mutated,
 //! multi-byte and oversized input from the fixed-seed generator. The only
 //! assertions are invariants that hold for any input: the call returns, a

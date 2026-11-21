@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `diff`, `diff_now`, `until`, `has_same`, `equals` (R§3.8, R§3.9, R§7.4).
 //! Expected values are real Luxon output in UTC.
 //!

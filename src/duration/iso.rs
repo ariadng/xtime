@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: WP3
 //! ISO 8601 text for durations: `to_iso`, `to_iso_time`, `from_iso`,
 //! `from_iso_time` (R§4.7, R§4.8, R§5.10).

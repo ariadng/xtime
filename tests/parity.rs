@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Parity with Luxon, checked against `docs/parity.md`.
 //!
 //! The reference is moment/luxon **master at commit f427515**, which is

@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! The extra edge cases of the research audit, as a data-driven test.
 //!
 //! `tests/audit_vectors/cases.tsv` is extracted from section 4 of

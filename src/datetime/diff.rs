@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 // OWNER: WP2
 //! `diff`, `diff_now`, `until`, `has_same`, `equals`, `min`, `max`
 //! (R§3.8, R§3.9).

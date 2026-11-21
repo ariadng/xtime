@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! Hostile TZif files and hostile zone names (proposal section 9.6).
 //!
 //! Every file built here must give `Err(UnsupportedZone)` with a

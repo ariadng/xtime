@@ -96,7 +96,7 @@ Each entry: what differs from `docs/plan/proposal.md`, and why. Later packages s
 | 33 | `TZDB_VERSION` | `zone::embedded::TZDB_VERSION`, currently `None`. WP1 sets it with the blob; `lib.rs` does not change. |
 | 34 | Doc examples | Implemented items have runnable examples. Stubbed items have a doc comment without an example (it could not pass); each owner adds the example with the implementation. Examples that write process-wide settings are `no_run`. |
 | 35 | Lints | The set of proposal §10.2 is in `lib.rs`, with `clippy::arithmetic_side_effects` added for the whole crate. Four functions of `math.rs` allow it, each under a `// Range proof:` comment that `tools/check.sh` requires. One `#[allow(clippy::cast_possible_truncation)]` exists, in `util::num::f64_to_i64_trunc` (the single float-to-int helper). |
-| 36 | Package licence | `Cargo.toml` says `GPL-3.0-only`, matching the `LICENSE` file in the repository. |
+| 36 | Package licence | `Cargo.toml` says `MPL-2.0`, matching the `LICENSE` file in the repository. |
 
 ## Changes made after the security review
 

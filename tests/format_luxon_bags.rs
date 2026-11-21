@@ -1,3 +1,7 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 //! `to_locale_string` with option bags that are not presets.
 //!
 //! Data-driven: `tests/format_vectors/bags.tsv` holds, for every sampled
