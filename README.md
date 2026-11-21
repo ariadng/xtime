@@ -38,7 +38,12 @@ xtime uses calendar versions: `YEAR.MONTH.PATCH`. The first release is `2026.11.
 **2026.11.0 is tested on Linux only.** macOS and Windows are expected to work, because the embedded time zone database needs nothing from the host, but they are untested in this release. They will be tested in CI and supported in 2026.11.1.
 
 - macOS: the system zone files and the system zone (`TZ`, `/etc/localtime`) are read as on Linux; untested.
-- Windows: there are no system zone files to read, so zones come from the embedded database, and the system zone is `TZ` or UTC (Windows' own zone setting is not read yet). Set a default zone (`Settings::set_default_zone`) if you need local time there.
+- Windows: for time zones, xtime reads exactly three things there.
+  - `TZ`, for the system zone: an IANA zone name or a POSIX TZ string, never the path of a file. Without a usable `TZ` the system zone is UTC. Windows' own zone setting is not read yet; set a default zone (`Settings::set_default_zone`) if you need local time.
+  - `TZDIR`, for zone files: a zoneinfo directory of your own. It is accepted only as an absolute path that starts with a drive letter (`C:\zoneinfo`). A network path (`\\server\share\…`, `\\?\UNC\…`), a device or verbatim path (`\\.\…`, `\\?\…`), a path without a drive (`\zoneinfo`) and a path without a root (`C:zoneinfo`) are treated as if `TZDIR` were not set.
+  - The embedded database, for every zone that `TZDIR` does not supply.
+
+  No other file or variable is read for them. In particular no Unix path is tried (`/etc/localtime`, `/etc/timezone`, `/usr/share/zoneinfo`): on Windows such a path names a directory of the current drive, which any user may create. 2026.11.0 did try them; that is fixed in 2026.11.1 (see the [changelog](CHANGELOG.md)). Without the `embedded-tzdb` feature and without `TZDIR`, Windows has no named zones at all: only UTC, fixed offsets and POSIX rules work. The tests of the hardening against symbolic links and races in a zoneinfo directory run on Unix only; on Windows the check of an opened file resolves its path once more and checks its type, and cannot compare device and inode.
 
 ## Quick start
 
@@ -305,13 +310,14 @@ xtime reads compiled time zone files (TZif) and POSIX TZ rules. `Settings::set_t
 | `TzSource` | Meaning |
 |---|---|
 | `Auto` (default) | the system zoneinfo directory first; the embedded copy when the system has no such zone or no database. A system file that is there but damaged is an error, not a reason to use the copy. |
-| `System` | the system zoneinfo directory only (`TZDIR`, or `/usr/share/zoneinfo` and similar) |
+| `System` | the system zoneinfo directory only: `TZDIR`, or on Unix `/usr/share/zoneinfo` and similar. On Windows there is one only when `TZDIR` names it. |
 | `Embedded` | the embedded copy only; no file and no environment variable is read, and the system zone is UTC |
 | `Dir(path)` | a directory you name |
 
 - The embedded copy is tzdata **2026e** (`xtime::TZDB_VERSION`). It adds about 0.3 MB.
 - UTC and fixed offsets (`"utc+5:30"`) always work, with or without data.
-- With `Auto`, `System` and `Dir`, the system zone comes from `TZ`, then `/etc/localtime`, then `/etc/timezone`, then UTC. A `TZ` that is set decides alone: if its value names no usable zone, the system zone is UTC, as in the C library. With `Embedded` nothing is detected: the system zone is UTC until you set a default zone. On Windows it is `TZ` or UTC. `SystemZone::detection()` says which one was used.
+- With `Auto`, `System` and `Dir`, the system zone on Unix comes from `TZ`, then `/etc/localtime`, then `/etc/timezone`, then UTC. A `TZ` that is set decides alone: if its value names no usable zone, the system zone is UTC, as in the C library. With `Embedded` nothing is detected: the system zone is UTC until you set a default zone. `SystemZone::detection()` says which one was used.
+- On Windows the system zone comes from `TZ`, then UTC. No file is read for it, a `TZ` value is a zone name or a POSIX TZ string and never a path, and Windows' own zone setting is not read. Zone files are read from `TZDIR` only, and only when it is an absolute path with a drive letter (`C:\zoneinfo`, not `\\server\share` and not `\zoneinfo`); every other zone comes from the embedded copy. See "Platform support".
 - You can also build a zone from bytes (`IanaZone::from_tzif_bytes`) or from a POSIX rule (`IanaZone::from_posix_tz`). A zone built from a POSIX rule has no name a reader could look up, so extended ISO output names it by its numeric offset (`[+02:00]`).
 - `Factory`, the placeholder entry of the database, is not a zone.
 - Zone names are checked strictly before any file is touched. See `docs/security.md`.
