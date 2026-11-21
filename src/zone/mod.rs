@@ -247,6 +247,10 @@ pub enum TzSource {
     /// the first of `/usr/share/zoneinfo` and similar that exists. Other
     /// platforms have no such place: without `TZDIR` there is no system
     /// directory there, and this source is the embedded database.
+    ///
+    /// `TZDIR` counts only as an absolute path. On Windows it must also
+    /// start with a drive letter (`C:/zoneinfo`): a network path, a device
+    /// path and a path without a drive are treated as if it were not set.
     #[default]
     Auto,
     /// The system zoneinfo directory only (see [`TzSource::Auto`] for

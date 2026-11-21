@@ -161,12 +161,42 @@ fn is_device_name(component: &str) -> bool {
     numbered && matches!(bytes.next(), Some(b'1'..=b'9')) && bytes.next().is_none()
 }
 
-/// `TZDIR` when it is an absolute path. The value is hostile until proven
-/// otherwise: it is only ever used as a directory to look zone names up in.
+/// `TZDIR` when it is an absolute path (on Windows: an absolute path on a
+/// drive, see [`tzdir_from`]). The value is hostile until proven otherwise:
+/// it is only ever used as a directory to look zone names up in.
 pub(crate) fn tzdir_env() -> Option<PathBuf> {
-    env_var("TZDIR")
-        .map(PathBuf::from)
-        .filter(|p| p.is_absolute())
+    tzdir_from(env_var("TZDIR"))
+}
+
+/// The directory a value of `TZDIR` names, or `None` when the value is to
+/// be treated as if the variable were not set. Nothing is read here: the
+/// text of the path decides.
+///
+/// A relative path is refused on every platform. On Windows the path must
+/// also start with a drive letter and a root (`C:\zoneinfo`,
+/// `C:/zoneinfo`). Everything else is refused there:
+///
+/// - `\\server\share\…` and `\\?\UNC\…`, which would make the program open
+///   a connection to that server;
+/// - the device and verbatim forms (`\\.\…`, `\\?\…`);
+/// - `\zoneinfo` and `/zoneinfo`, which name a directory of whatever drive
+///   is current, and `C:zoneinfo`, which names one under the current
+///   directory of drive `C:`.
+fn tzdir_from(value: Option<String>) -> Option<PathBuf> {
+    let path = PathBuf::from(value?);
+    #[cfg(windows)]
+    {
+        use std::path::{Component, Prefix};
+        let mut components = path.components();
+        let on_a_drive = matches!(
+            components.next(),
+            Some(Component::Prefix(prefix)) if matches!(prefix.kind(), Prefix::Disk(_))
+        );
+        if !on_a_drive || components.next() != Some(Component::RootDir) {
+            return None;
+        }
+    }
+    path.is_absolute().then_some(path)
 }
 
 /// The system zoneinfo directory: `TZDIR` when it is an existing directory,
@@ -1084,6 +1114,84 @@ mod tests {
         assert_eq!(cache.len(), 4);
         assert!(cache.contains_key(&key(3)));
         assert!(!cache.contains_key(&key(4)));
+    }
+
+    #[test]
+    fn relative_tzdir_is_unset() {
+        for value in [
+            "",
+            ".",
+            "zoneinfo",
+            "./zoneinfo",
+            "../zoneinfo",
+            "usr/share/zoneinfo",
+        ] {
+            assert_eq!(tzdir_from(Some(value.to_string())), None, "{value:?}");
+        }
+        assert_eq!(tzdir_from(None), None);
+        let dir = TempDir::new("tzdir");
+        let value = dir.path().to_str().unwrap().to_string();
+        assert_eq!(tzdir_from(Some(value)).as_deref(), Some(dir.path()));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn unix_tzdir_is_any_absolute_path() {
+        for value in ["/usr/share/zoneinfo", "/", "//server/share/zoneinfo"] {
+            assert_eq!(
+                tzdir_from(Some(value.to_string())),
+                Some(PathBuf::from(value)),
+                "{value:?}"
+            );
+        }
+    }
+
+    /// On Windows `TZDIR` is a directory on a drive or nothing: a network
+    /// path would make the program connect to a server, and a path without
+    /// a drive names a directory of whatever drive is current.
+    #[cfg(windows)]
+    #[test]
+    fn windows_tzdir_must_be_on_a_drive() {
+        for value in [
+            // UNC, in both spellings of the separator.
+            r"\server\share\zoneinfo",
+            r"\server\share",
+            "//server/share/zoneinfo",
+            r"\127.0.0.1\c$\zoneinfo",
+            r"\?\UNC\server\share\zoneinfo",
+            r"\.\UNC\server\share\zoneinfo",
+            // Verbatim and device paths.
+            r"\?\C:\zoneinfo",
+            r"\.\C:\zoneinfo",
+            r"\.\pipe\zoneinfo",
+            r"\?\Volume{4c1b02c1-d990-11dc-99ae-806e6f6e6963}\zoneinfo",
+            r"\?\GLOBALROOT\Device\HarddiskVolume1\zoneinfo",
+            // A root without a drive: the current drive decides.
+            r"\zoneinfo",
+            r"\usr\share\zoneinfo",
+            "/usr/share/zoneinfo",
+            "/",
+            r"\",
+            // A drive without a root: its current directory decides.
+            "C:zoneinfo",
+            r"C:usr\share\zoneinfo",
+            "C:",
+            r"C:..\zoneinfo",
+        ] {
+            assert_eq!(tzdir_from(Some(value.to_string())), None, "{value:?}");
+        }
+        for value in [
+            r"C:\zoneinfo",
+            "c:/zoneinfo",
+            r"D:\",
+            r"Z:\usr\share\zoneinfo",
+        ] {
+            assert_eq!(
+                tzdir_from(Some(value.to_string())),
+                Some(PathBuf::from(value)),
+                "{value:?}"
+            );
+        }
     }
 
     /// Outside Unix there is no standard zoneinfo directory: without a
