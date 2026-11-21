@@ -766,14 +766,15 @@ fn finding_8_from_system_time_floors_before_the_epoch() {
     assert_eq!(ms(UNIX_EPOCH + ns(1_000_000)), 1);
     assert_eq!(ms(UNIX_EPOCH + ns(1_500_000)), 1);
     // Before: toward minus infinity, not toward zero.
-    assert_eq!(ms(UNIX_EPOCH - ns(1)), -1);
-    assert_eq!(ms(UNIX_EPOCH - ns(999_999)), -1);
+    // (In steps of 100 ns, the resolution of `SystemTime` on Windows.)
+    assert_eq!(ms(UNIX_EPOCH - ns(100)), -1);
+    assert_eq!(ms(UNIX_EPOCH - ns(999_900)), -1);
     assert_eq!(ms(UNIX_EPOCH - ns(1_000_000)), -1);
-    assert_eq!(ms(UNIX_EPOCH - ns(1_000_001)), -2);
+    assert_eq!(ms(UNIX_EPOCH - ns(1_000_100)), -2);
     assert_eq!(ms(UNIX_EPOCH - ns(1_500_000)), -2);
     assert_eq!(ms(UNIX_EPOCH - ns(2_000_000)), -2);
     // Consistent with the seconds getter, which floors too.
-    let dt = DateTime::from_system_time(UNIX_EPOCH - ns(1)).unwrap();
+    let dt = DateTime::from_system_time(UNIX_EPOCH - ns(100)).unwrap();
     assert_eq!(dt.to_unix_integer(), -1);
     // And with the conversion back, for whole milliseconds.
     for millis in [0u64, 1, 999, 1000, 1_500, 86_400_000] {

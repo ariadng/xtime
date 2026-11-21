@@ -163,8 +163,11 @@ cases! {
         let converted: DateTime = DateTime::try_from(t).unwrap();
         assert_eq!(converted.to_millis(), 1_407_344_824_054);
         // Luxon: an invalid Date is "invalid input"; here an instant outside the range.
-        let far = SystemTime::UNIX_EPOCH + StdDuration::from_secs(8_640_000_000_001);
-        assert!(DateTime::from_system_time(far).is_err());
+        // (Where `SystemTime` itself ends earlier, as on Windows, there is no such value.)
+        let far = SystemTime::UNIX_EPOCH.checked_add(StdDuration::from_secs(8_640_000_000_001));
+        if let Some(far) = far {
+            assert!(DateTime::from_system_time(far).is_err());
+        }
     }
     "L019" => from_millis {
         let o = uo();
