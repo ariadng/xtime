@@ -45,12 +45,19 @@ const MAX_DIR_ENTRIES: usize = 4096;
 const MAX_LIST_ENTRIES: usize = 16_384;
 
 /// Where the system keeps compiled zone files, in order of preference.
-const SYSTEM_ROOTS: [&str; 4] = [
+#[cfg(unix)]
+const SYSTEM_ROOTS: &[&str] = &[
     "/usr/share/zoneinfo",
     "/usr/lib/zoneinfo",
     "/usr/share/lib/zoneinfo",
     "/etc/zoneinfo",
 ];
+/// Only Unix keeps compiled zone files in known places. Elsewhere there is
+/// no such place, and the Unix paths must not be tried: on Windows a path
+/// with a root but no drive (`/usr/share/zoneinfo`) names a directory of
+/// the current drive, which any user may create.
+#[cfg(not(unix))]
+const SYSTEM_ROOTS: &[&str] = &[];
 
 /// What a successful load yields: canonical name, data, origin.
 type Loaded = (Arc<str>, Arc<TzInfo>, TzDataSource);
@@ -163,7 +170,8 @@ pub(crate) fn tzdir_env() -> Option<PathBuf> {
 }
 
 /// The system zoneinfo directory: `TZDIR` when it is an existing directory,
-/// else the first standard location that exists.
+/// else the first standard location that exists (there are standard
+/// locations on Unix only).
 fn system_root(tzdir: Option<&Path>) -> Option<PathBuf> {
     if let Some(dir) = tzdir.filter(|p| p.is_dir()) {
         return Some(dir.to_path_buf());
@@ -258,6 +266,10 @@ fn read_handle(file: fs::File, max: usize) -> Result<Vec<u8>, TzDataError> {
 
 /// Reads a regular file of at most `max` bytes. Anything else (directory,
 /// FIFO, device, larger file) is refused before or while reading.
+///
+/// Only the system-zone detection of Unix reads files outside a zoneinfo
+/// directory, so there is no such read on other platforms.
+#[cfg(unix)]
 pub(crate) fn read_bounded(path: &Path, max: usize) -> Result<Vec<u8>, TzDataError> {
     let (file, _) = open_regular(path, max)?;
     read_handle(file, max)
@@ -1072,5 +1084,29 @@ mod tests {
         assert_eq!(cache.len(), 4);
         assert!(cache.contains_key(&key(3)));
         assert!(!cache.contains_key(&key(4)));
+    }
+
+    /// Outside Unix there is no standard zoneinfo directory: without a
+    /// usable `TZDIR` the system sources have no directory at all, whatever
+    /// lies under `\usr\share\zoneinfo` of the current drive.
+    #[cfg(not(unix))]
+    #[test]
+    fn no_standard_roots_outside_unix() {
+        assert!(SYSTEM_ROOTS.is_empty());
+        assert_eq!(system_root(None), None);
+        let dir = TempDir::new("noroot");
+        assert_eq!(system_root(Some(&dir.path().join("missing"))), None);
+        assert_eq!(system_root(Some(dir.path())).as_deref(), Some(dir.path()));
+        // A system source without a directory finds no file: `System` has
+        // no database, `Auto` has the embedded one or none.
+        let system = load_zone_from("Europe/Paris", &SourceKind::System, None, None);
+        assert_eq!(system.map(|_| ()), Err(TzDataError::NoDatabase));
+        match load_zone_from("Europe/Paris", &SourceKind::Auto, None, None) {
+            Ok(loaded) => assert_eq!(loaded.2, TzDataSource::Embedded),
+            Err(error) => {
+                assert!(!embedded::is_available());
+                assert_eq!(error, TzDataError::NoDatabase);
+            }
+        }
     }
 }

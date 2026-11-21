@@ -242,9 +242,15 @@ pub enum TzSource {
     /// zone or no database at all. A system file that exists but cannot be
     /// used (malformed, too large, unreadable) is an error: a damaged
     /// installation is reported, not hidden behind the embedded data.
+    ///
+    /// The system zoneinfo directory is the one `TZDIR` names, or on Unix
+    /// the first of `/usr/share/zoneinfo` and similar that exists. Other
+    /// platforms have no such place: without `TZDIR` there is no system
+    /// directory there, and this source is the embedded database.
     #[default]
     Auto,
-    /// The system zoneinfo directory only.
+    /// The system zoneinfo directory only (see [`TzSource::Auto`] for
+    /// where it is). Outside Unix it exists only when `TZDIR` names it.
     System,
     /// The embedded database only. Hermetic: no file is opened or listed
     /// and no environment variable (`TZ`, `TZDIR`) is read, anywhere. The
@@ -273,6 +279,9 @@ pub enum TzDataSource {
 
 /// How the system zone was found.
 ///
+/// The three answers that name a file are given on Unix only. On other
+/// platforms no file is read for the system zone: it is `TZ`, or UTC.
+///
 /// ```
 /// let _ = xtime::SystemZone::detection();
 /// ```
@@ -281,11 +290,11 @@ pub enum TzDataSource {
 pub enum SystemZoneDetection {
     /// From the `TZ` environment variable.
     TzEnv,
-    /// From the target of the `/etc/localtime` symbolic link.
+    /// From the target of the `/etc/localtime` symbolic link (Unix).
     LocaltimeLink,
-    /// From the contents of `/etc/timezone`.
+    /// From the contents of `/etc/timezone` (Unix).
     EtcTimezone,
-    /// From the bytes of `/etc/localtime`.
+    /// From the bytes of `/etc/localtime` (Unix).
     LocaltimeBytes,
     /// Nothing usable was found; UTC is used.
     FallbackUtc,
