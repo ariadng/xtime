@@ -576,6 +576,11 @@ impl DateTime {
     /// `InvalidInput` when the platform's `SystemTime` cannot represent the
     /// instant.
     ///
+    /// On Windows a `SystemTime` runs from 1601-01-01T00:00:00Z to
+    /// 30828-09-14T02:48:05.477Z, which is less than the range of a
+    /// `DateTime`; an instant outside it is `InvalidInput` there. On Unix
+    /// with a 64-bit `time_t` every `DateTime` fits.
+    ///
     /// ```
     /// use std::time::{Duration, UNIX_EPOCH};
     /// let dt = xtime::DateTime::utc_ymd(1970, 1, 2).unwrap();

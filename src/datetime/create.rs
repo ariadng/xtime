@@ -622,6 +622,11 @@ impl DateTime {
     /// rounded toward the epoch. One nanosecond before the epoch is
     /// millisecond −1, like `to_unix_integer` floors seconds.
     ///
+    /// On Windows a `SystemTime` counts in steps of 100 nanoseconds: a
+    /// shorter distance is dropped when the `SystemTime` is made, before
+    /// xtime sees it. The example uses 100 nanoseconds and so holds on
+    /// every platform.
+    ///
     /// ```
     /// use std::time::{Duration, UNIX_EPOCH};
     /// use xtime::DateTime;
@@ -629,7 +634,7 @@ impl DateTime {
     /// assert_eq!(dt.to_millis(), 1500);
     /// let dt = DateTime::from_system_time(UNIX_EPOCH - Duration::from_millis(1500)).unwrap();
     /// assert_eq!(dt.to_millis(), -1500);
-    /// let dt = DateTime::from_system_time(UNIX_EPOCH - Duration::from_nanos(1)).unwrap();
+    /// let dt = DateTime::from_system_time(UNIX_EPOCH - Duration::from_nanos(100)).unwrap();
     /// assert_eq!(dt.to_millis(), -1);
     /// ```
     pub fn from_system_time(t: SystemTime) -> Result<DateTime> {
