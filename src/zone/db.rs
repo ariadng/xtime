@@ -1154,18 +1154,18 @@ mod tests {
     fn windows_tzdir_must_be_on_a_drive() {
         for value in [
             // UNC, in both spellings of the separator.
-            r"\server\share\zoneinfo",
-            r"\server\share",
+            r"\\server\share\zoneinfo",
+            r"\\server\share",
             "//server/share/zoneinfo",
-            r"\127.0.0.1\c$\zoneinfo",
-            r"\?\UNC\server\share\zoneinfo",
-            r"\.\UNC\server\share\zoneinfo",
+            r"\\127.0.0.1\c$\zoneinfo",
+            r"\\?\UNC\server\share\zoneinfo",
+            r"\\.\UNC\server\share\zoneinfo",
             // Verbatim and device paths.
-            r"\?\C:\zoneinfo",
-            r"\.\C:\zoneinfo",
-            r"\.\pipe\zoneinfo",
-            r"\?\Volume{4c1b02c1-d990-11dc-99ae-806e6f6e6963}\zoneinfo",
-            r"\?\GLOBALROOT\Device\HarddiskVolume1\zoneinfo",
+            r"\\?\C:\zoneinfo",
+            r"\\.\C:\zoneinfo",
+            r"\\.\pipe\zoneinfo",
+            r"\\?\Volume{4c1b02c1-d990-11dc-99ae-806e6f6e6963}\zoneinfo",
+            r"\\?\GLOBALROOT\Device\HarddiskVolume1\zoneinfo",
             // A root without a drive: the current drive decides.
             r"\zoneinfo",
             r"\usr\share\zoneinfo",
