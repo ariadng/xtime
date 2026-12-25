@@ -78,10 +78,10 @@ jobs:
           rustup default "$RUST_VERSION"
       - name: Release check
         run: bash tools/check.sh --release
-      - name: The library builds on the oldest supported Rust
+      - name: Tests on the oldest supported Rust
         run: |
-          cargo +1.85.0 build --locked
-          cargo +1.85.0 build --locked --no-default-features
+          cargo +1.85.0 test --locked
+          cargo +1.85.0 test --locked --no-default-features
 
   publish:
     name: Publish to crates.io
