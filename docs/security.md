@@ -2,7 +2,7 @@
 
 This file says what xtime protects against, how, where the protection stops, and how to use the crate when its input comes from people you do not trust.
 
-Version described: xtime 2026.11.1 (unreleased). The Windows rules of T12 and T26 are new in it; 2026.11.0 did not have them.
+Version described: xtime 2026.12.0. The Windows rules of T12 and T26 are new in it; 2026.11.0 did not have them.
 
 ## 1. What is protected
 

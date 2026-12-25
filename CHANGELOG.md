@@ -2,13 +2,13 @@
 
 xtime uses calendar versions: `YEAR.MONTH.PATCH`. Within one calendar year releases only add things; a breaking change can only come with the first release of a new year; a new tzdata or locale-data snapshot is a patch release.
 
-## Planned: 2026.11.1
+## Planned
 
-- **macOS and Windows, tested in CI.** 2026.11.0 is tested on Linux only. The other two are expected to work already, because the embedded time zone database needs nothing from the host, but no test run on them stands behind this release. 2026.11.1 adds both to the test matrix and makes them supported platforms.
-- **System zone on Windows.** Windows has no zoneinfo files, so zones come from the embedded database (`TzSource::Auto` falls back to it), and the system zone is the `TZ` environment variable or, without one, UTC. Windows' own time zone setting is not read. `SystemZone::detection()` says which was used, and `Settings::set_default_zone` sets the zone a program wants. 2026.11.0 did not keep to this (see the security fix below); 2026.11.1 does, with tests.
-- **System zone on macOS.** `TZ`, `/etc/localtime` and the system zoneinfo directory are read by the same code as on Linux; 2026.11.1 will test it there.
+- **macOS and Windows, tested in CI.** 2026.12.0 is tested on Linux only. The other two are expected to work already, because the embedded time zone database needs nothing from the host, but no test run on them stands behind this release. A later release adds both to the test matrix and makes them supported platforms.
+- **System zone on Windows.** Windows has no zoneinfo files, so zones come from the embedded database (`TzSource::Auto` falls back to it), and the system zone is the `TZ` environment variable or, without one, UTC. Windows' own time zone setting is not read. `SystemZone::detection()` says which was used, and `Settings::set_default_zone` sets the zone a program wants. 2026.11.0 did not keep to this (see the security fix below); 2026.12.0 does, with tests.
+- **System zone on macOS.** `TZ`, `/etc/localtime` and the system zoneinfo directory are read by the same code as on Linux; a later release will test it there.
 
-## 2026.11.1 (unreleased)
+## 2026.12.0
 
 ### Security
 
@@ -82,4 +82,4 @@ The first release.
 
 ### Platform support
 
-- **Tested on Linux only.** macOS and Windows are expected to work through the embedded time zone database but are untested in this release; see "Planned: 2026.11.1" above.
+- **Tested on Linux only.** macOS and Windows are expected to work through the embedded time zone database but are untested in this release; see "Planned" above.

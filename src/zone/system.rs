@@ -556,7 +556,7 @@ mod tests {
         );
     }
 
-    /// On Windows a `TZ` value is never a path. Before 2026.11.1 a value
+    /// On Windows a `TZ` value is never a path. Before 2026.12.0 a value
     /// that starts with `/` was resolved against the current drive, so it
     /// could name a file inside the zoneinfo directory; a path with a
     /// drive never was one.

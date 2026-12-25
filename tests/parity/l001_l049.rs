@@ -41,7 +41,7 @@ impl Zone for OddZone {
 cases! {
     "L001" => version {
         assert_eq!(xtime::LUXON_PARITY_VERSION, "3.7.2");
-        assert_eq!(xtime::VERSION, "2026.11.0");
+        assert_eq!(xtime::VERSION, "2026.12.0");
     }
     "L002" => export_datetime {
         let d: DateTime = DateTime::utc(2017, 5, 25, 9, 10, 11, 12).unwrap();

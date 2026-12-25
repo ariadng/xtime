@@ -1,6 +1,6 @@
 [package]
 name = "xtime"
-version = "2026.11.0"
+version = "2026.12.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Dates, times, durations and intervals with time zones, locales and the Islamic, Buddhist and Minguo calendars, modelled on Luxon and built on std only."

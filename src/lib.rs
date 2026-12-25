@@ -75,9 +75,9 @@
 //!
 //! ## Platform support
 //!
-//! 2026.11.0 is tested on Linux only. macOS and Windows are expected to
+//! 2026.12.0 is tested on Linux only. macOS and Windows are expected to
 //! work through the embedded time zone database but are untested; they
-//! will be tested and supported in 2026.11.1. On Windows the system zone
+//! will be tested and supported in a later release. On Windows the system zone
 //! is `TZ` or UTC for now.
 
 #![forbid(unsafe_code)]

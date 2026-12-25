@@ -19,7 +19,7 @@ xtime follows [Luxon](https://moment.github.io/luxon/): the same names (in `snak
 
 ```toml
 [dependencies]
-xtime = "2026.11"
+xtime = "2026.12"
 ```
 
 Minimum Rust version: 1.85 (edition 2024).
@@ -28,14 +28,14 @@ Minimum Rust version: 1.85 (edition 2024).
 
 xtime uses calendar versions: `YEAR.MONTH.PATCH`. The first release is `2026.11.0`.
 
-- Within one calendar year, releases only add things. `xtime = "2026.11"` is safe to update through all of 2026.
+- Within one calendar year, releases only add things. `xtime = "2026.12"` is safe to update through all of 2026.
 - A breaking change can only come with the first release of a new year.
 - A new tzdata or locale-data snapshot is a patch release.
 - [`CHANGELOG.md`](CHANGELOG.md) lists what each release holds.
 
 ### Platform support
 
-**2026.11.0 is tested on Linux only.** macOS and Windows are expected to work, because the embedded time zone database needs nothing from the host, but they are untested in this release. They will be tested in CI and supported in 2026.11.1.
+**2026.12.0 is tested on Linux only.** macOS and Windows are expected to work, because the embedded time zone database needs nothing from the host, but they are untested in this release. They will be tested in CI and supported in a later release.
 
 - macOS: the system zone files and the system zone (`TZ`, `/etc/localtime`) are read as on Linux; untested.
 - Windows: for time zones, xtime reads exactly three things there.
@@ -43,7 +43,7 @@ xtime uses calendar versions: `YEAR.MONTH.PATCH`. The first release is `2026.11.
   - `TZDIR`, for zone files: a zoneinfo directory of your own. It is accepted only as an absolute path that starts with a drive letter (`C:\zoneinfo`). A network path (`\\server\share\…`, `\\?\UNC\…`), a device or verbatim path (`\\.\…`, `\\?\…`), a path without a drive (`\zoneinfo`) and a path without a root (`C:zoneinfo`) are treated as if `TZDIR` were not set.
   - The embedded database, for every zone that `TZDIR` does not supply.
 
-  No other file or variable is read for them. In particular no Unix path is tried (`/etc/localtime`, `/etc/timezone`, `/usr/share/zoneinfo`): on Windows such a path names a directory of the current drive, which any user may create. 2026.11.0 did try them; that is fixed in 2026.11.1 (see the [changelog](CHANGELOG.md)). Without the `embedded-tzdb` feature and without `TZDIR`, Windows has no named zones at all: only UTC, fixed offsets and POSIX rules work. The tests of the hardening against symbolic links and races in a zoneinfo directory run on Unix only; on Windows the check of an opened file resolves its path once more and checks its type, and cannot compare device and inode.
+  No other file or variable is read for them. In particular no Unix path is tried (`/etc/localtime`, `/etc/timezone`, `/usr/share/zoneinfo`): on Windows such a path names a directory of the current drive, which any user may create. 2026.11.0 did try them; that is fixed in 2026.12.0 (see the [changelog](CHANGELOG.md)). Without the `embedded-tzdb` feature and without `TZDIR`, Windows has no named zones at all: only UTC, fixed offsets and POSIX rules work. The tests of the hardening against symbolic links and races in a zoneinfo directory run on Unix only; on Windows the check of an opened file resolves its path once more and checks its type, and cannot compare device and inode.
 
 ## Quick start
 
