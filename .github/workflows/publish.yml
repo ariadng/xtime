@@ -55,15 +55,21 @@ jobs:
             echo "::error::CHANGELOG.md has no entry for this version"
             exit 1
           fi
+      # Asked through the API with the token of this job, so that it works
+      # while the repository is private too.
       - name: The tag is not taken
         env:
+          GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
-          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
-          tags=$(git ls-remote --tags "$REPO_URL" "refs/tags/$VERSION" "refs/tags/$VERSION^{}")
-          if [ -n "$tags" ] && ! printf '%s\n' "$tags" | grep -q "^$GITHUB_SHA"; then
-            echo "::error::the tag exists and points to another commit"
-            exit 1
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$VERSION" \
+            --jq ".[] | select(.ref == \"refs/tags/$VERSION\") | .ref")
+          if [ -n "$tag" ]; then
+            commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs%2Ftags%2F$VERSION" --jq .sha)
+            if [ "$commit" != "$GITHUB_SHA" ]; then
+              echo "::error::the tag exists and points to another commit"
+              exit 1
+            fi
           fi
       - name: Install Rust
         run: |
