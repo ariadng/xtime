@@ -168,7 +168,7 @@ fn oversized(rng: &mut Rng, alphabet: &[char]) -> String {
 fn any_text(rng: &mut Rng, alphabet: &[char]) -> String {
     match rng.below(20) {
         0 => oversized(rng, alphabet),
-        1 | 2 => cut_mid_character(rng, rng.clone().pick(&SEEDS)),
+        1 | 2 => cut_mid_character(rng, rng.clone().pick::<&str>(&SEEDS)),
         3..=7 => random_text(rng, alphabet, 40),
         8 => random_text(rng, alphabet, 400),
         _ => {
@@ -209,7 +209,7 @@ fn any_options(rng: &mut Rng) -> DateTimeOptions {
         opts = opts.set_zone(true);
     }
     if rng.below(3) == 0 {
-        opts = opts.locale(rng.pick(&[
+        opts = opts.locale(rng.pick::<&str>(&[
             "en-US",
             "en-GB",
             "fr",
@@ -386,7 +386,15 @@ fn token_parser_never_panics() {
         let fmt = any_format(&mut rng, &token_chars);
         let mut loc = LocaleOptions::new();
         if rng.coin() {
-            loc = loc.locale(rng.pick(&["en-US", "fr", "ja", "de", "zz", "\u{0}", "en-u-nu-thai"]));
+            loc = loc.locale(rng.pick::<&str>(&[
+                "en-US",
+                "fr",
+                "ja",
+                "de",
+                "zz",
+                "\u{0}",
+                "en-u-nu-thai",
+            ]));
         }
         if rng.below(4) == 0 {
             loc = loc.numbering_system(NumberingSystem::Hanidec);

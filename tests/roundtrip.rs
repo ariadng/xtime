@@ -1091,7 +1091,7 @@ fn start_of_and_end_of_bracket_the_value() {
         let zone = rng.pick(&zones);
         let dt = DateTime::from_millis_with(ts, &in_zone(zone))
             .unwrap()
-            .set_locale(rng.pick(&locales));
+            .set_locale(rng.pick::<&str>(&locales));
         let unit = *rng.pick(&Unit::ALL);
         let options = StartOfOptions {
             use_locale_weeks: rng.coin(),
@@ -1685,7 +1685,7 @@ fn ord_eq_and_hash_are_consistent() {
         };
         let a = DateTime::from_millis_with(ts, &in_zone(rng.pick(&zones)))
             .unwrap()
-            .set_locale(rng.pick(&locales));
+            .set_locale(rng.pick::<&str>(&locales));
         let other_ts = if rng.coin() {
             ts
         } else {
@@ -1694,7 +1694,7 @@ fn ord_eq_and_hash_are_consistent() {
         let other_ts = other_ts.clamp(-MAX_TS, MAX_TS);
         let b = DateTime::from_millis_with(other_ts, &in_zone(rng.pick(&zones)))
             .unwrap()
-            .set_locale(rng.pick(&locales));
+            .set_locale(rng.pick::<&str>(&locales));
         let context = format!("seed {seed}, iteration {i}: {a:?} and {b:?}");
         assert_eq!(a.cmp(&b), ts.cmp(&other_ts), "{context}");
         assert_eq!(a.partial_cmp(&b), Some(ts.cmp(&other_ts)), "{context}");

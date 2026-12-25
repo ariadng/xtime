@@ -1089,7 +1089,7 @@ fn any_week_settings(rng: &mut Rng) -> Option<WeekSettings> {
 fn any_locale_options(rng: &mut Rng) -> LocaleOptions {
     let mut o = LocaleOptions::new();
     if rng.coin() {
-        o = o.locale(rng.pick(LOCALES));
+        o = o.locale(rng.pick::<&str>(LOCALES));
     }
     if rng.below(4) == 0 {
         o = o.numbering_system(*rng.pick(&NUMBERINGS));
@@ -1117,7 +1117,7 @@ fn any_dt_options(rng: &mut Rng, zones: &[TimeZone]) -> DateTimeOptions {
         o = o.set_zone(rng.coin());
     }
     if rng.below(3) == 0 {
-        o = o.locale(rng.pick(LOCALES));
+        o = o.locale(rng.pick::<&str>(LOCALES));
     }
     if rng.below(4) == 0 {
         o = o.numbering_system(*rng.pick(&NUMBERINGS));
@@ -1210,7 +1210,7 @@ fn any_duration_object(rng: &mut Rng) -> DurationObject {
 fn any_duration_options(rng: &mut Rng) -> DurationOptions {
     let mut o = DurationOptions::new();
     if rng.below(3) == 0 {
-        o = o.locale(rng.pick(LOCALES));
+        o = o.locale(rng.pick::<&str>(LOCALES));
     }
     if rng.below(3) == 0 {
         o = o.numbering_system(*rng.pick(&NUMBERINGS));
@@ -1347,7 +1347,7 @@ fn any_relative_options(rng: &mut Rng, base: Option<&DateTime>) -> RelativeOptio
         o = o.padding(any_i64(rng));
     }
     if rng.below(3) == 0 {
-        o = o.locale(rng.pick(LOCALES));
+        o = o.locale(rng.pick::<&str>(LOCALES));
     }
     if rng.below(3) == 0 {
         o = o.numbering_system(*rng.pick(&NUMBERINGS));
@@ -1463,7 +1463,7 @@ fn exercise_outputs(rng: &mut Rng, dt: &DateTime) {
     let fmt = *rng.pick(FORMATS);
     let _ = dt.to_format(fmt);
     let overrides = FormatOverrides::new()
-        .locale(rng.pick(LOCALES))
+        .locale(rng.pick::<&str>(LOCALES))
         .numbering_system(*rng.pick(&NUMBERINGS))
         .output_calendar(*rng.pick(&CALENDARS));
     let _ = dt.to_format_with(fmt, &overrides);
@@ -2028,7 +2028,7 @@ fn datetime_math_at_the_limits() {
             *rng.pick(&[ConversionAccuracy::Casual, ConversionAccuracy::Longterm]),
         );
         if rng.coin() {
-            diff_options = diff_options.locale(rng.pick(LOCALES));
+            diff_options = diff_options.locale(rng.pick::<&str>(LOCALES));
         }
         if rng.coin() {
             diff_options = diff_options.numbering_system(*rng.pick(&NUMBERINGS));
@@ -2107,7 +2107,7 @@ fn datetime_math_at_the_limits() {
             dt.reconfigure(&loc)
         }));
         check_dt(&run("set_locale", seed, i, &dt, || {
-            dt.set_locale(rng.clone().pick(LOCALES))
+            dt.set_locale(rng.clone().pick::<&str>(LOCALES))
         }));
 
         if i % 4 == 0 {
@@ -2543,7 +2543,7 @@ fn format_strings_never_panic() {
             None => any_format(&mut rng, &alphabet),
         };
         let dt = some_dt(&mut rng, &zones);
-        let overrides = FormatOverrides::new().locale(rng.pick(LOCALES));
+        let overrides = FormatOverrides::new().locale(rng.pick::<&str>(LOCALES));
         let out = run("to_format", seed, i, &(&fmt, &dt), || dt.to_format(&fmt));
         // Linear in the format: no token writes more than a locale name, a
         // zone name or a full preset.
@@ -3154,7 +3154,7 @@ fn exercise_interval(rng: &mut Rng, interval: &Interval, other: &Interval, probe
     let _ = (interval.to_iso_with(&iso), interval.to_iso_time_with(&iso));
     let _ = (format!("{interval}"), format!("{interval:?}"));
     let _ = interval.to_locale_string(any_format_options(rng));
-    let _ = interval.to_format(rng.pick(FORMATS));
+    let _ = interval.to_format(rng.pick::<&str>(FORMATS));
 
     // Splitting is lazy: a huge count must not allocate, and a step that
     // does not advance must end.
@@ -3783,7 +3783,7 @@ fn settings_scopes_nest_and_unwind_in_any_order() {
             o = o.now(any_i64(&mut rng));
         }
         if rng.coin() {
-            o = o.locale(rng.pick(LOCALES));
+            o = o.locale(rng.pick::<&str>(LOCALES));
         }
         if rng.coin() {
             o = o.numbering_system(*rng.pick(&NUMBERINGS));
